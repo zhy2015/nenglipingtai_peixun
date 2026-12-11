@@ -1,0 +1,31 @@
+// The opening cases have no media dependencies. They can be read while the rest of the file streams in.
+const openingLead=document.querySelector('#initialOpening .evoIntro').outerHTML;
+const openingHeading=document.querySelector('#initialOpening h1').textContent;
+document.querySelector('#initialOpening .posterLayout').insertAdjacentHTML('beforeend',evolutionFigure());
+
+const earlyEvents=new AbortController();
+function readFirstRoute(){
+ const firstPage=$('initialOpening');
+ const step=currentEvolutionStep();
+ firstPage.hidden=!step && !['','#intro/0'].includes(location.hash);
+ if(modal.open)modal.close();
+ const active=firstPage.querySelector('[data-evolution-step][aria-expanded="true"]');
+ if(active && active.dataset.evolutionStep!==step)setInlineCase(active,false);
+ if(step)openEvolutionDetail(step,firstPage.querySelector('[data-evolution-step="'+step+'"]'),true);
+ else if(active && !firstPage.hidden)active.focus();
+}
+window.addEventListener('popstate',readFirstRoute,{signal:earlyEvents.signal});
+function closeFirstDialog(){
+ if(currentEvolutionStep()===modal.querySelector('[data-evolution-detail]')?.dataset.evolutionDetail){
+  history.replaceState(null,'','#intro/0');
+ }
+ modal.removeAttribute('aria-labelledby');
+}
+modal.addEventListener('cancel',closeFirstDialog,{signal:earlyEvents.signal});
+modal.addEventListener('click',event=>{
+ if(event.target.closest('[data-a="close"]')){
+  closeFirstDialog();
+  modal.close();
+ }
+},{signal:earlyEvents.signal});
+readFirstRoute();

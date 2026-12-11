@@ -1,4 +1,4 @@
-const key='xb-training-202612-v6',modal=$('modal'),route=()=>S.mode==='intro'?plateRoutes[S.plate]:inBook()?book[S.section].join('/')+(S.section===0?'/'+S.cycle:''):S.mode==='map'?'layers':S.mode==='guide'?guidePath(guide[S.t]):S.mode==='cat'?'platform/'+S.cat:'read/'+[S.i,S.j,S.k].join('.');
+const key='xb-training-202612-v6',route=()=>S.mode==='intro'?plateRoutes[S.plate]:inBook()?book[S.section].join('/')+(S.section===0?'/'+S.cycle:''):S.mode==='map'?'layers':S.mode==='guide'?guidePath(guide[S.t]):S.mode==='cat'?'platform/'+S.cat:'read/'+[S.i,S.j,S.k].join('.');
 const idx=name=>guide.findIndex(g=>g.id===name);
 try{let a=JSON.parse(localStorage.getItem(key));if(a)Object.assign(S,a)}catch{}
 const remember=()=>{try{localStorage.setItem(key,JSON.stringify(S))}catch{}};
@@ -32,7 +32,12 @@ function draw(sync=true,scroll=true){
   :brand+'<nav class="courseNav" aria-label="课程主线">'+courseParts.map(p=>
    btn((p.plate===1?'第一部分':'第二部分')+' · '+p.nav,'intro:'+p.plate,sel(part===p.plate),'aria-pressed="'+(part===p.plate)+'"')
   ).join('')+'</nav><div class="right courseUtilities">'+btn('课程目录','index')+btn('全屏','full')+btn('资料与导出','more')+'</div>';
- $('app').innerHTML=m==='intro'?platePage(S.plate):inBook()?bookPage():m==='map'?mapPage():talk?currentLecture():deepMode?'<div class="readHost">'+rail4()+deep()+'</div>':catalog();
+ const firstPage=$('initialOpening');
+ if(opening && firstPage && openingLesson.step==='poster'){
+  firstPage.removeAttribute('id');
+  firstPage.hidden=false;
+  firstPage.querySelector('.posterLayout').insertAdjacentHTML('beforeend',openingResources());
+ }else $('app').innerHTML=m==='intro'?platePage(S.plate):inBook()?bookPage():m==='map'?mapPage():talk?currentLecture():deepMode?'<div class="readHost">'+rail4()+deep()+'</div>':catalog();
  $('foot').innerHTML=m==='intro'?plateFoot(S.plate):m==='map'?btn('上一步','intro:2')+'<span class="grow extra">按 1–9 查阅分层　·　0 回能力总览　·　F 全屏</span>'+btn('查看任务 872','detail:1.1.1')+btn('讲解目录','index')+btn('下一步　→','next','primary'):
  inBook()?btn(S.section===0?'回 Agent 全景':'回星邦底座','intro:'+part)+btn('架构目录','atlasIndex')+'<span class="grow extra">左右键翻页　·　案例和费用均为示例</span>'+btn('上一步','prev')+btn(S.section===book.length-1?'平台实看 →':S.section===book.length-2?'后续建设 →':'下一步　→','next','primary'):
  talk?btn('目录','index')+btn('主讲提示','speaker','extra')+'<span class="grow extra">← → 或翻页笔逐步推进　·　案例选择自动保留</span>'+btn('回到总图','intro:'+S.plate,'extra')+btn('上一步','prev')+btn(guideAdvanceLabel(),'next','primary'):
@@ -42,7 +47,6 @@ function draw(sync=true,scroll=true){
  if(sync&&location.hash!=='#'+route())try{history.pushState(null,'','#'+route())}catch{}
  remember();if(scroll)window.scrollTo(0,0)
 }
-function show(title,content){modal.innerHTML='<div class="topline"><h2>'+title+'</h2>'+btn('关闭　×','close')+'</div>'+content;if(!modal.open)modal.showModal();modal.scrollTop=0}
 function sources(){
  show('资料与出处',block('核对口径','先看员工能用工作台办哪些事，再看背后的组件。官方资料用于核对具体产品和协议。星邦部分依据《一页纸》和《导览手册》及《星邦 AI 能力基座与 Agent 架构详解》。本课把通用架构拆为九项职责，另列贯穿各层的管理。为与示例文件一致，商品统一为橙色 350 mL 通勤杯。案例、界面示意、选片结果、价格和投放数据均为教学构造。图片是预制分镜，不代表某一款模型的实测输出。')+
  [['通用架构与星邦','shared intro agent lg skill mcp'],['Harness、上下文和评估','harness state context window evals'],['可选实例 · 模型接口与文件生成','modelInputs toolCalls svgGraphics programFiles'],['腾讯 WorkBuddy 和 SkillHub','wb wbpic expert conn auto lib qq meet'],['豆包工作与 AI 同事','db plug col dev task'],['阿里云、火山与模型评测','ali copy bai amcp hot media ats aa'],['星邦内部资料与入口','manual jd sb kb xb gw']].map(([s,a])=>'<div class="block"><h3>'+s+'</h3>'+refs(a.split(' '))+'</div>').join('')+small('本版更新于 2026 年 12 月 11 日。核心讲解、互动、下载可离线使用。原厂界面与文档链接需要联网，个别页面需要登录。'))
@@ -71,7 +75,7 @@ function showIndex(){
 function more(){show('讲解与文件',wrap(btn('下载讲解图','artwork','primary')+btn('架构目录','atlasIndex')+btn('讲解目录','index')+btn('演示分工','handoff')+btn('资料与出处','sources'))+block('现场操作','左右键、空格或翻页笔推进讲解。按 0 回能力总览，1–9 查阅分层，F 切换全屏。选片、时间安排和口播保存在当前浏览器可用的本地存储中。')+wrap(btn('全屏','full')+btn(S.mode==='intro'&&S.plate===0?'保存能力全景原图 PNG':'保存当前画面 PNG','png')+btn('打印课堂讲义','print')+btn('重置课堂选择','resetAsk'))+block('两套文件怎么区分','示例 Skill 包包含 Python 3.8+ 程序、模板、六份原版分镜和字幕，镜头时长固定为 3 / 8 / 4 秒。现场交付稿会跟着你选的口播和时间分配变化。')+wrap(btn('下载示例 Skill 包','save:commute-ad.zip','primary')+btn('打开当前交付稿','jump:deliver'))+block('打印说明','课堂讲义采用统一示范答案，选用 017 并调整为 3 / 6 / 6 秒，包含全景、讲解要点和平台对照。临场选择请在交付页单独下载。'))}
 function handoff(){
  show('两段主讲与同事演示',
-  block('上半场 · '+esc(courseParts[0].title),'用开场演进图比较三个动作：模型看截图、工具查时长、编导确认后交稿。带着这条通勤杯广告进入 Agent 全景图，演一遍第二镜要 8 秒、工具回报只有 6 秒时，剪辑怎么拿到确认后的分镜和字幕。')+
+  block('上半场 · '+esc(courseParts[0].title),'从直播改期开始。设计发现海报与群消息差一天，运营查到正式排期，编导确认后助手发换稿清单。进入 Agent 全景图，再用 15 秒通勤杯广告看同样的分工，剪辑最后拿到分镜和字幕。')+
   block('同事演示 · 18 分钟','打开一条教学任务，展示需求、工具回执、确认稿和下载文件。现场有人问到其他工作台时，可用腾讯的会议授权、阿里的技能导入或火山的字幕工具作对照。')+
   block('中场休息 · 10 分钟','回来后继续用同一条通勤杯广告，找公司里实际可用的资料和能力。')+
   block('下半场 · '+esc(courseParts[1].title),'主讲沿这单广告讲星邦四套系统。组内同事用 12 分钟展示已授权、脱敏的一份技能、一个商品出处、一条工具回执和一笔模型用量。可从日常使用的工作台进入；需要跨产品对照时再打开豆包工作等平台资料。')+
@@ -167,7 +171,11 @@ document.addEventListener('keydown',e=>{
 });
 function openArchPermalink(){
  const step=currentEvolutionStep();
- if(step)return openEvolutionDetail(step,document.querySelector('[data-evolution-step="'+step+'"]'));
+ if(step){
+  const opener=document.querySelector('[data-evolution-step="'+step+'"]');
+  if(opener?.getAttribute('aria-expanded')==='true' || modal.open && modal.querySelector('[data-evolution-detail="'+step+'"]'))return;
+  return openEvolutionDetail(step,opener);
+ }
  if(history.state?.fromEvolutionCase){
   const opener=document.querySelector('.openingDemo [data-evolution-step="openclaw"]');
   openEvolutionDetail('openclaw',opener,true);
@@ -272,7 +280,9 @@ async function exportPng(){
  paint(frame);canvas.toBlob(b=>{download(b||rawPng(ctx,canvas.width,canvas.height),'AI工作台-'+route().replaceAll('/','-')+'.png')})
  }catch(e){msg('当前浏览器无法导出图片，请使用打印讲义')}
 }
-draw(false,false);openArchPermalink();
+earlyEvents.abort();
+draw(false,false);
+openArchPermalink();
 // PNG fallback for WebKit builds without a platform image encoder.
 // RGB scanlines with filter 0, stored deflate blocks, Adler-32 and PNG CRC-32.
 function rawPng(ctx,w,h){

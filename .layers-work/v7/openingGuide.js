@@ -1,8 +1,4 @@
 // The course notes and examples are bundled with the poster for offline use.
-function introSource(label,url){
- return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
-}
-
 function introConcepts(){
  const concepts=[
   ['专用 AI','把录音转成带时间码的文字','语音识别解决的是一项具体任务。剪辑可以回听那一秒，核对人名和数字。'],

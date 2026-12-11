@@ -14,6 +14,45 @@ function action(scope, name) {
   return scope.locator('button[data-a="' + name + '"]:visible').first();
 }
 
+// Pause the single-file response before the course runtime can replace the first frame.
+async function inspectFirstFrame(browser, html) {
+  const media = html.indexOf('<details id="staticAtlas"');
+  const script = html.indexOf('<script>const {openingTimeline');
+  assert(media > 0 && script > media, 'locate the original image and the rest of the course');
+  let sendPoster, finish;
+  const server = http.createServer((request, response) => {
+    if(request.url!=='/') { response.writeHead(404).end(); return; }
+    response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    response.write(html.subarray(0, media));
+    sendPoster = () => response.write(html.subarray(media, script));
+    finish = () => response.end(html.subarray(script));
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  try {
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:' + server.address().port + '/#intro/0', { waitUntil: 'commit' });
+    assert.match(await page.locator('main h1:visible').innerText(), /直播/);
+    await page.locator('main a[href="#intro/0/evolution/vision"]:visible').tap();
+    await page.locator('[data-evolution-detail="vision"] [data-case-artifact]').waitFor();
+    sendPoster();
+    await page.locator('#openingPosterSource').waitFor({ state: 'attached' });
+    assert(!await page.locator('#openingPosterSource').isVisible(), 'the full-screen poster covers the lesson during download');
+    await page.locator('[data-evolution-step="openclaw"]').tap();
+    await page.locator('[data-approve-notice]').tap();
+    const receipt=page.locator('[data-case-approval] [download$=".csv"]');
+    await receipt.waitFor();
+    finish();
+    await page.locator('[data-original-atlas]').waitFor();
+    assert(await receipt.isVisible(), 'finishing the download must preserve the approved case');
+    console.log('Slow first visit: read, compare and approve before the media finish; no poster flash or lost approval');
+  } finally {
+    await context.close();
+    server.closeAllConnections();
+    await new Promise(resolve => server.close(resolve));
+  }
+}
+
 async function inspectOpening(page, home, activate, directory) {
   const dialog = page.locator('dialog[open]');
   const close = async () => {
@@ -58,14 +97,15 @@ async function inspectOpening(page, home, activate, directory) {
     const source = history.locator('a[href^="https://"]').first();
     assert(await source.isVisible(), 'missing milestone source: '+stage);
     if (stage === 'openclaw') {
-      const csv = await downloadBytes(page, action(detail, 'cut:csv'), activate, '通勤杯-B稿-3-6-6.csv', directory);
-      const [header, ...shots] = csv.toString('utf8').trim().split(/\r?\n/);
-      assert.match(header, /^"镜头","起秒","止秒",/);
-      assert.equal(shots.length, 3, 'confirmed cut contains three shots');
-      const timecodes = shots.map(line => line.match(/^"(\d+)","(\d+)","(\d+)",/).slice(1).map(Number));
-      assert.deepEqual(timecodes, [[1,0,3],[2,3,9],[3,9,15]], 'confirmed cut shot timing');
-      const srt = await downloadBytes(page, action(detail, 'cut:srt'), activate, '通勤杯-B稿-3-6-6.srt', directory);
-      assert.match(srt.toString('utf8'), /00:00:09,000 --> 00:00:15,000\r?\n到工位，先喝口水。/);
+      assert.equal(await detail.locator('[download]').count(), 0, 'group files must wait for approval');
+      await activate(detail.locator('[data-approve-notice]'));
+      const notice=await downloadBytes(page,detail.locator('[download$=".txt"]'),activate,'通勤杯直播-改期通知.txt',directory);
+      assert.equal(notice.toString('utf8').trim(),'通勤杯直播从周五改到周六晚8点，记得改一下开播提醒。');
+      const list=await downloadBytes(page,detail.locator('[download$=".csv"]'),activate,'通勤杯直播-换稿清单.csv',directory);
+      assert.deepEqual(list.toString('utf8').trim().split(/\r?\n/).map(row=>row.split(',')),[
+        ['负责人','要换的材料','修改内容'],['设计','直播海报','把周五改为周六晚8点'],
+        ['剪辑','预告片尾字幕','把开播时间改为周六晚8点'],['投放','预约卡','把预约时间改为周六20:00']
+      ]);
       await activate(detail.locator('[data-evolution-claw]'));
       await page.waitForURL(url => url.hash === '#intro/0/openclaw');
       await dialog.locator('[data-intro-panel="claw"]:visible').waitFor();
@@ -94,7 +134,7 @@ async function inspectOpening(page, home, activate, directory) {
       return el?.dataset.evolutionStep==='openclaw' && r.bottom>0 && r.top<innerHeight;
     });
     const tool = opening.locator('[data-evolution-step="tool"]');
-    const toolReceipt = opening.locator('[data-evolution-detail="tool"] [data-case-clip]');
+    const toolReceipt = opening.locator('[data-evolution-detail="tool"] [data-case-schedule]');
     await activate(tool);
     await toolReceipt.waitFor();
     await coldPage.goBack();
@@ -103,7 +143,15 @@ async function inspectOpening(page, home, activate, directory) {
     await coldPage.goForward();
     await coldPage.waitForURL(url=>url.hash==='#intro/0/evolution/tool');
     await toolReceipt.waitFor();
-    assert.match(await toolReceipt.innerText(), /CLIP-017/);
+    assert.match(await toolReceipt.innerText(), /周六 20:00/);
+    const directVision=new URL(page.url());
+    directVision.hash='#intro/0/evolution/vision';
+    await coldPage.goto(directVision.href);
+    await coldPage.reload({waitUntil:'load'});
+    const vision=coldPage.locator('[data-evolution-detail="vision"]');
+    assert.match(await vision.locator('.livePoster').innerText(), /周五/);
+    assert.match(await vision.locator('.liveMessage').innerText(), /周六/);
+    await activate(vision.locator('[data-case-collapse]'));
   } finally {
     await coldPage.close();
   }
@@ -116,6 +164,11 @@ async function inspectOpening(page, home, activate, directory) {
   await activate(dialog.locator('[data-intro-tab="timeline"]'));
   await page.waitForURL(url => url.hash === '#intro/0/timeline');
   await dialog.locator('[data-product-timeline]:visible').waitFor();
+  for(const [id,expected] of Object.entries({chatgpt:'改一下开播提醒',claude:'海报和通知都写周六',openclaw:'换稿清单',workbuddy:'便宜 100 元',doubao:'预约卡待投放确认'})){
+    await activate(dialog.locator('[data-timeline-product="'+id+'"]'));
+    const example=dialog.locator('[data-timeline-case="'+id+'"]');
+    assert((await example.innerText()).includes(expected), 'timeline example for '+id);
+  }
   await close();
 
   const atlas = home.locator('details[data-original-atlas]');
@@ -170,6 +223,10 @@ async function inspectExecution(page, activate, directory) {
   }
   assert(approved, 'the learner must approve the B cut before handoff');
   await activate(handover);
+  const csv=await downloadBytes(page,action(dialog,'cut:csv'),activate,'通勤杯-B稿-3-6-6.csv',directory);
+  const [header,...shots]=csv.toString('utf8').trim().split(/\r?\n/);
+  assert.match(header,/^"镜头","起秒","止秒",/);
+  assert.deepEqual(shots.map(line=>line.match(/^"(\d+)","(\d+)","(\d+)",/).slice(1).map(Number)),[[1,0,3],[2,3,9],[3,9,15]]);
   const srt = await downloadBytes(page, action(dialog, 'cut:srt'), activate, '通勤杯-B稿-3-6-6.srt', directory);
   assert.match(srt.toString('utf8'), /00:00:03,000 --> 00:00:09,000/);
   assert.match(srt.toString('utf8'), /00:00:09,000 --> 00:00:15,000/);
@@ -201,7 +258,7 @@ async function inspect(browser, url, device, expected, directory) {
     await home.waitFor();
     const task = await home.innerText();
     assert.match(task, /通勤杯/);
-    assert.match(task, /15\s*秒/);
+    assert.match(task, /直播改期/);
     assert.match(task, /编导/);
     if (mobile) {
       assert(await home.evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'mobile homepage overflows');
@@ -249,7 +306,7 @@ async function inspect(browser, url, device, expected, directory) {
     const zip = await downloadBytes(page, action(dialog, 'save:commute-ad.zip'), activate, 'commute-ad.zip', directory);
     assert.equal(sha(zip), expected.zip, device + ': downloaded ZIP SHA-256');
     assert.deepEqual(errors, [], device + ': page errors');
-    console.log(device + ': three immediately readable examples, eight historical entries, inline cases, browser history, OpenClaw architecture, original poster, both sections, course menu, approval, B-cut SRT, company path, return navigation and ZIP passed');
+    console.log(device + ': opening, eight cases, confirmed notice and checklist, original poster, timeline, both sections, B-cut CSV/SRT, return navigation and ZIP passed');
   } finally {
     await context.close();
   }
@@ -278,6 +335,7 @@ async function main() {
       url = 'http://127.0.0.1:' + server.address().port + '/';
     }
     browser = await launchBrowser();
+    if (!remote) await inspectFirstFrame(browser, html);
     for (const device of ['desktop', 'phone']) await inspect(browser, url, device, expected, directory);
     console.log('HTML SHA-256 ' + expected.html + '\nZIP SHA-256 ' + expected.zip);
   } finally {

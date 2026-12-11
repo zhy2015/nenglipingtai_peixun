@@ -71,7 +71,7 @@ function historyCases(){
  return historyProducts.map(event=>{
   const item=event.showcase;
   return '<section class="ht-case" data-timeline-case="'+item.id+'" role="tabpanel" id="history-case-'+item.id+'" aria-labelledby="history-tab-'+item.id+'" tabindex="0"'+(item.id==='openclaw'?'':' hidden')+'>'+
-   '<div class="ht-case-head"><span>课堂例子 · '+esc(item.name)+'</span><small>'+esc(item.context)+'</small><h4>“'+esc(item.request)+'”</h4></div>'+
+   '<div class="ht-case-head"><span>课堂模拟 · '+esc(item.name)+'</span><small>'+esc(item.context)+'</small><h4>“'+esc(item.request)+'”</h4></div>'+
    '<dl><div><dt>它怎么做</dt><dd>'+esc(item.execution)+'</dd></div><div><dt>你拿到什么</dt><dd>'+esc(item.result)+'</dd></div></dl></section>';
  }).join('');
 }

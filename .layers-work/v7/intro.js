@@ -18,7 +18,7 @@ function viewButtons(n) {
  return '<nav class="componentViews" aria-label="组件拆解视图">'+componentViews.map(i=>btn(plateNames[i],'intro:'+i,sel(i===n),'aria-pressed="'+(i===n)+'"')).join('')+'</nav>';
 }
 const coaching=[
- ['从写口播到交分镜，中间多了谁？','请大家在首页找三样东西：选中的截图、素材库的原片记录、剪辑收到的文件。问一句：每个结果是谁给的？','模型看了截图，能确定这段动作够剪 8 秒吗？要问谁，才能拿到可用时长？','展开群聊，让大家指出哪句话是编导拍的板。接着进入第一部分，看两轮执行后剪辑能拿到什么。'],
+ ['周五还是周六，哪份预告能发？','让一位同事读海报，另一位读运营的消息。两份材料相差一天，谁能查到正式时间？','请大家指出“周六 20:00”来自哪一行排期，然后请一位同事当编导确认发群。','打开换稿清单，看设计、剪辑和投放各自要换什么。接着进入第一部分，换一条 15 秒通勤杯广告，看编导怎样带剪辑交稿。'],
  ['谁提议，谁执行，谁拍板？','编导要做一条 15 秒通勤杯广告。沿全景图找出模型的搜索请求，再点工具的回执，看装包镜头有几秒。','原计划要 8 秒，工具只查到 6 秒。这两秒交给谁定？','打开两轮执行演示，等编导确认 B 稿，核对字幕从第 9 秒进入第三镜。剪辑拿到分镜和字幕后，转到第二部分，看同一单用到哪些星邦能力。'],
  ['同一条通勤杯广告，在星邦去哪办？','回到刚才的装包镜头。依次问同事：挑片的方法放哪里？350 mL 出自哪份规格？有素材编号后，谁能取原片？','如果编导另行批准付费补图，到哪里查工具记录，到哪里查模型用量？','打开对应系统看任务与返回物，再选一条接入路径。请大家用自己的项目说出要带哪份材料、取哪个文件、等谁确认。'],
  ['拿同一句挑片需求问三次','先看 Skill 写了什么方法，再问“017 号镜头够剪 8 秒吗？”点 MCP，看媒体服务怎样把实测时长交回工作台。最后拆开插件，比较安装内容。','模型说镜头有 6 秒，这个数字是谁读出来的？','媒体服务运行探测程序。让大家指出哪一步只拿到了工具说明，哪一步才拿到 6 秒的回执。'],
@@ -32,24 +32,24 @@ const openingLesson = {step:'poster', capability:null, picked:null, format:'csv'
 function restartOpening(){Object.assign(openingLesson,{step:'poster',capability:null,picked:null,format:'csv'})}
 const openingCapabilities=new Map(capabilityGroups.flatMap(group=>group.items.map(item=>[item.id,item])));
 const backToCapabilities='<button type="button" class="capBack" data-open-action="overview">← 返回业务例子</button>';
-const openingHeading='从大模型写口播，到 Agent 交分镜';
-function openingOverview(){
+function openingResources(){
  const sections=posterSections.map(s=>'<button type="button" data-poster-section="'+esc(s.id)+'" aria-haspopup="dialog">'+esc(s.label)+'</button>').join('');
  const chapters=courseParts.map(({plate,title})=>btn(
   '<span class="posterPartLabel">第'+(plate===1?'一':'二')+'部分</span><strong>'+esc(title)+'</strong>'+
-  '<span class="posterPartNote">'+(plate===1?'谁查镜头，谁拍板，剪辑拿到什么？':'去哪查规格、取原片、看模型用量？')+'</span><span class="posterPartArrow" aria-hidden="true">→</span>',
+  '<span class="posterPartNote">'+(plate===1?'换一条 15 秒通勤杯广告，看剪辑怎样收稿。':'去哪查规格、取原片、看模型用量？')+'</span><span class="posterPartArrow" aria-hidden="true">→</span>',
   'intro:'+plate,'posterPart'
  )).join('');
- return '<div class="posterLayout"><div class="evoIntro"><h1 class="openingTitle" tabindex="-1">'+openingHeading+'</h1>'+
-  '<div class="posterBrief">'+picBox(1)+'<div><p>编导的需求 · 课堂模拟</p><blockquote>“做条 15 秒的通勤杯广告。要看清杯子怎么装进包，最后用哪版，我来定。”</blockquote></div></div></div>'+
-  evolutionFigure()+
-  '<nav class="posterParts" aria-label="两部分课程">'+chapters+'</nav>'+
+ return '<nav class="posterParts" aria-label="两部分课程">'+chapters+'</nav>'+
   '<div class="evoResources"><details class="posterAtlas" data-original-atlas><summary>AI 能力全景原图</summary><figure class="posterBoard"><figcaption><strong>AI 能力全景</strong><span>右侧为 AGI 愿景</span><button type="button" data-poster-section="full" aria-haspopup="dialog">放大原图 ↗</button></figcaption>'+
   '<img class="openingPoster" width="1536" height="1024" src="'+plates[0].img+'" alt="上方从专用 AI 到通用智能的愿景，下方展示从目标到交付的任务流程。"></figure>'+
   '<nav class="posterSections" aria-label="分区读图"><strong>分区读图</strong>'+sections+'</nav></details>'+
   '<nav class="posterMore" aria-label="延伸阅读"><button type="button" data-opening-guide aria-haspopup="dialog">AI 概念与产品时间线</button>'+
   '<button type="button" data-open-claw-map aria-haspopup="dialog">OpenClaw 架构</button>'+
-  '<button type="button" data-open-action="catalog">12 个业务例子</button></nav></div></div>';
+  '<button type="button" data-open-action="catalog">12 个业务例子</button></nav></div>';
+}
+
+function openingOverview(){
+ return '<div class="posterLayout">'+openingLead+evolutionFigure()+openingResources()+'</div>';
 }
 function posterPanel(panel){
  const [x,y,w,h]=panel.crop;
@@ -146,15 +146,11 @@ function openingPage(){
    ' aria-label="'+esc(step==='poster'?openingHeading:plates[0].title)+'">'+body+'</section>';
 }
 document.addEventListener('click',event=>{
- const caseLink=event.target.closest('[data-case-nav]');
- if(caseLink){
-  const target=caseLink.dataset.caseNav;
-  return openEvolutionDetail(target,document.querySelector('.openingDemo [data-evolution-step="'+target+'"]'));
- }
- const collapse=event.target.closest('[data-case-collapse]');
- if(collapse)return collapseEvolutionCase(collapse.closest('[data-evolution-card]').querySelector('[data-evolution-step]'));
  const architecture=event.target.closest('[data-evolution-claw]');
- if(architecture)return openClawFromPoster(architecture);
+ if(architecture){
+  event.preventDefault();
+  return openClawFromPoster(architecture);
+ }
  const fit=event.target.closest('.posterDetail [data-poster-fit]');
  if(fit){
   const fitting=fit.getAttribute('aria-pressed')!=='true';
@@ -164,10 +160,6 @@ document.addEventListener('click',event=>{
  }
  const button=event.target.closest('.openingDemo button');
  if(!button)return;
- if(button.dataset.evolutionStep){
-  if(button.getAttribute('aria-expanded')==='true')return collapseEvolutionCase(button);
-  return openEvolutionDetail(button.dataset.evolutionStep,button);
- }
  if(button.hasAttribute('data-open-claw-map')){
   return openClawFromPoster(button);
  }

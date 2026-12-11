@@ -28,3 +28,9 @@ function catalog(){
  return '<section class="frame catalog"><div class="topline">'+ey('平台实看　 /　 同事演示参考')+chip('外部链接需联网')+'</div>'+wrap(catalogs.map(([a],n)=>btn(a,'cat:'+n,sel(n===S.cat))).join(''))+title(h,lead)+
  split(card(ey(tag)+blocks(items)),card('<h2>打开对应页面</h2><div class="stack links">'+keys.map(link).join('')+'</div><small>公开文档可对照产品说明。星邦入口及部分平台功能需要登录。页面不代为安装、授权或发起调用。</small>','soft'),'wideL')+note(end)+'</section>'
 }
+
+const modal=$('modal');
+function show(title,content){modal.innerHTML='<div class="topline"><h2>'+title+'</h2>'+btn('关闭　×','close')+'</div>'+content;if(!modal.open)modal.showModal();modal.scrollTop=0}
+function introSource(label,url){
+ return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
+}

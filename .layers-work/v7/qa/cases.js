@@ -39,18 +39,18 @@ function verifyEvolution(home) {
   check(map?.getBoundingClientRect().width > 250, 'Evolution diagram visible at the opening');
   const mainIds = ['vision','tool','openclaw'];
   const mainSteps = [...map.querySelectorAll('[data-story-main] [data-evolution-step]')];
-  check(mainSteps.map(el=>el.dataset.evolutionStep).join() === mainIds.join(), 'The first reading covers choosing a picture, checking the original and handing off files');
+  check(mainSteps.map(el=>el.dataset.evolutionStep).join() === mainIds.join(), 'The first reading covers proofreading, verifying the schedule and approving the handoff');
   const preview = id=>map.querySelector('[data-evolution-preview="'+id+'"]');
   for(const id of mainIds){
     const proof = preview(id);
     check(proof?.getBoundingClientRect().width > 0 && proof.innerText.trim(), 'Readable evidence before opening '+id);
   }
-  check(preview('vision').querySelectorAll('img').length===2 && preview('vision').innerText.includes('装包'),
-    'Both pictured options and the chosen action are on the overview');
-  check(preview('tool').innerText.includes('素材库') && /6\s*秒/.test(preview('tool').innerText),
-    'The overview names the source of the clip duration');
-  check(['编导','剪辑','分镜表','字幕'].every(term=>preview('openclaw').innerText.includes(term)),
-    'The overview shows who approves and what the editor receives');
+  check(preview('vision').querySelector('.livePoster').innerText.includes('周五') && preview('vision').querySelector('.liveMessage').innerText.includes('周六'),
+    'A reader can spot the discrepancy in the two original materials');
+  check(['直播排期表','周六 20:00','已确认'].every(term=>preview('tool').innerText.includes(term)),
+    'The time comes from the confirmed schedule');
+  check(['编导','项目群','改期通知','换稿清单'].every(term=>preview('openclaw').innerText.includes(term)),
+    'The overview identifies the approver, recipient and both documents');
   const stages = openingMilestones.map(([id])=>id);
   check(map.querySelectorAll('button[data-evolution-step]').length === stages.length, 'All eight historical examples have an entry');
   for(const [index,[stage,date]] of openingMilestones.entries()){
@@ -71,35 +71,29 @@ function verifyEvolution(home) {
     check(request?.innerText.trim() && artifact?.getClientRects().length &&
       (request.compareDocumentPosition(artifact) & Node.DOCUMENT_POSITION_FOLLOWING), 'Request leads into evidence '+stage);
     if(stage==='vision'){
-      const pictures = [...artifact.querySelectorAll('img')];
-      check(pictures.length===2 && pictures.every(img=>img.getBoundingClientRect().width>0),'Both candidate stills are visible');
+      check(artifact.querySelector('.livePoster')?.innerText.includes('周五') && artifact.querySelector('.liveMessage')?.innerText.includes('周六'),
+        'The poster and the producer message can be compared inside the case');
     }
     if(stage==='tool'){
-      const receipt = artifact.querySelector('[data-case-clip]')?.innerText || '';
-      check(receipt.includes('CLIP-017') && /6\s*秒/.test(receipt), 'An identifiable source clip supplies the usable duration');
+      const receipt = artifact.querySelector('[data-case-schedule]')?.innerText || '';
+      check(['直播排期表','通勤杯直播','周六 20:00','已确认'].every(term=>receipt.includes(term)), 'A confirmed schedule row supplies the time');
     }
     if(stage==='reason'){
-      const options = [...artifact.querySelectorAll('[data-cut-option]')];
-      check(options.length===2 && options.every(option=>option.querySelector('img')?.getBoundingClientRect().width>0),
-        'Both creative openings have visible candidate shots');
-      check(options[0].querySelector('.photo.pic0') && options[1].querySelector('.photo.pic1') &&
-        options[0].querySelector('img').alt!==options[1].querySelector('img').alt,
-        'The director compares a morning routine with showing the product in use');
-      check(options[0].querySelector('q')?.innerText.includes('出门') && options[1].querySelector('q')?.innerText.includes('侧袋'),
-        'Each opening pairs its shot with a distinct spoken line');
-      check(request.innerText.includes('早晨') && /编导选了第一种/.test(detail.innerText),
-        'The example names the audience goal and the director’s choice');
+      const tasks=[...artifact.querySelectorAll('.workTimes li')];
+      check(tasks.length===3 && tasks[0].innerText.includes('19:00–19:20') && tasks[1].innerText.includes('19:00–19:05') &&
+        tasks[2].innerText.includes('19:20–19:30'), 'Review starts after both concurrent edits are complete');
     }
     if(stage==='coding'){
-      const rows = [...artifact.querySelectorAll('[data-caption-export] tbody tr')];
-      const expected = ['0–3','3–9','9–15'];
-      check(rows.length===3 && rows.every((row,i)=>row.innerText.includes(expected[i]) &&
-        row.innerText.includes(spoken(approvedCut)[i])), 'The exported captions use all three approved shot timings and lines');
+      const rows=[...artifact.querySelectorAll('[data-template-test] tbody tr')];
+      check(rows.length===2 && rows[0].cells[1].textContent.includes('周五') && rows.every(row=>row.cells[2].textContent==='周六 20:00'),
+        'The repaired generator uses the schedule in both outputs');
     }
     if(stage==='openclaw'){
-      check(artifact.querySelector('[data-case-approval]')?.innerText.trim(), 'Editorial approval before handing off');
-      check(['csv','srt'].every(ext=>artifact.querySelector('[data-a="cut:'+ext+'"]')?.getClientRects().length),
-        'Both confirmed handoff files are available');
+      check(!artifact.querySelector('[download]'),'The group does not receive documents before approval');
+      clickButton('[data-approve-notice]',detail);
+      const receipt=artifact.querySelector('[data-case-approval]');
+      check(receipt?.innerText.includes('项目群已收到') && ['txt','csv'].every(ext=>receipt.querySelector('[download$=".'+ext+'"]')?.getClientRects().length),
+        'Approval produces a group receipt and both usable files');
     }
     check(history && !history.open && (artifact.compareDocumentPosition(history) & Node.DOCUMENT_POSITION_FOLLOWING),
       'Historical context follows the case '+stage);
