@@ -44,7 +44,7 @@ def run():
             print(result)
 
     flow, = browser(1366, 768, 'behavior.js')
-    assert len(flow['seen']) == 37 and flow['printed'] == 66
+    assert len(flow['seen']) == 37 and flow['printed'] == 67
     print(f'{len(flow["seen"])} lecture states, {flow["printed"]} print pages')
 
     for width, height in [(1366, 768), (390, 844), (360, 760)]:

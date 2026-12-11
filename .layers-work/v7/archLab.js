@@ -8,7 +8,7 @@ function bookmarkArchPanel(id){
 }
 function clearArchBookmark(){
  if(currentArchPanel())history.replaceState(null,'','#intro/1');
- if(['#intro/0/openclaw','#intro/0/timeline'].includes(location.hash))history.replaceState(null,'','#intro/0');
+ if(currentEvolutionStep()||['#intro/0/openclaw','#intro/0/timeline'].includes(location.hash))history.replaceState(null,'','#intro/0');
 }
 
 const toolCards={

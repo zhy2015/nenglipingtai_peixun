@@ -46,33 +46,33 @@ body:not(.paper) .catalog .links{gap:.35rem}
 @media(min-width:1081px){body:not(.paper) .route .card.smallgap{gap:.48rem;padding:.88rem 1.24rem}}
 
 /* Every visible panel is a real image. Captions occupy a separate text line. */
-.frame .photo,.frame .choice .photo{
+:is(.frame,.evoStills) .photo,:is(.frame,.evoStills) .choice .photo{
  display:flex;flex-direction:column;gap:.4rem;min-width:0;
  background:none;border-radius:0;overflow:visible;
 }
-.frame .photo>.shot,.frame .photo>.mediaLegend{
+:is(.frame,.evoStills) .photo>.shot,:is(.frame,.evoStills) .photo>.mediaLegend{
  position:relative;inset:auto;margin:0;padding:0;border:0;
  display:block;max-width:none;width:100%;text-align:left;
 }
-.frame .photo>.shot{
+:is(.frame,.evoStills) .photo>.shot{
  flex:1 1 auto;min-height:0;overflow:hidden;isolation:isolate;
  border-radius:.55rem;background:#e4e9ed;
 }
-.frame .photo .shot>img{
+:is(.frame,.evoStills) .photo .shot>img{
  display:block;position:absolute;inset:0;width:100%;max-width:none;height:100%;
  object-fit:cover;object-position:50% 54%;border-radius:0;
 }
 /* Align each viewport with its own third of the shared original. */
-.frame .crop .shot>img{width:306%;right:auto;object-position:50% 61%}
-.frame .pic0 .shot>img{left:-1%;object-position:0% 65%}
-.frame .pic1 .shot>img{left:-103%;object-position:50% 64%}
-.frame .pic2 .shot>img{left:-205%;object-position:100% 62%}
-.frame .photo>.mediaLegend,.frame .choice .photo>.mediaLegend{
+:is(.frame,.evoStills) .crop .shot>img{width:306%;right:auto;object-position:50% 61%}
+:is(.frame,.evoStills) .pic0 .shot>img{left:-1%;object-position:0% 65%}
+:is(.frame,.evoStills) .pic1 .shot>img{left:-103%;object-position:50% 64%}
+:is(.frame,.evoStills) .pic2 .shot>img{left:-205%;object-position:100% 62%}
+:is(.frame,.evoStills) .photo>.mediaLegend,:is(.frame,.evoStills) .choice .photo>.mediaLegend{
  flex:none;background:none;color:var(--muted,#3f4c58);font-size:1rem;
  line-height:1.32;font-weight:550;letter-spacing:0;white-space:normal
 }
-.frame .choice.sel .photo>.mediaLegend{color:inherit}
-.frame .photo .mediaError{display:block;padding:.7rem;color:#182533;background:white}
+:is(.frame,.evoStills) .choice.sel .photo>.mediaLegend{color:inherit}
+:is(.frame,.evoStills) .photo .mediaError{display:block;padding:.7rem;color:#182533;background:white}
 
 .receipt{display:grid;grid-template-columns:1.18fr 1fr;gap:1.85rem;align-items:center}
 .filmset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
@@ -832,38 +832,10 @@ body.paper .frame.picture5{width:90rem;height:50.625rem;padding:0;justify-conten
   .capCondition { font-size: .98rem; }
 }
 
-/* The opening pairs the original map with the two parts of the same case. */
+/* Opening, chapter links and original artwork. */
 .frame.openingDemo[data-open-step="poster"] {
   width: min(83rem, calc(100% - 3rem));
   padding-block: clamp(.7rem, 1.7vh, 1.5rem);
-}
-.posterLayout {
-  --poster-accent: #146956;
-  --poster-rule: #d8e1de;
-  display: grid;
-  grid-template-columns: minmax(0, 2.05fr) minmax(20rem, 1fr);
-  grid-template-rows: 1fr auto auto auto 1fr;
-  grid-template-areas: "atlas ." "atlas heading" "atlas guide" "atlas more" "atlas .";
-  column-gap: clamp(1.6rem, 3.2vw, 3.3rem);
-  align-items: start;
-}
-.posterLayout .openingTitle {
-  grid-area: heading;
-  align-self: end;
-  margin-bottom: 1rem;
-}
-.openingDemo[data-open-step="poster"] .openingTitle {
-  max-width: 12em;
-  font-size: clamp(2rem, 2.65vw, 2.8rem);
-  line-height: 1.2;
-  letter-spacing: -.04em;
-  text-wrap: balance;
-}
-.posterAtlas {
-  grid-area: atlas;
-  align-self: center;
-  justify-self: center;
-  width: min(100%, calc(150vh - 23.8rem));
 }
 .posterBoard {
   position: relative;
@@ -912,7 +884,6 @@ body.paper .frame.picture5{width:90rem;height:50.625rem;padding:0;justify-conten
 }
 .posterSections strong { color: #4e625b; font-size: .89rem; margin-right: .35rem; }
 .posterSections button { text-decoration: underline; text-underline-offset: .25em; text-decoration-color: #b3c6bd; }
-.posterGuide { grid-area: guide; }
 .posterBrief { border-left: 3px solid var(--poster-accent); padding-left: .9rem; }
 .posterBrief p { margin: 0 0 .24rem; color: #426557; font-size: .92rem; font-weight: 650; }
 .posterBrief blockquote { margin: 0; color: #263d33; font-size: clamp(1.05rem, 1.3vw, 1.23rem); line-height: 1.55; }
@@ -968,12 +939,6 @@ body.paper .frame.picture5{width:90rem;height:50.625rem;padding:0;justify-conten
 .posterDetail.fitPoster .posterZoomViewport img { width: min(100%, 102vh); }
 @media (max-width: 760px) {
   .frame.openingDemo[data-open-step="poster"] { width: 100%; padding: 1rem var(--opening-inset); }
-  .posterLayout {
-    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto;
-    grid-template-areas: "heading" "guide" "image" "sections" "more"; row-gap: .7rem;
-  }
-  .openingDemo[data-open-step="poster"] .openingTitle { margin: 0; max-width: none; font-size: clamp(1.5rem, 6vw, 2rem); }
-  .posterAtlas { display: contents; }
   .posterBoard figcaption { min-height: 36px; }
   .posterBoard figcaption button { min-height: 36px; }
   .posterParts { gap: .48rem; margin-top: .8rem; }
@@ -2047,6 +2012,253 @@ dialog:has([data-lesson=mcp]) .skIntroduction p{color:#d5e6f0}
  .ht-case-head small {display:block;margin:.12rem 0 .35rem}
 }
 
+.posterLayout {
+  --poster-accent: #146956;
+  --poster-rule: #d8e1de;
+  display: grid;
+  gap: clamp(.7rem, 1.8vh, 1.3rem);
+  padding-block: .4rem;
+}
+.evoIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(17rem, .8fr);
+  align-items: center;
+  gap: 2rem;
+  padding-block: .75rem;
+}
+.evoIntro .openingTitle {
+  max-width: none;
+  color: #153e35;
+  font-size: clamp(2rem, 3.2vw, 3.25rem);
+  letter-spacing: -.055em;
+  line-height: 1.23;
+}
+.evoIntro blockquote { text-wrap: pretty; }
+.evoIntro .posterBrief { display: grid; grid-template-columns: 4rem 1fr; align-items: center; gap: .8rem; padding-left: 0; border: 0; }
+.evoIntro .posterBrief .photo { min-height: 0; height: 4.9rem; }
+.evolutionFigure {
+  margin: 0;
+  color: #193c39;
+}
+.evoGroups {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2.15fr);
+  border: 1px solid #bfcfc9;
+  border-radius: .7rem;
+  overflow: hidden;
+}
+.evoGroup {
+  --track: #377767;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1rem, 1.65vw, 1.55rem);
+  background: #f2f7f3;
+}
+.evoSystem {
+  --track: #a35535;
+  border-left: 1px dashed #a4b8ae;
+  background: #fbf4e9;
+  color: #512f22;
+}
+.evoGroupHead { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem; margin-bottom: .75rem; }
+.evoHint { color: #48665b; font-size: .85rem; }
+.evoGroupTitle {
+  margin: 0;
+  color: var(--track);
+  font-size: 1.14rem;
+  letter-spacing: .02em;
+}
+.evoRail {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.evoSystem .evoRail { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.evoRail > li { min-width: 0; }
+.evoRail .evoNode {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+  min-height: 44px;
+  padding: .4rem .45rem .65rem 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: .22rem;
+  text-align: left;
+}
+.evoRail .evoNode:hover { color: inherit; background: #fff9; }
+.evoRail .evoNode:focus-visible { outline: 3px solid var(--track); outline-offset: 1px; }
+.evoDate {
+  display: block;
+  align-self: stretch;
+  margin: 0 -.45rem 0 0;
+  padding-bottom: .6rem;
+  border-bottom: 2px solid var(--track);
+  color: var(--track);
+  font: 650 max(.92rem,12px)/1.2 ui-monospace,monospace;
+  letter-spacing: .02em;
+}
+.evoSystem .evoRail > li:last-child .evoDate { border-image: linear-gradient(to right,var(--track),transparent) 1; }
+.evoName {
+  position: relative;
+  margin-top: .75rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.evoName::before {
+  content: "";
+  position: absolute;
+  top: calc(-.75rem - 5px);
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--track);
+  border-radius: 50%;
+  background: white;
+  box-sizing: border-box;
+}
+.evoAction { margin-top: .12rem; font-size: clamp(1.18rem,1.66vw,1.65rem); line-height: 1.38; }
+.evoAction::after {
+  content: "";
+  display: inline-block;
+  width: .27em;
+  height: .27em;
+  margin: 0 .15em .12em .36em;
+  border: solid var(--track);
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.evoOutput { margin-top: .24rem; color: #465d54; font-size: max(.97rem,13px); font-weight: 450; }
+.evoSystem .evoOutput { color: #685041; }
+.evoQuestion {
+  display: flex;
+  align-items: baseline;
+  gap: .68rem;
+  margin: auto 0 .2rem;
+  padding: .85rem 0 0;
+  border-top: 1px solid #cbdad1;
+  font-size: 1.02rem;
+}
+.evoQuestion span { flex: none; color: var(--track); font-weight: 660; font-size: .9rem; }
+.evoBranch {
+  width: 200%;
+  margin-left: -100%;
+  padding-top: .45rem;
+  color: #654535;
+}
+.evoBranchTitle { display: block; margin-left: 50%; padding-left: .55rem; border-left: 1px solid #bc8868; font-size: .85rem; font-weight: 650; }
+.evoBranch ul {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.evoBranch ul::before { content: ""; position: absolute; left: 0; top: 0; width: 50%; border-top: 1px solid #bc8868; }
+.evoBranch li { display: flex; flex-direction: column; position: relative; padding: .3rem 0 0 .55rem; }
+.evoBranch li::before { content: ""; position: absolute; left: 0; top: 0; height: 1.04rem; width: .36rem; border: solid #bc8868; border-width: 0 0 1px 1px; }
+.evoBranch b { font-size: 1rem; }
+.evoBranch li span { font-size: .9rem; }
+.evoSources { color: #435e53; }
+.evoSources summary, .posterAtlas summary {
+  width: max-content;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .45rem .15rem;
+  align-content: center;
+  cursor: pointer;
+  font-size: .95rem;
+}
+.evoSourceList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr));
+  gap: .3rem 1rem;
+  margin: 0 0 .4rem;
+  padding-left: 1.35rem;
+  font-size: .94rem;
+}
+.posterLayout .posterParts { grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0; }
+.posterLayout .posterPart {
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "label title arrow" ". note arrow";
+  gap: .12rem .85rem;
+  background: white;
+}
+.posterLayout .evoResources { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 1.25rem; }
+.evoResources .posterMore { margin: 0; }
+.posterAtlas { color: #465f52; }
+.posterAtlas[open] { flex-basis: 100%; }
+.posterAtlas .posterBoard,.posterAtlas .posterSections { max-width: 62rem; margin-inline: auto; }
+
+#modal:has(.evoDetail) { width: min(94vw,47rem); }
+.evoDetail { color: #1f3933; }
+.evoDetailFact { padding-bottom: 1rem; border-bottom: 1px solid #d6e2dc; color: #456055; }
+.evoDetail time { color: #205e50; font-weight: 700; white-space: nowrap; }
+.evoDetailCaption { margin: 1rem 0 .25rem; font-weight: 650; font-size: .95rem; color: #416555; }
+.evoRequest { margin: 0; padding: .75rem 1rem; background: #f0f6f1; border-left: 3px solid #43806d; }
+.evoStills { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin: .8rem 0 .2rem; }
+.evoStills .photo { margin: 0; height: clamp(8rem,23vh,13rem); min-height: 0; }
+.evoReceipt { margin: .65rem 0; }
+.evoReceipt > div { display: grid; grid-template-columns: 6em 1fr; gap: .55rem; padding: .5rem 0; }
+.evoReceipt dt { font-weight: 680; }
+.evoReceipt dd { margin: 0; }
+.evoContext { margin: .7rem 0; padding: .65rem .85rem; border-left: 3px solid #bc805b; background: #fbf4e9; }
+.evoDetail [data-evolution-claw] { min-height: 44px; color: #fff; border-color: #255e4f; background: #255e4f; }
+.evoDetailSources { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .9rem; font-size: .95rem; }
+
+@media screen and (max-width: 760px) {
+  .posterLayout { gap: .75rem; padding: 0; }
+  .evoIntro { display: grid; grid-template-columns: 1fr; gap: .7rem; padding: 0; }
+  .evoIntro .openingTitle { font-size: clamp(1.6rem,5.8vw,2rem); }
+  .evoIntro .posterBrief { grid-template-columns: 3.3rem 1fr; gap: .6rem; }
+  .evoIntro .posterBrief .photo { height: 4.35rem; }
+  .evoIntro .posterBrief p { font-size: .86rem; margin-bottom: 0; }
+  .evoIntro .posterBrief blockquote { font-size: 1rem; }
+  .evoGroups { grid-template-columns: 1fr; }
+  .evoGroup { padding: .68rem .82rem; }
+  .evoSystem { border-left: 0; border-top: 1px dashed #b4bbb0; }
+  .evoGroupHead { margin-bottom: .2rem; }
+  .evoGroupTitle { font-size: 1rem; }
+  .evoRail,.evoSystem .evoRail { grid-template-columns: 1fr; }
+  .evoRail .evoNode {
+    display: grid;
+    grid-template-columns: 5.25rem 1fr;
+    grid-template-areas: "date action" "name output";
+    align-items: baseline;
+    gap: 0 .7rem;
+    padding: .42rem 0 .42rem .83rem;
+    border-radius: 0;
+    border-left: 2px solid var(--track);
+    margin-left: .18rem;
+    width: calc(100% - .18rem);
+  }
+  .evoDate { grid-area: date; padding: 0; margin: 0; border: 0; align-self: baseline; }
+  .evoName { grid-area: name; position: static; margin: 0; font-size: .91rem; }
+  .evoName::before { top: .67rem; left: -5px; }
+  .evoAction { grid-area: action; margin: 0; font-size: 1.08rem; }
+  .evoOutput { grid-area: output; margin: 0; font-size: .91rem; }
+  .evoQuestion { margin: .36rem 0 0; padding-top: .43rem; font-size: .9rem; gap: .42rem; }
+  .evoQuestion span { font-size: .84rem; }
+  .evoBranch { width: auto; margin: 0 0 0 1.1rem; padding-top: .3rem; }
+  .evoBranchTitle { margin-left: 0; }
+  .evoBranch b { font-size: .94rem; }
+  .evoBranch li span { font-size: .83rem; }
+  .posterLayout .posterParts { grid-template-columns: 1fr; gap: .46rem; }
+  .posterLayout .posterPart { padding: .52rem .68rem; }
+  .evoReceipt > div { grid-template-columns: 1fr; gap: .08rem; }
+}
+@media print {
+  #printArea .evoPrint { gap: 2rem; justify-content: center; }
+  .evoPrint .evoGroup { padding: 1.6rem; }
+  .evoPrint .evoSources,.evoPrint .evoHint,.evoPrint .evoAction::after { display: none; }
+}
+
 #openingPosterSource{display:block;width:auto;height:auto;max-width:100%;max-height:95vh;object-fit:contain;margin-inline:auto}
 </style>
 <noscript><style>
@@ -2910,6 +3122,113 @@ function showLessonExhibit(item) {
  show(item.title,'<p class="big">'+esc(item.lead)+'</p>'+material+actions+references);
 }
 
+const evolutionSources = {
+ writing: ['OpenAI · GPT-2 的文本续写', 'https://openai.com/index/better-language-models/'],
+ chat: ['OpenAI · ChatGPT 研究预览', 'https://openai.com/index/chatgpt/'],
+ vision: ['OpenAI · GPT-4 的图像输入', 'https://openai.com/index/gpt-4-research/'],
+ tool: ['OpenAI · 函数调用', 'https://openai.com/index/function-calling-and-other-api-updates/'],
+ openclaw: ['OpenClaw · 创始人定名公告', 'https://openclaw.ai/blog/introducing-openclaw'],
+ loop: ['OpenClaw · Agent 怎样使用工具', 'https://docs.openclaw.ai/concepts/agent-loop'],
+ claude: ['Anthropic · Claude Code 研究预览', 'https://www.anthropic.com/news/claude-3-7-sonnet'],
+ nanobot: ['HKUDS · nanobot 项目说明', 'https://github.com/HKUDS/nanobot/blob/ef10df9acb27cad69f6064e59fd8071d2ab0143e/README.md'],
+ nemo: ['NVIDIA · NemoClaw 发布公告', 'https://nvidianews.nvidia.com/news/nvidia-announces-nemoclaw']
+};
+
+const evolutionSteps = {
+ writing: {
+  date: '2019-02-14', name: 'GPT-2', action: '接着写', output: '半句开头 → 一句口播',
+  fact: 'OpenAI 公布 GPT-2。给模型一段开头，它会根据前文预测后续文字，连续写成一段话。',
+  request: '编导给半句开头：“我挤上地铁，把通勤杯……”',
+  execution: '模型顺着开头续写。这里用中文示意续写的效果。',
+  receipt: '一句可供挑选的口播草稿：“我挤上地铁，把通勤杯塞进背包，腾出手来扶稳。”',
+  refs: ['writing']
+ },
+ chat: {
+  date: '2022-11-30', name: 'ChatGPT', action: '听反馈改稿', output: '一句反馈 → 新版口播',
+  fact: 'ChatGPT 开放研究预览。用户可以连续追问，模型结合前文回应新的要求。',
+  request: '编导看过上一句，接着说：“太长了，保留装杯的动作，压到八个字以内。”',
+  execution: '模型拿上一稿和新限制一起改写，编导挑一句留在分镜表里。',
+  receipt: '一版更短的口播：“杯子入包，腾出手。”',
+  refs: ['chat']
+ },
+ vision: {
+  date: '2023-03-14', name: 'GPT-4', action: '看图挑镜头', output: '两张截图 → 选镜理由',
+  fact: 'OpenAI 公布 GPT-4 的图文输入能力。模型能根据图片用文字作答，当时图像输入先与合作方试用。',
+  request: '编导贴两张截图：“哪张适合给观众看清杯子怎样装包？”',
+  execution: '模型对照画面。A 图是出门前伸手取杯，B 图能看到手、杯身和包口。',
+  receipt: '一条选镜建议：“选 B，观众看得见杯子正要放进包口。”要确认整段能剪几秒，还得查原素材。',
+  refs: ['vision']
+ },
+ tool: {
+  date: '2023-06-13', name: '函数调用', action: '请工具查片', output: '素材编号 → 实测 6 秒',
+  fact: 'OpenAI 在 API 中推出函数调用。模型可以按工具说明给出函数名和参数，由接入它的应用运行工具并送回结果。',
+  request: '编导选了 B 图：“这张图对应的 CLIP-017，装包动作够剪 8 秒吗？”',
+  execution: '模型请求查询 CLIP-017。工作台调用已授权的素材工具，由工具读取这个动作的可用时长。',
+  receipt: '素材工具回执：“CLIP-017，装包动作可用 6 秒。”离原计划还差 2 秒。',
+  refs: ['tool']
+ },
+ openclaw: {
+  date: '2026-01-29', name: 'OpenClaw', action: '在对话里交活', output: '查片 → 等确认 → 交文件',
+  fact: '从 WhatsApp Relay 起步的个人助手正式定名 OpenClaw。消息进入同一会话后，助手能调用获准的工具，依据回执继续处理，再把结果送回对话。',
+  request: '编导在项目群交代：“找 8 秒装包镜头。现有素材不够就把方案发我，付费补图先问我。”',
+  execution: '本例给助手接入了查片和导出工具。查回 6 秒后，模型建议 B 稿保留这 6 秒，把剩余 2 秒给收尾。编导回复“用 B 稿”后，助手调用导出工具。',
+  receipt: '剪辑拿到 B 稿的分镜 CSV 和字幕 SRT。三镜分别占 3、6、6 秒，素材沿用已有镜头，本单没有付费补图。',
+  context: '2025 年 2 月，Claude Code 已经能接受多步编程任务。OpenClaw 展示的是从聊天软件派活的一条路线，后来也启发了 nanobot 这样的个人助手。',
+  refs: ['openclaw', 'loop', 'claude', 'nanobot']
+ }
+};
+
+function evolutionFigure() {
+ const groups = [
+  ['evoModel', '大模型学会了什么', ['writing', 'chat', 'vision']],
+  ['evoSystem', '接上工具，Agent 怎样交活', ['tool', 'openclaw']]
+ ];
+ const branch = '<aside class="evoBranch" aria-label="从 OpenClaw 延伸的项目">'+
+  '<span class="evoBranchTitle">从 OpenClaw 延伸</span><ul>'+
+  '<li><b>nanobot</b><span>受它启发的轻量助手</span></li>'+
+  '<li><b>NemoClaw</b><span>为它提供隔离运行环境</span></li></ul></aside>';
+ const lanes = groups.map(([style, title, ids]) => {
+  const nodes = ids.map(id => {
+   const step = evolutionSteps[id];
+   return '<li><button type="button" class="evoNode" data-evolution-step="'+id+'" aria-haspopup="dialog">'+
+    '<time class="evoDate" datetime="'+step.date+'">'+step.date.slice(0,7)+'</time>'+
+    '<span class="evoName">'+esc(step.name)+'</span><strong class="evoAction">'+esc(step.action)+'</strong>'+
+    '<small class="evoOutput">'+esc(step.output)+'</small></button>'+(id==='openclaw'?branch:'')+'</li>';
+  }).join('');
+  return '<section class="evoGroup '+style+'"><div class="evoGroupHead"><h2 class="evoGroupTitle">'+esc(title)+'</h2>'+
+   (style==='evoModel'?'<small class="evoHint">点节点看这单怎么做</small>':'')+'</div>'+
+   '<ol class="evoRail">'+nodes+'</ol>'+(style==='evoModel'?
+    '<p class="evoQuestion"><span>编导追问</span>看截图能挑镜头。怎么知道原片够不够剪 8 秒？</p>':'')+'</section>';
+ }).join('');
+ const sources = Object.values(evolutionSources).map(([label, url]) => '<li>'+introSource(label,url)+'</li>').join('');
+ return '<figure class="evolutionFigure" data-evolution-map aria-label="从文本续写到 Agent 交付任务的五个节点">'+
+  '<div class="evoGroups">'+lanes+'</div><figcaption><details class="evoSources"><summary>查看日期与项目出处</summary>'+
+  '<ul class="evoSourceList">'+sources+'</ul></details></figcaption></figure>';
+}
+
+function openEvolutionDetail(id, opener) {
+ if (!Object.hasOwn(evolutionSteps, id)) return;
+ const step = evolutionSteps[id];
+ const sources = step.refs.map(key => introSource(...evolutionSources[key])).join(' ');
+ opener?.focus({preventScroll:true});
+ history.replaceState(null,'','#intro/0/evolution/'+id);
+ show(esc(step.name+' · '+step.action),
+  '<article class="evoDetail" data-evolution-detail="'+id+'"><p class="evoDetailFact">'+
+  '<time datetime="'+step.date+'">'+step.date+'</time> · '+esc(step.fact)+'</p>'+
+  '<p class="evoDetailCaption">15 秒通勤杯广告 · 课堂模拟</p><blockquote class="evoRequest">'+esc(step.request)+'</blockquote>'+
+  (id==='vision'?'<div class="evoStills">'+picBox(0,'A · 玄关取杯')+picBox(1,'B · 地铁装包')+'</div>':'')+
+  '<dl class="evoReceipt"><div><dt>谁执行</dt><dd>'+esc(step.execution)+'</dd></div>'+
+  '<div><dt>你拿到什么</dt><dd>'+esc(step.receipt)+'</dd></div></dl>'+
+  (step.context?'<p class="evoContext">'+esc(step.context)+'</p>':'')+
+  (id==='openclaw'?'<button type="button" data-evolution-claw>打开 OpenClaw 架构图 →</button>':'')+
+  '<p class="evoDetailSources">'+sources+'</p></article>');
+}
+
+function currentEvolutionStep(){
+ const match=/^#intro\/0\/evolution\/([a-z]+)$/.exec(location.hash);
+ return match && Object.hasOwn(evolutionSteps,match[1]) ? match[1] : null;
+}
+
 const plateNames=['能力总览','架构图','星邦对照','概念图','动作流图'];
 const componentViews=[1,3,4];
 const courseParts=[
@@ -2930,7 +3249,7 @@ function viewButtons(n) {
  return '<nav class="componentViews" aria-label="组件拆解视图">'+componentViews.map(i=>btn(plateNames[i],'intro:'+i,sel(i===n),'aria-pressed="'+(i===n)+'"')).join('')+'</nav>';
 }
 const coaching=[
- ['一条通勤杯广告怎么接单？','出示原图，读出编导对通勤杯广告的要求，进入第一部分的 Agent 全景图。','编导要一个装包镜头，谁能查到它有几秒？剪辑最后要拿到哪些文件？','等大家看到工具回执、编导确认和交付文件，再进第二部分，沿同一单找星邦的方法、规格、原片和模型用量。'],
+ ['从写口播到交分镜，中间多了谁？','先把通勤杯任务读给大家。沿图看模型怎样续写、改稿、看图，再点函数调用，看工具怎样查到 6 秒。','模型看了截图，能确定这段动作够剪 8 秒吗？要问谁，才能拿到可用时长？','点 OpenClaw，沿着群消息、工具回执和编导确认走一遍。接着进入第一部分，看两轮执行后剪辑能拿到什么。'],
  ['谁提议，谁执行，谁拍板？','编导要做一条 15 秒通勤杯广告。沿全景图找出模型的搜索请求，再点工具的回执，看装包镜头有几秒。','原计划要 8 秒，工具只查到 6 秒。这两秒交给谁定？','打开两轮执行演示，等编导确认 B 稿，核对字幕从第 9 秒进入第三镜。剪辑拿到分镜和字幕后，转到第二部分，看同一单用到哪些星邦能力。'],
  ['同一条通勤杯广告，在星邦去哪办？','回到刚才的装包镜头。依次问同事：挑片的方法放哪里？350 mL 出自哪份规格？有素材编号后，谁能取原片？','如果编导另行批准付费补图，到哪里查工具记录，到哪里查模型用量？','打开对应系统看任务与返回物，再选一条接入路径。请大家用自己的项目说出要带哪份材料、取哪个文件、等谁确认。'],
  ['拿同一句挑片需求问三次','先看 Skill 写了什么方法，再问“017 号镜头够剪 8 秒吗？”点 MCP，看媒体服务怎样把实测时长交回工作台。最后拆开插件，比较安装内容。','模型说镜头有 6 秒，这个数字是谁读出来的？','媒体服务运行探测程序。让大家指出哪一步只拿到了工具说明，哪一步才拿到 6 秒的回执。'],
@@ -2944,22 +3263,24 @@ const openingLesson = {step:'poster', capability:null, picked:null, format:'csv'
 function restartOpening(){Object.assign(openingLesson,{step:'poster',capability:null,picked:null,format:'csv'})}
 const openingCapabilities=new Map(capabilityGroups.flatMap(group=>group.items.map(item=>[item.id,item])));
 const backToCapabilities='<button type="button" class="capBack" data-open-action="overview">← 返回业务例子</button>';
-function originalPoster(){
+const openingHeading='从大模型写口播，到 Agent 交分镜';
+function openingOverview(){
  const sections=posterSections.map(s=>'<button type="button" data-poster-section="'+esc(s.id)+'" aria-haspopup="dialog">'+esc(s.label)+'</button>').join('');
  const chapters=courseParts.map(({plate,title})=>btn(
   '<span class="posterPartLabel">第'+(plate===1?'一':'二')+'部分</span><strong>'+esc(title)+'</strong>'+
   '<span class="posterPartNote">'+(plate===1?'谁查镜头，谁拍板，剪辑拿到什么？':'去哪查规格、取原片、看模型用量？')+'</span><span class="posterPartArrow" aria-hidden="true">→</span>',
   'intro:'+plate,'posterPart'
  )).join('');
- return '<div class="posterLayout"><h1 class="openingTitle" tabindex="-1">'+esc(plates[0].title)+'</h1>'+
-  '<div class="posterGuide"><div class="posterBrief"><p>编导的需求 · 课堂模拟</p><blockquote>“给通勤杯做条 15 秒广告，找个地铁装包镜头。付费出图前，先问我。”</blockquote></div>'+
-  '<nav class="posterParts" aria-label="两部分课程">'+chapters+'</nav></div>'+
-  '<div class="posterAtlas"><figure class="posterBoard"><figcaption><strong>AI 能力全景</strong><span>右侧为 AGI 愿景</span><button type="button" data-poster-section="full" aria-haspopup="dialog">放大原图 ↗</button></figcaption>'+
+ return '<div class="posterLayout"><div class="evoIntro"><h1 class="openingTitle" tabindex="-1">'+openingHeading+'</h1>'+
+  '<div class="posterBrief">'+picBox(1)+'<div><p>编导的需求 · 课堂模拟</p><blockquote>“给通勤杯做条 15 秒广告，找个地铁装包镜头。付费出图前，先问我。”</blockquote></div></div></div>'+
+  evolutionFigure()+
+  '<nav class="posterParts" aria-label="两部分课程">'+chapters+'</nav>'+
+  '<div class="evoResources"><details class="posterAtlas" data-original-atlas><summary>AI 能力全景原图</summary><figure class="posterBoard"><figcaption><strong>AI 能力全景</strong><span>右侧为 AGI 愿景</span><button type="button" data-poster-section="full" aria-haspopup="dialog">放大原图 ↗</button></figcaption>'+
   '<img class="openingPoster" width="1536" height="1024" src="'+plates[0].img+'" alt="上方从专用 AI 到通用智能的愿景，下方展示从目标到交付的任务流程。"></figure>'+
-  '<nav class="posterSections" aria-label="分区读图"><strong>分区读图</strong>'+sections+'</nav></div>'+
+  '<nav class="posterSections" aria-label="分区读图"><strong>分区读图</strong>'+sections+'</nav></details>'+
   '<nav class="posterMore" aria-label="延伸阅读"><button type="button" data-opening-guide aria-haspopup="dialog">AI 概念与产品时间线</button>'+
   '<button type="button" data-open-claw-map aria-haspopup="dialog">OpenClaw 架构</button>'+
-  '<button type="button" data-open-action="catalog">12 个业务例子</button></nav></div>';
+  '<button type="button" data-open-action="catalog">12 个业务例子</button></nav></div></div>';
 }
 function posterPanel(panel){
  const [x,y,w,h]=panel.crop;
@@ -2985,7 +3306,7 @@ function capabilityOverview(){
    '<span class="capUse">'+esc(item.summary)+'</span></button></li>'
   ).join('')+'</ul></section>'
  ).join('');
- return '<button type="button" class="capBack" data-open-action="poster">← 返回开场原图</button>'+
+ return '<button type="button" class="capBack" data-open-action="poster">← 返回开场图</button>'+
   '<div class="capHead"><h1 class="openingTitle" tabindex="-1">12 个业务例子</h1>'+
   '<p>AI 能帮你读懂资料、做出作品，也能在授权后操作工具。点一项，看它能交付什么。</p></div>'+
   '<div class="capMap">'+groups+'</div>';
@@ -3047,15 +3368,20 @@ function openingDelivery(){
 function openingPage(){
  const {step,capability}=openingLesson;
  let body;
- if(step==='poster')body=originalPoster();
+ if(step==='poster')body=openingOverview();
  else if(step==='overview')body=capabilityOverview();
  else if(step==='example')body=openingExample(openingCapabilities.get(capability));
  else body='<div class="caseTrail">'+backToCapabilities+openingSteps()+'</div>'+
    (step==='brief'?openingBrief():step==='choose'?openingChoices():openingDelivery());
  return '<section class="frame openingDemo" data-open-step="'+step+'"'+(capability?' data-cap-id="'+esc(capability)+'"':'')+
-   ' aria-label="'+esc(plates[0].title)+'">'+body+'</section>';
+   ' aria-label="'+esc(step==='poster'?openingHeading:plates[0].title)+'">'+body+'</section>';
 }
 document.addEventListener('click',event=>{
+ if(event.target.closest('[data-evolution-claw]')){
+  modal.close();
+  const opener=document.querySelector('[data-evolution-step="openclaw"]');
+  return openClawFromPoster(opener);
+ }
  const fit=event.target.closest('.posterDetail [data-poster-fit]');
  if(fit){
   const fitting=fit.getAttribute('aria-pressed')!=='true';
@@ -3065,9 +3391,9 @@ document.addEventListener('click',event=>{
  }
  const button=event.target.closest('.openingDemo button');
  if(!button)return;
+ if(button.dataset.evolutionStep)return openEvolutionDetail(button.dataset.evolutionStep,button);
  if(button.hasAttribute('data-open-claw-map')){
-  history.replaceState(null,'','#intro/0/openclaw');
-  return openClawFromPoster();
+  return openClawFromPoster(button);
  }
  if(button.hasAttribute('data-opening-guide')){
   button.focus({preventScroll:true});
@@ -3440,7 +3766,7 @@ function bookmarkArchPanel(id){
 }
 function clearArchBookmark(){
  if(currentArchPanel())history.replaceState(null,'','#intro/1');
- if(['#intro/0/openclaw','#intro/0/timeline'].includes(location.hash))history.replaceState(null,'','#intro/0');
+ if(currentEvolutionStep()||['#intro/0/openclaw','#intro/0/timeline'].includes(location.hash))history.replaceState(null,'','#intro/0');
 }
 
 const toolCards={
@@ -4672,8 +4998,9 @@ function introHistory(){
   ' 条时间记录与出处</summary><div class="igTimeline">'+events+'</div></details>';
 }
 
-function openClawFromPoster(){
- document.querySelector('[data-open-claw-map]')?.focus({preventScroll:true});
+function openClawFromPoster(opener=document.querySelector('[data-open-claw-map]')){
+ opener?.focus({preventScroll:true});
+ history.replaceState(null,'','#intro/0/openclaw');
  showOpeningGuide('claw');
 }
 
@@ -4766,12 +5093,12 @@ function showIndex(){
   '<details class="courseReferences"><summary>参考图与讲解索引</summary>'+
   '<nav class="courseReferenceLinks" aria-label="参考图与专题">'+references+'</nav>'+
   '<details class="courseTopicIndex"><summary>按讲解点查找（'+guide.length+'）</summary><div class="guideList">'+topics+'</div></details>'+
-  '</details><div class="courseMenuTools">'+btn('回到开场原图','startCourse')+btn('演示分工','handoff')+btn('重置课堂选择','resetAsk')+'</div>');
+  '</details><div class="courseMenuTools">'+btn('回到开场图','startCourse')+btn('演示分工','handoff')+btn('重置课堂选择','resetAsk')+'</div>');
 }
-function more(){show('讲解与文件',wrap(btn('下载讲解图','artwork','primary')+btn('架构目录','atlasIndex')+btn('讲解目录','index')+btn('演示分工','handoff')+btn('资料与出处','sources'))+block('现场操作','左右键、空格或翻页笔推进讲解。按 0 回能力总览，1–9 查阅分层，F 切换全屏。选片、时间安排和口播保存在当前浏览器可用的本地存储中。')+wrap(btn('全屏','full')+btn(S.mode==='intro'&&S.plate===0?'保存总览图 PNG':'保存当前画面 PNG','png')+btn('打印课堂讲义','print')+btn('重置课堂选择','resetAsk'))+block('两套文件怎么区分','示例 Skill 包包含 Python 3.8+ 程序、模板、六份原版分镜和字幕，镜头时长固定为 3 / 8 / 4 秒。现场交付稿会跟着你选的口播和时间分配变化。')+wrap(btn('下载示例 Skill 包','save:commute-ad.zip','primary')+btn('打开当前交付稿','jump:deliver'))+block('打印说明','课堂讲义采用统一示范答案，选用 017 并调整为 3 / 6 / 6 秒，包含全景、讲解要点和平台对照。临场选择请在交付页单独下载。'))}
+function more(){show('讲解与文件',wrap(btn('下载讲解图','artwork','primary')+btn('架构目录','atlasIndex')+btn('讲解目录','index')+btn('演示分工','handoff')+btn('资料与出处','sources'))+block('现场操作','左右键、空格或翻页笔推进讲解。按 0 回能力总览，1–9 查阅分层，F 切换全屏。选片、时间安排和口播保存在当前浏览器可用的本地存储中。')+wrap(btn('全屏','full')+btn(S.mode==='intro'&&S.plate===0?'保存能力全景原图 PNG':'保存当前画面 PNG','png')+btn('打印课堂讲义','print')+btn('重置课堂选择','resetAsk'))+block('两套文件怎么区分','示例 Skill 包包含 Python 3.8+ 程序、模板、六份原版分镜和字幕，镜头时长固定为 3 / 8 / 4 秒。现场交付稿会跟着你选的口播和时间分配变化。')+wrap(btn('下载示例 Skill 包','save:commute-ad.zip','primary')+btn('打开当前交付稿','jump:deliver'))+block('打印说明','课堂讲义采用统一示范答案，选用 017 并调整为 3 / 6 / 6 秒，包含全景、讲解要点和平台对照。临场选择请在交付页单独下载。'))}
 function handoff(){
  show('两段主讲与同事演示',
-  block('上半场 · '+esc(courseParts[0].title),'用能力原图开场。编导交代同一条通勤杯广告，主讲带大家看 Agent 全景图。第二镜要 8 秒，工具回报只有 6 秒；请编导确认改稿，再让剪辑核对分镜和字幕。')+
+  block('上半场 · '+esc(courseParts[0].title),'用开场演进图比较三个动作：模型看截图、工具查时长、编导确认后交稿。带着这条通勤杯广告进入 Agent 全景图，演一遍第二镜要 8 秒、工具回报只有 6 秒时，剪辑怎么拿到确认后的分镜和字幕。')+
   block('同事演示 · 18 分钟','打开一条教学任务，展示需求、工具回执、确认稿和下载文件。现场有人问到其他工作台时，可用腾讯的会议授权、阿里的技能导入或火山的字幕工具作对照。')+
   block('中场休息 · 10 分钟','回来后继续用同一条通勤杯广告，找公司里实际可用的资料和能力。')+
   block('下半场 · '+esc(courseParts[1].title),'主讲沿这单广告讲星邦四套系统。组内同事用 12 分钟展示已授权、脱敏的一份技能、一个商品出处、一条工具回执和一笔模型用量。可从日常使用的工作台进入；需要跨产品对照时再打开豆包工作等平台资料。')+
@@ -4852,7 +5179,7 @@ function action(a){
 document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b&&!b.disabled)action(b.dataset.a)});
 document.addEventListener('keydown',e=>{
  if(e.target.matches?.('input,video,audio')||modal.open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
- let k=e.key;if(k===' '&&e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))return;
+ let k=e.key;if(k===' '&&(e.target.tagName==='SUMMARY'||(e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))))return;
  if(['ArrowRight','PageDown',' '].includes(k))action('next');
  else if(['ArrowLeft','PageUp'].includes(k))action('prev');
  else if(k==='0'||k==='Home')action('intro:0');
@@ -4864,6 +5191,8 @@ document.addEventListener('keydown',e=>{
  else return;e.preventDefault()
 });
 function openArchPermalink(){
+ const step=currentEvolutionStep();
+ if(step)return openEvolutionDetail(step,document.querySelector('[data-evolution-step="'+step+'"]'));
  if(location.hash==='#intro/0/openclaw')return openClawFromPoster();
  if(location.hash==='#intro/0/timeline'){
   document.querySelector('[data-opening-guide]')?.focus({preventScroll:true});
@@ -4891,7 +5220,9 @@ function forPrint(raw){
 }
 window.printFrames=function(){
  const old=S;let a=[];printing=true;try{
- S=initial();for(const n of plateOrder)a.push(forPrint(platePage(n)));a.push(forPrint(mapPage()));
+ S=initial();
+ a.push(forPrint('<section class="frame evoPrint"><h1>'+openingHeading+'</h1>'+evolutionFigure()+'</section>'));
+ for(const n of plateOrder)a.push(forPrint(platePage(n)));a.push(forPrint(mapPage()));
  for(S.cycle=0;S.cycle<4;S.cycle++)a.push(forPrint(structure(false,S.cycle)));
  S.cycle=0;
  S=initial();

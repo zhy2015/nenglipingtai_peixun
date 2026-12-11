@@ -66,12 +66,12 @@ function showIndex(){
   '<details class="courseReferences"><summary>参考图与讲解索引</summary>'+
   '<nav class="courseReferenceLinks" aria-label="参考图与专题">'+references+'</nav>'+
   '<details class="courseTopicIndex"><summary>按讲解点查找（'+guide.length+'）</summary><div class="guideList">'+topics+'</div></details>'+
-  '</details><div class="courseMenuTools">'+btn('回到开场原图','startCourse')+btn('演示分工','handoff')+btn('重置课堂选择','resetAsk')+'</div>');
+  '</details><div class="courseMenuTools">'+btn('回到开场图','startCourse')+btn('演示分工','handoff')+btn('重置课堂选择','resetAsk')+'</div>');
 }
-function more(){show('讲解与文件',wrap(btn('下载讲解图','artwork','primary')+btn('架构目录','atlasIndex')+btn('讲解目录','index')+btn('演示分工','handoff')+btn('资料与出处','sources'))+block('现场操作','左右键、空格或翻页笔推进讲解。按 0 回能力总览，1–9 查阅分层，F 切换全屏。选片、时间安排和口播保存在当前浏览器可用的本地存储中。')+wrap(btn('全屏','full')+btn(S.mode==='intro'&&S.plate===0?'保存总览图 PNG':'保存当前画面 PNG','png')+btn('打印课堂讲义','print')+btn('重置课堂选择','resetAsk'))+block('两套文件怎么区分','示例 Skill 包包含 Python 3.8+ 程序、模板、六份原版分镜和字幕，镜头时长固定为 3 / 8 / 4 秒。现场交付稿会跟着你选的口播和时间分配变化。')+wrap(btn('下载示例 Skill 包','save:commute-ad.zip','primary')+btn('打开当前交付稿','jump:deliver'))+block('打印说明','课堂讲义采用统一示范答案，选用 017 并调整为 3 / 6 / 6 秒，包含全景、讲解要点和平台对照。临场选择请在交付页单独下载。'))}
+function more(){show('讲解与文件',wrap(btn('下载讲解图','artwork','primary')+btn('架构目录','atlasIndex')+btn('讲解目录','index')+btn('演示分工','handoff')+btn('资料与出处','sources'))+block('现场操作','左右键、空格或翻页笔推进讲解。按 0 回能力总览，1–9 查阅分层，F 切换全屏。选片、时间安排和口播保存在当前浏览器可用的本地存储中。')+wrap(btn('全屏','full')+btn(S.mode==='intro'&&S.plate===0?'保存能力全景原图 PNG':'保存当前画面 PNG','png')+btn('打印课堂讲义','print')+btn('重置课堂选择','resetAsk'))+block('两套文件怎么区分','示例 Skill 包包含 Python 3.8+ 程序、模板、六份原版分镜和字幕，镜头时长固定为 3 / 8 / 4 秒。现场交付稿会跟着你选的口播和时间分配变化。')+wrap(btn('下载示例 Skill 包','save:commute-ad.zip','primary')+btn('打开当前交付稿','jump:deliver'))+block('打印说明','课堂讲义采用统一示范答案，选用 017 并调整为 3 / 6 / 6 秒，包含全景、讲解要点和平台对照。临场选择请在交付页单独下载。'))}
 function handoff(){
  show('两段主讲与同事演示',
-  block('上半场 · '+esc(courseParts[0].title),'用能力原图开场。编导交代同一条通勤杯广告，主讲带大家看 Agent 全景图。第二镜要 8 秒，工具回报只有 6 秒；请编导确认改稿，再让剪辑核对分镜和字幕。')+
+  block('上半场 · '+esc(courseParts[0].title),'用开场演进图比较三个动作：模型看截图、工具查时长、编导确认后交稿。带着这条通勤杯广告进入 Agent 全景图，演一遍第二镜要 8 秒、工具回报只有 6 秒时，剪辑怎么拿到确认后的分镜和字幕。')+
   block('同事演示 · 18 分钟','打开一条教学任务，展示需求、工具回执、确认稿和下载文件。现场有人问到其他工作台时，可用腾讯的会议授权、阿里的技能导入或火山的字幕工具作对照。')+
   block('中场休息 · 10 分钟','回来后继续用同一条通勤杯广告，找公司里实际可用的资料和能力。')+
   block('下半场 · '+esc(courseParts[1].title),'主讲沿这单广告讲星邦四套系统。组内同事用 12 分钟展示已授权、脱敏的一份技能、一个商品出处、一条工具回执和一笔模型用量。可从日常使用的工作台进入；需要跨产品对照时再打开豆包工作等平台资料。')+
@@ -152,7 +152,7 @@ function action(a){
 document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b&&!b.disabled)action(b.dataset.a)});
 document.addEventListener('keydown',e=>{
  if(e.target.matches?.('input,video,audio')||modal.open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
- let k=e.key;if(k===' '&&e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))return;
+ let k=e.key;if(k===' '&&(e.target.tagName==='SUMMARY'||(e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))))return;
  if(['ArrowRight','PageDown',' '].includes(k))action('next');
  else if(['ArrowLeft','PageUp'].includes(k))action('prev');
  else if(k==='0'||k==='Home')action('intro:0');
@@ -164,6 +164,8 @@ document.addEventListener('keydown',e=>{
  else return;e.preventDefault()
 });
 function openArchPermalink(){
+ const step=currentEvolutionStep();
+ if(step)return openEvolutionDetail(step,document.querySelector('[data-evolution-step="'+step+'"]'));
  if(location.hash==='#intro/0/openclaw')return openClawFromPoster();
  if(location.hash==='#intro/0/timeline'){
   document.querySelector('[data-opening-guide]')?.focus({preventScroll:true});
@@ -191,7 +193,9 @@ function forPrint(raw){
 }
 window.printFrames=function(){
  const old=S;let a=[];printing=true;try{
- S=initial();for(const n of plateOrder)a.push(forPrint(platePage(n)));a.push(forPrint(mapPage()));
+ S=initial();
+ a.push(forPrint('<section class="frame evoPrint"><h1>'+openingHeading+'</h1>'+evolutionFigure()+'</section>'));
+ for(const n of plateOrder)a.push(forPrint(platePage(n)));a.push(forPrint(mapPage()));
  for(S.cycle=0;S.cycle<4;S.cycle++)a.push(forPrint(structure(false,S.cycle)));
  S.cycle=0;
  S=initial();

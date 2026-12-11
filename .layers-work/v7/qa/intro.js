@@ -2,7 +2,7 @@ let count=0;const ok=(v,t)=>{if(!v)throw Error(t);count++};
 const key=k=>document.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}));
 const click=a=>{let el=document.querySelector('button[data-a="'+a+'"]');ok(!!el,'missing '+a);el.click()};
 ok(S.mode==='intro'&&S.plate===0,'open');
-ok(document.querySelector('.openingDemo[data-open-step="poster"] img.openingPoster'),'original poster is the opening');
+ok(document.querySelector('.openingDemo[data-open-step="poster"] [data-evolution-map]'),'evolution diagram opens the course');
 for(const n of [0,1,3,4,2]){
  action('intro:'+n);
  ok(S.plate===n&&S.mode==='intro','page'+n);click('coach');ok(modal.open,'coach');modal.close();

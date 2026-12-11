@@ -18,7 +18,7 @@ function viewButtons(n) {
  return '<nav class="componentViews" aria-label="组件拆解视图">'+componentViews.map(i=>btn(plateNames[i],'intro:'+i,sel(i===n),'aria-pressed="'+(i===n)+'"')).join('')+'</nav>';
 }
 const coaching=[
- ['一条通勤杯广告怎么接单？','出示原图，读出编导对通勤杯广告的要求，进入第一部分的 Agent 全景图。','编导要一个装包镜头，谁能查到它有几秒？剪辑最后要拿到哪些文件？','等大家看到工具回执、编导确认和交付文件，再进第二部分，沿同一单找星邦的方法、规格、原片和模型用量。'],
+ ['从写口播到交分镜，中间多了谁？','先把通勤杯任务读给大家。沿图看模型怎样续写、改稿、看图，再点函数调用，看工具怎样查到 6 秒。','模型看了截图，能确定这段动作够剪 8 秒吗？要问谁，才能拿到可用时长？','点 OpenClaw，沿着群消息、工具回执和编导确认走一遍。接着进入第一部分，看两轮执行后剪辑能拿到什么。'],
  ['谁提议，谁执行，谁拍板？','编导要做一条 15 秒通勤杯广告。沿全景图找出模型的搜索请求，再点工具的回执，看装包镜头有几秒。','原计划要 8 秒，工具只查到 6 秒。这两秒交给谁定？','打开两轮执行演示，等编导确认 B 稿，核对字幕从第 9 秒进入第三镜。剪辑拿到分镜和字幕后，转到第二部分，看同一单用到哪些星邦能力。'],
  ['同一条通勤杯广告，在星邦去哪办？','回到刚才的装包镜头。依次问同事：挑片的方法放哪里？350 mL 出自哪份规格？有素材编号后，谁能取原片？','如果编导另行批准付费补图，到哪里查工具记录，到哪里查模型用量？','打开对应系统看任务与返回物，再选一条接入路径。请大家用自己的项目说出要带哪份材料、取哪个文件、等谁确认。'],
  ['拿同一句挑片需求问三次','先看 Skill 写了什么方法，再问“017 号镜头够剪 8 秒吗？”点 MCP，看媒体服务怎样把实测时长交回工作台。最后拆开插件，比较安装内容。','模型说镜头有 6 秒，这个数字是谁读出来的？','媒体服务运行探测程序。让大家指出哪一步只拿到了工具说明，哪一步才拿到 6 秒的回执。'],
@@ -32,22 +32,24 @@ const openingLesson = {step:'poster', capability:null, picked:null, format:'csv'
 function restartOpening(){Object.assign(openingLesson,{step:'poster',capability:null,picked:null,format:'csv'})}
 const openingCapabilities=new Map(capabilityGroups.flatMap(group=>group.items.map(item=>[item.id,item])));
 const backToCapabilities='<button type="button" class="capBack" data-open-action="overview">← 返回业务例子</button>';
-function originalPoster(){
+const openingHeading='从大模型写口播，到 Agent 交分镜';
+function openingOverview(){
  const sections=posterSections.map(s=>'<button type="button" data-poster-section="'+esc(s.id)+'" aria-haspopup="dialog">'+esc(s.label)+'</button>').join('');
  const chapters=courseParts.map(({plate,title})=>btn(
   '<span class="posterPartLabel">第'+(plate===1?'一':'二')+'部分</span><strong>'+esc(title)+'</strong>'+
   '<span class="posterPartNote">'+(plate===1?'谁查镜头，谁拍板，剪辑拿到什么？':'去哪查规格、取原片、看模型用量？')+'</span><span class="posterPartArrow" aria-hidden="true">→</span>',
   'intro:'+plate,'posterPart'
  )).join('');
- return '<div class="posterLayout"><h1 class="openingTitle" tabindex="-1">'+esc(plates[0].title)+'</h1>'+
-  '<div class="posterGuide"><div class="posterBrief"><p>编导的需求 · 课堂模拟</p><blockquote>“给通勤杯做条 15 秒广告，找个地铁装包镜头。付费出图前，先问我。”</blockquote></div>'+
-  '<nav class="posterParts" aria-label="两部分课程">'+chapters+'</nav></div>'+
-  '<div class="posterAtlas"><figure class="posterBoard"><figcaption><strong>AI 能力全景</strong><span>右侧为 AGI 愿景</span><button type="button" data-poster-section="full" aria-haspopup="dialog">放大原图 ↗</button></figcaption>'+
+ return '<div class="posterLayout"><div class="evoIntro"><h1 class="openingTitle" tabindex="-1">'+openingHeading+'</h1>'+
+  '<div class="posterBrief">'+picBox(1)+'<div><p>编导的需求 · 课堂模拟</p><blockquote>“给通勤杯做条 15 秒广告，找个地铁装包镜头。付费出图前，先问我。”</blockquote></div></div></div>'+
+  evolutionFigure()+
+  '<nav class="posterParts" aria-label="两部分课程">'+chapters+'</nav>'+
+  '<div class="evoResources"><details class="posterAtlas" data-original-atlas><summary>AI 能力全景原图</summary><figure class="posterBoard"><figcaption><strong>AI 能力全景</strong><span>右侧为 AGI 愿景</span><button type="button" data-poster-section="full" aria-haspopup="dialog">放大原图 ↗</button></figcaption>'+
   '<img class="openingPoster" width="1536" height="1024" src="'+plates[0].img+'" alt="上方从专用 AI 到通用智能的愿景，下方展示从目标到交付的任务流程。"></figure>'+
-  '<nav class="posterSections" aria-label="分区读图"><strong>分区读图</strong>'+sections+'</nav></div>'+
+  '<nav class="posterSections" aria-label="分区读图"><strong>分区读图</strong>'+sections+'</nav></details>'+
   '<nav class="posterMore" aria-label="延伸阅读"><button type="button" data-opening-guide aria-haspopup="dialog">AI 概念与产品时间线</button>'+
   '<button type="button" data-open-claw-map aria-haspopup="dialog">OpenClaw 架构</button>'+
-  '<button type="button" data-open-action="catalog">12 个业务例子</button></nav></div>';
+  '<button type="button" data-open-action="catalog">12 个业务例子</button></nav></div></div>';
 }
 function posterPanel(panel){
  const [x,y,w,h]=panel.crop;
@@ -73,7 +75,7 @@ function capabilityOverview(){
    '<span class="capUse">'+esc(item.summary)+'</span></button></li>'
   ).join('')+'</ul></section>'
  ).join('');
- return '<button type="button" class="capBack" data-open-action="poster">← 返回开场原图</button>'+
+ return '<button type="button" class="capBack" data-open-action="poster">← 返回开场图</button>'+
   '<div class="capHead"><h1 class="openingTitle" tabindex="-1">12 个业务例子</h1>'+
   '<p>AI 能帮你读懂资料、做出作品，也能在授权后操作工具。点一项，看它能交付什么。</p></div>'+
   '<div class="capMap">'+groups+'</div>';
@@ -135,15 +137,20 @@ function openingDelivery(){
 function openingPage(){
  const {step,capability}=openingLesson;
  let body;
- if(step==='poster')body=originalPoster();
+ if(step==='poster')body=openingOverview();
  else if(step==='overview')body=capabilityOverview();
  else if(step==='example')body=openingExample(openingCapabilities.get(capability));
  else body='<div class="caseTrail">'+backToCapabilities+openingSteps()+'</div>'+
    (step==='brief'?openingBrief():step==='choose'?openingChoices():openingDelivery());
  return '<section class="frame openingDemo" data-open-step="'+step+'"'+(capability?' data-cap-id="'+esc(capability)+'"':'')+
-   ' aria-label="'+esc(plates[0].title)+'">'+body+'</section>';
+   ' aria-label="'+esc(step==='poster'?openingHeading:plates[0].title)+'">'+body+'</section>';
 }
 document.addEventListener('click',event=>{
+ if(event.target.closest('[data-evolution-claw]')){
+  modal.close();
+  const opener=document.querySelector('[data-evolution-step="openclaw"]');
+  return openClawFromPoster(opener);
+ }
  const fit=event.target.closest('.posterDetail [data-poster-fit]');
  if(fit){
   const fitting=fit.getAttribute('aria-pressed')!=='true';
@@ -153,9 +160,9 @@ document.addEventListener('click',event=>{
  }
  const button=event.target.closest('.openingDemo button');
  if(!button)return;
+ if(button.dataset.evolutionStep)return openEvolutionDetail(button.dataset.evolutionStep,button);
  if(button.hasAttribute('data-open-claw-map')){
-  history.replaceState(null,'','#intro/0/openclaw');
-  return openClawFromPoster();
+  return openClawFromPoster(button);
  }
  if(button.hasAttribute('data-opening-guide')){
   button.focus({preventScroll:true});

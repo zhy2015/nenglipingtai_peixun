@@ -14,12 +14,51 @@ function action(scope, name) {
   return scope.locator('button[data-a="' + name + '"]:visible').first();
 }
 
-async function inspectPoster(page, home, activate) {
+async function inspectOpening(page, home, activate) {
   const dialog = page.locator('dialog[open]');
   const close = async () => {
     await activate(action(dialog, 'close'));
     await dialog.waitFor({ state: 'hidden' });
   };
+  const map = home.locator('[data-evolution-map]');
+  await map.waitFor();
+  const mapBounds = await map.boundingBox();
+  assert(mapBounds && mapBounds.y < page.viewportSize().height, 'opening diagram starts below the first screen');
+  for (const stage of ['writing','chat','vision','tool','openclaw']) {
+    const node = map.locator('button[data-evolution-step="'+stage+'"]');
+    const bounds = await node.boundingBox();
+    assert(bounds && bounds.width >= 44 && bounds.height >= 44 && bounds.x >= 0 &&
+      bounds.x + bounds.width <= page.viewportSize().width + 1, 'evolution node size or horizontal position: '+stage);
+    await activate(node);
+    await page.waitForURL(url => url.hash === '#intro/0/evolution/'+stage);
+    const detail = dialog.locator('[data-evolution-detail="'+stage+'"]');
+    await detail.waitFor();
+    assert.match(await detail.innerText(), /课堂模拟/);
+    const source = detail.locator('a[href^="https://"]').first();
+    assert(await source.isVisible(), 'missing milestone source: '+stage);
+    if (stage === 'openclaw') {
+      await activate(detail.locator('[data-evolution-claw]'));
+      await page.waitForURL(url => url.hash === '#intro/0/openclaw');
+      await dialog.locator('[data-intro-panel="claw"]:visible').waitFor();
+    }
+    await close();
+    await home.waitFor();
+    await page.waitForURL(url => url.hash === '#intro/0');
+    assert(await node.evaluate(el => el === document.activeElement), 'focus lost after '+stage);
+  }
+  const direct = new URL(page.url());
+  direct.hash = '#intro/0/evolution/openclaw';
+  const coldPage = await page.context().newPage();
+  try {
+    await coldPage.goto(direct.href, { waitUntil: 'load' });
+    const detail = coldPage.locator('dialog[open] [data-evolution-detail="openclaw"]');
+    await detail.waitFor();
+    await activate(action(coldPage.locator('dialog[open]'), 'close'));
+    await coldPage.waitForURL(url => url.hash === '#intro/0');
+    assert(await coldPage.locator('[data-evolution-step="openclaw"]').evaluate(el => el === document.activeElement), 'cold link return focus');
+  } finally {
+    await coldPage.close();
+  }
   await activate(home.locator('[data-open-claw-map]'));
   await page.waitForURL(url => url.hash === '#intro/0/openclaw');
   await dialog.locator('[data-intro-panel="claw"]:visible').waitFor();
@@ -31,10 +70,13 @@ async function inspectPoster(page, home, activate) {
   await dialog.locator('[data-product-timeline]:visible').waitFor();
   await close();
 
-  await activate(home.locator('[data-poster-section="scope"]'));
+  const atlas = home.locator('details[data-original-atlas]');
+  assert(!await atlas.evaluate(element => element.open), 'original atlas starts expanded');
+  await activate(atlas.locator('summary'));
+  await activate(atlas.locator('[data-poster-section="scope"]'));
   await dialog.locator('.posterDetail[data-poster-section-id="scope"]').waitFor();
   await close();
-  await activate(home.locator('[data-poster-section="full"]'));
+  await activate(atlas.locator('[data-poster-section="full"]'));
   const original = dialog.locator('.posterZoomViewport img');
   const widthBeforeFit = (await original.boundingBox()).width;
   await activate(dialog.getByRole('button', { name: '适应窗口' }));
@@ -120,7 +162,7 @@ async function inspect(browser, url, device, expected, directory) {
         assert(box && box.width >= 44 && box.height >= 44, 'small section target: ' + plate);
       }
     }
-    await inspectPoster(page, home, activate);
+    await inspectOpening(page, home, activate);
     await clickRoute(home, 'intro:1', '#intro/1');
     await clickRoute(page.locator('main'), 'intro:3', '#intro/1/concepts');
     await clickRoute(footer, 'prev', '#intro/1');
@@ -159,7 +201,7 @@ async function inspect(browser, url, device, expected, directory) {
     const zip = await downloadBytes(page, action(dialog, 'save:commute-ad.zip'), activate, 'commute-ad.zip', directory);
     assert.equal(sha(zip), expected.zip, device + ': downloaded ZIP SHA-256');
     assert.deepEqual(errors, [], device + ': page errors');
-    console.log(device + ': both sections, course menu, references, approval, B-cut SRT, company path, return navigation and ZIP passed');
+    console.log(device + ': five evolution milestones, OpenClaw architecture, original poster, both sections, course menu, approval, B-cut SRT, company path, return navigation and ZIP passed');
   } finally {
     await context.close();
   }

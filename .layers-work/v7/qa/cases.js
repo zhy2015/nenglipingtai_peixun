@@ -30,6 +30,37 @@ function follow(hash) {
   history.replaceState(null, '', '#' + hash);
   window.dispatchEvent(new PopStateEvent('popstate'));
 }
+function verifyEvolution(home) {
+  const map = home.querySelector('[data-evolution-map]');
+  check(map?.getBoundingClientRect().width > 250, 'Evolution diagram visible at the opening');
+  const stages = ['writing','chat','vision','tool','openclaw'];
+  const dates = ['2019-02-14','2022-11-30','2023-03-14','2023-06-13','2026-01-29'];
+  const receipts = [/口播/, /口播/, /选 B/, /6 秒/, /CSV.*SRT/];
+  const buttons = Array.from(map.querySelectorAll('button[data-evolution-step]'));
+  check(buttons.map(button => button.dataset.evolutionStep).join() === stages.join(), 'Chronological evolution nodes');
+  for (const [index, stage] of stages.entries()) {
+    check(buttons[index].querySelector('time')?.dateTime === dates[index], 'Diagram milestone date '+stage);
+    clickButton('[data-evolution-step="'+stage+'"]', map);
+    const detail = modal.querySelector('[data-evolution-detail="'+stage+'"]');
+    check(modal.open && detail?.getClientRects().length, 'Selected evolution milestone '+stage);
+    check(location.hash === '#intro/0/evolution/'+stage, 'Shareable evolution milestone '+stage);
+    check(detail.querySelector('a[href^="https://"]')?.getClientRects().length, 'Source for evolution milestone '+stage);
+    check(detail.innerText.includes('课堂模拟'), 'Example identified as a classroom simulation '+stage);
+    const [execution, receipt] = detail.querySelectorAll('dd');
+    check(detail.querySelector('blockquote')?.innerText.includes('编导') &&
+      execution?.innerText.trim() && receipts[index].test(receipt?.innerText),
+      'Brief, action and handoff for '+stage);
+    clickVisible('close', modal);
+    check(!modal.open && location.hash === '#intro/0', 'Close evolution milestone '+stage);
+  }
+  const evidence=map.querySelector('figcaption details');
+  clickButton('figcaption summary',map);
+  const links=[...evidence.querySelectorAll('a')];
+  check(links.some(a=>a.hostname==='github.com' && a.href.includes('HKUDS/nanobot')) &&
+    links.some(a=>a.hostname==='nvidianews.nvidia.com' && a.href.includes('nemoclaw')),
+    'Sources for projects that cite or extend OpenClaw');
+  clickButton('figcaption summary',map);
+}
 function verifyOpeningGuide(posterPage){
   const opener=posterPage.querySelector('[data-opening-guide]');
   check(opener && !modal.open && !posterPage.querySelector('[data-intro-panel]'),'Guide must start collapsed');
@@ -115,9 +146,14 @@ function verifyOpening() {
   download = (blob,name) => files.push([name,blob.size]);
   try {
     follow('intro/0');
-    const poster=stage('poster').querySelector('img.openingPoster');
-    check(poster && poster.naturalWidth===1536 && poster.naturalHeight===1024 && poster.getAttribute('src')===plates[0].img,'Wrong opening artwork');
+    verifyEvolution(stage('poster'));
     verifyOpeningGuide(stage('poster'));
+    const home=stage('poster');
+    const atlas=home.querySelector('details[data-original-atlas]');
+    check(atlas && !atlas.open,'The historical capability poster starts collapsed');
+    clickButton('[data-original-atlas] > summary', home);
+    const poster=atlas.querySelector('img.openingPoster');
+    check(poster && poster.naturalWidth===1536 && poster.naturalHeight===1024 && poster.getAttribute('src')===plates[0].img,'Wrong opening artwork');
     for(const section of posterSections){
       clickButton('[data-poster-section="'+section.id+'"]',stage('poster'));
       const detail=modal.querySelector('.posterDetail[data-poster-section-id="'+section.id+'"]');
@@ -393,8 +429,10 @@ check(S.mode==='deep' && document.querySelector('#app').innerText.includes('metr
 const prior = JSON.stringify(S);
 const printPages = printFrames().map(html => new DOMParser().parseFromString(html,'text/html'));
 check(JSON.stringify(S)===prior, 'Printing changed the active example');
-const cover=printPages[0].querySelector('.openingPrintPlate img');
-check(cover?.getAttribute('src')===plates[0].img,'Printed cover must contain the original poster');
+const printedStages=Array.from(printPages[0].querySelectorAll('[data-evolution-step]'), el=>el.dataset.evolutionStep);
+check(printedStages.join()==='writing,chat,vision,tool,openclaw','Printed cover must contain all five evolution milestones');
+const original=printPages[1].querySelector('.openingPrintPlate img');
+check(original?.getAttribute('src')===plates[0].img,'Second printed page must contain the original poster');
 const printedCases = printPages.filter(p => p.querySelector('.harnessProof,.modelProof'));
 check(printedCases.length===pageTitles.length,'Printed case count');
 for (let i=0; i<pageTitles.length; i++) {

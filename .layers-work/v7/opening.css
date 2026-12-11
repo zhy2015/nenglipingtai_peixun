@@ -351,38 +351,10 @@
   .capCondition { font-size: .98rem; }
 }
 
-/* The opening pairs the original map with the two parts of the same case. */
+/* Opening, chapter links and original artwork. */
 .frame.openingDemo[data-open-step="poster"] {
   width: min(83rem, calc(100% - 3rem));
   padding-block: clamp(.7rem, 1.7vh, 1.5rem);
-}
-.posterLayout {
-  --poster-accent: #146956;
-  --poster-rule: #d8e1de;
-  display: grid;
-  grid-template-columns: minmax(0, 2.05fr) minmax(20rem, 1fr);
-  grid-template-rows: 1fr auto auto auto 1fr;
-  grid-template-areas: "atlas ." "atlas heading" "atlas guide" "atlas more" "atlas .";
-  column-gap: clamp(1.6rem, 3.2vw, 3.3rem);
-  align-items: start;
-}
-.posterLayout .openingTitle {
-  grid-area: heading;
-  align-self: end;
-  margin-bottom: 1rem;
-}
-.openingDemo[data-open-step="poster"] .openingTitle {
-  max-width: 12em;
-  font-size: clamp(2rem, 2.65vw, 2.8rem);
-  line-height: 1.2;
-  letter-spacing: -.04em;
-  text-wrap: balance;
-}
-.posterAtlas {
-  grid-area: atlas;
-  align-self: center;
-  justify-self: center;
-  width: min(100%, calc(150vh - 23.8rem));
 }
 .posterBoard {
   position: relative;
@@ -431,7 +403,6 @@
 }
 .posterSections strong { color: #4e625b; font-size: .89rem; margin-right: .35rem; }
 .posterSections button { text-decoration: underline; text-underline-offset: .25em; text-decoration-color: #b3c6bd; }
-.posterGuide { grid-area: guide; }
 .posterBrief { border-left: 3px solid var(--poster-accent); padding-left: .9rem; }
 .posterBrief p { margin: 0 0 .24rem; color: #426557; font-size: .92rem; font-weight: 650; }
 .posterBrief blockquote { margin: 0; color: #263d33; font-size: clamp(1.05rem, 1.3vw, 1.23rem); line-height: 1.55; }
@@ -487,12 +458,6 @@
 .posterDetail.fitPoster .posterZoomViewport img { width: min(100%, 102vh); }
 @media (max-width: 760px) {
   .frame.openingDemo[data-open-step="poster"] { width: 100%; padding: 1rem var(--opening-inset); }
-  .posterLayout {
-    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto;
-    grid-template-areas: "heading" "guide" "image" "sections" "more"; row-gap: .7rem;
-  }
-  .openingDemo[data-open-step="poster"] .openingTitle { margin: 0; max-width: none; font-size: clamp(1.5rem, 6vw, 2rem); }
-  .posterAtlas { display: contents; }
   .posterBoard figcaption { min-height: 36px; }
   .posterBoard figcaption button { min-height: 36px; }
   .posterParts { gap: .48rem; margin-top: .8rem; }

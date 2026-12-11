@@ -35,8 +35,9 @@ function introHistory(){
   ' 条时间记录与出处</summary><div class="igTimeline">'+events+'</div></details>';
 }
 
-function openClawFromPoster(){
- document.querySelector('[data-open-claw-map]')?.focus({preventScroll:true});
+function openClawFromPoster(opener=document.querySelector('[data-open-claw-map]')){
+ opener?.focus({preventScroll:true});
+ history.replaceState(null,'','#intro/0/openclaw');
  showOpeningGuide('claw');
 }
 
