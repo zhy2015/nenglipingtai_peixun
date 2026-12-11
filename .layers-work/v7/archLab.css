@@ -1,0 +1,43 @@
+.labTabs,.loopNav,.loopRelated,.loopGate{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .55rem}
+.labTabs{margin:.85rem 0}.labTabs button[aria-pressed=true]{background:#163653;border-color:#163653;color:white}
+.toolSpec{padding:1rem 1.15rem;border:1px solid #b8cdd7;border-radius:.75rem;background:#f5f9fb}
+.toolSpec h3{margin:.25rem 0;color:#163653;font-size:1.34rem}.toolSource{font-weight:650;color:#42616f;font-size:.93rem}
+.toolSpec code{display:inline-block;margin:.25rem 0 .4rem;color:#146855;font:600 1.04rem/1.5 ui-monospace,monospace}
+.toolSpec dl{margin:.35rem 0;display:grid;grid-template-columns:5.2rem 1fr;gap:.65rem .8rem}.toolSpec dt{font-weight:700;color:#274a60}.toolSpec dd{margin:0;line-height:1.6}
+.toolSpec+.wrap{margin:.8rem 0}
+.loopViewer iframe{display:block;width:100%;aspect-ratio:2.63;border:0;margin:.55rem 0 .8rem}
+.loopCount{font-size:.92rem;color:#385569;font-weight:600;margin-left:auto}
+.loopRelated{margin-top:.9rem}.loopGate{margin-top:.8rem;padding:.7rem;background:#fff4e2;border:1px solid #d9b680;border-radius:.5rem}
+.loopGate span{font-size:.94rem}.loopGate[hidden],.loopRelated [hidden]{display:none!important}
+.modelReadings>p{margin:.25rem 0 .85rem;color:#354d61;line-height:1.6}
+.modelReadingLesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:.85rem}
+.modelTurnFigure{min-width:0;margin:0;padding:.6rem .5rem .55rem;border:1px solid #c5d6df;border-radius:.55rem;background:#f5f9fa}
+.modelTurnFigure figcaption{font-size:.88rem;line-height:1.3;font-weight:650;color:#445b6b;margin:0 .14rem .4rem}
+.modelTurnFigure svg{width:100%;display:block;font-family:inherit}
+.modelTurnFigure .turnActor,.modelTurnFigure .turnRequest,.modelTurnFigure .turnResult{font-size:14px;font-weight:650}
+.modelTurnFigure .turnActor{fill:#3b5362}.modelTurnFigure .turnSpeech{font-size:16px;font-weight:650;fill:#17364b}
+.modelTurnFigure .turnModel{fill:#23475f}.modelTurnFigure .turnNodeTitle,.modelTurnFigure .turnRuntimeTitle{font-size:17px;font-weight:700}
+.modelTurnFigure .turnNodeTitle{fill:#fff}.modelTurnFigure .turnNodeLabel,.modelTurnFigure .turnRuntimeLabel{font-size:13px}
+.modelTurnFigure .turnNodeLabel{fill:#e1edf2}.modelTurnFigure .turnRuntime{fill:#e4f1e9;stroke:#a7c5b4;stroke-width:1.2}
+.modelTurnFigure .turnRuntimeTitle,.modelTurnFigure .turnRuntimeLabel,.modelTurnFigure .turnResult{fill:#24624d}
+.modelTurnFigure .turnRequest{fill:#2d526c}
+.modelTurnFigure .turnThread,.modelTurnFigure .turnRequestLine,.modelTurnFigure .turnResultLine{fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:2}
+.modelTurnFigure .turnThread{stroke:#7e919e;stroke-width:1.5}.modelTurnFigure .turnRequestLine{stroke:#365d78}.modelTurnFigure .turnResultLine{stroke:#37765a}
+.modelReadingList{display:grid;gap:.42rem}
+.modelReadingList a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.15rem .7rem;margin:0;padding:.65rem .85rem;border:1px solid #c8d7e2;border-radius:.5rem;background:#f5f8fa;text-decoration:none;color:#173f65;line-height:1.4}
+.modelReadingList a:hover,.modelReadingList a:focus-visible{border-color:#42779c;background:#edf4f9}
+.modelReadingList strong{font-size:1.06rem}.modelReadingNote{grid-column:1;font-size:.94rem;color:#3d5261}.modelReadingArrow{grid-column:2;grid-row:1/3;align-self:center;font-size:1.15rem;color:#315b7b}
+.modelReadingExample{margin:.9rem 0 .5rem}.modelReadingExample summary{width:fit-content;cursor:pointer;font-weight:650;color:#254860}
+.modelReadingActions .wrap{gap:.24rem .65rem}.modelReadingActions button,.modelReadingActions button.primary:not(:hover){padding:.23rem .16rem;background:transparent;color:#2a506c;border:0;font-size:.92rem}
+.modelReadingActions button:hover{color:#123c60;text-decoration:underline}
+@media(max-width:760px){
+ #modal:has(.modelReadings){padding:.85rem 1rem}
+ #modal:has(.modelReadings)>.topline{top:-.85rem;display:flex;flex-wrap:nowrap;align-items:center;gap:.4rem;padding:.45rem 0}
+ #modal:has(.modelReadings)>.topline h2{font-size:1.22rem;line-height:1.35}
+ #modal:has(.modelReadings)>.topline button{flex:none;font-size:.9rem;padding:.3rem .45rem}
+ .modelReadings>p{font-size:.95rem;margin:.3rem 0 .6rem}
+ .modelReadingLesson{grid-template-columns:minmax(0,1fr);gap:.55rem}
+ .modelTurnFigure{padding:.45rem .4rem}.modelTurnFigure figcaption{margin-bottom:.2rem}
+ .modelReadingList{gap:.3rem}.modelReadingList a{padding:.38rem .63rem;gap:.08rem .35rem}
+}
+@media(max-width:650px){.loopViewer iframe{aspect-ratio:1.22}.loopCount{width:100%;margin:.1rem 0}.toolSpec dl{display:block}.toolSpec dt{margin-top:.5rem}}

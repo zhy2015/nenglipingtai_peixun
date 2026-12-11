@@ -1,0 +1,41 @@
+.frame.tt{--acc:#174fa5;--blue:#174fa5;--light:#eef4fc;gap:1.02rem;justify-content:space-between}
+.tt .ttnav{display:flex;align-items:center;gap:.48rem;flex-wrap:wrap}
+.tt .ttnav strong{margin-right:1rem;color:#174fa5;font-size:1.18rem}
+.tt .ttnav button{border:1px solid #bac7d7;background:white;color:#263b53;padding:.4rem .95rem;border-radius:.36rem}
+.tt .ttnav button:hover{background:#e9f1fd;color:#174fa5}
+.tt .ttnav button.sel{background:#174fa5;color:white;border-color:#174fa5}
+.tt h1{font-size:2.25rem}
+.tt .ttgrid,.tt .ttrevision,.tt .ttledger,.tt .ttreel{display:grid;gap:2rem;align-items:center}
+.tt .ttgrid{grid-template-columns:1fr 1.08fr}
+.tt .ttrevision{grid-template-columns:15rem 1fr}
+.tt .ttledger{grid-template-columns:1fr 1.72fr}
+.tt .ttreel{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+.tt .photo.ttfull{width:100%;height:18.4rem;aspect-ratio:auto}
+.tt .photo.ttshot{width:100%;height:11rem}
+.tt .photo.ttlast{width:100%;height:19rem}
+.tt small{display:block;margin-top:.5rem}
+.tt .ttrows{margin:.38rem 0 0}
+.tt .ttrows>div{display:grid;grid-template-columns:7.4rem minmax(0,1fr);gap:1rem;padding:.76rem 0;line-height:1.57}
+.tt .ttrows>div+div{border-top:1px solid #d2dce7}
+.tt .ttrows dt{font-weight:650;color:#162c44}
+.tt .ttrows dd{margin:0}
+.tt .ttrevision .ttrows>div{grid-template-columns:9rem minmax(0,1fr)}
+.tt .ttrevision dt{font-variant-numeric:tabular-nums}
+.tt .ttreel h3{margin:.55rem 0 .18rem}
+.tt .ttreel h3 span{color:#174fa5;margin-right:1rem;font-variant-numeric:tabular-nums}
+.tt .ttbill{background:#f1f5fa;padding:1.15rem 1.5rem;border-radius:.4rem}
+.tt .ttbill .ttrows>div{padding:.46rem 0}
+.tt .ttbill dd{text-align:right;font-variant-numeric:tabular-nums}
+.tt .ttamount{font-size:2.28rem;font-weight:700;color:#174fa5}
+.tt .note{margin-top:0}
+@media(max-width:760px){
+.tt h1{font-size:1.64rem}
+.tt .ttnav strong{width:100%}
+.tt .ttnav button{padding:.42rem .58rem;font-size:.98rem}
+.tt .ttgrid,.tt .ttrevision,.tt .ttledger,.tt .ttreel{grid-template-columns:minmax(0,1fr);gap:1.3rem}
+.tt .ttrows>div,.tt .ttrevision .ttrows>div{grid-template-columns:minmax(0,1fr);gap:.18rem}
+.tt .ttbill .ttrows>div{grid-template-columns:1fr 1fr}
+.tt .photo.ttfull{height:auto;aspect-ratio:16/9}
+.tt .photo.ttlast{height:17rem;width:14rem}
+.tt .photo.ttshot{height:15rem}
+}

@@ -1,0 +1,45 @@
+.ht-figure {margin:.85rem 0 .65rem}
+.ht-drawing {position:relative;isolation:isolate;margin:auto;background:#fcfbf7;border:1px solid #d9dedb;border-radius:.65rem;overflow:hidden}
+.ht-drawing svg {display:block;width:100%;height:auto;font-family:inherit}
+.ht-axis {stroke:#72858b;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ht-phase path {fill:none;stroke:#a5b2b3;stroke-width:1.3}
+.ht-phase text {font-size:16px;font-weight:680;fill:#3d545e}
+.ht-art {fill:none;stroke:var(--ht-color);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ht-art .ht-paper {fill:#fff}.ht-art .ht-tint {fill:var(--ht-tint)}
+.ht-art .ht-mark {stroke-width:3}
+.ht-focus-bg {fill:transparent;stroke:none}
+[data-timeline-node][data-active="true"] .ht-focus-bg {fill:var(--ht-tint);fill-opacity:.57}
+.ht-name {font-weight:740;font-size:22px;fill:#173549}
+.ht-action {font-size:16px;fill:#304d5a}
+.ht-date {font:650 15px system-ui,sans-serif;fill:#42545b;letter-spacing:.01em}
+.ht-phase-note {font-size:13px;fill:#4c626b}
+.ht-dot {fill:#fcfbf7;stroke:var(--ht-color);stroke-width:2.6}
+[data-timeline-node][data-active="true"] .ht-dot {fill:var(--ht-color);stroke:var(--ht-color)}
+[data-timeline-node="openclaw"] .ht-name {fill:#8f3f1d}
+.ht-targets {position:absolute;inset:0;pointer-events:none}
+.ht-targets button {display:block;position:absolute;margin:0;padding:0;min-width:0;min-height:0;border:0;border-radius:.55rem;background:transparent;pointer-events:auto;cursor:pointer}
+.ht-targets button:hover {background:rgb(63 95 103 / 6%)}
+.ht-targets button:focus-visible {outline:2px solid #35698a;outline-offset:-2px}
+.ht-figure figcaption {margin:.34rem .1rem 0;font-size:.92rem;line-height:1.45;color:#50606a}
+.ht-case {border-left:3px solid #446a74;background:#f2f6f5;padding:.7rem .95rem .85rem}
+.ht-case[hidden] {display:none}
+.ht-case-head span {font-size:.9rem;color:#40616b}
+.ht-case-head small {display:inline-block;margin-left:.8rem;color:#50636b;font-size:.85rem}
+.ht-case-head h4 {margin:.18rem 0 .55rem;font-size:clamp(1.05rem,1.5vw,1.32rem);line-height:1.4;color:#173740}
+.ht-case dl {display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1.25rem;margin:0}
+.ht-case dt {font-weight:650;color:#315560;font-size:.93rem}
+.ht-case dd {margin:.15rem 0 0;line-height:1.5;font-size:1rem;color:#24434d}
+.ht-dates {margin:.75rem 0 .25rem;border-top:1px solid #d8e0e0}
+.ht-dates summary {cursor:pointer;color:#24546e;padding:.75rem .1rem;font-weight:610}
+.ht-dates .igTimeline {margin:.2rem 0 0}
+@media(max-width:800px){
+ .ht-figure {margin:.7rem 0}
+ .ht-drawing {max-width:29rem}
+ .ht-phase text {font-size:14px}
+ .ht-name {font-size:19px}
+ .ht-action {font-size:15.5px}
+ .ht-date {font-size:12.5px}
+ .ht-figure figcaption {margin-top:.3rem}
+ .ht-case dl {grid-template-columns:1fr;gap:.35rem}
+ .ht-case-head small {display:block;margin:.12rem 0 .35rem}
+}

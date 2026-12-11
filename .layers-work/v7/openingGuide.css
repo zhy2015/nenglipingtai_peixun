@@ -1,0 +1,123 @@
+/* Course context is a separate reading view, reached from the original poster. */
+.posterGuide .posterLesson {
+  display:flex; justify-content:space-between; align-items:center; width:100%;
+  margin-top:.85rem; padding:.57rem .76rem; min-height:42px;
+  color:white; background:#204d70; border:1px solid #204d70; font-size:1.06rem;
+}
+.posterGuide .posterLesson:hover { background:#153c5c; color:white; }
+.posterQuestion {border-left:3px solid #daa554;padding-left:.85rem;margin:.05rem 0 .15rem}
+.posterQuestion p {margin:0 0 .3rem;font-size:.94rem;color:#526472}
+.posterQuestion blockquote {margin:0;color:#203e50;font-size:clamp(1.13rem,1.6vw,1.42rem);font-weight:670;line-height:1.48;text-wrap:pretty}
+.posterMore {display:flex;flex-wrap:wrap;gap:0 .9rem;margin-top:.55rem}
+.posterGuide .posterMore button {padding:.3rem 0;min-height:40px;margin:0;background:transparent;border:0;color:#36566a;font-size:.94rem;text-align:start;text-decoration:underline;text-decoration-color:#afc4cf;text-underline-offset:.25em}
+.posterGuide .posterMore button:hover {color:#123e5a;text-decoration-color:currentColor}
+#modal:has([data-lesson="intro"]) {
+  --sk-green:#195578; --sk-line:#c8d6dd; --sk-muted:#415b69;
+  width:min(70rem,96vw); color:#173247;
+}
+#modal:has([data-lesson="intro"]) > .topline { grid-template-columns:minmax(0,1fr) auto; background:#193b53; }
+#modal:has([data-lesson="intro"]) > .topline>button { background:#23475e; border-color:#7e9baa; }
+#modal:has([data-lesson="intro"]) .skIntroduction p { color:#dce6eb; }
+#modal:has([data-lesson="intro"]) .skIntroduction p:empty {display:none}
+[data-lesson="intro"] .skNav { justify-content:flex-start; gap:.35rem; }
+[data-lesson="intro"] .skNav button { flex:0 1 auto; padding-inline:1.05rem; }
+[data-lesson="intro"] .skTabIcon,[data-lesson="intro"] .skFoot { display:none; }
+[data-lesson="intro"] .skViewport { padding:1.25rem 1.65rem; background:white; }
+.igPanel { margin:0 auto; width:min(100%,64rem); }
+.igPanel h3 { font-size:1.59rem; letter-spacing:-.025em; line-height:1.35; }
+.igPanel p,.igPanel dd { margin:0; line-height:1.6; }
+.igLead>p,.clawLead { margin-top:.5rem; color:#435a68; font-size:1.08rem; }
+.igLead { max-width:58rem; }
+.cmFigure {margin:1.25rem 0 1rem}
+.cmFigure svg {display:block;width:100%;height:auto}
+.cmFigure [data-concept-map="phone"] {display:none}
+.cmArt {fill:none;stroke:var(--cm-color);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.cmArt .cmPaper {fill:white}
+.cmTitle {font:700 24px system-ui,sans-serif;fill:#173247}
+.cmResult {font:500 16px system-ui,sans-serif;fill:#365462}
+.cmAgi {border-left:3px solid #7183a0;padding:.35rem .9rem;margin:1rem 0;color:#35495b}
+.cmAgi strong {color:#293f5c}
+.cmAgi p {margin-top:.23rem}
+.cmNotes {margin:.75rem 0 1rem;border-top:1px solid #d7e1e5;border-bottom:1px solid #d7e1e5}
+.cmNotes summary {cursor:pointer;padding:.75rem .1rem;color:#22526f;font-weight:600}
+.cmNotes .igConcepts {margin:0 0 .75rem}
+@media(max-width:620px){
+ .cmFigure {margin:.85rem 0}
+ .cmFigure [data-concept-map="wide"] {display:none}
+ .cmFigure [data-concept-map="phone"] {display:block}
+ .cmTitle {font-size:17px}
+ .cmResult {font-size:13.5px}
+}
+.igConcepts { margin:1.15rem 0; }
+.igConcepts>div {
+  display:grid; grid-template-columns:minmax(8.3rem,1fr) 4fr; align-items:baseline; gap:1rem;
+  padding:.67rem .1rem; border-top:1px solid #d6dfe3;
+}
+.igConcepts dt { font-weight:700; color:#1b5474; }
+.igConcepts dd strong { display:block; font-size:1.16rem; }
+.igConcepts dd p { color:#435a68; margin-top:.2rem; }
+.igRead { padding:.83rem 1rem; background:#f0f5f7; }
+.igRead h4,.igPhase,.igEvent h5 { font-size:1.08rem; margin:0; }
+.igRead p { margin-top:.3rem; font-size:.97rem; }
+.igPanel a { color:#135783; text-underline-offset:.2em; }
+.igTimeline { margin:1.1rem 0 0; }
+.igPhase {
+  padding:.4rem .72rem; font-size:1.06rem; font-weight:670;
+  border-left:3px solid #45778d; color:#27546b; background:#eff5f7;
+}
+.igEvent { display:grid; grid-template-columns:8rem 1fr; gap:1rem; padding:.75rem .25rem; border-bottom:1px solid #d9e2e6; }
+.igEvent + .igPhase { margin-top:1rem; }
+.igDate { color:#455f70; font-size:1.01rem; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.igEventWhen { display:flex; flex-wrap:wrap; align-content:start; align-items:baseline; gap:.12rem .55rem; }
+.igEventWhen small { color:#536775; font-size:.88rem; }
+.igEvent h5 { font-size:1.2rem; line-height:1.4; }
+.igEvent p { margin:.2rem 0; color:#314d60; }
+.igEvent a { font-size:.9rem; }
+.clawLead { margin-bottom:.7rem!important; }
+.clawRoute { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1.05rem; }
+.clawRoute button {
+  position:relative; display:flex; flex-direction:column; justify-content:center; align-items:center;
+  min-height:4.2rem; gap:.1rem; padding:.38rem .25rem;
+  color:#2d4f61; border:1px solid #b9cbd4; background:#f6f9fa;
+}
+.clawRoute button:not(:last-child)::after {
+  content:"→"; position:absolute; left:100%; width:1.05rem; text-align:center;
+  color:#6c8c9b; font-weight:400; pointer-events:none;
+}
+.clawRoute button[aria-selected="true"] { background:#214c65; color:#fff; border-color:#214c65; }
+.clawRoute button small { color:inherit; font-weight:450; font-size:.89rem; }
+.clawLoop { text-align:right; margin:.42rem 0 .7rem!important; font-size:.94rem; color:#436471; }
+.clawPanel[hidden] { display:none; }
+.clawPanel { padding:1rem 1.2rem; border-left:3px solid #588370; background:#f3f7f5; }
+.clawPanel p { color:#35515a; margin-top:.42rem; }
+.clawEvidence { border-top:1px solid #d2ded8; margin-top:.65rem; padding-top:.62rem; }
+.clawEvidence strong { font-size:.9rem; color:#426254; }
+.clawEvidence p { margin-top:.1rem; color:#163c37; font-weight:600; }
+.clawSupport { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.1rem; margin:1.05rem 0; }
+.clawSupport > div { padding-top:.5rem; border-top:1px solid #c2d2d8; }
+.clawSupport dt { font-weight:680; font-size:1rem; }
+.clawSupport dd { margin:.2rem 0 0; font-size:.96rem; color:#405866; }
+.clawSupport code { font-size:.94em; }
+.clawSources { display:flex; flex-wrap:wrap; align-items:baseline; gap:.24rem .85rem; font-size:.93rem; }
+@media(max-width:760px) {
+  #modal:has([data-lesson="intro"]) { width:98vw; }
+  [data-lesson="intro"] .skViewport { padding:.85rem .85rem 1.1rem; }
+  [data-lesson="intro"] .skNav { gap:0; justify-content:stretch; }
+  [data-lesson="intro"] .skNav button { flex:1 1 auto; padding-inline:.26rem; min-height:44px; font-size:.94rem; }
+  .igPanel h3 { font-size:1.25rem; }
+  .igLead>p,.clawLead { font-size:1rem; }
+  .igConcepts>div { display:block; padding:.7rem 0; }
+  .igConcepts dt { margin-bottom:.2rem; }
+  .igConcepts dd strong { font-size:1.05rem; }
+  .igEvent { display:block; padding:.6rem .15rem; }
+  .igDate,.igRead p,.igEvent a { font-size:.89rem; }
+  .igEvent h5 { margin:.15rem 0; font-size:1.12rem; }
+  .clawRoute { gap:.22rem; }
+  .clawRoute button { min-height:50px; font-size:.86rem; padding:.38rem .07rem; }
+  .clawRoute button small { font-size:.77rem; }
+  .clawRoute button:not(:last-child)::after { display:none; }
+  .clawLoop { text-align:left; font-size:.9rem; }
+  .clawPanel { padding:.75rem .8rem; }
+  .clawSupport { grid-template-columns:1fr; gap:.36rem; }
+  .clawSources { gap:.4rem .84rem; }
+}

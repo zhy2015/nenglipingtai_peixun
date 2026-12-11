@@ -1,0 +1,51 @@
+from pathlib import Path as P
+from html import escape
+import json,base64,zipfile,io
+from details import D
+def b(p):return base64.b64encode(P(p).read_bytes()).decode()
+def s(x):return json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+pack=P('../v2/commute-ad.zip')
+# Keep the embedded download index byte-identical to the published course
+# across filesystems. New downloads follow the original entries by name.
+published_order = [
+    'summary.csv', 'A2-B2.srt', 'A2-B1.srt', 'A1-B2.csv', 'A1-B1.csv',
+    'A3-B1.csv', 'A3-B2.csv', 'A1-B2.srt', 'A1-B1.srt', 'review.csv',
+    'A3-B1.srt', 'A3-B2.srt', 'A2-B2.csv', 'A2-B1.csv',
+]
+with zipfile.ZipFile(pack) as archive:
+    members = {item.filename.split('/', 1)[1]: archive.read(item)
+               for item in archive.infolist() if not item.is_dir()}
+specimenFiles = {name: raw.decode('utf-8-sig') for name, raw in members.items()}
+outputs = {P(name).name: raw for name, raw in members.items()
+           if P(name).parent == P('output')}
+ordered = [name for name in published_order if name in outputs]
+ordered.extend(sorted(outputs.keys() - set(ordered)))
+files = {name: base64.b64encode(outputs[name]).decode('ascii') for name in ordered}
+files[pack.name]=b(pack)
+files['橙色通勤杯-3秒.mp4']=b('model6-sample.mp4')
+motion=P('harness-loop')
+loopDocument=(motion/'index.html').read_text().replace(
+    '<script src="gsap.min.js"></script>', '<script>'+ (motion/'gsap.min.js').read_text() +'</script>'
+)
+capability_groups=json.loads(P('capabilities.json').read_text())
+poster_sections=json.loads(P('posterSections.json').read_text())
+data=dict(openingTimeline=json.loads(P('openingTimeline.json').read_text()),posterSections=poster_sections,capabilityGroups=capability_groups,loopDocument=loopDocument,specimenFiles=specimenFiles,plates=json.loads(P('plates.json').read_text()),D=D,pic='data:image/png;base64,'+b('../../generated_images/exec-94ad5e7c-4a64-4f1a-8adb-08dd34b2de53.png'),icons=[],files=files)
+script=('const {openingTimeline,posterSections,capabilityGroups,plates,D,pic,icons,files,specimenFiles,loopDocument}='+s(data)+';\n'
+        "plates[0].img=document.getElementById('openingPosterSource').getAttribute('src');\n")
+script+='\n'.join(P(p+'.js').read_text() for p in ['sources','core','media','receipt','lessons','talk','atlas','routes','tt','notes','exhibits','intro','harness6','model6','extensions6','archLab','skillFiles','skillRun','teachingStudio','skillStudio','mcpStudio','mcpTrace','openingClaw','openingConceptMap','openingHistoryMap','openingGuide','ui'])
+cover=data['plates'][0]
+no_script=[]
+for section in poster_sections:
+    no_script.append('<section><h2>'+escape(section['label'])+'</h2>')
+    for panel in section['panels']:
+        no_script.append('<h3>'+escape(panel['title'])+'</h3><ul>')
+        no_script.extend('<li>'+escape(label)+'</li>' for label in panel['labels'])
+        no_script.append('</ul>')
+    if section['note']:
+        no_script.append('<p>'+escape(section['note'])+'</p>')
+    no_script.append('</section>')
+shell=P('shell.html').read_text()
+shell=shell.replace('@@poster_alt',escape(cover['lead'])).replace('@@poster_text',''.join(no_script))
+cover_source='data:image/png;base64,'+b('opening-ai-map.png')
+P('site.html').write_text(shell.replace('@@css','\n'.join(P(n+'.css').read_text() for n in ['style','media','receipt','routes','tt','design','intro','opening','harness6','model6','archLab','skillStudio','skillFiles','skillRun','mcpStudio','mcpTrace','openingGuide','openingClawMap','openingHistoryMap'])).replace('@@cover',cover_source).replace('@@license',P('LICENSE-icons.txt').read_text().replace('--','- -')).replace('@@js',script))
+P('combined.js').write_text(script)

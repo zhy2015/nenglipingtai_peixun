@@ -1,0 +1,35 @@
+.frame.modelProof{justify-content:center;gap:.82rem;padding:1.2rem 2.1rem}
+.modelProof .capTop{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}
+.modelProof .capTop strong{margin-right:.84rem;color:#24496f}
+.modelProof .title h1{font-size:2.19rem}
+.modelProof .capBody{display:grid;grid-template-columns: .87fr 1.35fr;gap:2rem;align-items:center}
+.modelProof .capPreview{display:grid;gap:.44rem;align-content:center;max-width:34rem;width:100%;justify-self:center}
+.modelProof .capPhoto{width:81%;height:11rem;justify-self:center}
+.modelProof .capCard{display:block;width:100%;height:12rem;object-fit:contain;max-width:100%}
+.modelProof .capQuote{background:#ebf2fb;color:#153958;padding:.52rem .85rem}
+.modelProof .capQuote p{margin:.15rem 0;font-size:1.22rem}
+.modelProof .capPreview p,.modelProof .capSteps dd{line-height:1.5}
+.modelProof .capCaptionText{font-size:1.03rem;color:#38546d}
+.modelProof .capDownload{justify-self:start;color:#144978;font-size:1.05rem;padding:.32rem .7rem}
+.modelProof .capCode{display:block;background:#f0f3f7;font-size:1.02rem;white-space:normal;overflow-wrap:anywhere;padding:.56rem .74rem}
+.modelProof .capTimeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.42rem}
+.modelProof .capTimeline div{border-top:2px solid #96b4d2;padding-top:.25rem;font-size:1.03rem}
+.modelProof .capTimeline b{display:block;color:#174f93}
+.modelProof .capRequest{background:#f0f5fa;padding:1rem 1.35rem}
+.modelProof .capRequest dl{display:grid;grid-template-columns:5.8rem 1fr;gap:.43rem;margin:0}
+.modelProof .capRequest dd,.modelProof .capSteps dd{margin:0}
+.modelProof .capRequest dt,.modelProof .capSteps dt{color:#174a7a;font-weight:650}
+.modelProof .capSteps{display:grid;gap:.73rem;margin:0}
+.modelProof .capSteps>div+div{border-top:1px solid #d1dce7;padding-top:.55rem}
+.modelProof .capSteps dt{font-size:1.18rem;margin-bottom:.14rem}
+.modelProof .capSteps dd{font-size:1.13rem;color:#233b50}
+.modelProof .note{margin:0}
+@media(max-width:760px){
+ .frame.modelProof{padding:1rem;gap:.8rem}
+ .modelProof .capTop strong{flex-basis:100%}
+ .modelProof .title h1{font-size:1.6rem}
+ .modelProof .capBody{grid-template-columns:1fr;gap:.85rem}
+ .modelProof .capTop button{font-size:.94rem;padding:.32rem .46rem}
+ .modelProof .capPhoto{height:10rem}
+ .modelProof .capCard{height:10rem}
+}

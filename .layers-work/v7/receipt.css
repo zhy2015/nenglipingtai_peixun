@@ -1,0 +1,7 @@
+.receipt{display:grid;grid-template-columns:1.18fr 1fr;gap:1.85rem;align-items:center}
+.filmset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.take strong,.take small{display:block}.take strong{font-size:1.04rem;margin-top:.55rem}.take small{font-size:.96rem}.take.current strong{color:var(--acc)}
+.frame .receipt .receiptPhoto,.missing{width:100%;height:13.8rem;min-height:0;border-radius:6px}
+.missing{background:#e9eef4;color:#2c425a;display:flex;gap:.5rem;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.receipt .decision{display:grid;gap:.6rem}
+@media(max-width:760px){.receipt{grid-template-columns:1fr;gap:1.1rem}.frame .receipt .receiptPhoto,.missing{height:36vw}.take small{overflow-wrap:anywhere}.take strong,.take small,.missing{font-size:.86rem}}

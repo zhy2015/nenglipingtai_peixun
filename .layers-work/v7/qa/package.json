@@ -1,0 +1,7 @@
+{
+  "name": "training-page-browser-qa",
+  "private": true,
+  "description": "Headless browser checks for the single-file training page",
+  "engines": { "node": ">=20" },
+  "dependencies": { "playwright-core": "1.64.0" }
+}

@@ -1,0 +1,35 @@
+.frame.paths{--acc:#174fa5;--pathTone:#174fa5;--pathMuted:#485a6e;gap:1.08rem;justify-content:space-between;color:#182432}
+.paths .pathChooser,.paths .pathKey,.paths .pathRule{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.paths .pathChooser b{margin-right:.9rem;font-size:1.26rem}
+.paths .pathChooser button{background:#fff;color:#2e4055;border:1px solid #b5c1cf;border-radius:.36rem;white-space:nowrap;padding:.43rem 1.05rem}
+.paths .pathChooser button:hover{background:#edf3fb;color:var(--pathTone);border-color:var(--pathTone)}
+.paths .pathChooser button.sel,.paths .pathChooser button.sel:hover{background:var(--pathTone);color:white;border-color:var(--pathTone)}
+.paths .pathBoard{padding:1rem 1.3rem 1.25rem;background:#f2f5f8;border-radius:.4rem}
+.paths .pathKey{font-weight:700;font-size:1rem;margin-bottom:.72rem}
+.paths .pathKey span{color:var(--pathMuted);font-weight:450;margin-left:.45rem}
+.paths .pathSteps,.paths .pathFork{display:flex;align-items:stretch}
+.paths .pathFork{flex:2;gap:.55rem}
+.paths .pathNode{display:flex;flex:1;min-width:0;flex-direction:column;justify-content:center;gap:.29rem;background:white;padding:1rem 1.05rem;border-top:.2rem solid #8190a1;border-radius:.16rem}
+.paths .pathNode strong{font-size:1.42rem;line-height:1.25}
+.paths .pathNode span{color:#374b5f;font-size:1.12rem;line-height:1.46}
+.paths .pathNode.pathShared{background:#e0ebfc;border-color:var(--pathTone);color:#13458f}
+.paths .pathArrow{align-self:center;flex:none;text-align:center;width:3rem;font:500 2rem/1 system-ui;color:#4e6277}
+.paths .pathArrow span+span{display:none}
+.paths .pathReturns{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.paths .pathReturns h2{font-size:1.46rem;margin-bottom:.32rem}
+.paths .pathReturns p{font-size:1.19rem;line-height:1.56;color:#293a4d}
+.paths .pathRule{border-top:1px solid #c9d1db;padding-top:.76rem;font-size:1.1rem;color:#26384c;align-items:baseline;gap:1rem;flex-wrap:nowrap}
+.paths .pathRule b{color:var(--pathTone);white-space:nowrap;font-size:1rem}
+@media screen and (min-width:761px) and (max-width:1090px){
+ .paths .pathArrow{width:2.1rem}.paths .pathNode{padding:.7rem}.paths .pathNode strong{font-size:1.22rem}
+}
+@media screen and (max-width:760px){
+ .paths .pathChooser{display:grid;grid-template-columns:1fr 1fr}.paths .pathChooser b{grid-column:span 2}
+ .paths .pathChooser button{padding:.58rem .18rem;font-size:1rem;min-height:44px}
+ .paths .pathSteps,.paths .pathFork,.paths .pathRule{flex-direction:column}
+ .paths .pathKey span{margin:0}.paths .pathBoard{padding:.88rem}
+ .paths .pathNode{padding:.72rem .88rem}.paths .pathNode strong{font-size:1.2rem}
+ .paths .pathArrow{font-size:1.6rem;margin:.18rem 0}
+ .paths .pathArrow span:first-child{display:none}.paths .pathArrow span+span{display:block}
+ .paths .pathReturns{grid-template-columns:1fr;gap:1.2rem}.paths .pathRule{gap:.34rem}
+}

@@ -1,0 +1,259 @@
+.mcp-trace{
+  --mct-ink:#173642;
+  --mct-muted:#4e6470;
+  --mct-wire:#b85724;
+  --mct-line:#c8d8df;
+  --mct-active:#166580;
+  min-width:0;
+  color:var(--mct-ink);
+}
+.mct-heading{
+  display:flex;
+  align-items:baseline;
+  gap:.7rem;
+  margin:.2rem 0 .65rem;
+}
+.mct-heading>span{
+  flex:none;
+  color:var(--mct-muted);
+  font:650 .87rem/1.3 ui-monospace,monospace;
+  letter-spacing:.025em;
+}
+.mcp-trace .mct-heading h3{
+  margin:0;
+  color:var(--mct-ink);
+  font-size:clamp(1.15rem,2.15vw,1.62rem);
+  line-height:1.32;
+}
+.mct-map{
+  --mct-message:#176782;
+  position:relative;
+  border:1px solid #c2d2d9;
+  border-radius:.55rem;
+  overflow:hidden;
+  background:linear-gradient(to right,#eff5f7 66.6667%,#f7f4ec 66.6667%);
+}
+.mct-map::before{
+  content:'';
+  position:absolute;
+  top:0;
+  bottom:2.4rem;
+  left:66.6667%;
+  border-left:1.5px dashed #a18c66;
+  pointer-events:none;
+}
+.mct-map.mct-on-wire{--mct-message:var(--mct-wire)}
+.mct-groups,.mct-roles{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  text-align:center;
+}
+.mct-groups{
+  margin-top:.62rem;
+  color:var(--mct-muted);
+  font-size:.79rem;
+  font-weight:650;
+  line-height:1.4;
+}
+.mct-groups span:nth-child(n+3){grid-column:span 2}
+.mct-roles{margin:.4rem 0 0}
+.mct-role{
+  position:relative;
+  display:flex;
+  flex-flow:column;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  min-height:3.1rem;
+  margin:0 .3rem;
+  border:1px solid #bacbd2;
+  border-radius:.34rem;
+  background:#fff;
+  color:#46616d;
+  line-height:1.22;
+}
+.mct-role strong{font-weight:700;font-size:1rem}
+.mct-role span{font-weight:600;font-size:.9rem}
+.mct-role.mct-from{
+  border-color:var(--mct-message);
+  color:var(--mct-message);
+  box-shadow:inset 0 0 0 1px var(--mct-message);
+}
+.mct-role.mct-to{
+  border-color:var(--mct-message);
+  background:var(--mct-message);
+  color:#fff;
+}
+.mct-role.mct-from::after,.mct-role.mct-to::after{
+  content:'';
+  position:absolute;
+  top:100%;
+  left:50%;
+  height:1.01rem;
+  border-left:1px solid var(--mct-message);
+}
+.mct-rail{position:relative;height:2rem}
+.mct-line{
+  position:absolute;
+  left:var(--mct-left);
+  right:calc(100% - var(--mct-right));
+  top:1rem;
+  height:2px;
+  background:var(--mct-message);
+}
+.mct-arrow{
+  position:absolute;
+  top:calc(1rem - .17rem);
+  left:var(--mct-end);
+  width:.43rem;
+  height:.43rem;
+  border:solid var(--mct-message);
+  border-width:2px 2px 0 0;
+  transform:translateX(-100%) rotate(45deg);
+}
+.mct-back .mct-arrow{transform:rotate(-135deg)}
+.mct-packet{
+  position:absolute;
+  top:calc(1rem - .19rem);
+  left:var(--mct-end);
+  width:.54rem;
+  height:.54rem;
+  border:1px solid white;
+  border-radius:50%;
+  background:var(--mct-message);
+  transform:translateX(-50%);
+}
+@media(prefers-reduced-motion:no-preference){
+  .mct-packet{animation:mct-transmit 1.05s ease-in-out both}
+  @keyframes mct-transmit{
+    from{left:var(--mct-start);opacity:.65}
+    to{left:var(--mct-end);opacity:1}
+  }
+}
+@media(prefers-reduced-motion:reduce){.mct-packet{animation:none}}
+.mct-transfer{
+  position:relative;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:center;
+  gap:.12rem .5rem;
+  border-top:1px solid var(--mct-line);
+  padding:.4rem .55rem;
+  color:var(--mct-message);
+  background:#fff;
+  font-size:.92rem;
+  line-height:1.4;
+}
+.mct-transfer code{
+  padding-left:.45rem;
+  border-left:1px solid var(--mct-line);
+  font:500 .91rem/1.4 ui-monospace,monospace;
+  color:var(--mct-muted);
+}
+.mcp-trace .mct-copy{
+  margin:.7rem 0;
+  color:var(--mct-ink);
+  font-size:1.04rem;
+  line-height:1.6;
+}
+.mct-proof{
+  min-width:0;
+  padding:.52rem .78rem .65rem;
+  border-left:3px solid var(--mct-active);
+  background:#edf3f5;
+}
+.mct-proof>div{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:.5rem;
+  color:#47636f;
+  font-size:.85rem;
+}
+.mct-proof [data-mcp-open-wire]{
+  padding:.15rem .38rem;
+  border:1px solid #b8cbd2;
+  border-radius:.28rem;
+  background:#fff;
+  color:#225c73;
+  font-size:.79rem;
+  line-height:1.45;
+}
+.mct-proof pre{
+  margin:.32rem 0 0;
+  padding:0;
+  color:var(--mct-ink);
+  background:transparent;
+  font:550 1rem/1.5 ui-monospace,monospace;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.mct-controls{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.4rem;
+  margin:.85rem 0 .6rem;
+}
+.mct-controls button{
+  padding:.4rem .75rem;
+  border:1px solid #b8ccd5;
+  border-radius:.38rem;
+  background:#fff;
+  color:var(--mct-ink);
+  font-size:.93rem;
+}
+.mct-controls [data-mct-action="play"]{
+  min-width:6rem;
+  border-color:#20566e;
+  background:#20566e;
+  color:white;
+}
+.mct-controls [role="status"]{
+  margin-left:auto;
+  font-size:.85rem;
+  color:var(--mct-muted);
+  font-variant-numeric:tabular-nums;
+}
+.mct-jumps{
+  display:grid;
+  grid-template-columns:repeat(10,minmax(0,1fr));
+  gap:.22rem;
+}
+.mct-jumps button{
+  padding:.34rem .1rem;
+  border:0;
+  border-top:3px solid var(--mct-line);
+  border-radius:0;
+  color:var(--mct-muted);
+  background:transparent;
+  font-size:.86rem;
+  line-height:1.4;
+}
+.mct-jumps button[aria-current="step"]{
+  color:var(--mct-active);
+  border-color:var(--mct-active);
+  font-weight:750;
+}
+.mcp-trace button:focus-visible{outline:3px solid #33819c;outline-offset:2px}
+.mcp-trace button:disabled{opacity:.48;cursor:default}
+@media(max-width:760px){
+  .mct-heading{gap:.45rem}
+  .mct-heading>span{font-size:.75rem}
+  .mct-groups{font-size:.7rem}
+  .mct-role{margin:0 .13rem;min-height:2.8rem}
+  .mct-role strong{font-size:.88rem}
+  .mct-role span{font-size:.78rem}
+  .mct-transfer{gap:.08rem .28rem;font-size:.8rem}
+  .mct-transfer code{font-size:.75rem}
+  .mct-jumps{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:.16rem}
+  .mct-jumps button{min-height:2.1rem}
+  .mct-controls button{padding:.41rem .52rem;min-height:2.45rem}
+  .mct-proof pre,.mcp-trace .mct-copy{font-size:.97rem}
+}
+@media(max-width:380px){
+  .mct-controls [role="status"]{margin-left:0;flex-basis:100%}
+}

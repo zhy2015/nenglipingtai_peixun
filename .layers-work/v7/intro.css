@@ -1,0 +1,125 @@
+/* Keep the same anchors on every plate so the lecturer can switch without moving the pointer. */
+.frame.picture5{width:min(100%,90rem);min-height:0;padding:0;gap:0;background:white}
+.plate5{width:100%;aspect-ratio:2;position:relative;isolation:isolate}
+.plate5>img{display:block;width:100%;height:auto;aspect-ratio:2}
+.plate5 .hot5,.plate5 .hot5:hover:not(:disabled){position:absolute;margin:0;padding:0;min-width:0;min-height:0;border:2px solid transparent;background:transparent;border-radius:.6rem}
+.plate5 .hot5>span{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+.plate5 .hot5:hover:not(:disabled),.plate5 .hot5:focus-visible{border-color:#1958a9;background:rgba(34,108,202,.055);box-shadow:0 0 0 2px #fff;outline:none}
+.mobile5{display:none}
+body:has(.picture5) main{background:white}
+body:has(#app .picture5) footer{min-height:4rem}
+footer .plateTabs{gap:.28rem}
+footer .plateTabs button{padding:.45rem .6rem}
+footer button.primary,.atlas .mapTop button.primary,button.primary:not(:hover){background:#164f9e;color:#fff;border-color:#164f9e}
+.plateTabs button.sel{background:#163d72;color:#fff}
+.file5{padding:.65rem 0;border-bottom:1px solid #d6e0e9}
+#modal .src{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem}
+#modal:has(.zoom5){max-width:98vw;width:98vw}
+.zoom5{overflow:auto;max-height:70vh}.zoom5 img{display:block;width:max(1280px,100%);max-width:none}
+@media(min-width:761px){
+ body:has(#app .picture5) .picture5{width:min(100%,calc(200vh - 17rem));max-width:116rem;margin:auto}
+ body:has(#app .picture5) main{align-items:center}
+}
+@media(min-width:761px) and (max-width:1080px){footer:has(.plateTabs){gap:.32rem}footer:has(.plateTabs) .extra{display:none}footer .plateTabs{margin-right:auto}}
+@media(max-width:760px){
+ .frame.picture5{padding:.5rem .9rem 1rem}
+ .plate5 .hot5{display:none}
+ .mobile5{display:grid;gap:.7rem}.mobile5 h1{font-size:1.48rem}.mobile5 p{font-size:1rem}
+ .mobile5 .mini5{display:grid;text-align:left;padding:.75rem;border-left:4px solid #4686c8;gap:.22rem}
+ .mini5 span{font-size:1rem;font-weight:450;color:#364e65}
+ .mobile5 .kentry{border-color:#9774c8}.mobile5 :is(.kskill,.kknowledge,.ktool,.kplugin){border-color:#39906e}.mobile5 :is(.kmodel,.kretrieve){border-color:#258198}
+ footer:has(.plateTabs){justify-content:space-between;gap:.4rem;padding:.42rem .58rem}
+ footer .plateTabs{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:.18rem}
+ footer .plateTabs button{font-size:.86rem;padding:.38rem .1rem}
+ footer:has(.plateTabs)>button{font-size:.94rem}
+ body:has(#app .picture5) main{padding-bottom:1rem}
+}
+body.paper .frame.picture5{width:90rem;height:50.625rem;padding:0;justify-content:center}
+@media print{html body #printArea .frame.picture5{width:90rem;height:50.625rem;padding:0;justify-content:center}.plate5{display:block}.mobile5,.plate5 .hot5{display:none}}
+.atlas .ledger{--cw:8.1rem;--cols:14.4rem 11.8rem minmax(0,1fr) 17.8rem;grid-template-rows:auto 1fr 3fr 4fr 1fr}
+.atlas .ledger .levelRow.columns{grid-template-columns:var(--cw) var(--cols)}
+.atlas .band{display:grid;grid-template-columns:var(--cw) 1fr;min-width:0}
+.atlas .levelSet{display:grid;grid-auto-rows:1fr;min-width:0}
+.atlas .band .levelRow{grid-template-columns:var(--cols);border-top:0}
+.atlas .band>strong{display:flex;align-items:center;padding:.65rem;color:var(--tone);background:var(--wash);border-left:4px solid var(--tone);border-bottom:1px solid #fff}
+.atlas .b0{--tone:#6339a0;--wash:#f5efff}
+.atlas .b1{--tone:#164f9e;--wash:#eaf3ff}
+.atlas .b2{--tone:#07694f;--wash:#e8f7ef}
+.atlas .b3{--tone:#09607a;--wash:#e4f6fb}
+.atlas .band button.real{border-radius:0;color:var(--tone);background:var(--wash);font-size:1.06rem}
+.atlas .levelName .ordinal{color:var(--tone)}
+.atlas .band .levelName{gap:.47rem;font-size:1.11rem}
+.atlas .levelRow .pieces button,.atlas .levelRow .ask{font-size:1.05rem}
+.atlas .band button.real:hover{background:#dfeaf9;text-decoration:underline}
+@media(min-width:761px) and (max-width:1080px){
+ .atlas .ledger{--cw:6.5rem;--cols:21% 15% 40% 24%}
+ .atlas .levelRow .pieces button,.atlas .levelRow .ask,.atlas .band .levelName,.atlas .band button.real{font-size:.98rem}
+}
+@media(max-width:760px){
+ .atlas .band,.atlas .levelSet,.atlas .band .levelRow{display:block}
+ .atlas .band .real{display:block;width:100%}
+ .atlas .band .levelName{display:flex}
+}
+@media(min-width:761px) and (max-width:1080px){
+ .atlas .ledger .levelRow.columns{grid-template-columns:6.5rem 1.4fr 1fr 2.67fr 1.6fr}
+ .atlas .columns .swap{padding:.2rem;gap:.25rem;font-size:.94rem}
+ .atlas .columns .swap button{font-size:.91rem}
+ .atlas .band button.real{padding-left:.55rem}
+}
+
+.componentViews{position:absolute;top:2%;right:2%;z-index:2;display:flex;align-items:center;gap:.25rem;background:#eff4fa;border-radius:.55rem;padding:.22rem}
+.componentViews button{font-size:clamp(.85rem,1.1vw,1.1rem);padding:.38rem .63rem;white-space:nowrap}
+.componentViews button.sel{background:#163d72;color:white;border-color:#163d72}
+.exhibitFile{font:500 1rem/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:.9rem 1.1rem;border:1px solid #b8cddd;border-radius:.5rem;background:#f4f7fa;color:#18324a}
+.exhibitShot{max-width:27rem;margin:.7rem 0}.exhibitShot .photo{display:block}
+@media(max-width:760px){.componentViews{position:static;justify-content:center;margin:0 0 .5rem}.componentViews button{flex:1}.plate5:has(.componentViews){aspect-ratio:auto}}
+
+@media(max-width:760px){body:has(#app .componentViews) footer{position:static}}
+
+.exhibitPath{display:flex;align-items:stretch;flex-wrap:wrap;gap:.4rem .6rem;list-style:none;margin:.9rem 0 1.1rem;padding:0}
+.exhibitPath li{display:flex;align-items:center;font-weight:620;color:#1f4f74;gap:.6rem;font-size:.97rem}
+.exhibitPath li+li:before{content:"→";color:#7293aa}
+@media screen and (max-width:760px){
+ .panoramaPlate .plate5>img{display:none}
+ .archPocket{display:grid;gap:.55rem;padding:.55rem 0 .6rem;color:#163653}
+ .archPocket .archTitle{display:flex;align-items:center;justify-content:space-between;margin-bottom:.35rem}
+ .archPocket .archTitle h1{font-size:1.65rem;color:#163653}
+ .archPocket .archTitle button{font-size:.84rem;padding:.35rem .55rem}
+ .archPocket .archNode{position:relative;display:grid;width:100%;gap:.24rem;text-align:left;padding:.66rem 1.8rem .66rem .85rem;background:#fff;color:#163653;border:1px solid #b9cbd8;border-radius:.65rem;white-space:normal}
+ .archNode strong{font-size:1.06rem;line-height:1.42}
+ .archNode span{font-size:.94rem;line-height:1.52;font-weight:460;color:#3c5366}
+ .archNode:after{content:"+";position:absolute;top:.67rem;right:.65rem;line-height:1;font-size:1.05rem;color:inherit}
+ .archEdge,.archReturn{font-size:.84rem;color:#375d79;font-weight:610;margin-left:.8rem}
+ .archCore{display:grid;gap:.5rem;border-radius:.85rem;border:1px solid #b7cad8;background:#eef4fa;padding:.62rem}
+ .archPocket .archLead{background:transparent;border:0;padding:.1rem 1.5rem .25rem .2rem}
+ .archPocket .archLead strong{font-size:1.16rem}
+ .archPocket .archHarness{background:#163653;color:white;border-color:#163653}
+ .archPocket .archHarness span{color:#e3edf3}
+ .archPocket .archModel{color:#1958a3}
+ .archPocket h2{font-size:1rem;margin:.7rem 0 0}
+}
+@media screen and (max-width:760px){
+ .archTitle{gap:.5rem}
+ .archTitle button{flex:0 0 auto}
+ .archTitle h1{text-wrap:balance}
+ .archPocket .conceptSlice{display:block;width:100%;height:auto;min-height:0;padding:0;background-color:white;background-repeat:no-repeat;border:0;border-radius:.6rem}
+ .archPocket .conceptSlice:focus-visible{outline:3px solid #1958a3;outline-offset:2px}
+ .archPocket .flowRail{display:grid;gap:.65rem;position:relative;margin-left:.42rem;padding-left:.92rem;border-left:2px solid #97b3c8}
+ .flowRail .archNode:before{content:"";position:absolute;left:-1.3rem;top:1.2rem;border:2px solid #5a819c;background:white;width:.58rem;height:.58rem;border-radius:50%}
+ .flowRail .archNode:last-child{background:#163653;color:white}
+ .flowRail .archNode:last-child span{color:#f1f5f9}
+}
+@media screen and (max-width:760px){
+ .archFamily{--accent:#17685b;--edge:#b3cfc3;--tint:#eff7f3;display:grid;gap:.45rem;border:1px solid var(--edge);border-radius:.85rem;background:var(--tint);padding:.55rem;margin-top:.35rem}
+ .archFamily.executionFamily{--accent:#88460b;--edge:#d9b990;--tint:#fcf5e9}
+ .archFamily .archNode.familyHead{border:0;background:transparent;color:var(--accent);padding:.12rem 1.45rem .3rem .18rem}
+ .archFamily .familyHead strong{font-size:1.17rem}
+ .archFields{display:grid;grid-template-columns:1fr 1fr;gap:.32rem}
+ .archFamily .archNode.archChild{padding:.52rem .47rem;border:1px solid var(--edge);border-radius:.45rem;display:flex;align-items:flex-start;flex-direction:column;justify-content:flex-start;gap:.16rem}
+ .archFamily .archChild strong{color:var(--accent);font-size:.94rem}
+ .archFamily .archChild span{font-size:.88rem}
+ .archFamily .archChild:after{content:none}
+ .archExecRow{display:grid;grid-template-columns:1fr 1fr;gap:.3rem}
+ .archExecRow h3{grid-column:1/-1;margin:.15rem .1rem 0;font-size:.88rem;color:var(--accent)}
+ .archExecRow .archChild:only-of-type{grid-column:1/-1}
+}

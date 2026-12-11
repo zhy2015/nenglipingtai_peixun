@@ -1,0 +1,31 @@
+.frame.harnessProof{justify-content:center;gap:.9rem;padding:1.25rem 2.1rem}
+.harnessProof .hpTop,.harnessProof .hpTabs{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.harnessProof .hpTop strong{margin-right:.8rem;color:#254a71}
+.harnessProof .title h1{font-size:2.16rem;line-height:1.24}
+.harnessProof .hpBody{display:grid;grid-template-columns:1.18fr 1fr;gap:2.1rem;align-items:start}
+.harnessProof .hpBody dl{margin:0}
+.harnessProof .hpDecisions>div{display:grid;grid-template-columns:6.9rem 1fr;gap:.5rem;border-top:1px solid #bdcedb;padding:.72rem 0}
+.harnessProof .hpDecisions dt{font-size:1.14rem;font-weight:700;color:#164a75}
+.harnessProof .hpBody dd{margin:0;color:#1a3147;line-height:1.52;font-size:1.13rem}
+.harnessProof .hpRecord{background:#edf4f7;border-left:4px solid #307477;padding:.86rem 1.13rem}
+.harnessProof .hpRecord .hpStatus{font-size:.98rem;color:#24585d;font-weight:650;margin:0}
+.harnessProof .hpRecord h2{color:#12364a;font-size:1.42rem;margin:.36rem 0 .48rem;line-height:1.32}
+.harnessProof .hpEvidence>div{border-top:1px solid #c0d2d7;display:grid;grid-template-columns:5.15rem 1fr;gap:.45rem;padding:.43rem 0}
+.harnessProof .hpEvidence dt{font-size:.98rem;color:#355966;font-weight:600}
+.harnessProof .hpFoot{border-top:1px solid #9aafb9;padding-top:.62rem;font-size:1.02rem;line-height:1.46;color:#364e60;margin:0}
+@media(max-width:760px){
+  .frame.harnessProof{padding:1rem;gap:.8rem}
+  .harnessProof .title h1{font-size:1.62rem}
+  .harnessProof .hpTop strong{flex-basis:100%}
+  .harnessProof .hpBody{grid-template-columns:1fr;gap:.5rem}
+  .harnessProof .hpDecisions>div{grid-template-columns:5.8rem 1fr;padding:.52rem 0}
+  .harnessProof .hpBody dd,.harnessProof .hpDecisions dt{font-size:1rem}
+  .harnessProof .hpTabs button{font-size:.95rem;padding:.32rem .48rem}
+  .harnessProof .hpRecord{padding:.7rem .85rem}
+}
+@media print{
+  .frame.harnessProof{break-inside:avoid;height:auto;overflow:visible;padding:.7rem}
+  .harnessProof .hpTabs button:not(.sel){display:none}
+  .harnessProof .hpBody{grid-template-columns:1.12fr 1fr;gap:1rem}
+  .harnessProof .hpRecord{border:1px solid #779797}
+}

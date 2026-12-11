@@ -1,0 +1,54 @@
+const resp=[],bad=[],lengths={};
+function test(id){
+ const f=document.querySelector('.frame'),h=document.body.scrollHeight,w=document.body.scrollWidth;
+ const cuts=Array.from(f.querySelectorAll('*')).filter(el=>{
+  if(el.classList.contains('shot')||!el.clientWidth)return false;
+  const style=getComputedStyle(el);
+  // Blink includes glyph overhang in scrollHeight for visible, tightly set headings.
+  // The overflowing content is actually clipped only at a non-visible overflow boundary.
+  return el.scrollWidth>el.clientWidth+3 ||
+    (el.scrollHeight>el.clientHeight+3 && style.overflowY!=='visible');
+ }).map(el=>el.tagName+'.'+el.className+' '+el.innerText.slice(0,12));
+ // Fonts may change the footer's trailing padding. The last usable control must fit.
+ const footerItems=[...document.querySelectorAll('footer > *, footer button')].filter(el=>el.getClientRects().length);
+ const contentBottom=Math.max(f.getBoundingClientRect().bottom,...footerItems.map(el=>el.getBoundingClientRect().bottom));
+ if(w>innerWidth+2 || (h>innerHeight+2 && contentBottom>innerHeight+2) || cuts.length)
+   bad.push([id,w,h,cuts.slice(0,2)]);
+ lengths[id]=h;
+}
+for(const n of [0,1,3,4,2]){
+ atPlate(n);draw(false);test('plate'+n);
+ if(n===0){
+  const control=selector=>document.querySelector('.openingDemo '+selector).click();
+  control('[data-open-action="catalog"]');test('capabilityOverview');
+  const capabilities=Array.from(document.querySelectorAll('.capGroup [data-capability]'),el=>el.dataset.capability);
+  for(const id of capabilities){
+   control('[data-capability="'+id+'"]');test('example-'+id);
+   control('[data-open-action="overview"]');
+  }
+  control('[data-capability="write"]');
+  control('[data-open-action="brief"]');test('openingBrief');
+  control('[data-open-action="choose"]');test('openingChoose');
+  control('[data-open-pick="A2"]');test('openingCsv');
+  control('[data-open-format="srt"]');test('openingSrt');
+  control('[data-open-action="restart"]');
+  control('[data-open-action="overview"]');
+  control('[data-open-action="poster"]');
+ }
+}
+for(let mode of ['map','guide','deep','cat']){
+ S.mode=mode;
+ if(mode==='map'){for(let scene of [true,false]){S.scene=scene;draw(false);test('map'+scene)}}
+ if(mode==='guide')for(let t=0;t<guide.length;t++){
+  S.t=t;S.clip=1;S.plan=1;draw(false);
+  const id=guide[t].id,states={recover:4,agent:4,pack:5,control:3,cap:4};
+  for(let n=0;n<(states[id]||1);n++){
+   if(id==='control'||id==='cap')action(id+':'+n);
+   else {S.recovery=Math.min(3,n);S.mech=Math.min(3,n);S.packet=n;draw(false)}
+   test(id+n);
+  }
+ }
+ if(mode==='deep')D.forEach((g,i)=>g.forEach((v,j)=>v[4].forEach((a,k)=>{select(i,j,k);draw(false);test([i,j,k].join('.'))})));
+ if(mode==='cat')catalogs.forEach((v,i)=>{S.cat=i;draw(false);test('cat'+i)});
+}
+for(let n=0;n<book.length;n++){S.mode='book';S.section=n;for(let k=0;k<(n===0?4:1);k++){S.cycle=k;draw(false);test('book'+n+'-'+k)}}return {total:Object.keys(lengths).length,bad}

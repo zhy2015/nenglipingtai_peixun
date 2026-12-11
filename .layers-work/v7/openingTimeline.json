@@ -1,0 +1,144 @@
+[
+  {
+    "date": "2022-11-30",
+    "phase": "公开研究预览",
+    "title": "ChatGPT 把提问变成连续对话",
+    "body": "OpenAI 开放聊天入口。写完一版口播，可以接着说“再短一点”，让它沿用上文改稿。",
+    "source": "OpenAI 发布公告",
+    "url": "https://openai.com/index/chatgpt/",
+    "period": "OpenClaw 之前 · 对话助手与编程 Agent",
+    "showcase": {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "action": "在对话里改口播",
+      "request": "把这句通勤杯口播再缩短一点。",
+      "execution": "编导贴上原句。ChatGPT 沿用上文，根据追问重写句子。",
+      "result": "三句短口播，编导选一句放进脚本。",
+      "dateTag": "预览",
+      "context": "2022 年 11 月公开研究预览"
+    }
+  },
+  {
+    "date": "2025-02-24",
+    "phase": "限量研究预览",
+    "title": "Claude Code 在项目里动手",
+    "body": "Anthropic 让开发者在终端交代任务。Claude Code 可以找出相关文件、修改代码、运行测试，再把结果交给人检查。",
+    "source": "Anthropic 预览公告",
+    "url": "https://www.anthropic.com/news/claude-3-7-sonnet",
+    "showcase": {
+      "id": "claude",
+      "name": "Claude Code",
+      "action": "改代码，跑测试",
+      "request": "字幕导出时漏了最后一行，帮我修好。",
+      "execution": "在项目终端里，它读取导出脚本、修改代码，再运行相关测试。",
+      "result": "可审阅的代码改动，以及测试是否通过的结果。",
+      "dateTag": "预览",
+      "context": "2025 年 2 月限量预览，5 月正式开放"
+    }
+  },
+  {
+    "date": "2025-05-22",
+    "phase": "正式可用",
+    "title": "Claude Code 结束研究预览",
+    "body": "Anthropic 正式开放 Claude Code，并推出编辑器扩展测试版。开发者可以留在熟悉的界面里，逐处审阅它改了哪些代码。",
+    "source": "Anthropic 正式发布公告",
+    "url": "https://www.anthropic.com/news/claude-4"
+  },
+  {
+    "date": "2025-11-24",
+    "phase": "早期项目",
+    "title": "OpenClaw 的前身从 WhatsApp 起步",
+    "body": "项目当天的代码记录中，WhatsApp Relay 已能收发消息，并按配置自动回复。后来人们熟悉的 OpenClaw 名称还在两个月之后。",
+    "source": "项目仓库当天的代码记录",
+    "url": "https://github.com/openclaw/openclaw/commit/16dfc1a5b929f7184261c52f50846daca536ca24",
+    "period": "OpenClaw 起步与定名 · 从消息入口接任务",
+    "milestone": "relay"
+  },
+  {
+    "date": "2026-01-19",
+    "phase": "腾讯内部试用",
+    "title": "WorkBuddy 先走进员工的办公桌面",
+    "body": "腾讯先向内部员工开放体验，用自然语言处理授权文件夹里的资料、生成表格或演示稿。这个试用节点早于 OpenClaw 正式更名。",
+    "source": "WorkBuddy 官方产品指南",
+    "url": "https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Product-Guide"
+  },
+  {
+    "date": "2026-01-29",
+    "phase": "正式更名",
+    "title": "个人助理项目定名 OpenClaw",
+    "body": "创始人回顾了从 Clawd、Moltbot 到 OpenClaw 的更名过程。此时助理可部署在自己的电脑或服务器，通过常用聊天软件接收任务。",
+    "source": "OpenClaw 创始人公告",
+    "url": "https://openclaw.ai/blog/introducing-openclaw",
+    "showcase": {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "action": "群里问，主机查纪要",
+      "request": "周五谁交字幕？帮我查一下周会纪要。",
+      "execution": "群消息传到运行助手的主机。助手用获准的文件工具查周会纪要。",
+      "result": "原群收到查证后的答复。小林周五 15:00 前交字幕样片。",
+      "dateTag": "定名",
+      "context": "前身用 WhatsApp 收发消息，后来能在群里给自己的助手派活"
+    }
+  },
+  {
+    "date": "2026-02-06",
+    "period": "OpenClaw 定名之后 · 办公 Agent 走向用户",
+    "phase": "开放内测申请",
+    "title": "WorkBuddy 邀请外部用户试用",
+    "body": "腾讯云 CodeBuddy 团队开放内测申请。用户把待整理的文件放进指定目录，用自然语言交代处理要求。",
+    "source": "智通财经转述产品团队公告",
+    "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-02-06/doc-inhkvvnk1476115.shtml"
+  },
+  {
+    "date": "2026-03-09",
+    "phase": "公开上线",
+    "title": "WorkBuddy 向公众开放桌面工作台",
+    "body": "腾讯向公众开放桌面工作台。用户可在电脑上安装，连接企业微信后，从手机交代桌面文件处理任务。",
+    "source": "腾讯云技术百科",
+    "url": "https://developer.cloud.tencent.com/techpedia/2610",
+    "showcase": {
+      "id": "workbuddy",
+      "name": "WorkBuddy",
+      "action": "把本地报价汇成表",
+      "request": "把三家供应商的拍摄报价合到一张表。",
+      "execution": "制片授权报价文件夹。WorkBuddy 在桌面读取各份报价，按供应商和项目整理。",
+      "result": "一张报价对比表，制片可以逐项核价。",
+      "dateTag": "上线",
+      "context": "2026 年 1 月 19 日腾讯内部试用，3 月 9 日公开上线"
+    }
+  },
+  {
+    "date": "2026-06-23",
+    "phase": "办公任务模式已有公开记录",
+    "title": "豆包里已经能交代办公任务",
+    "body": "字节 Seed 团队把豆包电脑版和 App 的“办公任务”列为体验入口，并展示制作演示稿、分析表格等场景。8 月发布的“豆包工作”又接入了飞书项目资料。",
+    "source": "字节 Seed 团队公告",
+    "url": "https://seed.bytedance.com/zh/blog/seed2-1-officially-released-advancing-ai-productivity"
+  },
+  {
+    "date": "2026-08-12",
+    "phase": "投入调整",
+    "title": "腾讯提高 WorkBuddy 的投入优先级",
+    "body": "腾讯在二季度业绩会上说明，看到 WorkBuddy 增长后，公司在原有 AI 产品预算内重新分配支出，提高了它的优先级。",
+    "source": "腾讯二季度业绩会发言记录",
+    "url": "https://stockanalysis.com/quote/hkg/0700/transcripts/667897-q2-2026/"
+  },
+  {
+    "date": "2026-08-25",
+    "phase": "办公产品发布",
+    "title": "豆包工作接入飞书项目资料",
+    "body": "字节跳动发布豆包工作。接入飞书后，它可以从群聊、文档和会议纪要中整理项目周报。通过虚拟桌面操作时，人可以查看、暂停或接管。",
+    "source": "字节跳动发布公告",
+    "url": "https://www.bytedance.com/newsroom/introducing-doubao-work?locale=zh",
+    "showcase": {
+      "id": "doubao",
+      "name": "豆包工作",
+      "action": "把飞书资料写成周报",
+      "request": "根据项目群和审片纪要，写本周进度。",
+      "execution": "豆包工作在授权范围内汇总群聊和文档，把进展、延期和待确认事项写进周报。",
+      "result": "一份可继续编辑的项目周报，负责人核对后发布。",
+      "dateTag": "发布",
+      "context": "2026 年 6 月已有办公任务模式，8 月 25 日发布豆包工作"
+    }
+  }
+]
