@@ -14,7 +14,7 @@ function action(scope, name) {
   return scope.locator('button[data-a="' + name + '"]:visible').first();
 }
 
-async function inspectOpening(page, home, activate) {
+async function inspectOpening(page, home, activate, directory) {
   const dialog = page.locator('dialog[open]');
   const close = async () => {
     await activate(action(dialog, 'close'));
@@ -24,8 +24,9 @@ async function inspectOpening(page, home, activate) {
   await map.waitFor();
   const mapBounds = await map.boundingBox();
   assert(mapBounds && mapBounds.y < page.viewportSize().height, 'opening diagram starts below the first screen');
-  for (const stage of ['writing','chat','vision','tool','openclaw']) {
+  for (const stage of ['writing','fewshot','chat','vision','tool','reason','coding','openclaw']) {
     const node = map.locator('button[data-evolution-step="'+stage+'"]');
+    assert(await node.locator('[data-evolution-preview]').isVisible(), 'missing preview for '+stage);
     const bounds = await node.boundingBox();
     assert(bounds && bounds.width >= 44 && bounds.height >= 44 && bounds.x >= 0 &&
       bounds.x + bounds.width <= page.viewportSize().width + 1, 'evolution node size or horizontal position: '+stage);
@@ -33,10 +34,22 @@ async function inspectOpening(page, home, activate) {
     await page.waitForURL(url => url.hash === '#intro/0/evolution/'+stage);
     const detail = dialog.locator('[data-evolution-detail="'+stage+'"]');
     await detail.waitFor();
-    assert.match(await detail.innerText(), /课堂模拟/);
-    const source = detail.locator('a[href^="https://"]').first();
+    assert.match(await dialog.innerText(), /课堂模拟/);
+    const artifact = await detail.locator('[data-case-artifact]').boundingBox();
+    const pane = await dialog.boundingBox();
+    assert(artifact && pane && artifact.y < pane.y + pane.height && artifact.y + artifact.height > pane.y,
+      'worked result must start on the first screen of '+stage);
+    const history = detail.locator('details[data-case-history]');
+    await activate(history.locator('summary'));
+    const source = history.locator('a[href^="https://"]').first();
     assert(await source.isVisible(), 'missing milestone source: '+stage);
     if (stage === 'openclaw') {
+      const csv = await downloadBytes(page, action(detail, 'cut:csv'), activate, '通勤杯-B稿-3-6-6.csv', directory);
+      const [header, ...shots] = csv.toString('utf8').trim().split(/\r?\n/);
+      assert.match(header, /^"镜头","起秒","止秒",/);
+      assert.equal(shots.length, 3, 'confirmed cut contains three shots');
+      const timecodes = shots.map(line => line.match(/^"(\d+)","(\d+)","(\d+)",/).slice(1).map(Number));
+      assert.deepEqual(timecodes, [[1,0,3],[2,3,9],[3,9,15]], 'confirmed cut shot timing');
       await activate(detail.locator('[data-evolution-claw]'));
       await page.waitForURL(url => url.hash === '#intro/0/openclaw');
       await dialog.locator('[data-intro-panel="claw"]:visible').waitFor();
@@ -53,9 +66,19 @@ async function inspectOpening(page, home, activate) {
     await coldPage.goto(direct.href, { waitUntil: 'load' });
     const detail = coldPage.locator('dialog[open] [data-evolution-detail="openclaw"]');
     await detail.waitFor();
+    for (const stage of ['coding','reason','coding']) {
+      await activate(coldPage.locator('dialog[open] [data-case-nav="'+stage+'"]'));
+      await coldPage.waitForURL(url => url.hash === '#intro/0/evolution/'+stage);
+      await coldPage.locator('dialog[open] [data-evolution-detail="'+stage+'"] [data-case-artifact]').waitFor();
+    }
     await activate(action(coldPage.locator('dialog[open]'), 'close'));
     await coldPage.waitForURL(url => url.hash === '#intro/0');
-    assert(await coldPage.locator('[data-evolution-step="openclaw"]').evaluate(el => el === document.activeElement), 'cold link return focus');
+    await coldPage.waitForFunction(() => {
+      const el = document.activeElement;
+      if (el?.dataset.evolutionStep !== 'coding') return false;
+      const rect = el.getBoundingClientRect();
+      return rect.bottom > 0 && rect.top < innerHeight;
+    }, null, { timeout: 3000 });
   } finally {
     await coldPage.close();
   }
@@ -162,7 +185,7 @@ async function inspect(browser, url, device, expected, directory) {
         assert(box && box.width >= 44 && box.height >= 44, 'small section target: ' + plate);
       }
     }
-    await inspectOpening(page, home, activate);
+    await inspectOpening(page, home, activate, directory);
     await clickRoute(home, 'intro:1', '#intro/1');
     await clickRoute(page.locator('main'), 'intro:3', '#intro/1/concepts');
     await clickRoute(footer, 'prev', '#intro/1');
@@ -201,7 +224,7 @@ async function inspect(browser, url, device, expected, directory) {
     const zip = await downloadBytes(page, action(dialog, 'save:commute-ad.zip'), activate, 'commute-ad.zip', directory);
     assert.equal(sha(zip), expected.zip, device + ': downloaded ZIP SHA-256');
     assert.deepEqual(errors, [], device + ': page errors');
-    console.log(device + ': five evolution milestones, OpenClaw architecture, original poster, both sections, course menu, approval, B-cut SRT, company path, return navigation and ZIP passed');
+    console.log(device + ': eight milestone previews, worked results, case navigation, OpenClaw architecture, original poster, both sections, course menu, approval, B-cut SRT, company path, return navigation and ZIP passed');
   } finally {
     await context.close();
   }

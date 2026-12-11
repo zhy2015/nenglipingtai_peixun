@@ -146,6 +146,11 @@ function openingPage(){
    ' aria-label="'+esc(step==='poster'?openingHeading:plates[0].title)+'">'+body+'</section>';
 }
 document.addEventListener('click',event=>{
+ const caseLink=event.target.closest('[data-case-nav]');
+ if(caseLink){
+  const target=caseLink.dataset.caseNav;
+  return openEvolutionDetail(target,document.querySelector('.openingDemo [data-evolution-step="'+target+'"]'));
+ }
  if(event.target.closest('[data-evolution-claw]')){
   modal.close();
   const opener=document.querySelector('[data-evolution-step="openclaw"]');

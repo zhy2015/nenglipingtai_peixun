@@ -2036,135 +2036,6 @@ dialog:has([data-lesson=mcp]) .skIntroduction p{color:#d5e6f0}
 .evoIntro blockquote { text-wrap: pretty; }
 .evoIntro .posterBrief { display: grid; grid-template-columns: 4rem 1fr; align-items: center; gap: .8rem; padding-left: 0; border: 0; }
 .evoIntro .posterBrief .photo { min-height: 0; height: 4.9rem; }
-.evolutionFigure {
-  margin: 0;
-  color: #193c39;
-}
-.evoGroups {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2.15fr);
-  border: 1px solid #bfcfc9;
-  border-radius: .7rem;
-  overflow: hidden;
-}
-.evoGroup {
-  --track: #377767;
-  display: flex;
-  flex-direction: column;
-  padding: clamp(1rem, 1.65vw, 1.55rem);
-  background: #f2f7f3;
-}
-.evoSystem {
-  --track: #a35535;
-  border-left: 1px dashed #a4b8ae;
-  background: #fbf4e9;
-  color: #512f22;
-}
-.evoGroupHead { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem; margin-bottom: .75rem; }
-.evoHint { color: #48665b; font-size: .85rem; }
-.evoGroupTitle {
-  margin: 0;
-  color: var(--track);
-  font-size: 1.14rem;
-  letter-spacing: .02em;
-}
-.evoRail {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-.evoSystem .evoRail { grid-template-columns: repeat(2,minmax(0,1fr)); }
-.evoRail > li { min-width: 0; }
-.evoRail .evoNode {
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  width: 100%;
-  min-height: 44px;
-  padding: .4rem .45rem .65rem 0;
-  color: inherit;
-  background: transparent;
-  border: 0;
-  border-radius: .22rem;
-  text-align: left;
-}
-.evoRail .evoNode:hover { color: inherit; background: #fff9; }
-.evoRail .evoNode:focus-visible { outline: 3px solid var(--track); outline-offset: 1px; }
-.evoDate {
-  display: block;
-  align-self: stretch;
-  margin: 0 -.45rem 0 0;
-  padding-bottom: .6rem;
-  border-bottom: 2px solid var(--track);
-  color: var(--track);
-  font: 650 max(.92rem,12px)/1.2 ui-monospace,monospace;
-  letter-spacing: .02em;
-}
-.evoSystem .evoRail > li:last-child .evoDate { border-image: linear-gradient(to right,var(--track),transparent) 1; }
-.evoName {
-  position: relative;
-  margin-top: .75rem;
-  font-size: 1rem;
-  font-weight: 600;
-}
-.evoName::before {
-  content: "";
-  position: absolute;
-  top: calc(-.75rem - 5px);
-  left: 0;
-  width: 8px;
-  height: 8px;
-  border: 2px solid var(--track);
-  border-radius: 50%;
-  background: white;
-  box-sizing: border-box;
-}
-.evoAction { margin-top: .12rem; font-size: clamp(1.18rem,1.66vw,1.65rem); line-height: 1.38; }
-.evoAction::after {
-  content: "";
-  display: inline-block;
-  width: .27em;
-  height: .27em;
-  margin: 0 .15em .12em .36em;
-  border: solid var(--track);
-  border-width: 1.5px 1.5px 0 0;
-  transform: rotate(45deg);
-}
-.evoOutput { margin-top: .24rem; color: #465d54; font-size: max(.97rem,13px); font-weight: 450; }
-.evoSystem .evoOutput { color: #685041; }
-.evoQuestion {
-  display: flex;
-  align-items: baseline;
-  gap: .68rem;
-  margin: auto 0 .2rem;
-  padding: .85rem 0 0;
-  border-top: 1px solid #cbdad1;
-  font-size: 1.02rem;
-}
-.evoQuestion span { flex: none; color: var(--track); font-weight: 660; font-size: .9rem; }
-.evoBranch {
-  width: 200%;
-  margin-left: -100%;
-  padding-top: .45rem;
-  color: #654535;
-}
-.evoBranchTitle { display: block; margin-left: 50%; padding-left: .55rem; border-left: 1px solid #bc8868; font-size: .85rem; font-weight: 650; }
-.evoBranch ul {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.evoBranch ul::before { content: ""; position: absolute; left: 0; top: 0; width: 50%; border-top: 1px solid #bc8868; }
-.evoBranch li { display: flex; flex-direction: column; position: relative; padding: .3rem 0 0 .55rem; }
-.evoBranch li::before { content: ""; position: absolute; left: 0; top: 0; height: 1.04rem; width: .36rem; border: solid #bc8868; border-width: 0 0 1px 1px; }
-.evoBranch b { font-size: 1rem; }
-.evoBranch li span { font-size: .9rem; }
 .evoSources { color: #435e53; }
 .evoSources summary, .posterAtlas summary {
   width: max-content;
@@ -2196,22 +2067,6 @@ dialog:has([data-lesson=mcp]) .skIntroduction p{color:#d5e6f0}
 .posterAtlas[open] { flex-basis: 100%; }
 .posterAtlas .posterBoard,.posterAtlas .posterSections { max-width: 62rem; margin-inline: auto; }
 
-#modal:has(.evoDetail) { width: min(94vw,47rem); }
-.evoDetail { color: #1f3933; }
-.evoDetailFact { padding-bottom: 1rem; border-bottom: 1px solid #d6e2dc; color: #456055; }
-.evoDetail time { color: #205e50; font-weight: 700; white-space: nowrap; }
-.evoDetailCaption { margin: 1rem 0 .25rem; font-weight: 650; font-size: .95rem; color: #416555; }
-.evoRequest { margin: 0; padding: .75rem 1rem; background: #f0f6f1; border-left: 3px solid #43806d; }
-.evoStills { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin: .8rem 0 .2rem; }
-.evoStills .photo { margin: 0; height: clamp(8rem,23vh,13rem); min-height: 0; }
-.evoReceipt { margin: .65rem 0; }
-.evoReceipt > div { display: grid; grid-template-columns: 6em 1fr; gap: .55rem; padding: .5rem 0; }
-.evoReceipt dt { font-weight: 680; }
-.evoReceipt dd { margin: 0; }
-.evoContext { margin: .7rem 0; padding: .65rem .85rem; border-left: 3px solid #bc805b; background: #fbf4e9; }
-.evoDetail [data-evolution-claw] { min-height: 44px; color: #fff; border-color: #255e4f; background: #255e4f; }
-.evoDetailSources { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .9rem; font-size: .95rem; }
-
 @media screen and (max-width: 760px) {
   .posterLayout { gap: .75rem; padding: 0; }
   .evoIntro { display: grid; grid-template-columns: 1fr; gap: .7rem; padding: 0; }
@@ -2220,43 +2075,324 @@ dialog:has([data-lesson=mcp]) .skIntroduction p{color:#d5e6f0}
   .evoIntro .posterBrief .photo { height: 4.35rem; }
   .evoIntro .posterBrief p { font-size: .86rem; margin-bottom: 0; }
   .evoIntro .posterBrief blockquote { font-size: 1rem; }
-  .evoGroups { grid-template-columns: 1fr; }
-  .evoGroup { padding: .68rem .82rem; }
-  .evoSystem { border-left: 0; border-top: 1px dashed #b4bbb0; }
-  .evoGroupHead { margin-bottom: .2rem; }
-  .evoGroupTitle { font-size: 1rem; }
-  .evoRail,.evoSystem .evoRail { grid-template-columns: 1fr; }
-  .evoRail .evoNode {
-    display: grid;
-    grid-template-columns: 5.25rem 1fr;
-    grid-template-areas: "date action" "name output";
-    align-items: baseline;
-    gap: 0 .7rem;
-    padding: .42rem 0 .42rem .83rem;
-    border-radius: 0;
-    border-left: 2px solid var(--track);
-    margin-left: .18rem;
-    width: calc(100% - .18rem);
-  }
-  .evoDate { grid-area: date; padding: 0; margin: 0; border: 0; align-self: baseline; }
-  .evoName { grid-area: name; position: static; margin: 0; font-size: .91rem; }
-  .evoName::before { top: .67rem; left: -5px; }
-  .evoAction { grid-area: action; margin: 0; font-size: 1.08rem; }
-  .evoOutput { grid-area: output; margin: 0; font-size: .91rem; }
-  .evoQuestion { margin: .36rem 0 0; padding-top: .43rem; font-size: .9rem; gap: .42rem; }
-  .evoQuestion span { font-size: .84rem; }
-  .evoBranch { width: auto; margin: 0 0 0 1.1rem; padding-top: .3rem; }
-  .evoBranchTitle { margin-left: 0; }
-  .evoBranch b { font-size: .94rem; }
-  .evoBranch li span { font-size: .83rem; }
   .posterLayout .posterParts { grid-template-columns: 1fr; gap: .46rem; }
   .posterLayout .posterPart { padding: .52rem .68rem; }
-  .evoReceipt > div { grid-template-columns: 1fr; gap: .08rem; }
 }
 @media print {
   #printArea .evoPrint { gap: 2rem; justify-content: center; }
-  .evoPrint .evoGroup { padding: 1.6rem; }
-  .evoPrint .evoSources,.evoPrint .evoHint,.evoPrint .evoAction::after { display: none; }
+  .evoPrint .evoSources { display: none; }
+}
+
+/* A case reads from the editor's request through the actual working material. */
+#modal:has(.evReader) {
+  --case-ink: #183d34;
+  --case-muted: #4a665b;
+  --case-rule: #cfddd5;
+  width: min(94vw,46rem);
+  max-height: min(90vh,58rem);
+  padding: 0;
+  border: 1px solid var(--case-rule);
+  color: var(--case-ink);
+  overscroll-behavior: contain;
+}
+#modal:has(.evReader) > .topline {
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-between;
+  align-items: center;
+  top: 0;
+  padding: .4rem clamp(1.1rem,3.6vw,2.45rem);
+  border-bottom: 1px solid var(--case-rule);
+  background: #f8faf7;
+  z-index: 2;
+}
+#modal:has(.evReader) > .topline h2 { font-size: 1.06rem; }
+#modal:has(.evReader) > .topline button { min-height: 44px; padding: .35rem .6rem; background: transparent; border: none; font-size: .96rem; }
+.evHeaderDate { margin-left: .5rem; font-size: .92rem; font-weight: 500; color: var(--case-muted); font-variant-numeric: tabular-nums; }
+.evReader { padding: clamp(1.1rem,2.8vh,2rem) clamp(1.1rem,3.6vw,2.45rem) .85rem; }
+.evReader .evByline { color: var(--case-muted); font-size: .89rem; letter-spacing: .04em; }
+.evReader h3 { margin: .25rem 0 .85rem; color: var(--case-ink); font-size: clamp(1.5rem,2.12vw,2.05rem); line-height: 1.32; text-wrap: pretty; }
+.evReader h3:focus { outline: 0; }
+.evBrief { margin: 0 0 1.1rem; display: flex; align-items: baseline; gap: .7rem; padding: 0; line-height: 1.62; }
+.evBrief cite { flex: none; font-style: normal; font-size: .89rem; font-weight: 670; color: #65736c; }
+.evReader q { quotes: "“" "”"; }
+.evEvidence { margin: 0; border: 1px solid var(--case-rule); border-radius: .55rem; overflow: hidden; background: #f7f9f5; }
+.evEvidence > figcaption {
+  margin: 0; padding: .55rem .95rem; color: #3a5e4f; border-bottom: 1px solid var(--case-rule);
+  background: #edf3ec; font-size: .93rem; font-weight: 650;
+}
+.evDraft { margin: 0; padding: 1.25rem; line-height: 1.85; font-size: 1.24rem; }
+.evDraft span { color: #516258; }
+.evDraft ins,.evRevision ins { text-decoration: none; background: #dfedcf; color: #224c36; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.evExamples { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
+.evExamples th,.evExamples td { padding: .62rem .9rem; text-align: left; border-bottom: 1px solid #dce5de; vertical-align: top; line-height: 1.5; }
+.evExamples th { color: #506259; font-size: .9rem; }
+.evExamples th:first-child { width: 30%; }
+.evNewLine small { display: block; font-size: .8rem; color: #42684a; }
+.evNewLine td { background: #e6f0df; border: 0; font-weight: 650; }
+.evRevision { padding: .85rem 1rem; }
+.evRevision p { margin: 0; display: flex; align-items: baseline; gap: .85rem; padding: .33rem 0; }
+.evRevision p span { color: #5a685d; font-size: .89rem; flex: none; }
+.evRevision del { color: #68736a; }
+.evRevision ins { font-size: 1.26rem; font-weight: 650; }
+.evEvidence .evoStills { padding: .75rem .8rem 0; display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.evEvidence .evoStills .photo { min-height: 0; height: clamp(7rem,17vh,10.5rem); }
+.evEvidence .evoStills .mediaLegend { font-size: .92rem; color: #455d52; }
+.evSelect { display: flex; align-items: baseline; gap: .65rem; margin: .75rem .8rem; font-size: 1.02rem; }
+.evSelect b { flex: none; color: #225a42; }
+.evProbe,.evCutSheet,.evSubtitle { padding: .85rem .95rem; }
+.evProbe > p { display: flex; align-items: baseline; flex-wrap: wrap; gap: .65rem; color: var(--case-muted); font-size: .95rem; }
+.evProbe > p > b, .evSubtitle code,.evTestTime del,.evTestTime b { font-family: ui-monospace,monospace; font-variant-numeric: tabular-nums; }
+.evMeter { margin: .8rem 0 .25rem; display: grid; border-radius: .33rem; overflow: hidden; }
+.evMeter span { display: grid; place-items: center; min-height: 2.4rem; font-weight: 660; font-size: .98rem; background: #2e6b58; color: white; }
+.evMeter span + span { background: repeating-linear-gradient(-45deg,#f3e4cd 0 6px,#fbf2e5 6px 12px); color: #784321; }
+.evScale { display: flex; justify-content: space-between; color: var(--case-muted); font-size: .88rem; }
+.evCut { display: grid; grid-template-columns: 4.8rem 1fr; gap: .6rem; align-items: center; }
+.evCut + .evCut { margin-top: .6rem; }
+.evCut > b { font-size: .93rem; }
+.evCut > div { display: grid; gap: 2px; }
+.evCut span { background: #e1e5da; padding: .44rem .2rem; font-size: .94rem; line-height: 1.4; text-align: center; }
+.evCut span b { white-space: nowrap; }
+.evCut span:nth-child(2) { background: #d3e7db; color: #214f40; }
+.evCut span:nth-child(3) { background: #f0dfc9; color: #674a2c; }
+.evTestTime { font-size: .95rem; color: var(--case-muted); }
+.evTestTime del { color: #80665a; }
+.evTestTime b { color: #285441; }
+.evCue { margin-top: .55rem; padding: .6rem .9rem; color: #f2f6f2; background: #233a34; border-radius: .28rem; }
+.evCue > * { display: block; }
+.evCue > span { color: #bbc9c0; font: .92rem/1.5 ui-monospace,monospace; }
+.evCue code { font-size: .93rem; }
+.evCue strong { margin-top: .2rem; font-weight: 600; }
+.evApproval { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem .8rem; padding: .72rem .95rem; }
+.evApproval b { flex: none; color: var(--case-muted); font-size: .89rem; }
+.evFiles { display: grid; padding: 0 .8rem .65rem; gap: .4rem; }
+.evFiles .evFile { display: flex; align-items: center; gap: .65rem; min-height: 44px; padding: .35rem .6rem; border: 1px solid #cbd7cb; border-radius: .35rem; background: white; color: var(--case-ink); text-align: left; }
+.evFile span { flex: none; font: 650 .84rem/1.6 ui-monospace,monospace; color: #35624f; border-block: 1px solid #a4bdac; }
+.evFile strong { font-size: .93rem; overflow-wrap: anywhere; }
+.evFile small { flex: none; margin-left: auto; font-size: .89rem; color: #345f4c; }
+.evOutcome { margin: .85rem 0 .6rem; font-size: 1.04rem; line-height: 1.75; }
+.evReader [data-evolution-claw] { min-height: 44px; color: #285644; border: 1px solid #b8cabd; background: #f4f8f2; font-size: .97rem; }
+.evHistory { margin: .7rem 0 .6rem; border-top: 1px solid var(--case-rule); }
+.evHistory summary { width: fit-content; min-height: 44px; align-content: center; color: var(--case-muted); font-weight: 580; font-size: .93rem; }
+.evHistory p,.evHistory a { font-size: .94rem; }
+.evHistory > div { display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: .5rem 0; }
+.evCaseNav { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; border-top: 1px solid var(--case-rule); gap: .4rem; padding-top: .5rem; }
+.evCaseNav .evReadLink { display: grid; min-height: 44px; width: fit-content; padding: .25rem .35rem; border: 0; background: transparent; color: #204f41; }
+.evPrev { grid-column: 1; text-align: left; }
+.evNext { grid-column: 3; justify-self: end; text-align: right; }
+.evReadLink small,.evPageCount { font-size: .85rem; color: #586d61; }
+.evReadLink strong { font-size: 1.01rem; }
+.evPageCount { grid-column: 2; font-variant-numeric: tabular-nums; }
+@media screen and (max-width: 760px) {
+  #modal:has(.evReader) { width: min(96vw,34rem); max-width: 96vw; max-height: 90vh; max-height: 90dvh; }
+  .evReader { padding: 1rem 1rem .6rem; }
+  .evReader h3 { font-size: clamp(1.38rem,5vw,1.7rem); }
+  .evBrief { display: block; margin-bottom: .85rem; }
+  .evBrief cite { margin-right: .45rem; }
+  .evCut { grid-template-columns: 1fr; gap: .2rem; }
+  .evCut span { font-size: .88rem; }
+  .evTestTime del,.evTestTime b { white-space: nowrap; }
+  .evTestTime { text-wrap: pretty; }
+  .evDraft { padding: 1rem; }
+  .evExamples th,.evExamples td { padding: .45rem .55rem; }
+}
+
+.evMap {
+  margin: 0;
+  color: #233b34;
+  --map-line: #ccdad3;
+  --map-accent: #276453;
+}
+.evMapSheet {
+  border: 1px solid var(--map-line);
+  border-radius: .65rem;
+  background: white;
+}
+.evMapLane {
+  display: grid;
+  grid-template-columns: minmax(8rem,.68fr) minmax(0,4fr);
+  align-items: stretch;
+}
+.evMapDelivery {
+  --map-accent: #855039;
+  border-top: 1px solid var(--map-line);
+}
+.evMapLead {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: .8rem 1.05rem;
+  background: #edf4ee;
+  color: #1d5142;
+}
+.evMapDraft .evMapLead { border-radius: .6rem 0 0 0; }
+.evMapDelivery .evMapLead { background: #f8efe3; color: #754730; border-radius: 0 0 0 .6rem; }
+.evMapLead h2 { margin: 0 0 .25rem; font-size: clamp(1.02rem,1.46vw,1.45rem); line-height: 1.35; }
+.evMapLead p { margin: 0; font-size: max(.86rem,12px); line-height: 1.4; }
+.evMapHint { display: block; margin-top: .45rem; color: #466458; font-size: max(.81rem,12px); }
+.evMapRail {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  margin: 0;
+  padding: .6rem 0;
+  list-style: none;
+}
+.evMapRail > li { min-width: 0; display: flex; }
+.evMapRail > li + li { border-left: 1px solid #dde5df; }
+.evMapRail .evMapNode {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  gap: .32rem;
+  width: 100%;
+  padding: .1rem clamp(.55rem,1vw,1rem);
+  border: 0;
+  border-radius: .24rem;
+  background: transparent;
+  color: #263d35;
+  text-align: left;
+}
+.evMapRail .evMapNode:hover { background: #f4f8f3; color: #184e3f; }
+.evMapDelivery .evMapNode:hover { background: #fbf6ef; color: #67422d; }
+.evMapMeta { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .55rem; line-height: 1.2; }
+.evMapMeta time { color: var(--map-accent); font: 650 max(.83rem,12px)/1.2 ui-monospace,monospace; white-space: nowrap; }
+.evMapMeta > span { color: #485950; font-size: max(.9rem,12px); }
+.evMapAction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .3rem;
+  font-size: clamp(1.09rem,1.33vw,1.4rem);
+  line-height: 1.36;
+}
+.evMapAction::after {
+  content: '';
+  width: .34em;
+  height: .34em;
+  margin-right: .1em;
+  border: solid var(--map-accent);
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+  flex: none;
+}
+.evMapProof {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .16rem;
+  padding: .32rem .55rem;
+  min-height: 3.05rem;
+  border-radius: .28rem;
+  background: #f2f5ef;
+  color: #344d3e;
+  font-size: max(.9rem,12px);
+  line-height: 1.35;
+  font-weight: 480;
+}
+.evMapDelivery .evMapProof { background: #f8f4ec; color: #564331; }
+.evMapProof .evMapLineLabel { font-size: max(.79rem,12px); color: #56635a; }
+.evMapProof-writing > span:last-child { font-weight: 610; }
+.evMapSample { display: flex; gap: .35rem; align-items: baseline; }
+.evMapSample small { flex: none; color: #506351; font-size: .9em; }
+.evMapSample b { color: #285f42; font-weight: 700; }
+.evMapProof-chat s,.evMapTime s { color: #6b6259; text-decoration-color: #966b50; }
+.evMapProof-chat > span { color: #234f3f; font-weight: 620; }
+.evMapProof-vision { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; padding: 0; background: transparent; }
+.evMapShot { position: relative; }
+.evMapShot .photo { height: 100%; min-height: 3.05rem; }
+.evMapShot .photo > .shot { border-radius: .25rem; }
+.evMapShot b {
+  position: absolute;
+  left: .15rem;
+  bottom: .12rem;
+  padding: .02rem .22rem;
+  border-radius: .14rem;
+  background: #14241edb;
+  color: white;
+  font-size: max(.72rem,11px);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.evMapDuration,.evMapCut { display: flex; min-height: 1.22rem; align-items: stretch; }
+.evMapDuration > *,.evMapCut > b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 650;
+  font-size: max(.81rem,12px);
+  white-space: nowrap;
+  border-radius: .14rem;
+}
+.evMapDuration {
+  background: linear-gradient(to right,#d2e3d5 0 var(--available),transparent var(--available)),
+    repeating-linear-gradient(130deg,#f5eada 0 4px,#e6d5bd 4px 6px);
+  border-radius: .14rem;
+}
+.evMapDuration b { flex: 1; color: #214b34; }
+.evMapDuration > span { flex: 0 0 auto; min-width: max-content; width: calc(100% - var(--available)); color: #67482e; }
+.evMapCut { gap: 2px; }
+.evMapCut > b { flex-basis: 0; background: #dce8da; color: #36513b; }
+.evMapCut > b:nth-child(2) { background: #9fbca7; color: #153d2b; }
+.evMapCut > b:last-child { background: #e9c9a5; color: #5a3b23; }
+.evMapTime { font: 600 max(.97rem,13px)/1.45 ui-monospace,monospace; }
+.evMapTime b { color: #24553f; }
+.evMapProof-openclaw { flex-direction: row; gap: .55rem; align-items: center; justify-content: flex-start; }
+.evMapFile { display: inline-flex; gap: .25rem; align-items: center; }
+.evMapFile b {
+  padding: .18rem .25rem;
+  border: 1px solid #baab95;
+  border-radius: .16rem;
+  background: #fffdf7;
+  color: #5b4938;
+  font: 650 max(.82rem,12px)/1.36 ui-monospace,monospace;
+}
+.evMap figcaption { display: flex; align-items: flex-start; justify-content: space-between; gap: .2rem 1rem; flex-wrap: wrap; }
+.evMap figcaption .evoSources[open] { flex-basis: 100%; }
+.evMapBranch {
+  display: flex;
+  gap: .2rem 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: .64rem 0 .22rem 1rem;
+  color: #5d5346;
+  font-size: max(.86rem,12px);
+  line-height: 1.4;
+}
+.evMapBranch > b { padding-left: .6rem; border-left: 2px solid #b78a61; color: #785134; }
+.evMapBranch strong { color: #54473a; }
+
+@media screen and (max-width: 760px) {
+  .evMapLane { grid-template-columns: 1fr; }
+  .evMapLead { flex-direction: row; align-items: baseline; justify-content: space-between; gap: .4rem; padding: .55rem .68rem; }
+  .evMapLead h2 { margin: 0; font-size: 1.06rem; }
+  .evMapLead p { font-size: .84rem; }
+  .evMapHint { display: none; }
+  .evMapDraft .evMapLead { border-radius: .6rem .6rem 0 0; }
+  .evMapDelivery .evMapLead { border-radius: 0; }
+  .evMapRail { grid-template-columns: 1fr; padding: 0 .62rem; }
+  .evMapRail > li + li { border-left: 0; border-top: 1px solid #e0e7e2; }
+  .evMapRail .evMapNode {
+    grid-template-columns: minmax(0,1fr) minmax(0,1.02fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: 'meta proof' 'action proof';
+    align-items: center;
+    align-content: center;
+    gap: .25rem .65rem;
+    padding: .55rem 0;
+  }
+  .evMapMeta { grid-area: meta; gap: .18rem .4rem; }
+  .evMapMeta > span { font-size: .83rem; }
+  .evMapAction { grid-area: action; justify-content: flex-start; font-size: 1.02rem; }
+  .evMapProof { grid-area: proof; min-height: 3rem; }
+  .evMapProof-vision { min-height: 3.45rem; }
+  .evMapBranch { order: -1; padding: .55rem 0 .1rem; font-size: .86rem; column-gap: .7rem; }
+  .evMapBranch > b { flex-basis: 100%; }
+}
+@media print {
+  .evoPrint .evMap figcaption .evoSources,.evoPrint .evMapAction::after,.evoPrint .evMapHint { display: none; }
+  .evoPrint .evMapNode { color: inherit; cursor: default; }
+  .evoPrint .evMap figcaption { justify-content: flex-end; }
 }
 
 #openingPosterSource{display:block;width:auto;height:auto;max-width:100%;max-height:95vh;object-fit:contain;margin-inline:auto}
@@ -3124,106 +3260,235 @@ function showLessonExhibit(item) {
 
 const evolutionSources = {
  writing: ['OpenAI · GPT-2 的文本续写', 'https://openai.com/index/better-language-models/'],
+ fewshot: ['OpenAI · GPT-3 从几个例子理解任务', 'https://openai.com/index/language-models-are-few-shot-learners/'],
  chat: ['OpenAI · ChatGPT 研究预览', 'https://openai.com/index/chatgpt/'],
  vision: ['OpenAI · GPT-4 的图像输入', 'https://openai.com/index/gpt-4-research/'],
  tool: ['OpenAI · 函数调用', 'https://openai.com/index/function-calling-and-other-api-updates/'],
- openclaw: ['OpenClaw · 创始人定名公告', 'https://openclaw.ai/blog/introducing-openclaw'],
- loop: ['OpenClaw · Agent 怎样使用工具', 'https://docs.openclaw.ai/concepts/agent-loop'],
+ reason: ['OpenAI · o1-preview 发布说明', 'https://openai.com/index/introducing-openai-o1-preview/'],
  claude: ['Anthropic · Claude Code 研究预览', 'https://www.anthropic.com/news/claude-3-7-sonnet'],
+ openclaw: ['OpenClaw · 创始人定名公告', 'https://openclaw.ai/blog/introducing-openclaw'],
+ loop: ['OpenClaw · 消息、模型与工具怎样协作', 'https://docs.openclaw.ai/concepts/agent-loop'],
  nanobot: ['HKUDS · nanobot 项目说明', 'https://github.com/HKUDS/nanobot/blob/ef10df9acb27cad69f6064e59fd8071d2ab0143e/README.md'],
  nemo: ['NVIDIA · NemoClaw 发布公告', 'https://nvidianews.nvidia.com/news/nvidia-announces-nemoclaw']
 };
 
 const evolutionSteps = {
  writing: {
-  date: '2019-02-14', name: 'GPT-2', action: '接着写', output: '半句开头 → 一句口播',
-  fact: 'OpenAI 公布 GPT-2。给模型一段开头，它会根据前文预测后续文字，连续写成一段话。',
-  request: '编导给半句开头：“我挤上地铁，把通勤杯……”',
-  execution: '模型顺着开头续写。这里用中文示意续写的效果。',
-  receipt: '一句可供挑选的口播草稿：“我挤上地铁，把通勤杯塞进背包，腾出手来扶稳。”',
+  speaker: '编导', name: 'GPT-2', date: '2019-02-14', action: '把口播接下去',
+  question: '第一镜拍玄关，口播怎么开头？',
+  request: '我想从出门那一刻写起。出门前，我摸到了钥匙和手机，……',
+  caption: '一版口播草稿',
+  artifact: {lead: '出门前，我摸到了钥匙和手机，', continuation: '一回头，水杯还在玄关。'},
+  body: '编导写前半句，模型把情境接下去。“回头找水杯”有了画面，编导决定用它做开场。',
+  fact: 'OpenAI 公布了 GPT-2 的研究结果。模型读入一段文字后，可以逐词生成后续内容。这里用中文演示续写。',
   refs: ['writing']
  },
+ fewshot: {
+  speaker: '编导', name: 'GPT-3', date: '2020-05-28', action: '照样例写一句',
+  question: '怎么写得像我们账号平时的开头？',
+  request: '我们喜欢用一个动作问观众。这儿有两条旧稿，照这个写法，写一句出门找水杯。',
+  caption: '照着两条旧稿写的新句',
+  artifact: {
+   examples: [['刷卡进站','进闸前，你也会先摸一下口袋吗？'], ['电梯前看表','等电梯时，你也会下意识看时间吗？']],
+   input: '出门前找水杯', answer: '鞋都穿好了，你也会回头找自己的水杯吗？'
+  },
+  body: '编导把画面和对应的口播成对贴出来。模型照着“生活动作加一句提问”的写法，给通勤杯起了一版。',
+  fact: 'GPT-3 论文展示了少样本学习。把少量示例放进本次输入，模型就能尝试用同一种方式处理新题。',
+  refs: ['fewshot']
+ },
  chat: {
-  date: '2022-11-30', name: 'ChatGPT', action: '听反馈改稿', output: '一句反馈 → 新版口播',
-  fact: 'ChatGPT 开放研究预览。用户可以连续追问，模型结合前文回应新的要求。',
-  request: '编导看过上一句，接着说：“太长了，保留装杯的动作，压到八个字以内。”',
-  execution: '模型拿上一稿和新限制一起改写，编导挑一句留在分镜表里。',
-  receipt: '一版更短的口播：“杯子入包，腾出手。”',
+  speaker: '编导', name: 'ChatGPT', date: '2022-11-30', action: '听反馈再改稿',
+  question: '这句念起来太长，能直接接着改吗？',
+  request: '“鞋都穿好了”去掉。保留问句，一开口就让观众想到出门找水杯。',
+  caption: '编导留下的第一句口播',
+  artifact: {before: '鞋都穿好了，你也会回头找自己的水杯吗？', after: '出门前，你也要找水杯吗？'},
+  body: 'ChatGPT 接着上一稿改，编导念了一遍，选中短句。剪辑最后收到的 B 稿字幕，第一行就是这句话。',
+  fact: 'ChatGPT 以研究预览形式开放。对话界面支持结合上文连续追问，用户可以逐轮补充要求。',
   refs: ['chat']
  },
  vision: {
-  date: '2023-03-14', name: 'GPT-4', action: '看图挑镜头', output: '两张截图 → 选镜理由',
-  fact: 'OpenAI 公布 GPT-4 的图文输入能力。模型能根据图片用文字作答，当时图像输入先与合作方试用。',
-  request: '编导贴两张截图：“哪张适合给观众看清杯子怎样装包？”',
-  execution: '模型对照画面。A 图是出门前伸手取杯，B 图能看到手、杯身和包口。',
-  receipt: '一条选镜建议：“选 B，观众看得见杯子正要放进包口。”要确认整段能剪几秒，还得查原素材。',
+  speaker: '编导', name: 'GPT-4', date: '2023-03-14', action: '看画面挑镜头',
+  question: '要看清杯子怎么装进包，该选哪张？',
+  request: '第二镜要拍装包。这两张里，哪张能让观众看清手在做什么？',
+  caption: '第二镜的候选画面',
+  artifact: {shots: [[0,'A · 玄关取杯'],[1,'B · 地铁装包']], chosen: 'B', reason: '手握着杯身，杯底正对包口。'},
+  body: '模型对照两张截图，把画面 B 推荐给编导。截图让人看清了动作，这个动作能剪几秒，还要去素材库查原片。',
+  fact: 'OpenAI 公布 GPT-4 的图文输入能力，展示了模型依据图像作答的例子。当时图像输入先与合作方试用。',
   refs: ['vision']
  },
  tool: {
-  date: '2023-06-13', name: '函数调用', action: '请工具查片', output: '素材编号 → 实测 6 秒',
-  fact: 'OpenAI 在 API 中推出函数调用。模型可以按工具说明给出函数名和参数，由接入它的应用运行工具并送回结果。',
-  request: '编导选了 B 图：“这张图对应的 CLIP-017，装包动作够剪 8 秒吗？”',
-  execution: '模型请求查询 CLIP-017。工作台调用已授权的素材工具，由工具读取这个动作的可用时长。',
-  receipt: '素材工具回执：“CLIP-017，装包动作可用 6 秒。”离原计划还差 2 秒。',
+  speaker: '编导', name: '函数调用', date: '2023-06-13', action: '让工具查原片',
+  question: '分镜要剪 8 秒，这条原片够长吗？',
+  request: '刚才选的地铁镜头编号是 CLIP-017。替我查一下，装包动作到底有几秒？',
+  caption: '素材工具返回的时长',
+  artifact: {clip: 'CLIP-017', planned: 8, usable: 6},
+  body: '模型把素材编号交给工作台，工作台调用素材服务查出 6 秒。编导把这个数写回分镜，第二镜还缺 2 秒。',
+  fact: 'OpenAI 在 API 中推出函数调用。模型可以生成工具名和参数。接入模型的应用执行调用，并把结果交回模型。',
   refs: ['tool']
  },
+ reason: {
+  speaker: '编导', name: 'o1-preview', date: '2024-09-12', action: '按限制排时长',
+  question: '装包少了 2 秒，怎么把整条片剪满 15 秒？',
+  request: '开头保留 3 秒，装包只有 6 秒。剪辑说工位那条够用，先不补拍，给我排一版。',
+  caption: '原分镜与 B 稿提案',
+  artifact: {shots: ['玄关','地铁','工位'], original: [3,8,4], proposal: [3,6,6]},
+  body: '编导把查到的时长和剪辑的反馈交给模型。模型建议把 2 秒留给工位落杯，三镜仍合计 15 秒。这份配时等编导拍板。',
+  fact: 'OpenAI 发布推理模型 o1-preview，让模型在回答前花更多时间处理多步问题。这个例子用编导提供的数字比较方案。',
+  refs: ['reason']
+ },
+ coding: {
+  speaker: '剪辑', name: 'Claude Code', date: '2025-02-24', action: '修好字幕导出',
+  question: '分镜改了，为什么最后一句字幕还晚了 2 秒？',
+  request: '用 B 稿试导一份。第三镜从第 9 秒开始，字幕还在第 11 秒才出现，帮我把导出工具修好。',
+  caption: '用同一份 B 稿复查导出结果',
+  artifact: {before: '00:00:11,000', after: '00:00:09,000', end: '00:00:15,000', line: '到工位，先喝口水。'},
+  body: 'Claude Code 在授权工程里修改导出工具，用 B 稿样例重跑测试。剪辑核对第三镜和字幕同时从第 9 秒开始，再把样稿交给编导定。',
+  fact: 'Anthropic 开放 Claude Code 限量研究预览。开发者可以在终端委托它阅读项目、修改代码和运行测试。',
+  refs: ['claude']
+ },
  openclaw: {
-  date: '2026-01-29', name: 'OpenClaw', action: '在对话里交活', output: '查片 → 等确认 → 交文件',
-  fact: '从 WhatsApp Relay 起步的个人助手正式定名 OpenClaw。消息进入同一会话后，助手能调用获准的工具，依据回执继续处理，再把结果送回对话。',
-  request: '编导在项目群交代：“找 8 秒装包镜头。现有素材不够就把方案发我，付费补图先问我。”',
-  execution: '本例给助手接入了查片和导出工具。查回 6 秒后，模型建议 B 稿保留这 6 秒，把剩余 2 秒给收尾。编导回复“用 B 稿”后，助手调用导出工具。',
-  receipt: '剪辑拿到 B 稿的分镜 CSV 和字幕 SRT。三镜分别占 3、6、6 秒，素材沿用已有镜头，本单没有付费补图。',
-  context: '2025 年 2 月，Claude Code 已经能接受多步编程任务。OpenClaw 展示的是从聊天软件派活的一条路线，后来也启发了 nanobot 这样的个人助手。',
-  refs: ['openclaw', 'loop', 'claude', 'nanobot']
+  speaker: '编导', name: 'OpenClaw', date: '2026-01-29', action: '确认后交文件',
+  question: '编导在群里定了 B 稿，剪辑到底能收到什么？',
+  request: '就用 B 稿，保留现有装包镜头。把分镜和字幕发给剪辑，付费补图先别做。',
+  caption: '群里确认后的交付单',
+  artifact: {approval: '采用 B 稿，沿用现场素材', files: [['CSV','通勤杯-B稿-3-6-6.csv'],['SRT','通勤杯-B稿-3-6-6.srt']]},
+  body: '课堂里的 OpenClaw 助手接入了查片和导出工具。收到编导确认后，它把两份文件交回群里，剪辑可以按同一套时间码开始剪。',
+  fact: '从 WhatsApp Relay 起步的项目正式定名 OpenClaw。它把聊天入口、会话和获准使用的工具接在一起。后来 nanobot 受它启发，NVIDIA 也为它推出了 NemoClaw。',
+  refs: ['openclaw','loop','nanobot','nemo']
  }
 };
 
+// The same case supplies the short proofs on the map and the full examples in the reader.
+function evolutionMapPreview(id, artifact) {
+ let proof;
+ switch (id) {
+  case 'writing':
+   proof = '<span class="evMapLineLabel">续写稿</span><span>…'+esc(artifact.continuation)+'</span>';
+   break;
+  case 'fewshot':
+   proof = [['旧稿',artifact.examples[0][1]],['新稿',artifact.answer]].map(([label,line])=>
+    '<span class="evMapSample"><small>'+label+'</small><span>'+esc(line.split('你也')[0])+'<b>你也</b>…</span></span>').join('');
+   break;
+  case 'chat':
+   proof = '<s>'+esc(artifact.before.split('，')[0])+'</s><span>'+esc(artifact.after)+'</span>';
+   break;
+  case 'vision':
+   proof = artifact.shots.map(([shot])=>'<span class="evMapShot">'+picBox(shot)+'<b>'+['A 取杯','B 装包'][shot]+'</b></span>').join('');
+   break;
+  case 'tool':
+   proof = '<span class="evMapLineLabel">'+esc(artifact.clip)+' · 需要 '+artifact.planned+' 秒</span>'+
+    '<span class="evMapDuration" style="--available:'+100*artifact.usable/artifact.planned+'%"><b>可用 '+artifact.usable+' 秒</b><span>差'+(artifact.planned-artifact.usable)+'秒</span></span>';
+   break;
+  case 'reason':
+   proof = '<span class="evMapLineLabel">B 稿配时</span><span class="evMapCut">'+artifact.proposal.map(t=>'<b style="flex-grow:'+Number(t)+'">'+Number(t)+' 秒</b>').join('')+'</span>';
+   break;
+  case 'coding':
+   proof = '<span class="evMapLineLabel">第三句字幕入点</span><span class="evMapTime"><s>'+esc(artifact.before.slice(3,8))+'</s> → <b>'+esc(artifact.after.slice(3,8))+'</b></span>';
+   break;
+  case 'openclaw':
+   proof = artifact.files.map(([format])=>'<span class="evMapFile"><b>'+esc(format)+'</b>'+({CSV:'分镜',SRT:'字幕'}[format]||'')+'</span>').join('');
+   break;
+ }
+ return '<span class="evMapProof evMapProof-'+id+'" data-evolution-preview="'+id+'">'+proof+'</span>';
+}
+
 function evolutionFigure() {
- const groups = [
-  ['evoModel', '大模型学会了什么', ['writing', 'chat', 'vision']],
-  ['evoSystem', '接上工具，Agent 怎样交活', ['tool', 'openclaw']]
+ const lanes = [
+  {title:'写稿与选镜',scope:'语言模型与多模态模型',ids:['writing','fewshot','chat','vision']},
+  {title:'查证与交付',scope:'工具、推理模型与 Agent',ids:['tool','reason','coding','openclaw']}
  ];
- const branch = '<aside class="evoBranch" aria-label="从 OpenClaw 延伸的项目">'+
-  '<span class="evoBranchTitle">从 OpenClaw 延伸</span><ul>'+
-  '<li><b>nanobot</b><span>受它启发的轻量助手</span></li>'+
-  '<li><b>NemoClaw</b><span>为它提供隔离运行环境</span></li></ul></aside>';
- const lanes = groups.map(([style, title, ids]) => {
-  const nodes = ids.map(id => {
+ const rows = lanes.map(({title,scope,ids}, i)=>{
+  const nodes = ids.map(id=>{
    const step = evolutionSteps[id];
-   return '<li><button type="button" class="evoNode" data-evolution-step="'+id+'" aria-haspopup="dialog">'+
-    '<time class="evoDate" datetime="'+step.date+'">'+step.date.slice(0,7)+'</time>'+
-    '<span class="evoName">'+esc(step.name)+'</span><strong class="evoAction">'+esc(step.action)+'</strong>'+
-    '<small class="evoOutput">'+esc(step.output)+'</small></button>'+(id==='openclaw'?branch:'')+'</li>';
+   return '<li><button type="button" class="evMapNode" data-evolution-step="'+id+'" aria-haspopup="dialog">'+
+    '<span class="evMapMeta"><time datetime="'+step.date+'">'+step.date.slice(0,7)+'</time><span>'+esc(step.name)+'</span></span>'+
+    '<strong class="evMapAction">'+esc(step.action)+'</strong>'+evolutionMapPreview(id,step.artifact)+'</button></li>';
   }).join('');
-  return '<section class="evoGroup '+style+'"><div class="evoGroupHead"><h2 class="evoGroupTitle">'+esc(title)+'</h2>'+
-   (style==='evoModel'?'<small class="evoHint">点节点看这单怎么做</small>':'')+'</div>'+
-   '<ol class="evoRail">'+nodes+'</ol>'+(style==='evoModel'?
-    '<p class="evoQuestion"><span>编导追问</span>看截图能挑镜头。怎么知道原片够不够剪 8 秒？</p>':'')+'</section>';
+  return '<section class="evMapLane '+(i?'evMapDelivery':'evMapDraft')+'"><div class="evMapLead">'+
+   '<h2>'+title+'</h2><p>'+scope+'</p>'+(i?'':'<small class="evMapHint">点节点读案例 →</small>')+'</div><ol class="evMapRail">'+nodes+'</ol></section>';
  }).join('');
- const sources = Object.values(evolutionSources).map(([label, url]) => '<li>'+introSource(label,url)+'</li>').join('');
- return '<figure class="evolutionFigure" data-evolution-map aria-label="从文本续写到 Agent 交付任务的五个节点">'+
-  '<div class="evoGroups">'+lanes+'</div><figcaption><details class="evoSources"><summary>查看日期与项目出处</summary>'+
-  '<ul class="evoSourceList">'+sources+'</ul></details></figcaption></figure>';
+ const sources = Object.values(evolutionSources).map(([label,url])=>'<li>'+introSource(label,url)+'</li>').join('');
+ return '<figure class="evMap" data-evolution-map aria-label="用一条通勤杯广告看模型与 Agent 的八个发展节点">'+
+  '<div class="evMapSheet">'+rows+'</div><figcaption><details class="evoSources"><summary>查看日期与项目出处</summary>'+
+  '<ul class="evoSourceList">'+sources+'</ul></details><aside class="evMapBranch" aria-label="从 OpenClaw 延伸的项目">'+
+  '<b>OpenClaw 的生态</b><span><strong>nanobot</strong> 受它启发</span><span><strong>NemoClaw</strong> 为它提供隔离运行环境</span>'+
+  '</aside></figcaption></figure>';
+}
+
+function caseArtifact(id, item) {
+ const a = item.artifact;
+ let content;
+ switch (id) {
+ case 'writing':
+  content = '<p class="evDraft"><span>'+esc(a.lead)+'</span><ins>'+esc(a.continuation)+'</ins></p>';
+  break;
+ case 'fewshot':
+  content = '<table class="evExamples"><thead><tr><th>画面动作</th><th>对应口播</th></tr></thead><tbody>'+
+   a.examples.map(([scene,line])=>'<tr><td>'+esc(scene)+'</td><td>'+esc(line)+'</td></tr>').join('')+
+   '<tr class="evNewLine"><td><small>本次新稿</small>'+esc(a.input)+'</td><td>'+esc(a.answer)+'</td></tr></tbody></table>';
+  break;
+ case 'chat':
+  content = '<div class="evRevision"><p><span>原稿</span><del>'+esc(a.before)+'</del></p><p><span>改稿</span><ins>'+esc(a.after)+'</ins></p></div>';
+  break;
+ case 'vision':
+  content = '<div class="evoStills">'+a.shots.map(([i,label])=>picBox(i,label)).join('')+'</div>'+
+   '<p class="evSelect"><b>选 '+esc(a.chosen)+'</b>'+esc(a.reason)+'</p>';
+  break;
+ case 'tool': {
+  const missing = a.planned-a.usable;
+  content = '<div class="evProbe"><p><b>'+esc(a.clip)+'</b>地铁装包动作</p>'+
+   '<div class="evMeter" style="grid-template-columns:'+a.usable+'fr '+missing+'fr"><span>可用 '+a.usable+' 秒</span><span>缺 '+missing+' 秒</span></div>'+
+   '<div class="evScale"><span>入点 · 0 秒</span><span>分镜要求 · '+a.planned+' 秒</span></div></div>';
+  break;
+ }
+ case 'reason': {
+  const cut = (label,times)=>'<div class="evCut"><b>'+label+'</b><div style="grid-template-columns:'+times.map(n=>n+'fr').join(' ')+'">'+
+   times.map((n,i)=>'<span>'+esc(a.shots[i])+' <b>'+n+' 秒</b></span>').join('')+'</div></div>';
+  content = '<div class="evCutSheet">'+cut('原稿',a.original)+cut('B 稿建议',a.proposal)+'</div>';
+  break;
+ }
+ case 'coding':
+  content = '<div class="evSubtitle"><p class="evTestTime">第三条字幕的入点 <del>'+esc(a.before)+'</del> → <b>'+esc(a.after)+'</b></p>'+
+   '<div class="evCue"><span>3</span><code>'+esc(a.after)+' --&gt; '+esc(a.end)+'</code><strong>'+esc(a.line)+'</strong></div></div>';
+  break;
+ case 'openclaw':
+  content = '<div class="evApproval"><b>定稿记录</b><span>'+esc(a.approval)+'</span></div><div class="evFiles">'+
+   a.files.map(([format,name])=>btn('<span>'+esc(format)+'</span><strong>'+esc(name)+'</strong><small>下载 ↓</small>',
+     'cut:'+format.toLowerCase(),'evFile')).join('')+'</div>';
+  break;
+ }
+ return '<figure class="evEvidence" data-case-artifact><figcaption>'+esc(item.caption)+'</figcaption>'+content+'</figure>';
+}
+
+function caseNavigation(id) {
+ const steps=Object.keys(evolutionSteps), position=steps.indexOf(id);
+ function link(target,label,side) {
+  return '<button type="button" data-case-nav="'+target+'" class="evReadLink '+side+'"><small>'+label+'</small><strong>'+esc(evolutionSteps[target].action)+'</strong></button>';
+ }
+ return '<nav class="evCaseNav" aria-label="按时间阅读案例">'+
+  (position>0?link(steps[position-1],'← 上一个案例','evPrev'):'')+
+  '<span class="evPageCount">'+(position+1)+' / '+steps.length+'</span>'+
+  (position+1<steps.length?link(steps[position+1],'下一个案例 →','evNext'):'')+'</nav>';
 }
 
 function openEvolutionDetail(id, opener) {
- if (!Object.hasOwn(evolutionSteps, id)) return;
- const step = evolutionSteps[id];
- const sources = step.refs.map(key => introSource(...evolutionSources[key])).join(' ');
+ if (!Object.hasOwn(evolutionSteps,id)) return;
+ const item=evolutionSteps[id];
+ // Let the native dialog remember the current timeline node as its return target.
+ if(modal.open)modal.close();
  opener?.focus({preventScroll:true});
  history.replaceState(null,'','#intro/0/evolution/'+id);
- show(esc(step.name+' · '+step.action),
-  '<article class="evoDetail" data-evolution-detail="'+id+'"><p class="evoDetailFact">'+
-  '<time datetime="'+step.date+'">'+step.date+'</time> · '+esc(step.fact)+'</p>'+
-  '<p class="evoDetailCaption">15 秒通勤杯广告 · 课堂模拟</p><blockquote class="evoRequest">'+esc(step.request)+'</blockquote>'+
-  (id==='vision'?'<div class="evoStills">'+picBox(0,'A · 玄关取杯')+picBox(1,'B · 地铁装包')+'</div>':'')+
-  '<dl class="evoReceipt"><div><dt>谁执行</dt><dd>'+esc(step.execution)+'</dd></div>'+
-  '<div><dt>你拿到什么</dt><dd>'+esc(step.receipt)+'</dd></div></dl>'+
-  (step.context?'<p class="evoContext">'+esc(step.context)+'</p>':'')+
-  (id==='openclaw'?'<button type="button" data-evolution-claw>打开 OpenClaw 架构图 →</button>':'')+
-  '<p class="evoDetailSources">'+sources+'</p></article>');
+ const more=id==='openclaw'?'<button type="button" data-evolution-claw>看 OpenClaw 怎样调工具 →</button>':'';
+ show(esc(item.name)+' <span class="evHeaderDate">'+item.date.slice(0,7)+'</span>',
+  '<article class="evReader" data-evolution-detail="'+id+'">'+
+  '<p class="evByline">15 秒通勤杯广告 · 课堂模拟</p><h3 id="evCaseTitle" tabindex="-1">'+esc(item.question)+'</h3>'+
+  '<blockquote class="evBrief" data-case-request><cite>'+esc(item.speaker)+'</cite><q>'+esc(item.request)+'</q></blockquote>'+
+  caseArtifact(id,item)+'<p class="evOutcome">'+esc(item.body)+'</p>'+more+
+  '<details class="evHistory" data-case-history><summary>产品背景与出处</summary><p><time datetime="'+item.date+'">'+item.date+'</time> · '+esc(item.fact)+'</p><div>'+
+  item.refs.map(key=>introSource(...evolutionSources[key])).join(' ')+'</div></details>'+caseNavigation(id)+'</article>');
+ modal.setAttribute('aria-labelledby','evCaseTitle');
+ modal.querySelector('#evCaseTitle').focus({preventScroll:true});
 }
-
 function currentEvolutionStep(){
  const match=/^#intro\/0\/evolution\/([a-z]+)$/.exec(location.hash);
  return match && Object.hasOwn(evolutionSteps,match[1]) ? match[1] : null;
@@ -3377,6 +3642,11 @@ function openingPage(){
    ' aria-label="'+esc(step==='poster'?openingHeading:plates[0].title)+'">'+body+'</section>';
 }
 document.addEventListener('click',event=>{
+ const caseLink=event.target.closest('[data-case-nav]');
+ if(caseLink){
+  const target=caseLink.dataset.caseNav;
+  return openEvolutionDetail(target,document.querySelector('.openingDemo [data-evolution-step="'+target+'"]'));
+ }
  if(event.target.closest('[data-evolution-claw]')){
   modal.close();
   const opener=document.querySelector('[data-evolution-step="openclaw"]');
@@ -5202,7 +5472,17 @@ function openArchPermalink(){
  if(id)showExhibit(id);
 }
 window.addEventListener('popstate',()=>{releaseTeachingStudio();releaseLoop();if(modal.open)modal.close();readHash();draw(false);openArchPermalink()});
-modal.addEventListener('close',()=>{if(!modal.open){releaseTeachingStudio();releaseLoop();clearArchBookmark()}});
+modal.addEventListener('close',()=>{
+ if(modal.open)return;
+ const reader=modal.querySelector('[data-evolution-detail]');
+ if(reader){
+  modal.removeAttribute('aria-labelledby');
+  if(document.activeElement?.dataset.evolutionStep===reader.dataset.evolutionDetail){
+   document.activeElement.scrollIntoView({block:'nearest'});
+  }
+ }
+ releaseTeachingStudio();releaseLoop();clearArchBookmark();
+});
 modal.addEventListener('keydown',e=>{
  if(!activeLoop?.tl||e.altKey||e.ctrlKey||e.metaKey)return;
  if(['ArrowRight','ArrowLeft','PageDown','PageUp'].includes(e.key)){

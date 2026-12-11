@@ -175,7 +175,17 @@ function openArchPermalink(){
  if(id)showExhibit(id);
 }
 window.addEventListener('popstate',()=>{releaseTeachingStudio();releaseLoop();if(modal.open)modal.close();readHash();draw(false);openArchPermalink()});
-modal.addEventListener('close',()=>{if(!modal.open){releaseTeachingStudio();releaseLoop();clearArchBookmark()}});
+modal.addEventListener('close',()=>{
+ if(modal.open)return;
+ const reader=modal.querySelector('[data-evolution-detail]');
+ if(reader){
+  modal.removeAttribute('aria-labelledby');
+  if(document.activeElement?.dataset.evolutionStep===reader.dataset.evolutionDetail){
+   document.activeElement.scrollIntoView({block:'nearest'});
+  }
+ }
+ releaseTeachingStudio();releaseLoop();clearArchBookmark();
+});
 modal.addEventListener('keydown',e=>{
  if(!activeLoop?.tl||e.altKey||e.ctrlKey||e.metaKey)return;
  if(['ArrowRight','ArrowLeft','PageDown','PageUp'].includes(e.key)){

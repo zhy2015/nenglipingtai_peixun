@@ -30,29 +30,56 @@ function follow(hash) {
   history.replaceState(null, '', '#' + hash);
   window.dispatchEvent(new PopStateEvent('popstate'));
 }
+const openingMilestones = [
+  ['writing','2019-02-14'], ['fewshot','2020-05-28'], ['chat','2022-11-30'], ['vision','2023-03-14'],
+  ['tool','2023-06-13'], ['reason','2024-09-12'], ['coding','2025-02-24'], ['openclaw','2026-01-29']
+];
 function verifyEvolution(home) {
   const map = home.querySelector('[data-evolution-map]');
   check(map?.getBoundingClientRect().width > 250, 'Evolution diagram visible at the opening');
-  const stages = ['writing','chat','vision','tool','openclaw'];
-  const dates = ['2019-02-14','2022-11-30','2023-03-14','2023-06-13','2026-01-29'];
-  const receipts = [/口播/, /口播/, /选 B/, /6 秒/, /CSV.*SRT/];
+  const stages = openingMilestones.map(([id])=>id);
   const buttons = Array.from(map.querySelectorAll('button[data-evolution-step]'));
-  check(buttons.map(button => button.dataset.evolutionStep).join() === stages.join(), 'Chronological evolution nodes');
-  for (const [index, stage] of stages.entries()) {
-    check(buttons[index].querySelector('time')?.dateTime === dates[index], 'Diagram milestone date '+stage);
+  check(buttons.map(button=>button.dataset.evolutionStep).join() === stages.join(), 'Chronological evolution nodes');
+  for (const [index,[stage,date]] of openingMilestones.entries()) {
+    const button = buttons[index];
+    check(button.querySelector('time')?.dateTime === date, 'Diagram milestone date '+stage);
+    check(button.querySelector('[data-evolution-preview]')?.getBoundingClientRect().height > 0, 'Map previews an artifact for '+stage);
     clickButton('[data-evolution-step="'+stage+'"]', map);
     const detail = modal.querySelector('[data-evolution-detail="'+stage+'"]');
     check(modal.open && detail?.getClientRects().length, 'Selected evolution milestone '+stage);
     check(location.hash === '#intro/0/evolution/'+stage, 'Shareable evolution milestone '+stage);
-    check(detail.querySelector('a[href^="https://"]')?.getClientRects().length, 'Source for evolution milestone '+stage);
-    check(detail.innerText.includes('课堂模拟'), 'Example identified as a classroom simulation '+stage);
-    const [execution, receipt] = detail.querySelectorAll('dd');
-    check(detail.querySelector('blockquote')?.innerText.includes('编导') &&
-      execution?.innerText.trim() && receipts[index].test(receipt?.innerText),
-      'Brief, action and handoff for '+stage);
-    clickVisible('close', modal);
-    check(!modal.open && location.hash === '#intro/0', 'Close evolution milestone '+stage);
+    check(modal.innerText.includes('课堂模拟'), 'Example identified as a classroom simulation '+stage);
+    const request = detail.querySelector('[data-case-request],blockquote');
+    const artifact = detail.querySelector('[data-case-artifact]');
+    const history = detail.querySelector('details[data-case-history]');
+    check(request?.innerText.trim() && artifact?.getClientRects().length &&
+      (request.compareDocumentPosition(artifact) & Node.DOCUMENT_POSITION_FOLLOWING),
+      'Read the request before the visible artifact '+stage);
+    const result=artifact.innerText;
+    if(stage==='vision')check(artifact.querySelectorAll('img').length===2,'Two comparison stills');
+    if(stage==='tool')check(/CLIP-017/.test(result) && result.includes('8') && result.includes('6'),'Clip lookup includes requested and available length');
+    if(stage==='coding')check(result.includes('00:00:09') && result.includes('00:00:11'),'Subtitle check shows the corrected cue');
+    if(stage==='openclaw')check(/\.csv/i.test(result) && /\.srt/i.test(result),'Delivery contains the two actual filenames');
+    check(history && !history.open && (artifact.compareDocumentPosition(history) & Node.DOCUMENT_POSITION_FOLLOWING),
+      'Historical context follows the case '+stage);
+    clickButton('[data-case-history] summary',detail);
+    const source=history.querySelector('a[href^="https://"]');
+    check(history.open && source?.getClientRects().length && source.innerText.trim(), 'Primary source for '+stage);
+    const neighbors=Array.from(detail.querySelectorAll('[data-case-nav]'),b=>b.dataset.caseNav);
+    const expected=[stages[index-1],stages[index+1]].filter(Boolean);
+    check(neighbors.join()===expected.join(),'Neighbors and boundaries for '+stage);
+    clickVisible('close',modal);
+    check(!modal.open && location.hash === '#intro/0' && button === document.activeElement, 'Close and return to '+stage);
   }
+  clickButton('[data-evolution-step="writing"]',map);
+  for (const stage of stages.slice(1)) {
+    clickButton('[data-case-nav="'+stage+'"]');
+    check(modal.querySelector('[data-evolution-detail="'+stage+'"]') && location.hash==='#intro/0/evolution/'+stage,
+      'Continue to the next case '+stage);
+  }
+  clickButton('[data-case-nav="coding"]');
+  clickVisible('close');
+  check(location.hash==='#intro/0' && document.activeElement.dataset.evolutionStep==='coding','Return from the case currently being read');
   const evidence=map.querySelector('figcaption details');
   clickButton('figcaption summary',map);
   const links=[...evidence.querySelectorAll('a')];
@@ -430,7 +457,7 @@ const prior = JSON.stringify(S);
 const printPages = printFrames().map(html => new DOMParser().parseFromString(html,'text/html'));
 check(JSON.stringify(S)===prior, 'Printing changed the active example');
 const printedStages=Array.from(printPages[0].querySelectorAll('[data-evolution-step]'), el=>el.dataset.evolutionStep);
-check(printedStages.join()==='writing,chat,vision,tool,openclaw','Printed cover must contain all five evolution milestones');
+check(printedStages.join()===openingMilestones.map(([id])=>id).join(),'Printed cover must contain all eight evolution milestones');
 const original=printPages[1].querySelector('.openingPrintPlate img');
 check(original?.getAttribute('src')===plates[0].img,'Second printed page must contain the original poster');
 const printedCases = printPages.filter(p => p.querySelector('.harnessProof,.modelProof'));
