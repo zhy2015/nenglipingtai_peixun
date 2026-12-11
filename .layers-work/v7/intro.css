@@ -8,10 +8,11 @@
 .mobile5{display:none}
 body:has(.picture5) main{background:white}
 body:has(#app .picture5) footer{min-height:4rem}
-footer .plateTabs{gap:.28rem}
-footer .plateTabs button{padding:.45rem .6rem}
+.courseTools,.courseTurn{display:flex;align-items:center;gap:.48rem}
+.courseTurn{margin-left:auto}
+.courseTools button,.courseTurn button{min-height:44px}
+.courseTools button[data-a="coach"]{background:transparent;border-color:transparent}
 footer button.primary,.atlas .mapTop button.primary,button.primary:not(:hover){background:#164f9e;color:#fff;border-color:#164f9e}
-.plateTabs button.sel{background:#163d72;color:#fff}
 .file5{padding:.65rem 0;border-bottom:1px solid #d6e0e9}
 #modal .src{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem}
 #modal:has(.zoom5){max-width:98vw;width:98vw}
@@ -20,7 +21,6 @@ footer button.primary,.atlas .mapTop button.primary,button.primary:not(:hover){b
  body:has(#app .picture5) .picture5{width:min(100%,calc(200vh - 17rem));max-width:116rem;margin:auto}
  body:has(#app .picture5) main{align-items:center}
 }
-@media(min-width:761px) and (max-width:1080px){footer:has(.plateTabs){gap:.32rem}footer:has(.plateTabs) .extra{display:none}footer .plateTabs{margin-right:auto}}
 @media(max-width:760px){
  .frame.picture5{padding:.5rem .9rem 1rem}
  .plate5 .hot5{display:none}
@@ -28,10 +28,19 @@ footer button.primary,.atlas .mapTop button.primary,button.primary:not(:hover){b
  .mobile5 .mini5{display:grid;text-align:left;padding:.75rem;border-left:4px solid #4686c8;gap:.22rem}
  .mini5 span{font-size:1rem;font-weight:450;color:#364e65}
  .mobile5 .kentry{border-color:#9774c8}.mobile5 :is(.kskill,.kknowledge,.ktool,.kplugin){border-color:#39906e}.mobile5 :is(.kmodel,.kretrieve){border-color:#258198}
- footer:has(.plateTabs){justify-content:space-between;gap:.4rem;padding:.42rem .58rem}
- footer .plateTabs{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:.18rem}
- footer .plateTabs button{font-size:.86rem;padding:.38rem .1rem}
- footer:has(.plateTabs)>button{font-size:.94rem}
+ footer:has(.courseTurn){position:static;display:grid;justify-content:stretch;gap:.4rem;padding:.55rem .9rem}
+ .courseTools,.courseTurn{width:100%;justify-content:space-between}
+ .courseTurn button{font-size:.97rem}
+ .companyPlate .plate5{display:none}
+ .companyPocket{display:grid;gap:.85rem;padding:.6rem .2rem}
+ .companyPocket h1,.companyPocket p{margin:0}
+ .companyPocket p{color:#495d6b}
+ .companyQuestions{display:grid;border-block:1px solid #b9cfc6}
+ .companyQuestion{display:flex;align-items:center;justify-content:space-between;gap:.4rem;min-height:60px;padding:.65rem .5rem;border:0;border-radius:0;text-align:left;color:#1a4438}
+ .companyQuestion + .companyQuestion{border-top:1px solid #d9e5de}
+ .companyQuestion span{color:#3c6356;font-size:.93rem;white-space:nowrap}
+ .companyComponents summary{cursor:pointer;padding:.7rem .4rem}
+ .companyComponents .mini5{width:100%;margin:.3rem 0}
  body:has(#app .picture5) main{padding-bottom:1rem}
 }
 body.paper .frame.picture5{width:90rem;height:50.625rem;padding:0;justify-content:center}

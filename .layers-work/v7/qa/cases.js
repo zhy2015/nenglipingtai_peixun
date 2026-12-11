@@ -213,6 +213,9 @@ for (const group of groups) {
   assertPage(0);
 
   clickVisible('index', $('foot'));
+  for(const section of modal.querySelectorAll('details')){
+    if(!section.open && section.querySelector('[data-a="jump:'+id+'"]'))clickButton(':scope > summary',section);
+  }
   clickVisible('jump:'+id, modal);
   assertPage(0);
   for (let n=count-1; n>=0; n--) {

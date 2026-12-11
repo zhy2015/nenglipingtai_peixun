@@ -1,15 +1,26 @@
 const plateNames=['能力总览','架构图','星邦对照','概念图','动作流图'];
 const componentViews=[1,3,4];
+const courseParts=[
+ {plate:1,title:'通用 Agent 怎么干活',nav:'通用 Agent'},
+ {plate:2,title:'这单在星邦怎么做',nav:'星邦底座'}
+];
+// The printable and downloadable collection includes the two optional diagrams.
 const plateOrder=[0,1,3,4,2];
 const plateRoutes=['intro/0','intro/1','intro/2','intro/1/concepts','intro/1/flow'];
+function courseNeighbor(plate,forward){
+ if(plate===0)return forward?1:0;
+ if(plate===2)return forward?0:1;
+ if(plate===1)return forward?2:0;
+ return forward?2:1;
+}
 function viewButtons(n) {
  if(printing || !componentViews.includes(n))return '';
  return '<nav class="componentViews" aria-label="组件拆解视图">'+componentViews.map(i=>btn(plateNames[i],'intro:'+i,sel(i===n),'aria-pressed="'+(i===n)+'"')).join('')+'</nav>';
 }
 const coaching=[
- ['谁在周五交字幕？','投出首页，让大家读剪辑发来的消息。请一位同事说说，工作台要拿到什么材料才能回答。','点“工具查证”，请大家读出纪要已经定下的事。再点“编导确认”，问哪一栏还得找人拍板。','打开 OpenClaw 架构图，沿同一条消息看模型怎样提出读文件、工具怎样返回原文、交接单怎样回到群里。'],
- ['顺着一条装包镜头读全景图','先点绿色的上下文工程，查看首轮请求。请大家找出编导原话、B 款规格出处、Skill 和工具描述。沿箭头看模型把搜索请求交回 Harness，再点下面的具体执行。','模型提出搜索后，谁能告诉我们装包动作到底有几秒？','在具体执行下点最后一行的回执，再在上下文工程里点上一轮工具结果。同一条 6 秒回执进入了下一轮，编导便能据此决定是否改稿。'],
- ['看看哪些能力由星邦提供','团队方法在 SkillBox，项目资料在 AssetHub，业务工具通过 xbentry 接入。需要调用公司模型服务时，再看 exec-gateway 的渠道、用量和结果。','查一条商品规格和付费生成一个镜头，分别需要哪些系统参与？','技能和知识可以按权限直连。普通工具可以直接请求业务服务。生成工具的后端如果接入公司模型网关，两处会各有调用记录。'],
+ ['一条通勤杯广告怎么接单？','出示原图，读出编导对通勤杯广告的要求，进入第一部分的 Agent 全景图。','编导要一个装包镜头，谁能查到它有几秒？剪辑最后要拿到哪些文件？','等大家看到工具回执、编导确认和交付文件，再进第二部分，沿同一单找星邦的方法、规格、原片和模型用量。'],
+ ['谁提议，谁执行，谁拍板？','编导要做一条 15 秒通勤杯广告。沿全景图找出模型的搜索请求，再点工具的回执，看装包镜头有几秒。','原计划要 8 秒，工具只查到 6 秒。这两秒交给谁定？','打开两轮执行演示，等编导确认 B 稿，核对字幕从第 9 秒进入第三镜。剪辑拿到分镜和字幕后，转到第二部分，看同一单用到哪些星邦能力。'],
+ ['同一条通勤杯广告，在星邦去哪办？','回到刚才的装包镜头。依次问同事：挑片的方法放哪里？350 mL 出自哪份规格？有素材编号后，谁能取原片？','如果编导另行批准付费补图，到哪里查工具记录，到哪里查模型用量？','打开对应系统看任务与返回物，再选一条接入路径。请大家用自己的项目说出要带哪份材料、取哪个文件、等谁确认。'],
  ['拿同一句挑片需求问三次','先看 Skill 写了什么方法，再问“017 号镜头够剪 8 秒吗？”点 MCP，看媒体服务怎样把实测时长交回工作台。最后拆开插件，比较安装内容。','模型说镜头有 6 秒，这个数字是谁读出来的？','媒体服务运行探测程序。让大家指出哪一步只拿到了工具说明，哪一步才拿到 6 秒的回执。'],
  ['走一轮，再看哪里需要下一轮','从编导原话开始。先点意图改写核对限制，再看组好的模型请求。沿箭头读到工具回执和评估。','查到的素材只有 6 秒，而分镜要 8 秒，下一轮模型要多看到什么？','点“继续一轮”比较前后请求。允许继续找时可再查；涉及新的费用要等确认；交付标准满足即可结束。']
 ];
@@ -21,46 +32,22 @@ const openingLesson = {step:'poster', capability:null, picked:null, format:'csv'
 function restartOpening(){Object.assign(openingLesson,{step:'poster',capability:null,picked:null,format:'csv'})}
 const openingCapabilities=new Map(capabilityGroups.flatMap(group=>group.items.map(item=>[item.id,item])));
 const backToCapabilities='<button type="button" class="capBack" data-open-action="overview">← 返回业务例子</button>';
-// Centers of the goal, tool and completion illustrations in the 1536 × 1024 original.
-const posterWalk=[
- {id:'ask',label:'剪辑提问',x:180,y:638,source:'剪辑发到项目群',message:'“周五谁交字幕，封面又该找谁？请按《周会纪要》列张交接单。”',note:'交接单要列出负责人、截止时间和待定项。'},
- {id:'read',label:'工具查证',x:612,y:465,source:'《周会纪要》原文摘录',message:'“小林在周五 15:00 前把字幕样片交给剪辑。封面负责人待定。”',note:'模型请求读纪要，获准的文件工具取回这两句原文。'},
- {id:'handoff',label:'编导确认',x:1378,y:638,source:'剪辑在项目群收到的交接单',note:'模型按纪要列单。编导核对字幕安排，再定封面人选。'}
-];
-function posterEvidence(step){
- const receipt=step.id==='handoff'
-  ? '<dl class="posterHandoff"><div><dt>字幕样片</dt><dd>小林 · 周五 15:00 前交剪辑</dd></div><div><dt>封面</dt><dd><strong>负责人待确认</strong></dd></div></dl>'
-  : '<blockquote>'+esc(step.message)+'</blockquote>';
- return '<h3>'+esc(step.source)+'</h3>'+receipt+'<p>'+esc(step.note)+'</p>';
-}
-function posterPosition(step){
- return '--pin-x:'+step.x/1536*100+'%;--pin-y:'+step.y/1024*100+'%';
-}
 function originalPoster(){
- const first=posterWalk[0];
- const pins=posterWalk.map((s,i)=>'<button type="button" class="posterPin" data-poster-step="'+s.id+'" aria-label="第'+(i+1)+'步，'+s.label+'" aria-controls="poster-evidence" aria-pressed="'+(s===first)+'" style="'+posterPosition(s)+'"><span aria-hidden="true">'+(i+1)+'</span></button>').join('');
- const steps=posterWalk.map((s,i)=>'<button type="button" data-poster-step="'+s.id+'" aria-controls="poster-evidence" aria-pressed="'+(s===first)+'"><span aria-hidden="true">'+(i+1)+'</span>'+s.label+'</button>').join('');
- const buttons=posterSections.map(s=>'<button type="button" data-poster-section="'+esc(s.id)+'" aria-haspopup="dialog">'+esc(s.label)+'</button>').join('');
+ const sections=posterSections.map(s=>'<button type="button" data-poster-section="'+esc(s.id)+'" aria-haspopup="dialog">'+esc(s.label)+'</button>').join('');
+ const chapters=courseParts.map(({plate,title})=>btn(
+  '<span class="posterPartLabel">第'+(plate===1?'一':'二')+'部分</span><strong>'+esc(title)+'</strong>'+
+  '<span class="posterPartNote">'+(plate===1?'谁查镜头，谁拍板，剪辑拿到什么？':'去哪查规格、取原片、看模型用量？')+'</span><span class="posterPartArrow" aria-hidden="true">→</span>',
+  'intro:'+plate,'posterPart'
+ )).join('');
  return '<div class="posterLayout"><h1 class="openingTitle" tabindex="-1">'+esc(plates[0].title)+'</h1>'+
-  '<div class="posterAtlas"><figure class="posterBoard"><figcaption><strong>AI 能力全景</strong><span>点图中数字看交接</span><button type="button" data-poster-section="full" aria-haspopup="dialog">放大原图 ↗</button></figcaption>'+
-  '<div class="posterCanvas"><img class="openingPoster" width="1536" height="1024" src="'+plates[0].img+'" alt="上方从专用 AI 到通用智能的愿景，下方展示任务流程。图中三个标记分别对应设定目标、使用工具和完成任务。">'+
-  '<span class="posterFocus" aria-hidden="true" style="'+posterPosition(first)+'"></span>'+pins+'</div></figure>'+
-  '<nav class="posterSections" aria-label="分区读图"><strong>分区读图</strong>'+buttons+'</nav></div>'+
-  '<div class="posterGuide"><div class="posterCase"><p class="posterCaseLabel">课堂模拟</p><h2>审片会后的交接单</h2>'+
-  '<div class="posterSteps" role="group" aria-label="按步骤读图">'+steps+'</div>'+
-  '<div id="poster-evidence" aria-live="polite" aria-atomic="true">'+posterEvidence(first)+'</div></div>'+
-  '<button type="button" class="posterLesson" data-open-claw-map aria-haspopup="dialog">看 OpenClaw 架构图 <span aria-hidden="true">→</span></button>'+
-  '<div class="posterMore"><button type="button" data-opening-guide aria-haspopup="dialog">AI 概念与产品时间线</button>'+
-  '<button type="button" class="posterCatalog" data-open-action="catalog">12 个业务例子</button></div></div></div>';
-}
-function selectPosterStep(layout,id){
- const step=posterWalk.find(s=>s.id===id);
- if(!step)return;
- for(const button of layout.querySelectorAll('[data-poster-step]')){
-  button.setAttribute('aria-pressed',String(button.dataset.posterStep===id));
- }
- layout.querySelector('.posterFocus').style.cssText=posterPosition(step);
- layout.querySelector('#poster-evidence').innerHTML=posterEvidence(step);
+  '<div class="posterGuide"><div class="posterBrief"><p>编导的需求 · 课堂模拟</p><blockquote>“给通勤杯做条 15 秒广告，找个地铁装包镜头。付费出图前，先问我。”</blockquote></div>'+
+  '<nav class="posterParts" aria-label="两部分课程">'+chapters+'</nav></div>'+
+  '<div class="posterAtlas"><figure class="posterBoard"><figcaption><strong>AI 能力全景</strong><span>右侧为 AGI 愿景</span><button type="button" data-poster-section="full" aria-haspopup="dialog">放大原图 ↗</button></figcaption>'+
+  '<img class="openingPoster" width="1536" height="1024" src="'+plates[0].img+'" alt="上方从专用 AI 到通用智能的愿景，下方展示从目标到交付的任务流程。"></figure>'+
+  '<nav class="posterSections" aria-label="分区读图"><strong>分区读图</strong>'+sections+'</nav></div>'+
+  '<nav class="posterMore" aria-label="延伸阅读"><button type="button" data-opening-guide aria-haspopup="dialog">AI 概念与产品时间线</button>'+
+  '<button type="button" data-open-claw-map aria-haspopup="dialog">OpenClaw 架构</button>'+
+  '<button type="button" data-open-action="catalog">12 个业务例子</button></nav></div>';
 }
 function posterPanel(panel){
  const [x,y,w,h]=panel.crop;
@@ -166,10 +153,6 @@ document.addEventListener('click',event=>{
  }
  const button=event.target.closest('.openingDemo button');
  if(!button)return;
- if(button.dataset.posterStep){
-  if(button.getAttribute('aria-pressed')==='false')selectPosterStep(button.closest('.posterLayout'),button.dataset.posterStep);
-  return;
- }
  if(button.hasAttribute('data-open-claw-map')){
   history.replaceState(null,'','#intro/0/openclaw');
   return openClawFromPoster();
@@ -257,6 +240,25 @@ function mobileComponentView(n,p){
  const decision=p.zones.findIndex(z=>z.exhibit==='evaluateLoop');
  return '<div class="archPocket">'+heading+'<p>'+esc(p.lead)+'</p><div class="flowRail">'+nodes.slice(0,decision+1).join('')+'</div><h2>评估后有三条去路</h2>'+nodes.slice(decision+1).join('')+'</div>';
 }
+// Ordered to match the four systems in the company diagram.
+const companyCase=[
+ ['装包镜头怎么挑？','编导取团队的挑片方法。','拿到动作、场景和画幅的挑选标准。剪辑用它判断镜头是否合适，再用工具查时长。'],
+ ['350 mL 的出处在哪？','编导按项目和型号找橙色 B 款的规格。','拿到规格原文和出处。可以写 350 mL；旧广告里的保温时长还要另查。'],
+ ['有编号，能取原片吗？','剪辑用项目身份请求 CLIP-017 原片。','已接入并有下载权限时，素材服务返回文件或下载地址。只获准预览时，交接单标明还缺原片。'],
+ ['付费补图，去哪查用量？','这次 B 稿用现有镜头。如编导另批一张补图，按实际请求查模型记录。','生成工具接入公司模型网关时，可以核对模型、供应渠道、用量和费用。']
+];
+function mobileCompany(p){
+ const systemButtons=companyCase.map(([question],n)=>{
+  const name=domains[n][4],i=p.zones.findIndex(zone=>zone.t.startsWith(name));
+  return btn('<strong>'+esc(question)+'</strong><span>'+esc(name)+'　›</span>','spot:'+i,'companyQuestion','aria-haspopup="dialog"');
+ });
+ const other=p.zones.flatMap((zone,i)=>domains.some(domain=>zone.t.startsWith(domain[4]))?[]:[
+  btn('<b>'+esc(zone.t)+'</b><span>'+esc(zone.d)+'</span>','spot:'+i,'mini5 k'+zone.k,'aria-haspopup="dialog"')
+ ]);
+ return '<div class="companyPocket"><h1>'+esc(p.title)+'</h1><p>'+esc(p.lead)+'</p>'+
+  '<div class="companyQuestions">'+systemButtons.join('')+'</div>'+btn('放大架构图','magnify')+
+  '<details class="companyComponents"><summary>查图中其他部分</summary>'+other.join('')+'</details></div>';
+}
 function platePage(n){
  if(n===0){
   if(!printing)return openingPage();
@@ -265,16 +267,16 @@ function platePage(n){
  }
  const p=plates[n],info=p.zones.map(q=>q.t+'。'+q.d).join('。');
  const hits=p.zones.map((q,i)=>btn('','spot:'+i,'hot5','style="left:'+q.x/16+'%;top:'+q.y/8+'%;width:'+q.w/16+'%;height:'+q.h/8+'%" aria-label="'+esc('展开'+q.t)+'" aria-haspopup="dialog" title="'+esc('展开'+q.t)+'"')).join('');
- const cards=p.zones.map((q,i)=>btn('<b>'+esc(q.t)+'</b><span>'+esc(q.d)+'</span>','spot:'+i,'mini5 k'+q.k)).join('');
- const mobile=n===1?mobilePanorama(p):componentViews.includes(n)?mobileComponentView(n,p):'<h1>'+esc(p.title)+'</h1><p>'+esc(p.lead)+'</p>'+btn('放大整张图','magnify')+cards;
- return '<section class="frame picture5'+(componentViews.includes(n)?' panoramaPlate':'')+'"><div class="plate5">'+viewButtons(n)+'<img src="'+p.img+'" alt="'+esc(p.title+'。'+p.lead+info)+'">'+(printing?'':hits)+'</div>'+(printing?'':'<div class="mobile5">'+mobile+'</div>')+'</section>'
+ const mobile=n===2?mobileCompany(p):n===1?mobilePanorama(p):mobileComponentView(n,p);
+ return '<section class="frame picture5 '+(n===2?'companyPlate':'panoramaPlate')+'"><div class="plate5">'+viewButtons(n)+'<img src="'+p.img+'" alt="'+esc(p.title+'。'+p.lead+info)+'">'+(printing?'':hits)+'</div>'+(printing?'':'<div class="mobile5">'+mobile+'</div>')+'</section>'
 }
 function plateFoot(n){
- if(n===0)return btn('主讲提示','coach')+btn('下一页　Agent 全景图 →','next');
- const section=componentViews.includes(n)?1:n;
- const nextLabel=['拆开看组件','看三个概念','进入九层明细','看动作流','对照星邦'][n];
- const tabs=['能力总览','组件拆解','星邦对照'].map((v,i)=>btn((i+1)+'　'+v,'intro:'+i,sel(section===i))).join('');
- return '<div class="wrap plateTabs">'+tabs+btn('4　九层明细','mode:map')+'</div><span class="grow extra">点图中各区域看例子</span>'+btn('主讲提示','coach')+btn('上一步','prev','',n?'':'disabled')+btn(nextLabel+'　→','next','primary');
+ if(n===0)return btn('主讲提示','coach')+btn('进入第一部分 →','next');
+ const company=n===2;
+ const lessonAction=company?btn('看四种接入方式','path:0'):n===1?btn('8 秒只找到 6 秒 · 看两轮演示','exhibit:loopDemo','','aria-haspopup="dialog"'):'';
+ const back=n===1?'← 回开场':'← 回 Agent 全景';
+ return '<div class="courseTools">'+btn('主讲提示','coach')+lessonAction+(company?link('manual'):'')+'</div><div class="courseTurn">'+
+  btn(back,'prev')+btn(company?'讲完两部分，回开场':'第二部分 · 星邦底座 →','next','primary')+'</div>';
 }
 function spot5(i){
  if(S.plate===0)return;
@@ -283,8 +285,8 @@ function spot5(i){
  let [h,def,items,tip,a,label]=notes5[q.topic || k];
  const n=S.plate===2?['skill','knowledge','tool','model'].indexOf(k):-1;
  if(n>=0){
-  const d=domains[n],s=sysText[n];
-  h=d[4]+'　'+d[5];def=d[6];items=[[s[0],s[1]],[s[2],s[3]]];tip=d[7];a='path:'+([0,0,2,3][n]);label='看对应的接入路径'
+  const d=domains[n],[question,request,result]=companyCase[n];
+  h=d[4]+'　'+d[5];def=d[6];items=[[question,request],['本单能拿到什么',result]];tip='课堂模拟 · 本单的工具、项目权限和模型渠道以实际接入为准。';a='path:'+([0,0,2,3][n]);label='看对应的接入路径'
  }else if(S.plate===2&&k==='gov'){a='future:0';label='看后续建设方向'}
  let other=n>=0?btn('看'+domains[n][4]+'详情','sys:'+n):'';
  if(k==='tool'&&n<0)other=btn('拆开一个插件','detail:4.0.0');

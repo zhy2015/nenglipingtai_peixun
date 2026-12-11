@@ -1,7 +1,12 @@
 let tests=0;const ok=(c,m)=>{if(!c)throw Error(m);tests++};
 const click=a=>{let b=Array.from(document.querySelectorAll('button')).find(x=>x.dataset.a===a&&x.getBoundingClientRect().width>0);ok(b,'missing '+a);b.click()};
 const key=k=>document.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}));
-let seen=[];for(let n=0;n<5;n++)key('PageDown');click('detail:1.1.1');ok(document.querySelectorAll('.receipt img').length===3&&$('app').innerText.includes('metro.png'),'image');action('mode:map');click('start');
+let seen=[];
+for(const [command,plate] of [['PageDown',1],['PageDown',2],['PageUp',1],['PageUp',0],['PageDown',1],['PageDown',2],['PageDown',0]]){
+ key(command);
+ ok(S.mode==='intro'&&S.plate===plate&&location.hash==='#intro/'+plate,'Course navigation after '+command+': '+location.hash);
+}
+action('mode:map');click('detail:1.1.1');ok(document.querySelectorAll('.receipt img').length===3&&$('app').innerText.includes('metro.png'),'image');action('mode:map');click('start');
 for(let i=0;i<4;i++){ok(inBook()&&S.section===0&&S.cycle===i,'architecture');key('PageDown')}
 while(S.mode==='guide'&&seen.length<40){let id=guide[S.t].id;seen.push(id);if(id==='choose')click('set:open:1');if(id==='fact')click('set:fact:2');
  if(id==='proof'){let a=$('hours');a.value='12';a.dispatchEvent(new Event('input',{bubbles:true}));ok($('risk').textContent.includes('暂缓'),'risk12');a.value='10';a.dispatchEvent(new Event('input',{bubbles:true}));ok($('risk').textContent.includes('未命中'),'risk10')}

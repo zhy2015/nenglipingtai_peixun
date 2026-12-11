@@ -23,16 +23,18 @@ function save(n){let raw=Uint8Array.from(atob(files[n]),c=>c.charCodeAt(0));down
 function live(ext){download(new Blob([ext==='csv'?csv():srt()],{type:ext==='csv'?'text/csv;charset=utf-8':'application/x-subrip'}),'通勤广告-开头'+(S.open+1)+'-收尾'+(S.end+1)+'-'+time().slice(1).map((n,i)=>n-time()[i]).join('-')+'.'+ext)}
 function draw(sync=true,scroll=true){
  let m=S.mode,talk=m==='guide',deepMode=m==='deep';
- const sectionNav=inBook()?book[S.section][0]:'',mainMode=['tt','future'].includes(sectionNav)?'tt':inBook()?(S.section===0?'system':'xb'):m;
  const opening=m==='intro'&&S.plate===0;
+ const part=m==='intro'?(componentViews.includes(S.plate)?1:S.plate):inBook()?(S.section===0?1:2):0;
  document.body.classList.toggle('onOpening',opening);
  const brand=btn('星邦　<span>AI 工作台</span>','intro:0','brand');
  $('nav').innerHTML=opening
   ?brand+'<nav class="openingUtilities" aria-label="课程工具">'+btn('课程目录','index')+btn('资料与导出','more')+'</nav>'
-  :brand+'<div class="wrap mainNav">'+[['能力总览','intro'],['九层明细','map'],['决策循环','system'],['分层查阅','deep'],['现场讲解','guide'],['星邦底座','xb'],['TT 案例','tt'],['平台实看','cat']].map(([s,a])=>btn(s,({system:'system:0',xb:'system:1',tt:'tt:0'})[a]||'mode:'+a,sel(mainMode===a))).join('')+'</div><div class="right">'+btn('全屏','full')+btn('资料与导出','more')+'</div>';
+  :brand+'<nav class="courseNav" aria-label="课程主线">'+courseParts.map(p=>
+   btn((p.plate===1?'第一部分':'第二部分')+' · '+p.nav,'intro:'+p.plate,sel(part===p.plate),'aria-pressed="'+(part===p.plate)+'"')
+  ).join('')+'</nav><div class="right courseUtilities">'+btn('课程目录','index')+btn('全屏','full')+btn('资料与导出','more')+'</div>';
  $('app').innerHTML=m==='intro'?platePage(S.plate):inBook()?bookPage():m==='map'?mapPage():talk?currentLecture():deepMode?'<div class="readHost">'+rail4()+deep()+'</div>':catalog();
  $('foot').innerHTML=m==='intro'?plateFoot(S.plate):m==='map'?btn('上一步','intro:2')+'<span class="grow extra">按 1–9 查阅分层　·　0 回能力总览　·　F 全屏</span>'+btn('查看任务 872','detail:1.1.1')+btn('讲解目录','index')+btn('下一步　→','next','primary'):
- inBook()?btn('回到总图','intro:'+S.plate)+btn('架构目录','atlasIndex')+'<span class="grow extra">左右键翻页　·　案例和费用均为示例</span>'+btn('上一步','prev')+btn(S.section===book.length-1?'平台实看 →':S.section===book.length-2?'后续建设 →':'下一步　→','next','primary'):
+ inBook()?btn(S.section===0?'回 Agent 全景':'回星邦底座','intro:'+part)+btn('架构目录','atlasIndex')+'<span class="grow extra">左右键翻页　·　案例和费用均为示例</span>'+btn('上一步','prev')+btn(S.section===book.length-1?'平台实看 →':S.section===book.length-2?'后续建设 →':'下一步　→','next','primary'):
  talk?btn('目录','index')+btn('主讲提示','speaker','extra')+'<span class="grow extra">← → 或翻页笔逐步推进　·　案例选择自动保留</span>'+btn('回到总图','intro:'+S.plate,'extra')+btn('上一步','prev')+btn(guideAdvanceLabel(),'next','primary'):
  deepMode?btn('回到总图','intro:'+S.plate)+'<span class="grow extra">← → 换主题　·　↑ ↓ 换例子</span>'+btn('上一主题','prev')+btn('下一主题','next')+btn('进入现场讲解','related','primary extra'):
  btn('回到总图','intro:'+S.plate)+'<span class="grow extra">平台入口仅在点击时联网　·　以实际账号权限为准</span>'+btn('资料与出处','sources')+btn('上一页','prev')+(S.cat<catalogs.length-1?btn('下一页','next','primary'):btn('讨论与分工','handoff','primary'));
@@ -46,11 +48,37 @@ function sources(){
  [['通用架构与星邦','shared intro agent lg skill mcp'],['Harness、上下文和评估','harness state context window evals'],['可选实例 · 模型接口与文件生成','modelInputs toolCalls svgGraphics programFiles'],['腾讯 WorkBuddy 和 SkillHub','wb wbpic expert conn auto lib qq meet'],['豆包工作与 AI 同事','db plug col dev task'],['阿里云、火山与模型评测','ali copy bai amcp hot media ats aa'],['星邦内部资料与入口','manual jd sb kb xb gw']].map(([s,a])=>'<div class="block"><h3>'+s+'</h3>'+refs(a.split(' '))+'</div>').join('')+small('本版更新于 2026 年 12 月 11 日。核心讲解、互动、下载可离线使用。原厂界面与文档链接需要联网，个别页面需要登录。'))
 }
 function small(s){return '<small>'+s+'</small>'}
-function showIndex(){show('现场讲解目录',wrap(btn('能力总览','intro:0')+btn('组件拆解','intro:1')+btn('星邦对照','intro:2')+btn('九层明细','mode:map')+btn('决策循环','system:0')+btn('星邦底座','system:1')+btn('四种接入方式','path:0')+btn('TT 交付案例','tt:0')+btn('演示分工','handoff'))+'<p>左右键逐步推进。点目录可直接定位，已选的口播与素材会保留。</p><div class="guideList">'+guide.map((g,n)=>btn('<b>'+String(n+1).padStart(2,'0')+'</b>'+g.name,'jump:'+g.id,sel(n===S.t))).join('')+'</div>'+wrap(btn('从头讲起','startCourse','primary')+btn('重置课堂选择','resetAsk')))}
-function more(){show('讲解与文件',wrap(btn('下载讲解图','artwork','primary')+btn('架构目录','atlasIndex')+btn('讲解目录','index')+btn('演示分工','handoff')+btn('资料与出处','sources'))+block('现场操作','左右键、空格或翻页笔推进讲解。按 0 回能力总览，1–9 查阅分层，F 切换全屏。选片、时间安排和口播保存在当前浏览器可用的本地存储中。')+wrap((S.mode==='intro'&&S.plate===0?btn('全屏','full'):'')+btn(S.mode==='intro'&&S.plate===0?'保存总览图 PNG':'保存当前画面 PNG','png')+btn('打印课堂讲义','print')+btn('重置课堂选择','resetAsk'))+block('两套文件怎么区分','示例 Skill 包包含 Python 3.8+ 程序、模板、六份原版分镜和字幕，镜头时长固定为 3 / 8 / 4 秒。现场交付稿会跟着你选的口播和时间分配变化。')+wrap(btn('下载示例 Skill 包','save:commute-ad.zip','primary')+btn('打开当前交付稿','jump:deliver'))+block('打印说明','课堂讲义采用统一示范答案，选用 017 并调整为 3 / 6 / 6 秒，包含全景、讲解要点和平台对照。临场选择请在交付页单独下载。'))}
-function handoff(){show('两段主讲，各自讲完再演示',block('上半场　/　主讲','先用一份广告需求看工作台能办哪些事，再从组件图解释 Agent 如何推进任务，接着讲星邦四项底座能力。拿星邦 AI、无限创意、投放系统里的真实任务，说明哪些环节适合在原页面做，哪些可以从工作台组织。')+block('上半场　/　同事演示','建议 18 分钟。星邦占 9 分钟，依次展示技能文件、资料出处、工具返回和模型用量。腾讯、阿里、字节各 3 分钟，分别看授权、技能迁移和字幕工具。提前打开已授权、脱敏的样例。')+block('中场休息　/　10 分钟','只安排这一次休息。')+block('下半场　/　主讲后由同事演示','主讲介绍豆包各部分。同事建议用 12 分钟演示工作台与 AI 同事、资料库与插件、自动任务、手机接管和选模型。可以预先准备生成结果，避免等待。')+block('讨论','按三小时、主讲合计 90 分钟、两次演示合计 30 分钟估算，余下 50 分钟讨论。请各组带一个真实任务，说清能复用的做法、缺的资料、要接的工具和需要人确认的位置。'))}
+function showIndex(){
+ const descriptions={
+  1:'编导交代一条 15 秒通勤杯广告，跟着装包镜头看模型提议、工具查证、编导定稿。',
+  2:'接着查同一款杯子的团队写法、商品规格、素材权限和出图用量。'
+ };
+ const parts=courseParts.map(part=>btn(
+  '<small>'+['第一部分','第二部分'][part.plate-1]+'</small><strong>'+esc(part.title)+'</strong><span>'+descriptions[part.plate]+'</span>',
+  'intro:'+part.plate,'coursePartLink'
+ )).join('');
+ const references=[
+  ['产品时间线','timeline'],['决策循环','system:0'],['九层明细','mode:map'],['分层查阅','mode:deep'],
+  ['星邦底座全景','system:1'],['四种接入方式','path:0'],['TT 交付案例','tt:0'],['平台实看','mode:cat']
+ ].map(([label,action])=>btn(label,action)).join('');
+ const topics=guide.map(g=>btn(esc(g.name),'jump:'+g.id,sel(S.mode==='guide'&&g===guide[S.t]))).join('');
+ show('课程目录','<nav class="courseParts" aria-label="两段主讲">'+parts+'</nav>'+
+  '<details class="courseReferences"><summary>参考图与讲解索引</summary>'+
+  '<nav class="courseReferenceLinks" aria-label="参考图与专题">'+references+'</nav>'+
+  '<details class="courseTopicIndex"><summary>按讲解点查找（'+guide.length+'）</summary><div class="guideList">'+topics+'</div></details>'+
+  '</details><div class="courseMenuTools">'+btn('回到开场原图','startCourse')+btn('演示分工','handoff')+btn('重置课堂选择','resetAsk')+'</div>');
+}
+function more(){show('讲解与文件',wrap(btn('下载讲解图','artwork','primary')+btn('架构目录','atlasIndex')+btn('讲解目录','index')+btn('演示分工','handoff')+btn('资料与出处','sources'))+block('现场操作','左右键、空格或翻页笔推进讲解。按 0 回能力总览，1–9 查阅分层，F 切换全屏。选片、时间安排和口播保存在当前浏览器可用的本地存储中。')+wrap(btn('全屏','full')+btn(S.mode==='intro'&&S.plate===0?'保存总览图 PNG':'保存当前画面 PNG','png')+btn('打印课堂讲义','print')+btn('重置课堂选择','resetAsk'))+block('两套文件怎么区分','示例 Skill 包包含 Python 3.8+ 程序、模板、六份原版分镜和字幕，镜头时长固定为 3 / 8 / 4 秒。现场交付稿会跟着你选的口播和时间分配变化。')+wrap(btn('下载示例 Skill 包','save:commute-ad.zip','primary')+btn('打开当前交付稿','jump:deliver'))+block('打印说明','课堂讲义采用统一示范答案，选用 017 并调整为 3 / 6 / 6 秒，包含全景、讲解要点和平台对照。临场选择请在交付页单独下载。'))}
+function handoff(){
+ show('两段主讲与同事演示',
+  block('上半场 · '+esc(courseParts[0].title),'用能力原图开场。编导交代同一条通勤杯广告，主讲带大家看 Agent 全景图。第二镜要 8 秒，工具回报只有 6 秒；请编导确认改稿，再让剪辑核对分镜和字幕。')+
+  block('同事演示 · 18 分钟','打开一条教学任务，展示需求、工具回执、确认稿和下载文件。现场有人问到其他工作台时，可用腾讯的会议授权、阿里的技能导入或火山的字幕工具作对照。')+
+  block('中场休息 · 10 分钟','回来后继续用同一条通勤杯广告，找公司里实际可用的资料和能力。')+
+  block('下半场 · '+esc(courseParts[1].title),'主讲沿这单广告讲星邦四套系统。组内同事用 12 分钟展示已授权、脱敏的一份技能、一个商品出处、一条工具回执和一笔模型用量。可从日常使用的工作台进入；需要跨产品对照时再打开豆包工作等平台资料。')+
+  block('讨论 · 带一项明天要做的任务','全课 3 小时，主讲合计 90–120 分钟。扣去两次演示和休息，讨论约 20–50 分钟。各组说清可复用的做法、缺的资料、需要的工具，以及哪一步等人拍板。'));
+}
 function move(n){
- if(S.mode==='intro'){const target=plateOrder.indexOf(S.plate)+n;if(target>=plateOrder.length)S.mode='map';else atPlate(plateOrder[Math.max(0,target)]);return}
+ if(S.mode==='intro'){atPlate(courseNeighbor(S.plate,n>0));return}
  if(inBook()){
  if(S.section===0&&S.cycle+n>=0&&S.cycle+n<4){S.cycle+=n;return}
  if(S.section===0&&n>0){jump('compare');return}if(S.section===1&&n<0){jump('bridge');return}if(S.section+n<0)S.mode='map';else if(S.section+n>=book.length){S.mode='cat';S.cat=0}else{S.section+=n;if(S.section===0)S.cycle=n<0?3:0}return}
@@ -80,6 +108,10 @@ function action(a){
  case 'close':return;
  case 'startCourse':atPlate(0);break;
  case 'intro':atPlate(n);break;
+ case 'timeline':
+  atPlate(0);draw(true);
+  document.querySelector('[data-opening-guide]')?.focus({preventScroll:true});
+  return showOpeningGuide('timeline');
  case 'spot':return spot5(n);
  case 'exhibit':return showExhibit(b);
  case 'coach':return teach5();

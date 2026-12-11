@@ -10,63 +10,81 @@ const htmlFile = path.resolve(__dirname, '..', 'site.html');
 const zipFile = path.resolve(__dirname, '..', '..', 'v2', 'commute-ad.zip');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
-async function inspectPoster(page, home, mobile, activate) {
-  const groups = ['.posterPin', '.posterSteps button'];
-  const details = { ask: ['周五谁交字幕'], read: ['小林', '15:00', '封面'], handoff: ['小林', '待确认'] };
-  const steps = Object.keys(details);
-  const control = (group, step) => home.locator(group + '[data-poster-step="' + step + '"]');
-  const evidence = page.locator('#poster-evidence');
-  async function checkStep(selected) {
-    await evidence.waitFor();
-    for (const phrase of details[selected]) {
-      assert((await evidence.innerText()).includes(phrase), selected + ': missing ' + phrase);
-    }
-    for (const group of groups) {
-      for (const step of steps) {
-        assert.equal(await control(group, step).getAttribute('aria-pressed'), String(step === selected),
-          group + ': selection after activating ' + selected);
-      }
-    }
-    if (mobile) {
-      const overflow = await home.evaluate(element => Math.max(
-        document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        element.scrollWidth - element.clientWidth
-      ));
-      assert(overflow <= 1, selected + ': mobile homepage overflows horizontally by ' + overflow + 'px');
-    }
-  }
-  for (const group of groups) {
-    for (const step of steps) {
-      const button = control(group, step);
-      if (mobile) {
-        const box = await button.boundingBox();
-        assert(box && box.width >= 44 && box.height >= 44, group + '/' + step + ': touch target below 44px');
-      }
-      await activate(button);
-      await checkStep(step);
-    }
-  }
+function action(scope, name) {
+  return scope.locator('button[data-a="' + name + '"]:visible').first();
+}
+
+async function inspectPoster(page, home, activate) {
   const dialog = page.locator('dialog[open]');
-  const closeDialog = () => activate(dialog.locator('button[data-a="close"]:visible').first());
-  await activate(home.locator('[data-open-claw-map]:visible'));
+  const close = async () => {
+    await activate(action(dialog, 'close'));
+    await dialog.waitFor({ state: 'hidden' });
+  };
+  await activate(home.locator('[data-open-claw-map]'));
   await page.waitForURL(url => url.hash === '#intro/0/openclaw');
   await dialog.locator('[data-intro-panel="claw"]:visible').waitFor();
-  await closeDialog();
-  await dialog.waitFor({ state: 'hidden' });
-  await checkStep('handoff');
+  await close();
 
-  await activate(home.locator('[data-poster-section="full"]:visible'));
+  await activate(home.locator('[data-opening-guide]'));
+  await activate(dialog.locator('[data-intro-tab="timeline"]'));
+  await page.waitForURL(url => url.hash === '#intro/0/timeline');
+  await dialog.locator('[data-product-timeline]:visible').waitFor();
+  await close();
+
+  await activate(home.locator('[data-poster-section="scope"]'));
+  await dialog.locator('.posterDetail[data-poster-section-id="scope"]').waitFor();
+  await close();
+  await activate(home.locator('[data-poster-section="full"]'));
   const original = dialog.locator('.posterZoomViewport img');
-  await original.waitFor();
   const widthBeforeFit = (await original.boundingBox()).width;
-  const fit = dialog.getByRole('button', { name: '适应窗口' });
-  await activate(fit);
+  await activate(dialog.getByRole('button', { name: '适应窗口' }));
   const fitted = await original.boundingBox();
   const viewport = await dialog.locator('.posterZoomViewport').boundingBox();
   assert(fitted.width < widthBeforeFit && fitted.width <= viewport.width + 1, 'original poster did not fit the window');
-  await closeDialog();
-  await dialog.waitFor({ state: 'hidden' });
-  await checkStep('handoff');
+  await close();
+  await activate(home.locator('[data-open-action="catalog"]'));
+  const overview = page.locator('.openingDemo[data-open-step="overview"]');
+  assert.equal(await overview.locator('[data-capability]').count(), 12);
+  await activate(overview.locator('[data-open-action="poster"]'));
+  await home.waitFor();
+}
+
+async function downloadBytes(page, button, activate, filename, directory) {
+  const [download] = await Promise.all([page.waitForEvent('download'), activate(button)]);
+  assert.equal(download.suggestedFilename(), filename);
+  const saved = path.join(directory, filename);
+  await download.saveAs(saved);
+  assert.equal(await download.failure(), null);
+  return fs.readFile(saved);
+}
+
+async function inspectExecution(page, activate, directory) {
+  const dialog = page.locator('dialog[open]');
+  await activate(action(page.locator('footer'), 'exhibit:loopDemo'));
+  await page.waitForURL(url => url.hash === '#intro/1/loop');
+  const next = action(dialog, 'motion:next');
+  const approve = action(dialog, 'motion:approve');
+  const handover = action(dialog, 'exhibit:handover');
+  const progress = dialog.locator('.loopCount').filter({ hasText: /\d+\s*\/\s*\d+/ });
+  const count = (await progress.innerText()).match(/\/\s*(\d+)/);
+  assert(count, 'execution should show progress');
+  let approved = false;
+  for (let step = 0; step < Number(count[1]) && !(await handover.isVisible()); step++) {
+    if (await approve.isVisible()) {
+      assert(await next.isDisabled(), 'approval must pause the lesson');
+      await activate(approve);
+      approved = true;
+    } else {
+      await activate(next);
+    }
+  }
+  assert(approved, 'the learner must approve the B cut before handoff');
+  await activate(handover);
+  const srt = await downloadBytes(page, action(dialog, 'cut:srt'), activate, '通勤杯-B稿-3-6-6.srt', directory);
+  assert.match(srt.toString('utf8'), /00:00:03,000 --> 00:00:09,000/);
+  assert.match(srt.toString('utf8'), /00:00:09,000 --> 00:00:15,000/);
+  await activate(action(dialog, 'close'));
+  await page.waitForURL(url => url.hash === '#intro/1');
 }
 
 async function inspect(browser, url, device, expected, directory) {
@@ -83,30 +101,65 @@ async function inspect(browser, url, device, expected, directory) {
     assert(response && response.ok(), device + ': homepage HTTP status ' + response?.status());
     assert.equal(sha(await response.body()), expected.html, device + ': homepage SHA-256');
     const home = page.locator('.openingDemo[data-open-step="poster"]');
-    assert.equal(await home.locator('h1').innerText(), 'AI 工作台能替业务做哪些事？');
     const activate = locator => mobile ? locator.tap() : locator.click();
-    const clickAction = name => activate(page.locator('button[data-a="' + name + '"]:visible').first());
-    await inspectPoster(page, home, mobile, activate);
-    await activate(home.locator('[data-poster-section="scope"]'));
-    await page.locator('dialog[open] .posterDetail[data-poster-section-id="scope"]').waitFor();
-    await clickAction('close');
-    await clickAction('next');
-    await page.waitForURL(url => url.hash === '#intro/1');
-    await clickAction('prev');
-    await page.waitForURL(url => url.hash === '#intro/0');
+    const dialog = page.locator('dialog[open]');
+    const footer = page.locator('footer');
+    const clickRoute = async (scope, name, hash) => {
+      await activate(action(scope, name));
+      await page.waitForURL(url => url.hash === hash);
+    };
     await home.waitFor();
-    await clickAction('more');
-    const [download] = await Promise.all([
-      page.waitForEvent('download'),
-      clickAction('save:commute-ad.zip')
-    ]);
-    assert.equal(download.suggestedFilename(), 'commute-ad.zip');
-    const saved = path.join(directory, device + '.zip');
-    await download.saveAs(saved);
-    assert.equal(await download.failure(), null);
-    assert.equal(sha(await fs.readFile(saved)), expected.zip, device + ': downloaded ZIP SHA-256');
+    const task = await home.innerText();
+    assert.match(task, /通勤杯/);
+    assert.match(task, /15\s*秒/);
+    assert.match(task, /编导/);
+    if (mobile) {
+      assert(await home.evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'mobile homepage overflows');
+      for (const plate of [1, 2]) {
+        const box = await action(home, 'intro:' + plate).boundingBox();
+        assert(box && box.width >= 44 && box.height >= 44, 'small section target: ' + plate);
+      }
+    }
+    await inspectPoster(page, home, activate);
+    await clickRoute(home, 'intro:1', '#intro/1');
+    await clickRoute(page.locator('main'), 'intro:3', '#intro/1/concepts');
+    await clickRoute(footer, 'prev', '#intro/1');
+    await clickRoute(page.locator('main'), 'intro:4', '#intro/1/flow');
+    await clickRoute(footer, 'prev', '#intro/1');
+    await inspectExecution(page, activate, directory);
+    await clickRoute(footer, 'next', '#intro/2');
+    await clickRoute(footer, 'prev', '#intro/1');
+    await clickRoute(footer, 'prev', '#intro/0');
+    await clickRoute(home, 'intro:2', '#intro/2');
+    for (const [index, name] of ['SkillBox','AssetHub','xbentry','exec-gateway'].entries()) {
+      const system = mobile ? page.locator('.companyQuestion').nth(index)
+        : page.locator('.hot5[aria-label^="展开' + name + '"]');
+      await activate(system);
+      assert((await dialog.locator('h2').innerText()).includes(name), 'wrong company system: ' + name);
+      assert((await dialog.innerText()).includes('本单能拿到什么'), 'missing company case: ' + name);
+      await activate(action(dialog, 'close'));
+    }
+    await clickRoute(footer, 'path:0', '#path/0');
+    const lookup = await page.locator('main').innerText();
+    assert.match(lookup, /SkillBox/);
+    assert.match(lookup, /AssetHub/);
+    await page.goBack();
+    await page.waitForURL(url => url.hash === '#intro/2');
+    await clickRoute(footer, 'next', '#intro/0');
+
+    for (const part of [1, 2]) {
+      await activate(action(page, 'index'));
+      await clickRoute(dialog, 'intro:' + part, '#intro/' + part);
+      await page.reload({ waitUntil: 'load' });
+      await action(footer, part === 1 ? 'exhibit:loopDemo' : 'path:0').waitFor();
+      if (part === 1) await clickRoute(footer, 'prev', '#intro/0');
+      else await clickRoute(footer, 'next', '#intro/0');
+    }
+    await activate(action(page, 'more'));
+    const zip = await downloadBytes(page, action(dialog, 'save:commute-ad.zip'), activate, 'commute-ad.zip', directory);
+    assert.equal(sha(zip), expected.zip, device + ': downloaded ZIP SHA-256');
     assert.deepEqual(errors, [], device + ': page errors');
-    console.log(device + ': poster steps and evidence, OpenClaw return, original poster zoom, forward/back navigation and downloaded ZIP passed');
+    console.log(device + ': both sections, course menu, references, approval, B-cut SRT, company path, return navigation and ZIP passed');
   } finally {
     await context.close();
   }

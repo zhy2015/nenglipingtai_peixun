@@ -1,13 +1,11 @@
 /* Course context is a separate reading view, reached from the original poster. */
-.posterGuide .posterLesson {
-  display:flex; justify-content:space-between; align-items:center; width:100%;
-  margin-top:.85rem; padding:.57rem .76rem; min-height:42px;
-  color:#254f65; background:#f4f7f8; border:1px solid #c6d4da; font-size:1.06rem;
+.posterMore { grid-area: more; display: flex; flex-wrap: wrap; gap: 0 .8rem; margin-top: .55rem; }
+.posterMore button {
+  min-height: 44px; margin: 0; padding: .3rem 0; border: 0; background: transparent;
+  color: #466052; font-size: .94rem; text-align: start;
+  text-decoration: underline; text-decoration-color: #b3c6bd; text-underline-offset: .24em;
 }
-.posterGuide .posterLesson:hover { background:#e9eff2; color:#173d51; }
-.posterMore {display:flex;flex-wrap:wrap;gap:0 .9rem;margin-top:.55rem}
-.posterGuide .posterMore button {padding:.3rem 0;min-height:40px;margin:0;background:transparent;border:0;color:#36566a;font-size:.94rem;text-align:start;text-decoration:underline;text-decoration-color:#afc4cf;text-underline-offset:.25em}
-.posterGuide .posterMore button:hover {color:#123e5a;text-decoration-color:currentColor}
+.posterMore button:hover { color: #205740; text-decoration-color: currentColor; }
 #modal:has([data-lesson="intro"]) {
   --sk-green:#195578; --sk-line:#c8d6dd; --sk-muted:#415b69;
   width:min(70rem,96vw); color:#173247;

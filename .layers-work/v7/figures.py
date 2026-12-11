@@ -10,8 +10,8 @@ green=('#087456','#f0faf5','#62ac92')
 amber=('#934504','#fff7e9','#d9a453')
 slate=('#304c68','#f4f7fa','#9bafc1')
 teal=('#07647e','#eff9fc','#74afc2')
-titles=['AI 工作台能替业务做哪些事？','哪些组件支撑了工作台的能力？','换了工作台，星邦的哪些能力还能用？']
-leads=['在豆包工作、WorkBuddy 这类工作台里，你可以这样交代：“为通勤杯写三个开头。等我选好，再做分镜。”','教学示例：为通勤杯做一条 15 秒广告。编导先看三个开头和备选镜头，再决定是否付费做分镜图。','常说的“三件套”在右边。加上下方的模型网关，四套系统共同支持不同的工作台和业务应用。']
+titles=['AI 工作台能替业务做哪些事？','哪些组件支撑了工作台的能力？','这条通勤杯广告，在星邦怎么做？']
+leads=['在豆包工作、WorkBuddy 这类工作台里，你可以这样交代：“为通勤杯写三个开头。等我选好，再做分镜。”','教学示例：为通勤杯做一条 15 秒广告。编导先看三个开头和备选镜头，再决定是否付费做分镜图。','课堂模拟 · 还是这条 15 秒广告。点系统看挑片方法、商品规格和取片权限。如果另批了补图，再查模型用量。']
 def rect(x,y,W,H,c=w,b='none',r=12,bw=1.6):
  parts.append(f'<rect x="{x}" y="{y}" width="{W}" height="{H}" rx="{r}" fill="{c}" stroke="{b}" stroke-width="{bw}"/>')
 def label(x,y,t,z=23,c=ink,b=500,a='start',limit=1000):
@@ -85,7 +85,7 @@ def company_overview():
  mid(1096,399,'返回',19,muted,600);arrow(1135,364,1057,364)
  right='面向业务的三套系统'
  pane(1142,125,424,396,green,'layers',right)
- services=[('book','SkillBox  技能库','审核、发布和更新团队方法','skill'),('folder','AssetHub  知识库','按项目检索资料，带回可核对的出处','knowledge'),('tool','xbentry  MCP 能力网关','接工具、核权限与额度、查调用记录','tool')]
+ services=[('book','SkillBox  技能库','取团队挑选装包镜头的方法','skill'),('folder','AssetHub  知识库','查本款 350 mL 的规格出处','knowledge'),('tool','xbentry  MCP 能力网关','按项目授权请求取回原片','tool')]
  for i,(ic,h,d,k) in enumerate(services):
   y=193+89*i
   rect(1160,y,388,79,w,'#a1ccba',10)
@@ -113,8 +113,8 @@ def company_plate():
  if n==2:
   arrow(1355,524,1355,558,teal[0]);label(1371,548,'生成工具也可接入',17.2,teal[0],550)
  rect(34,563,1532,102,teal[1],teal[2],14,2)
- icon(56,595,'model',teal[0],38);label(108,606,'exec-gateway',26,teal[0],700,limit=207);label(108,639,'统一的模型网关',20,muted,480,limit=205)
- hit(34,563,278,102,'model','exec-gateway','接入多种模型。员工使用客户端自带模型时，费用是否计入公司以配置为准。')
+ icon(56,595,'model',teal[0],38);label(108,606,'exec-gateway',26,teal[0],700,limit=207);label(108,639,'查补图的模型用量',20,muted,480,limit=205)
+ hit(34,563,278,102,'model','exec-gateway','若另行批准补图，按实际模型、渠道和用量查费用。')
  models=[('message','图文理解与编程','可由同一模型完成'),('image','图片生成','例如 Seedream'),('video','视频生成','例如 Seedance、Magi'),('settings','渠道与用量','选供应商，查状态和费用')]
  for i,(ic,h,d) in enumerate(models):
   x=320+i*310
