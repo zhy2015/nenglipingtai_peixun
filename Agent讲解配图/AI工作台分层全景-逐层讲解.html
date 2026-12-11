@@ -802,67 +802,161 @@ body.paper .frame.picture5{width:90rem;height:50.625rem;padding:0;justify-conten
   .capCondition { font-size: .98rem; }
 }
 
-/* Project the supplied map at its native aspect ratio. Keep reading aids beside it. */
+/* The original artwork owns the coordinate system for all three targets. */
 .frame.openingDemo[data-open-step="poster"] {
-  width: min(94rem, calc(100% - 36px));
-  padding-block: .65rem;
+  width: min(83rem, calc(100% - 3rem));
+  padding-block: clamp(.7rem, 1.7vh, 1.5rem);
 }
 .posterLayout {
+  --poster-accent: #146956;
+  --poster-rule: #d8e1de;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(14rem, 17.5rem);
-  grid-template-areas: "image heading" "image guide";
-  grid-template-rows: auto auto;
-  column-gap: clamp(1.4rem, 3vw, 3rem);
-  row-gap: .8rem;
+  grid-template-columns: minmax(0, 2.05fr) minmax(20rem, 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas: "atlas ." "atlas heading" "atlas guide" "atlas .";
+  column-gap: clamp(1.6rem, 3.2vw, 3.3rem);
   align-items: start;
 }
 .posterLayout .openingTitle {
   grid-area: heading;
   align-self: end;
+  margin-bottom: 1.4rem;
 }
 .openingDemo[data-open-step="poster"] .openingTitle {
-  max-width: none;
-  font-size: clamp(1.85rem, 2.55vw, 2.6rem);
-  letter-spacing: -.035em;
-  line-height: 1.26;
+  max-width: 12em;
+  font-size: clamp(2rem, 2.65vw, 2.8rem);
+  line-height: 1.2;
+  letter-spacing: -.04em;
   text-wrap: balance;
 }
-.openingDemo .posterSheet {
-  grid-area: image;
-  display: block;
+.posterAtlas {
+  grid-area: atlas;
   align-self: center;
   justify-self: center;
-  max-width: 100%;
-  width: min(100%, calc(150vh - 15.9rem), 1536px);
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  background: white;
-  color: #365977;
+  width: min(100%, calc(150vh - 23.8rem));
+}
+.posterBoard {
+  position: relative;
+  grid-area: image;
+  margin: 0;
+  background: #fbfaf5;
+  border: 1px solid #dcded5;
+  border-radius: .65rem;
+  overflow: hidden;
+}
+.posterBoard figcaption {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding-inline: .95rem .55rem;
+  min-height: 40px;
+  color: #40554f;
+  border-bottom: 1px solid #e3e4dc;
+  background: #f5f5ed;
+  font-size: .95rem;
+}
+.posterBoard figcaption span { flex: 1; font-size: .88rem; color: #53665e; }
+.posterBoard figcaption button, .posterSections button {
+  min-height: 40px;
+  padding: .3rem .45rem;
+  border: 0;
+  color: #355e52;
+  background: transparent;
+  font-size: .95rem;
+}
+.posterCanvas { position: relative; }
+.posterBoard figcaption button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   cursor: zoom-in;
 }
-.posterSheet .openingPoster { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; }
-.posterSheet span {
-  display: block;
-  padding: .18rem .3rem 0;
-  text-align: right;
-  font-size: .94rem;
-  font-weight: 560;
+.posterCanvas .openingPoster { display: block; width: 100%; height: auto; }
+.posterCanvas .posterPin, .posterFocus {
+  position: absolute;
+  left: var(--pin-x);
+  top: var(--pin-y);
+  width: max(8.5%, 44px);
+  height: max(14.1%, 44px);
+  transform: translate(-50%, -50%);
+  border-radius: .45rem;
 }
-.openingDemo .posterSheet:hover { background: #fff; color: #174fa5; }
-.posterSheet:hover span { text-decoration: underline; text-underline-offset: .2em; }
+.posterCanvas .posterPin, .posterCanvas .posterPin:hover {
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.posterPin[aria-pressed="false"] { outline: 1px dashed rgb(58 97 77 / 55%); outline-offset: -1px; }
+.posterPin span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.42rem;
+  height: 1.42rem;
+  transform: translate(-32%, -34%);
+  border: 1.5px solid #6c827a;
+  border-radius: 50%;
+  color: #324d41;
+  background: #fffef9;
+  font: 650 .87rem/1 system-ui, sans-serif;
+}
+.posterPin[data-poster-step="read"] span { left: auto; right: 0; transform: translateY(-34%); }
+.posterPin[aria-pressed="true"] span, .posterPin:hover span {
+  background: var(--poster-accent); color: white; border-color: white;
+}
+.posterFocus {
+  pointer-events: none;
+  border: 2px solid var(--poster-accent);
+  background: rgb(34 129 92 / 5%);
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 84%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .posterFocus { transition: left .35s ease-in-out, top .35s ease-in-out; }
+}
+.posterSections {
+  grid-area: sections;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 .55rem;
+  padding-top: .35rem;
+}
+.posterSections strong { color: #4e625b; font-size: .89rem; margin-right: .35rem; }
+.posterSections button { text-decoration: underline; text-underline-offset: .25em; text-decoration-color: #b3c6bd; }
 .posterGuide { grid-area: guide; }
-.posterGuide > p { margin: 0; font-size: 1.03rem; color: #496073; line-height: 1.65; }
-.posterGuide h2 { margin: 1.45rem 0 .4rem; font-size: 1.1rem; }
-.posterSections { display: grid; border-top: 1px solid #d6e0e5; }
-.posterSections button {
-  display: flex; justify-content: space-between; align-items: center;
-  min-height: 42px; padding: .52rem .06rem;
-  border: 0; border-bottom: 1px solid #d6e0e5; border-radius: 0;
-  color: #254b66; background: #fff; text-align: left; font-size: 1.04rem;
+.posterCase { border-top: 2px solid var(--poster-accent); padding-top: .8rem; }
+.posterCaseLabel { margin: 0; color: var(--poster-accent); font-size: .88rem; font-weight: 650; }
+.posterCase h2 { margin: .23rem 0 .85rem; font-size: clamp(1.3rem, 1.6vw, 1.6rem); color: #1a382f; }
+.posterSteps { display: flex; border: 1px solid #a9beb5; border-radius: .42rem; overflow: hidden; }
+.posterSteps button {
+  display: flex; flex: 1; justify-content: center; align-items: center; gap: .28rem; min-height: 44px;
+  padding: .24rem .1rem; border: 0; border-radius: 0; background: white; color: #335249;
+  font-size: clamp(.93rem, 1.12vw, 1.04rem); font-weight: 600;
 }
-.posterSections button::after { content: "›"; margin-left: .4em; padding-right: .15em; color: #52728b; }
-.posterGuide .posterCatalog { margin-top: .9rem; min-height: 42px; padding: .48rem .72rem; color: #214c73; background: #f3f7fa; border-color: #c2d3de; font-size: 1rem; }
+.posterSteps button + button { border-left: 1px solid #bbccc4; }
+.posterSteps span { font: 630 .8em/1 system-ui, sans-serif; }
+.posterSteps button[aria-pressed="true"] { color: white; background: var(--poster-accent); }
+.posterLayout button:focus-visible { outline: 3px solid #9b580f; outline-offset: -3px; }
+#poster-evidence {
+  min-height: 12.2rem;
+  margin-top: .7rem;
+  padding: .95rem 1rem;
+  border: 1px solid var(--poster-rule);
+  border-radius: .45rem;
+  background: #f5f8f5;
+}
+#poster-evidence h3 { margin: 0 0 .6rem; color: #365a4f; font-size: .99rem; }
+#poster-evidence blockquote { margin: 0; font-size: clamp(1.12rem, 1.45vw, 1.38rem); line-height: 1.48; font-weight: 620; color: #172f27; }
+#poster-evidence p { margin: .65rem 0 0; padding-top: .6rem; border-top: 1px solid var(--poster-rule); color: #435d53; font-size: .99rem; line-height: 1.5; }
+.posterHandoff { margin: 0; color: #203e34; }
+.posterHandoff > div { display: flex; gap: .65rem; align-items: baseline; margin-block: .15rem; }
+.posterHandoff dt { flex: none; font-weight: 650; }
+.posterHandoff dd { margin: 0; }
+.posterHandoff strong { color: #935410; }
 #modal:has(.posterDetail) { width: min(96vw, 67rem); max-width: 96vw; }
 #modal:has(.posterZoomViewport) { width: 96vw; }
 .posterPanels { display: flex; gap: 1rem; align-items: flex-start; }
@@ -896,16 +990,23 @@ body.paper .frame.picture5{width:90rem;height:50.625rem;padding:0;justify-conten
 @media (max-width: 760px) {
   .frame.openingDemo[data-open-step="poster"] { width: 100%; padding: 1rem var(--opening-inset); }
   .posterLayout {
-    grid-template-columns: 1fr;
-    grid-template-areas: "heading" "image" "guide";
-    row-gap: .75rem;
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto;
+    grid-template-areas: "heading" "image" "guide" "sections"; row-gap: .75rem;
   }
-  .openingDemo[data-open-step="poster"] .openingTitle { font-size: clamp(1.6rem,6.4vw,2.15rem); }
-  .openingDemo .posterSheet { width: 100%; }
-  .posterGuide h2 { margin-top: .75rem; }
-  .posterGuide > p { font-size: .97rem; }
-  .posterSections { grid-template-columns: 1fr 1fr; column-gap: 1rem; }
-  .posterGuide .posterCatalog { margin-top: .75rem; }
+  .openingDemo[data-open-step="poster"] .openingTitle { margin: 0; max-width: none; font-size: clamp(1.5rem, 6vw, 2rem); }
+  .posterAtlas { display: contents; }
+  .posterBoard figcaption { min-height: 36px; }
+  .posterBoard figcaption button { min-height: 36px; }
+  .posterPin span { width: 1.2rem; height: 1.2rem; font-size: .75rem; }
+  .posterCase { border: 0; padding: 0; }
+  .posterCaseLabel { display: inline; margin-right: .6rem; }
+  .posterCase h2 { display: inline; font-size: 1.27rem; }
+  .posterSteps { margin-top: .55rem; }
+  .posterSteps button { font-size: 1rem; }
+  #poster-evidence { min-height: 10rem; padding: .75rem .88rem; margin-top: .55rem; }
+  .posterSections { border-top: 1px solid var(--poster-rule); gap: 0 .32rem; }
+  .posterSections strong { margin: 0; }
+  .posterSections button { padding-inline: .2rem; }
   .posterPanels { flex-direction: column; }
   .posterPanel { width: 100%; }
   .posterDetail[data-poster-section-id="abilities"] .posterPanel { display: block; }
@@ -1732,12 +1833,9 @@ dialog:has([data-lesson=mcp]) .skIntroduction p{color:#d5e6f0}
 .posterGuide .posterLesson {
   display:flex; justify-content:space-between; align-items:center; width:100%;
   margin-top:.85rem; padding:.57rem .76rem; min-height:42px;
-  color:white; background:#204d70; border:1px solid #204d70; font-size:1.06rem;
+  color:#254f65; background:#f4f7f8; border:1px solid #c6d4da; font-size:1.06rem;
 }
-.posterGuide .posterLesson:hover { background:#153c5c; color:white; }
-.posterQuestion {border-left:3px solid #daa554;padding-left:.85rem;margin:.05rem 0 .15rem}
-.posterQuestion p {margin:0 0 .3rem;font-size:.94rem;color:#526472}
-.posterQuestion blockquote {margin:0;color:#203e50;font-size:clamp(1.13rem,1.6vw,1.42rem);font-weight:670;line-height:1.48;text-wrap:pretty}
+.posterGuide .posterLesson:hover { background:#e9eff2; color:#173d51; }
 .posterMore {display:flex;flex-wrap:wrap;gap:0 .9rem;margin-top:.55rem}
 .posterGuide .posterMore button {padding:.3rem 0;min-height:40px;margin:0;background:transparent;border:0;color:#36566a;font-size:.94rem;text-align:start;text-decoration:underline;text-decoration-color:#afc4cf;text-underline-offset:.25em}
 .posterGuide .posterMore button:hover {color:#123e5a;text-decoration-color:currentColor}
@@ -2844,7 +2942,7 @@ function viewButtons(n) {
  return '<nav class="componentViews" aria-label="组件拆解视图">'+componentViews.map(i=>btn(plateNames[i],'intro:'+i,sel(i===n),'aria-pressed="'+(i===n)+'"')).join('')+'</nav>';
 }
 const coaching=[
- ['谁在周五交字幕？','投出原图，给大家十秒钟想一想：散会后，剪辑在群里问谁交字幕、谁做封面。如果只给 AI 一句话，它凭什么知道？请一位同事先猜。','打开 OpenClaw 架构图。请听众跟着同一条消息找三处：谁提出读纪要，谁读到原文，交接单最后回到哪里？停在工具回执，请大家先说出能确定的事。','显示群内回复，再做配音负责人的小题。最后回到原图，请每个岗位选一件明天就想交给 AI 的事，说出要给它什么材料、拿回什么结果。'],
+ ['谁在周五交字幕？','投出首页，让大家读剪辑发来的消息。请一位同事说说，工作台要拿到什么材料才能回答。','点“工具查证”，请大家读出纪要已经定下的事。再点“编导确认”，问哪一栏还得找人拍板。','打开 OpenClaw 架构图，沿同一条消息看模型怎样提出读文件、工具怎样返回原文、交接单怎样回到群里。'],
  ['顺着一条装包镜头读全景图','先点绿色的上下文工程，查看首轮请求。请大家找出编导原话、B 款规格出处、Skill 和工具描述。沿箭头看模型把搜索请求交回 Harness，再点下面的具体执行。','模型提出搜索后，谁能告诉我们装包动作到底有几秒？','在具体执行下点最后一行的回执，再在上下文工程里点上一轮工具结果。同一条 6 秒回执进入了下一轮，编导便能据此决定是否改稿。'],
  ['看看哪些能力由星邦提供','团队方法在 SkillBox，项目资料在 AssetHub，业务工具通过 xbentry 接入。需要调用公司模型服务时，再看 exec-gateway 的渠道、用量和结果。','查一条商品规格和付费生成一个镜头，分别需要哪些系统参与？','技能和知识可以按权限直连。普通工具可以直接请求业务服务。生成工具的后端如果接入公司模型网关，两处会各有调用记录。'],
  ['拿同一句挑片需求问三次','先看 Skill 写了什么方法，再问“017 号镜头够剪 8 秒吗？”点 MCP，看媒体服务怎样把实测时长交回工作台。最后拆开插件，比较安装内容。','模型说镜头有 6 秒，这个数字是谁读出来的？','媒体服务运行探测程序。让大家指出哪一步只拿到了工具说明，哪一步才拿到 6 秒的回执。'],
@@ -2858,17 +2956,46 @@ const openingLesson = {step:'poster', capability:null, picked:null, format:'csv'
 function restartOpening(){Object.assign(openingLesson,{step:'poster',capability:null,picked:null,format:'csv'})}
 const openingCapabilities=new Map(capabilityGroups.flatMap(group=>group.items.map(item=>[item.id,item])));
 const backToCapabilities='<button type="button" class="capBack" data-open-action="overview">← 返回业务例子</button>';
+// Centers of the goal, tool and completion illustrations in the 1536 × 1024 original.
+const posterWalk=[
+ {id:'ask',label:'剪辑提问',x:180,y:638,source:'剪辑发到项目群',message:'“周五谁交字幕，封面又该找谁？请按《周会纪要》列张交接单。”',note:'交接单要列出负责人、截止时间和待定项。'},
+ {id:'read',label:'工具查证',x:612,y:465,source:'《周会纪要》原文摘录',message:'“小林在周五 15:00 前把字幕样片交给剪辑。封面负责人待定。”',note:'模型请求读纪要，获准的文件工具取回这两句原文。'},
+ {id:'handoff',label:'编导确认',x:1378,y:638,source:'剪辑在项目群收到的交接单',note:'模型按纪要列单。编导核对字幕安排，再定封面人选。'}
+];
+function posterEvidence(step){
+ const receipt=step.id==='handoff'
+  ? '<dl class="posterHandoff"><div><dt>字幕样片</dt><dd>小林 · 周五 15:00 前交剪辑</dd></div><div><dt>封面</dt><dd><strong>负责人待确认</strong></dd></div></dl>'
+  : '<blockquote>'+esc(step.message)+'</blockquote>';
+ return '<h3>'+esc(step.source)+'</h3>'+receipt+'<p>'+esc(step.note)+'</p>';
+}
+function posterPosition(step){
+ return '--pin-x:'+step.x/1536*100+'%;--pin-y:'+step.y/1024*100+'%';
+}
 function originalPoster(){
+ const first=posterWalk[0];
+ const pins=posterWalk.map((s,i)=>'<button type="button" class="posterPin" data-poster-step="'+s.id+'" aria-label="第'+(i+1)+'步，'+s.label+'" aria-controls="poster-evidence" aria-pressed="'+(s===first)+'" style="'+posterPosition(s)+'"><span aria-hidden="true">'+(i+1)+'</span></button>').join('');
+ const steps=posterWalk.map((s,i)=>'<button type="button" data-poster-step="'+s.id+'" aria-controls="poster-evidence" aria-pressed="'+(s===first)+'"><span aria-hidden="true">'+(i+1)+'</span>'+s.label+'</button>').join('');
  const buttons=posterSections.map(s=>'<button type="button" data-poster-section="'+esc(s.id)+'" aria-haspopup="dialog">'+esc(s.label)+'</button>').join('');
  return '<div class="posterLayout"><h1 class="openingTitle" tabindex="-1">'+esc(plates[0].title)+'</h1>'+
-  '<button type="button" class="posterSheet" data-poster-section="full" aria-label="放大整张 AI 能力原图" aria-haspopup="dialog">'+
-  '<img class="openingPoster" width="1536" height="1024" src="'+plates[0].img+'" alt="AI 能力全景图，上方从专用 AI 的例子读到九种能力与通用智能的目标，下方展示八步行动流程和七项核心能力。">'+
-  '<span>放大原图 ↗</span></button>'+
-  '<div class="posterGuide"><div class="posterQuestion"><p>审片会散了，剪辑在群里问</p><blockquote>“周五谁交字幕，封面又该找谁？”</blockquote></div>'+
+  '<div class="posterAtlas"><figure class="posterBoard"><figcaption><strong>AI 能力全景</strong><span>点图中数字看交接</span><button type="button" data-poster-section="full" aria-haspopup="dialog">放大原图 ↗</button></figcaption>'+
+  '<div class="posterCanvas"><img class="openingPoster" width="1536" height="1024" src="'+plates[0].img+'" alt="上方从专用 AI 到通用智能的愿景，下方展示任务流程。图中三个标记分别对应设定目标、使用工具和完成任务。">'+
+  '<span class="posterFocus" aria-hidden="true" style="'+posterPosition(first)+'"></span>'+pins+'</div></figure>'+
+  '<nav class="posterSections" aria-label="分区读图"><strong>分区读图</strong>'+buttons+'</nav></div>'+
+  '<div class="posterGuide"><div class="posterCase"><p class="posterCaseLabel">课堂模拟</p><h2>审片会后的交接单</h2>'+
+  '<div class="posterSteps" role="group" aria-label="按步骤读图">'+steps+'</div>'+
+  '<div id="poster-evidence" aria-live="polite" aria-atomic="true">'+posterEvidence(first)+'</div></div>'+
   '<button type="button" class="posterLesson" data-open-claw-map aria-haspopup="dialog">看 OpenClaw 架构图 <span aria-hidden="true">→</span></button>'+
-  '<h2>分区读图</h2><div class="posterSections">'+buttons+'</div>'+
   '<div class="posterMore"><button type="button" data-opening-guide aria-haspopup="dialog">AI 概念与产品时间线</button>'+
   '<button type="button" class="posterCatalog" data-open-action="catalog">12 个业务例子</button></div></div></div>';
+}
+function selectPosterStep(layout,id){
+ const step=posterWalk.find(s=>s.id===id);
+ if(!step)return;
+ for(const button of layout.querySelectorAll('[data-poster-step]')){
+  button.setAttribute('aria-pressed',String(button.dataset.posterStep===id));
+ }
+ layout.querySelector('.posterFocus').style.cssText=posterPosition(step);
+ layout.querySelector('#poster-evidence').innerHTML=posterEvidence(step);
 }
 function posterPanel(panel){
  const [x,y,w,h]=panel.crop;
@@ -2974,6 +3101,10 @@ document.addEventListener('click',event=>{
  }
  const button=event.target.closest('.openingDemo button');
  if(!button)return;
+ if(button.dataset.posterStep){
+  if(button.getAttribute('aria-pressed')==='false')selectPosterStep(button.closest('.posterLayout'),button.dataset.posterStep);
+  return;
+ }
  if(button.hasAttribute('data-open-claw-map')){
   history.replaceState(null,'','#intro/0/openclaw');
   return openClawFromPoster();
