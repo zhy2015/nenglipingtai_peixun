@@ -39,6 +39,20 @@ async function inspectOpening(page, home, activate, directory) {
     const pane = await dialog.boundingBox();
     assert(artifact && pane && artifact.y < pane.y + pane.height && artifact.y + artifact.height > pane.y,
       'worked result must start on the first screen of '+stage);
+    if (stage === 'coding') {
+      const screen = detail.locator('[data-cue-screen]');
+      const subtitle = '到工位，先喝口水。';
+      assert((await screen.innerText()).includes(subtitle), 'the corrected cue is shown initially');
+      await activate(detail.locator('[data-cue-mode="before"]'));
+      assert(!(await screen.innerText()).includes(subtitle), 'the old export starts the subtitle late');
+      await activate(detail.locator('[data-cue-mode="after"]'));
+      assert((await screen.innerText()).includes(subtitle), 'the fixed export starts at the cut');
+      const notes = detail.locator('details[data-cue-source]');
+      assert(!(await notes.evaluate(el => el.open)), 'source timecodes start folded');
+      await activate(notes.locator('summary'));
+      assert.match(await notes.innerText(), /00:00:09,000\s*-->\s*00:00:15,000/);
+      await activate(notes.locator('summary'));
+    }
     const history = detail.locator('details[data-case-history]');
     await activate(history.locator('summary'));
     const source = history.locator('a[href^="https://"]').first();
@@ -50,6 +64,8 @@ async function inspectOpening(page, home, activate, directory) {
       assert.equal(shots.length, 3, 'confirmed cut contains three shots');
       const timecodes = shots.map(line => line.match(/^"(\d+)","(\d+)","(\d+)",/).slice(1).map(Number));
       assert.deepEqual(timecodes, [[1,0,3],[2,3,9],[3,9,15]], 'confirmed cut shot timing');
+      const srt = await downloadBytes(page, action(detail, 'cut:srt'), activate, '通勤杯-B稿-3-6-6.srt', directory);
+      assert.match(srt.toString('utf8'), /00:00:09,000 --> 00:00:15,000\r?\n到工位，先喝口水。/);
       await activate(detail.locator('[data-evolution-claw]'));
       await page.waitForURL(url => url.hash === '#intro/0/openclaw');
       await dialog.locator('[data-intro-panel="claw"]:visible').waitFor();

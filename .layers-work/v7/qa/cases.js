@@ -56,10 +56,36 @@ function verifyEvolution(home) {
       (request.compareDocumentPosition(artifact) & Node.DOCUMENT_POSITION_FOLLOWING),
       'Read the request before the visible artifact '+stage);
     const result=artifact.innerText;
-    if(stage==='vision')check(artifact.querySelectorAll('img').length===2,'Two comparison stills');
-    if(stage==='tool')check(/CLIP-017/.test(result) && result.includes('8') && result.includes('6'),'Clip lookup includes requested and available length');
-    if(stage==='coding')check(result.includes('00:00:09') && result.includes('00:00:11'),'Subtitle check shows the corrected cue');
-    if(stage==='openclaw')check(/\.csv/i.test(result) && /\.srt/i.test(result),'Delivery contains the two actual filenames');
+    if(stage==='vision'){
+      const pictures=[...artifact.querySelectorAll('img')];
+      check(pictures.length===2 && pictures.every(img=>img.getBoundingClientRect().width>0),'Two visible comparison stills');
+    }
+    if(stage==='tool'){
+      const exchange=[...artifact.querySelectorAll('dl > div')];
+      check(exchange.some(row=>/8\s*秒/.test(row.querySelector('dd')?.innerText)) &&
+        exchange.some(row=>/素材库/.test(row.querySelector('dt')?.innerText) && /6\s*秒/.test(row.querySelector('dd')?.innerText)),
+        'The source library returns the measured time in response to the eight-second request');
+    }
+    if(stage==='reason')check(/2\s*秒/.test(detail.innerText) && /补拍|补镜头|重拍|再拍/.test(detail.innerText) &&
+      /工位|收尾|结尾/.test(result),'The editor can compare shooting again with extending the existing ending');
+    if(stage==='coding'){
+      const subtitle='到工位，先喝口水。';
+      const screen=()=>artifact.querySelector('[data-cue-screen]');
+      const notes=artifact.querySelector('details[data-cue-source]');
+      check(screen()?.innerText.includes(subtitle) && notes && !notes.open, 'Corrected subtitle visible with timing details collapsed');
+      clickButton('[data-cue-mode="before"]',artifact);
+      check(artifact.querySelector('[data-cue-mode="before"]').getAttribute('aria-pressed')==='true' &&
+        !screen().innerText.includes(subtitle) && screen().innerText.includes(spoken(approvedCut)[1]),
+        'The original export still shows the second cue at nine seconds');
+      clickButton('[data-cue-mode="after"]',artifact);
+      check(screen().innerText.includes(subtitle),'Fixed cue appears on the same frame');
+      clickButton('[data-cue-source] summary',artifact);
+      check(notes.open && notes.innerText.includes('00:00:09') && notes.innerText.includes('00:00:15'),
+        'The expandable SRT entry covers nine through fifteen seconds');
+      clickButton('[data-cue-source] summary',artifact);
+    }
+    if(stage==='openclaw')check(['csv','srt'].every(ext=>artifact.querySelector('[data-a="cut:'+ext+'"]')?.getClientRects().length),
+      'Both confirmed files are available in the handoff');
     check(history && !history.open && (artifact.compareDocumentPosition(history) & Node.DOCUMENT_POSITION_FOLLOWING),
       'Historical context follows the case '+stage);
     clickButton('[data-case-history] summary',detail);

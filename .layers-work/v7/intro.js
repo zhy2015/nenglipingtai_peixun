@@ -18,7 +18,7 @@ function viewButtons(n) {
  return '<nav class="componentViews" aria-label="组件拆解视图">'+componentViews.map(i=>btn(plateNames[i],'intro:'+i,sel(i===n),'aria-pressed="'+(i===n)+'"')).join('')+'</nav>';
 }
 const coaching=[
- ['从写口播到交分镜，中间多了谁？','先把通勤杯任务读给大家。沿图看模型怎样续写、改稿、看图，再点函数调用，看工具怎样查到 6 秒。','模型看了截图，能确定这段动作够剪 8 秒吗？要问谁，才能拿到可用时长？','点 OpenClaw，沿着群消息、工具回执和编导确认走一遍。接着进入第一部分，看两轮执行后剪辑能拿到什么。'],
+ ['从写口播到交分镜，中间多了谁？','用同一条广告举例，看不同年份的 AI 能帮到哪一步。请大家看两张截图挑出装包画面，再点“去素材库查时长”，看原片到底够不够剪 8 秒。','模型看了截图，能确定这段动作够剪 8 秒吗？要问谁，才能拿到可用时长？','点 OpenClaw，沿着群消息、工具回执和编导确认走一遍。接着进入第一部分，看两轮执行后剪辑能拿到什么。'],
  ['谁提议，谁执行，谁拍板？','编导要做一条 15 秒通勤杯广告。沿全景图找出模型的搜索请求，再点工具的回执，看装包镜头有几秒。','原计划要 8 秒，工具只查到 6 秒。这两秒交给谁定？','打开两轮执行演示，等编导确认 B 稿，核对字幕从第 9 秒进入第三镜。剪辑拿到分镜和字幕后，转到第二部分，看同一单用到哪些星邦能力。'],
  ['同一条通勤杯广告，在星邦去哪办？','回到刚才的装包镜头。依次问同事：挑片的方法放哪里？350 mL 出自哪份规格？有素材编号后，谁能取原片？','如果编导另行批准付费补图，到哪里查工具记录，到哪里查模型用量？','打开对应系统看任务与返回物，再选一条接入路径。请大家用自己的项目说出要带哪份材料、取哪个文件、等谁确认。'],
  ['拿同一句挑片需求问三次','先看 Skill 写了什么方法，再问“017 号镜头够剪 8 秒吗？”点 MCP，看媒体服务怎样把实测时长交回工作台。最后拆开插件，比较安装内容。','模型说镜头有 6 秒，这个数字是谁读出来的？','媒体服务运行探测程序。让大家指出哪一步只拿到了工具说明，哪一步才拿到 6 秒的回执。'],
@@ -146,6 +146,17 @@ function openingPage(){
    ' aria-label="'+esc(step==='poster'?openingHeading:plates[0].title)+'">'+body+'</section>';
 }
 document.addEventListener('click',event=>{
+ const cue=event.target.closest('[data-cue-mode]');
+ if(cue){
+  const compare=cue.closest('.evCueCompare');
+  for(const button of compare.querySelectorAll('[data-cue-mode]')){
+   button.setAttribute('aria-pressed',String(button===cue));
+  }
+  for(const version of compare.querySelectorAll('[data-cue-version]')){
+   version.hidden=version.dataset.cueVersion!==cue.dataset.cueMode;
+  }
+  return;
+ }
  const caseLink=event.target.closest('[data-case-nav]');
  if(caseLink){
   const target=caseLink.dataset.caseNav;

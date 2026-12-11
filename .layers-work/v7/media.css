@@ -1,28 +1,28 @@
 /* Every visible panel is a real image. Captions occupy a separate text line. */
-:is(.frame,.evoStills) .photo,:is(.frame,.evoStills) .choice .photo{
+:is(.frame,.evoStills,.evCueScreen) .photo,:is(.frame,.evoStills,.evCueScreen) .choice .photo{
  display:flex;flex-direction:column;gap:.4rem;min-width:0;
  background:none;border-radius:0;overflow:visible;
 }
-:is(.frame,.evoStills) .photo>.shot,:is(.frame,.evoStills) .photo>.mediaLegend{
+:is(.frame,.evoStills,.evCueScreen) .photo>.shot,:is(.frame,.evoStills,.evCueScreen) .photo>.mediaLegend{
  position:relative;inset:auto;margin:0;padding:0;border:0;
  display:block;max-width:none;width:100%;text-align:left;
 }
-:is(.frame,.evoStills) .photo>.shot{
+:is(.frame,.evoStills,.evCueScreen) .photo>.shot{
  flex:1 1 auto;min-height:0;overflow:hidden;isolation:isolate;
  border-radius:.55rem;background:#e4e9ed;
 }
-:is(.frame,.evoStills) .photo .shot>img{
+:is(.frame,.evoStills,.evCueScreen) .photo .shot>img{
  display:block;position:absolute;inset:0;width:100%;max-width:none;height:100%;
  object-fit:cover;object-position:50% 54%;border-radius:0;
 }
 /* Align each viewport with its own third of the shared original. */
-:is(.frame,.evoStills) .crop .shot>img{width:306%;right:auto;object-position:50% 61%}
-:is(.frame,.evoStills) .pic0 .shot>img{left:-1%;object-position:0% 65%}
-:is(.frame,.evoStills) .pic1 .shot>img{left:-103%;object-position:50% 64%}
-:is(.frame,.evoStills) .pic2 .shot>img{left:-205%;object-position:100% 62%}
-:is(.frame,.evoStills) .photo>.mediaLegend,:is(.frame,.evoStills) .choice .photo>.mediaLegend{
+:is(.frame,.evoStills,.evCueScreen) .crop .shot>img{width:306%;right:auto;object-position:50% 61%}
+:is(.frame,.evoStills,.evCueScreen) .pic0 .shot>img{left:-1%;object-position:0% 65%}
+:is(.frame,.evoStills,.evCueScreen) .pic1 .shot>img{left:-103%;object-position:50% 64%}
+:is(.frame,.evoStills,.evCueScreen) .pic2 .shot>img{left:-205%;object-position:100% 62%}
+:is(.frame,.evoStills,.evCueScreen) .photo>.mediaLegend,:is(.frame,.evoStills,.evCueScreen) .choice .photo>.mediaLegend{
  flex:none;background:none;color:var(--muted,#3f4c58);font-size:1rem;
  line-height:1.32;font-weight:550;letter-spacing:0;white-space:normal
 }
-:is(.frame,.evoStills) .choice.sel .photo>.mediaLegend{color:inherit}
-:is(.frame,.evoStills) .photo .mediaError{display:block;padding:.7rem;color:#182533;background:white}
+:is(.frame,.evoStills,.evCueScreen) .choice.sel .photo>.mediaLegend{color:inherit}
+:is(.frame,.evoStills,.evCueScreen) .photo .mediaError{display:block;padding:.7rem;color:#182533;background:white}

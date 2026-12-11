@@ -46,33 +46,33 @@ body:not(.paper) .catalog .links{gap:.35rem}
 @media(min-width:1081px){body:not(.paper) .route .card.smallgap{gap:.48rem;padding:.88rem 1.24rem}}
 
 /* Every visible panel is a real image. Captions occupy a separate text line. */
-:is(.frame,.evoStills) .photo,:is(.frame,.evoStills) .choice .photo{
+:is(.frame,.evoStills,.evCueScreen) .photo,:is(.frame,.evoStills,.evCueScreen) .choice .photo{
  display:flex;flex-direction:column;gap:.4rem;min-width:0;
  background:none;border-radius:0;overflow:visible;
 }
-:is(.frame,.evoStills) .photo>.shot,:is(.frame,.evoStills) .photo>.mediaLegend{
+:is(.frame,.evoStills,.evCueScreen) .photo>.shot,:is(.frame,.evoStills,.evCueScreen) .photo>.mediaLegend{
  position:relative;inset:auto;margin:0;padding:0;border:0;
  display:block;max-width:none;width:100%;text-align:left;
 }
-:is(.frame,.evoStills) .photo>.shot{
+:is(.frame,.evoStills,.evCueScreen) .photo>.shot{
  flex:1 1 auto;min-height:0;overflow:hidden;isolation:isolate;
  border-radius:.55rem;background:#e4e9ed;
 }
-:is(.frame,.evoStills) .photo .shot>img{
+:is(.frame,.evoStills,.evCueScreen) .photo .shot>img{
  display:block;position:absolute;inset:0;width:100%;max-width:none;height:100%;
  object-fit:cover;object-position:50% 54%;border-radius:0;
 }
 /* Align each viewport with its own third of the shared original. */
-:is(.frame,.evoStills) .crop .shot>img{width:306%;right:auto;object-position:50% 61%}
-:is(.frame,.evoStills) .pic0 .shot>img{left:-1%;object-position:0% 65%}
-:is(.frame,.evoStills) .pic1 .shot>img{left:-103%;object-position:50% 64%}
-:is(.frame,.evoStills) .pic2 .shot>img{left:-205%;object-position:100% 62%}
-:is(.frame,.evoStills) .photo>.mediaLegend,:is(.frame,.evoStills) .choice .photo>.mediaLegend{
+:is(.frame,.evoStills,.evCueScreen) .crop .shot>img{width:306%;right:auto;object-position:50% 61%}
+:is(.frame,.evoStills,.evCueScreen) .pic0 .shot>img{left:-1%;object-position:0% 65%}
+:is(.frame,.evoStills,.evCueScreen) .pic1 .shot>img{left:-103%;object-position:50% 64%}
+:is(.frame,.evoStills,.evCueScreen) .pic2 .shot>img{left:-205%;object-position:100% 62%}
+:is(.frame,.evoStills,.evCueScreen) .photo>.mediaLegend,:is(.frame,.evoStills,.evCueScreen) .choice .photo>.mediaLegend{
  flex:none;background:none;color:var(--muted,#3f4c58);font-size:1rem;
  line-height:1.32;font-weight:550;letter-spacing:0;white-space:normal
 }
-:is(.frame,.evoStills) .choice.sel .photo>.mediaLegend{color:inherit}
-:is(.frame,.evoStills) .photo .mediaError{display:block;padding:.7rem;color:#182533;background:white}
+:is(.frame,.evoStills,.evCueScreen) .choice.sel .photo>.mediaLegend{color:inherit}
+:is(.frame,.evoStills,.evCueScreen) .photo .mediaError{display:block;padding:.7rem;color:#182533;background:white}
 
 .receipt{display:grid;grid-template-columns:1.18fr 1fr;gap:1.85rem;align-items:center}
 .filmset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
@@ -2140,34 +2140,12 @@ dialog:has([data-lesson=mcp]) .skIntroduction p{color:#d5e6f0}
 .evEvidence .evoStills .mediaLegend { font-size: .92rem; color: #455d52; }
 .evSelect { display: flex; align-items: baseline; gap: .65rem; margin: .75rem .8rem; font-size: 1.02rem; }
 .evSelect b { flex: none; color: #225a42; }
-.evProbe,.evCutSheet,.evSubtitle { padding: .85rem .95rem; }
-.evProbe > p { display: flex; align-items: baseline; flex-wrap: wrap; gap: .65rem; color: var(--case-muted); font-size: .95rem; }
-.evProbe > p > b, .evSubtitle code,.evTestTime del,.evTestTime b { font-family: ui-monospace,monospace; font-variant-numeric: tabular-nums; }
 .evMeter { margin: .8rem 0 .25rem; display: grid; border-radius: .33rem; overflow: hidden; }
 .evMeter span { display: grid; place-items: center; min-height: 2.4rem; font-weight: 660; font-size: .98rem; background: #2e6b58; color: white; }
 .evMeter span + span { background: repeating-linear-gradient(-45deg,#f3e4cd 0 6px,#fbf2e5 6px 12px); color: #784321; }
-.evScale { display: flex; justify-content: space-between; color: var(--case-muted); font-size: .88rem; }
-.evCut { display: grid; grid-template-columns: 4.8rem 1fr; gap: .6rem; align-items: center; }
-.evCut + .evCut { margin-top: .6rem; }
-.evCut > b { font-size: .93rem; }
-.evCut > div { display: grid; gap: 2px; }
-.evCut span { background: #e1e5da; padding: .44rem .2rem; font-size: .94rem; line-height: 1.4; text-align: center; }
-.evCut span b { white-space: nowrap; }
-.evCut span:nth-child(2) { background: #d3e7db; color: #214f40; }
-.evCut span:nth-child(3) { background: #f0dfc9; color: #674a2c; }
-.evTestTime { font-size: .95rem; color: var(--case-muted); }
-.evTestTime del { color: #80665a; }
-.evTestTime b { color: #285441; }
-.evCue { margin-top: .55rem; padding: .6rem .9rem; color: #f2f6f2; background: #233a34; border-radius: .28rem; }
-.evCue > * { display: block; }
-.evCue > span { color: #bbc9c0; font: .92rem/1.5 ui-monospace,monospace; }
-.evCue code { font-size: .93rem; }
-.evCue strong { margin-top: .2rem; font-weight: 600; }
-.evApproval { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem .8rem; padding: .72rem .95rem; }
-.evApproval b { flex: none; color: var(--case-muted); font-size: .89rem; }
-.evFiles { display: grid; padding: 0 .8rem .65rem; gap: .4rem; }
+.evFiles { display: grid; margin: .45rem 0 0; gap: .4rem; }
 .evFiles .evFile { display: flex; align-items: center; gap: .65rem; min-height: 44px; padding: .35rem .6rem; border: 1px solid #cbd7cb; border-radius: .35rem; background: white; color: var(--case-ink); text-align: left; }
-.evFile span { flex: none; font: 650 .84rem/1.6 ui-monospace,monospace; color: #35624f; border-block: 1px solid #a4bdac; }
+.evFile span { font-size: .88rem; color: #52675d; }
 .evFile strong { font-size: .93rem; overflow-wrap: anywhere; }
 .evFile small { flex: none; margin-left: auto; font-size: .89rem; color: #345f4c; }
 .evOutcome { margin: .85rem 0 .6rem; font-size: 1.04rem; line-height: 1.75; }
@@ -2189,12 +2167,59 @@ dialog:has([data-lesson=mcp]) .skIntroduction p{color:#d5e6f0}
   .evReader h3 { font-size: clamp(1.38rem,5vw,1.7rem); }
   .evBrief { display: block; margin-bottom: .85rem; }
   .evBrief cite { margin-right: .45rem; }
-  .evCut { grid-template-columns: 1fr; gap: .2rem; }
-  .evCut span { font-size: .88rem; }
-  .evTestTime del,.evTestTime b { white-space: nowrap; }
-  .evTestTime { text-wrap: pretty; }
   .evDraft { padding: 1rem; }
   .evExamples th,.evExamples td { padding: .45rem .55rem; }
+}
+
+.evSpokenRequest { margin: .7rem 0 1.1rem; }
+.evSpokenRequest > b { color: var(--case-muted); font-size: .93rem; }
+.evReader .evSpokenRequest h3 { font-size: clamp(1.25rem,2vw,1.62rem); line-height: 1.5; letter-spacing: -.02em; margin: .12rem 0 0; }
+.evReader .evSpokenRequest q { quotes: "“" "”" "‘" "’"; }
+.evTakeaway { margin: .85rem 0 .2rem; font-weight: 650; font-size: 1.09rem; color: #25513f; }
+.evTakeaway + .evOutcome { margin-top: .22rem; }
+.evLookup,.evOptions,.evCueCompare { padding: .76rem .95rem; }
+.evLookup dl { margin: 0; }
+.evLookup dl > div { display: flex; align-items: baseline; gap: .85rem; margin: .2rem 0 .5rem; }
+.evLookup dt { flex: none; min-width: 6em; font-weight: 660; color: var(--case-muted); font-size: .93rem; }
+.evLookup dd { margin: 0; }
+.evLookup > small { color: #586b61; font-size: .8rem; }
+.evOptions { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.evOptions > div { padding: .1rem .3rem; }
+.evOptions > div + div { padding-left: .8rem; border-left: 2px solid #a0ba9f; }
+.evOptions span,.evOptions strong { display: block; }
+.evOptions span { margin-top: .25rem; color: #445a4d; font-size: .98rem; }
+.evProposal { background: #e5efdf; padding: .6rem 1.1rem; }
+.evProposal b { font-size: .91rem; color: #365d47; }
+.evProposal p { margin: .2rem 0 0; font-weight: 650; }
+.evCueModes { display: flex; gap: .4rem; margin-bottom: .6rem; }
+.evCueModes button { min-height: 44px; padding: .28rem .85rem; font-size: .94rem; border-color: #a8bdb0; color: #30503f; background: white; }
+.evCueModes button[aria-pressed="true"] { background: #285441; color: white; border-color: #285441; }
+.evCueScreen { position: relative; isolation: isolate; margin: 0; border-radius: .45rem; overflow: hidden; background: #e2e5dd; }
+.evCueScreen::after { content: ""; position: absolute; z-index: 0; inset: 42% 0 0; background: linear-gradient(transparent,#15231c7d); pointer-events: none; }
+.evCueScreen .photo { min-height: 0; height: clamp(8rem,21vh,12rem); }
+.evCueScreen .evStillAt { position: absolute; z-index: 1; top: .45rem; left: .5rem; color: #fff; background: #172c23dc; padding: .14rem .48rem; border-radius: .25rem; font-size: .83rem; }
+.evFilmCaption { position: absolute; left: .5rem; right: .5rem; bottom: .65rem; z-index: 1; text-align: center; }
+.evFilmCaption span { color: white; font-weight: 650; font-size: 1.05rem; padding: .15rem .4rem; background: #14261fda; }
+.evCueCompare [hidden] { display: none !important; }
+.evCueNote { margin: .5rem 0 .1rem; font-size: .98rem; }
+.evCueCompare summary { width: fit-content; min-height: 44px; align-content: center; color: var(--case-muted); font-size: .91rem; }
+.evCueCompare pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; padding: .55rem .75rem; background: white; border: 1px solid #d2ded4; font: .95rem/1.5 ui-monospace,monospace; }
+.evGroupChat { list-style: none; margin: .95rem 1rem; padding: 0 0 0 1.1rem; }
+.evGroupChat li { position: relative; padding: 0 0 .8rem 1rem; border-left: 2px solid #a6bda9; }
+.evGroupChat li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.evGroupChat li::before { content: ""; position: absolute; top: .55em; left: -5px; width: 8px; height: 8px; border-radius: 50%; background: #456e58; }
+.evGroupChat li > b { color: var(--case-muted); font-size: .93rem; }
+.evGroupChat p { margin: .12rem 0 0; }
+@media (max-width: 760px) {
+  .evLookup dl > div { display: block; }
+  .evOptions { grid-template-columns: 1fr; gap: .5rem; }
+  .evOptions > div { padding-left: .65rem; border-left: 2px solid #d2dacf; }
+  .evOptions > div + div { padding-left: .65rem; }
+  .evOptions span { margin: .06rem 0 0; }
+  .evGroupChat { margin: .72rem; padding-left: .22rem; }
+  .evGroupChat li { padding-left: .7rem; }
+  .evFiles .evFile { flex-wrap: wrap; gap: .1rem .4rem; }
+  .evFile span { font-size: .82rem; }
 }
 
 .evMap {
@@ -2296,7 +2321,7 @@ dialog:has([data-lesson=mcp]) .skIntroduction p{color:#d5e6f0}
 .evMapSample { display: flex; gap: .35rem; align-items: baseline; }
 .evMapSample small { flex: none; color: #506351; font-size: .9em; }
 .evMapSample b { color: #285f42; font-weight: 700; }
-.evMapProof-chat s,.evMapTime s { color: #6b6259; text-decoration-color: #966b50; }
+.evMapProof-chat s { color: #6b6259; text-decoration-color: #966b50; }
 .evMapProof-chat > span { color: #234f3f; font-weight: 620; }
 .evMapProof-vision { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; padding: 0; background: transparent; }
 .evMapShot { position: relative; }
@@ -2314,53 +2339,25 @@ dialog:has([data-lesson=mcp]) .skIntroduction p{color:#d5e6f0}
   line-height: 1.3;
   white-space: nowrap;
 }
-.evMapDuration,.evMapCut { display: flex; min-height: 1.22rem; align-items: stretch; }
-.evMapDuration > *,.evMapCut > b {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 650;
-  font-size: max(.81rem,12px);
-  white-space: nowrap;
-  border-radius: .14rem;
-}
+.evMapPicked { outline: 2px solid #31795b; outline-offset: -2px; border-radius: .25rem; }
+.evMapPicked b { background: #24533e; }
 .evMapDuration {
-  background: linear-gradient(to right,#d2e3d5 0 var(--available),transparent var(--available)),
-    repeating-linear-gradient(130deg,#f5eada 0 4px,#e6d5bd 4px 6px);
+  display: block;
+  height: .32rem;
+  margin-top: .08rem;
+  background: linear-gradient(to right,#709681 0 var(--available),transparent var(--available)),
+    repeating-linear-gradient(130deg,#ebdfce 0 4px,#c8b59a 4px 6px);
   border-radius: .14rem;
 }
-.evMapDuration b { flex: 1; color: #214b34; }
-.evMapDuration > span { flex: 0 0 auto; min-width: max-content; width: calc(100% - var(--available)); color: #67482e; }
-.evMapCut { gap: 2px; }
-.evMapCut > b { flex-basis: 0; background: #dce8da; color: #36513b; }
-.evMapCut > b:nth-child(2) { background: #9fbca7; color: #153d2b; }
-.evMapCut > b:last-child { background: #e9c9a5; color: #5a3b23; }
-.evMapTime { font: 600 max(.97rem,13px)/1.45 ui-monospace,monospace; }
-.evMapTime b { color: #24553f; }
-.evMapProof-openclaw { flex-direction: row; gap: .55rem; align-items: center; justify-content: flex-start; }
-.evMapFile { display: inline-flex; gap: .25rem; align-items: center; }
-.evMapFile b {
-  padding: .18rem .25rem;
-  border: 1px solid #baab95;
-  border-radius: .16rem;
-  background: #fffdf7;
-  color: #5b4938;
-  font: 650 max(.82rem,12px)/1.36 ui-monospace,monospace;
-}
+.evMapDelivery .evMapProof strong,.evMapProof-coding b { color: #374d3f; font-weight: 650; }
 .evMap figcaption { display: flex; align-items: flex-start; justify-content: space-between; gap: .2rem 1rem; flex-wrap: wrap; }
 .evMap figcaption .evoSources[open] { flex-basis: 100%; }
 .evMapBranch {
-  display: flex;
-  gap: .2rem 1rem;
-  flex-wrap: wrap;
-  align-items: center;
-  padding: .64rem 0 .22rem 1rem;
+  padding: 0;
   color: #5d5346;
-  font-size: max(.86rem,12px);
-  line-height: 1.4;
 }
-.evMapBranch > b { padding-left: .6rem; border-left: 2px solid #b78a61; color: #785134; }
-.evMapBranch strong { color: #54473a; }
+.evMapBranch summary { width: fit-content; min-height: 44px; padding: .45rem .15rem; align-content: center; cursor: pointer; font-size: .95rem; }
+.evMapBranch p { font-size: .95rem; margin: .1rem 0 .4rem; }
 
 @media screen and (max-width: 760px) {
   .evMapLane { grid-template-columns: 1fr; }
@@ -2386,11 +2383,10 @@ dialog:has([data-lesson=mcp]) .skIntroduction p{color:#d5e6f0}
   .evMapAction { grid-area: action; justify-content: flex-start; font-size: 1.02rem; }
   .evMapProof { grid-area: proof; min-height: 3rem; }
   .evMapProof-vision { min-height: 3.45rem; }
-  .evMapBranch { order: -1; padding: .55rem 0 .1rem; font-size: .86rem; column-gap: .7rem; }
-  .evMapBranch > b { flex-basis: 100%; }
+  .evMap figcaption { gap: 0 .6rem; justify-content: flex-start; }
 }
 @media print {
-  .evoPrint .evMap figcaption .evoSources,.evoPrint .evMapAction::after,.evoPrint .evMapHint { display: none; }
+  .evoPrint .evMap figcaption .evoSources,.evoPrint .evMapAction::after,.evoPrint .evMapHint,.evoPrint .evMapBranch summary { display: none; }
   .evoPrint .evMapNode { color: inherit; cursor: default; }
   .evoPrint .evMap figcaption { justify-content: flex-end; }
 }
@@ -3307,52 +3303,52 @@ const evolutionSteps = {
   refs: ['chat']
  },
  vision: {
-  speaker: '编导', name: 'GPT-4', date: '2023-03-14', action: '看画面挑镜头',
-  question: '要看清杯子怎么装进包，该选哪张？',
-  request: '第二镜要拍装包。这两张里，哪张能让观众看清手在做什么？',
-  caption: '第二镜的候选画面',
-  artifact: {shots: [[0,'A · 玄关取杯'],[1,'B · 地铁装包']], chosen: 'B', reason: '手握着杯身，杯底正对包口。'},
-  body: '模型对照两张截图，把画面 B 推荐给编导。截图让人看清了动作，这个动作能剪几秒，还要去素材库查原片。',
+  speaker: '编导', name: 'GPT-4', date: '2023-03-14', action: '发两张图，让 AI 挑',
+  takeaway: '以前要打字描述画面，现在可以把图片发给 AI，让它指给你看。',
+  request: '要让观众看清杯子怎么装进包里，这两张图该用哪张？',
+  caption: '编导发来的两张截图',
+  artifact: {shots: [[0,'左图'],[1,'右图']], chosen: '右图', reason: '左边的杯子还在桌上，右边的手正把杯子往包里放。'},
+  body: '编导打算让这个动作播满 8 秒，还得查查截图对应的原片。',
   fact: 'OpenAI 公布 GPT-4 的图文输入能力，展示了模型依据图像作答的例子。当时图像输入先与合作方试用。',
   refs: ['vision']
  },
  tool: {
-  speaker: '编导', name: '函数调用', date: '2023-06-13', action: '让工具查原片',
-  question: '分镜要剪 8 秒，这条原片够长吗？',
-  request: '刚才选的地铁镜头编号是 CLIP-017。替我查一下，装包动作到底有几秒？',
-  caption: '素材工具返回的时长',
+  speaker: '编导', name: 'AI 用工具', date: '2023-06-13', action: '去素材库查时长',
+  takeaway: 'AI 可以把问题交给素材库，拿到原片的记录再回答。',
+  request: '装包这段我想留 8 秒，帮我到素材库查查，原片够长吗？',
+  caption: '素材库查到的结果',
   artifact: {clip: 'CLIP-017', planned: 8, usable: 6},
-  body: '模型把素材编号交给工作台，工作台调用素材服务查出 6 秒。编导把这个数写回分镜，第二镜还缺 2 秒。',
+  body: '原计划还差 2 秒，编导得决定要不要加拍一个镜头。',
   fact: 'OpenAI 在 API 中推出函数调用。模型可以生成工具名和参数。接入模型的应用执行调用，并把结果交回模型。',
   refs: ['tool']
  },
  reason: {
-  speaker: '编导', name: 'o1-preview', date: '2024-09-12', action: '按限制排时长',
-  question: '装包少了 2 秒，怎么把整条片剪满 15 秒？',
-  request: '开头保留 3 秒，装包只有 6 秒。剪辑说工位那条够用，先不补拍，给我排一版。',
-  caption: '原分镜与 B 稿提案',
+  speaker: '编导', name: 'o1-preview', date: '2024-09-12', action: '想办法补上这两秒',
+  takeaway: '把拍摄限制告诉 AI，它能比较几种剪法，提出一个可行的方案。',
+  request: '今天不补拍，结尾的工位镜头拍得挺长。装包少的 2 秒怎么补？',
+  caption: '把 2 秒留给最后的工位镜头',
   artifact: {shots: ['玄关','地铁','工位'], original: [3,8,4], proposal: [3,6,6]},
-  body: '编导把查到的时长和剪辑的反馈交给模型。模型建议把 2 秒留给工位落杯，三镜仍合计 15 秒。这份配时等编导拍板。',
+  body: '剪辑先照这个建议试一版，最后用哪版由编导定。',
   fact: 'OpenAI 发布推理模型 o1-preview，让模型在回答前花更多时间处理多步问题。这个例子用编导提供的数字比较方案。',
   refs: ['reason']
  },
  coding: {
-  speaker: '剪辑', name: 'Claude Code', date: '2025-02-24', action: '修好字幕导出',
-  question: '分镜改了，为什么最后一句字幕还晚了 2 秒？',
-  request: '用 B 稿试导一份。第三镜从第 9 秒开始，字幕还在第 11 秒才出现，帮我把导出工具修好。',
-  caption: '用同一份 B 稿复查导出结果',
+  speaker: '剪辑', name: 'Claude Code', date: '2025-02-24', action: '把晚到的字幕修好',
+  takeaway: '会编程的 AI 能动手改生成字幕的小程序，让字幕跟着新剪法走。',
+  request: '第 9 秒画面就到工位了，字幕怎么要等到第 11 秒？',
+  caption: '同样停在第 9 秒，看修好前后有什么不同',
   artifact: {before: '00:00:11,000', after: '00:00:09,000', end: '00:00:15,000', line: '到工位，先喝口水。'},
-  body: 'Claude Code 在授权工程里修改导出工具，用 B 稿样例重跑测试。剪辑核对第三镜和字幕同时从第 9 秒开始，再把样稿交给编导定。',
+  body: '剪辑用改好的工具重新导出，核对画面和字幕一起出现，才把这版交给编导。',
   fact: 'Anthropic 开放 Claude Code 限量研究预览。开发者可以在终端委托它阅读项目、修改代码和运行测试。',
   refs: ['claude']
  },
  openclaw: {
-  speaker: '编导', name: 'OpenClaw', date: '2026-01-29', action: '确认后交文件',
-  question: '编导在群里定了 B 稿，剪辑到底能收到什么？',
-  request: '就用 B 稿，保留现有装包镜头。把分镜和字幕发给剪辑，付费补图先别做。',
-  caption: '群里确认后的交付单',
-  artifact: {approval: '采用 B 稿，沿用现场素材', files: [['CSV','通勤杯-B稿-3-6-6.csv'],['SRT','通勤杯-B稿-3-6-6.srt']]},
-  body: '课堂里的 OpenClaw 助手接入了查片和导出工具。收到编导确认后，它把两份文件交回群里，剪辑可以按同一套时间码开始剪。',
+  speaker: '编导', name: 'OpenClaw', date: '2026-01-29', action: '在群里交代一件事',
+  takeaway: '编导说好哪些事要拍板，群里的助手就能先查片、等确认、再交稿。',
+  request: '帮我找 8 秒装包镜头，不够先问我，定了再把文件交给剪辑。',
+  caption: '从一条群消息到两份交付文件',
+  artifact: {approval: '用现有镜头，结尾多留 2 秒。可以交给剪辑了。', files: [['CSV','通勤杯-B稿-3-6-6.csv'],['SRT','通勤杯-B稿-3-6-6.srt']]},
+  body: '剪辑用分镜表看每个镜头留几秒，把字幕文件导进剪辑软件，字就能跟上画面。',
   fact: '从 WhatsApp Relay 起步的项目正式定名 OpenClaw。它把聊天入口、会话和获准使用的工具接在一起。后来 nanobot 受它启发，NVIDIA 也为它推出了 NemoClaw。',
   refs: ['openclaw','loop','nanobot','nemo']
  }
@@ -3373,20 +3369,23 @@ function evolutionMapPreview(id, artifact) {
    proof = '<s>'+esc(artifact.before.split('，')[0])+'</s><span>'+esc(artifact.after)+'</span>';
    break;
   case 'vision':
-   proof = artifact.shots.map(([shot])=>'<span class="evMapShot">'+picBox(shot)+'<b>'+['A 取杯','B 装包'][shot]+'</b></span>').join('');
+   proof = artifact.shots.map(([shot],i)=>'<span class="evMapShot'+(i===1?' evMapPicked':'')+'">'+picBox(shot)+'<b>'+['左图','AI 选右图'][i]+'</b></span>').join('');
    break;
   case 'tool':
-   proof = '<span class="evMapLineLabel">'+esc(artifact.clip)+' · 需要 '+artifact.planned+' 秒</span>'+
-    '<span class="evMapDuration" style="--available:'+100*artifact.usable/artifact.planned+'%"><b>可用 '+artifact.usable+' 秒</b><span>差'+(artifact.planned-artifact.usable)+'秒</span></span>';
+   proof = '<span class="evMapLineLabel">想用 '+artifact.planned+' 秒</span>'+
+    '<strong>素材库查到 '+artifact.usable+' 秒</strong><span class="evMapDuration" aria-hidden="true" style="--available:'+100*artifact.usable/artifact.planned+'%"></span>';
    break;
-  case 'reason':
-   proof = '<span class="evMapLineLabel">B 稿配时</span><span class="evMapCut">'+artifact.proposal.map(t=>'<b style="flex-grow:'+Number(t)+'">'+Number(t)+' 秒</b>').join('')+'</span>';
+  case 'reason': {
+   const short = artifact.original[1]-artifact.proposal[1];
+   const extra = artifact.proposal[2]-artifact.original[2];
+   proof = '<span class="evMapLineLabel">装包少 '+short+' 秒</span><strong>→ 结尾多留 '+extra+' 秒</strong>';
    break;
+  }
   case 'coding':
-   proof = '<span class="evMapLineLabel">第三句字幕入点</span><span class="evMapTime"><s>'+esc(artifact.before.slice(3,8))+'</s> → <b>'+esc(artifact.after.slice(3,8))+'</b></span>';
+   proof = '<span class="evMapLineLabel">画面已到工位</span><span>字幕晚 2 秒 → <b>跟上画面</b></span>';
    break;
   case 'openclaw':
-   proof = artifact.files.map(([format])=>'<span class="evMapFile"><b>'+esc(format)+'</b>'+({CSV:'分镜',SRT:'字幕'}[format]||'')+'</span>').join('');
+   proof = '<span class="evMapLineLabel">群里交代 → 等你点头</span><strong>收到分镜表和字幕</strong>';
    break;
  }
  return '<span class="evMapProof evMapProof-'+id+'" data-evolution-preview="'+id+'">'+proof+'</span>';
@@ -3394,8 +3393,8 @@ function evolutionMapPreview(id, artifact) {
 
 function evolutionFigure() {
  const lanes = [
-  {title:'写稿与选镜',scope:'语言模型与多模态模型',ids:['writing','fewshot','chat','vision']},
-  {title:'查证与交付',scope:'工具、推理模型与 Agent',ids:['tool','reason','coding','openclaw']}
+  {title:'写口播、挑画面',scope:'这句话配什么画面？',ids:['writing','fewshot','chat','vision']},
+  {title:'查素材、交文件',scope:'镜头少了两秒，怎么办？',ids:['tool','reason','coding','openclaw']}
  ];
  const rows = lanes.map(({title,scope,ids}, i)=>{
   const nodes = ids.map(id=>{
@@ -3405,14 +3404,14 @@ function evolutionFigure() {
     '<strong class="evMapAction">'+esc(step.action)+'</strong>'+evolutionMapPreview(id,step.artifact)+'</button></li>';
   }).join('');
   return '<section class="evMapLane '+(i?'evMapDelivery':'evMapDraft')+'"><div class="evMapLead">'+
-   '<h2>'+title+'</h2><p>'+scope+'</p>'+(i?'':'<small class="evMapHint">点节点读案例 →</small>')+'</div><ol class="evMapRail">'+nodes+'</ol></section>';
+   '<h2>'+title+'</h2><p>'+scope+'</p>'+(i?'':'<small class="evMapHint">点一格看例子 →</small>')+'</div><ol class="evMapRail">'+nodes+'</ol></section>';
  }).join('');
  const sources = Object.values(evolutionSources).map(([label,url])=>'<li>'+introSource(label,url)+'</li>').join('');
  return '<figure class="evMap" data-evolution-map aria-label="用一条通勤杯广告看模型与 Agent 的八个发展节点">'+
   '<div class="evMapSheet">'+rows+'</div><figcaption><details class="evoSources"><summary>查看日期与项目出处</summary>'+
-  '<ul class="evoSourceList">'+sources+'</ul></details><aside class="evMapBranch" aria-label="从 OpenClaw 延伸的项目">'+
-  '<b>OpenClaw 的生态</b><span><strong>nanobot</strong> 受它启发</span><span><strong>NemoClaw</strong> 为它提供隔离运行环境</span>'+
-  '</aside></figcaption></figure>';
+  '<ul class="evoSourceList">'+sources+'</ul></details><details class="evMapBranch"'+(printing?' open':'')+'><summary>从 OpenClaw 延伸的项目</summary>'+
+  '<p><strong>nanobot</strong> 受它启发，做了一个轻量的个人助手。</p><p><strong>NemoClaw</strong> 为它提供独立的运行环境，可以限制助手访问哪些资源。</p>'+
+  '</details></figcaption></figure>';
 }
 
 function caseArtifact(id, item) {
@@ -3432,29 +3431,39 @@ function caseArtifact(id, item) {
   break;
  case 'vision':
   content = '<div class="evoStills">'+a.shots.map(([i,label])=>picBox(i,label)).join('')+'</div>'+
-   '<p class="evSelect"><b>选 '+esc(a.chosen)+'</b>'+esc(a.reason)+'</p>';
+   '<p class="evSelect"><b>AI 选'+esc(a.chosen)+'</b>'+esc(a.reason)+'</p>';
   break;
  case 'tool': {
   const missing = a.planned-a.usable;
-  content = '<div class="evProbe"><p><b>'+esc(a.clip)+'</b>地铁装包动作</p>'+
-   '<div class="evMeter" style="grid-template-columns:'+a.usable+'fr '+missing+'fr"><span>可用 '+a.usable+' 秒</span><span>缺 '+missing+' 秒</span></div>'+
-   '<div class="evScale"><span>入点 · 0 秒</span><span>分镜要求 · '+a.planned+' 秒</span></div></div>';
+  content = '<div class="evLookup"><dl><div><dt>AI 问素材库</dt><dd>这条装包镜头够剪 '+a.planned+' 秒吗？</dd></div>'+
+   '<div><dt>素材库回复</dt><dd>找到原片了。装包动作可以用 <strong>'+a.usable+' 秒</strong>。</dd></div></dl>'+
+   '<div class="evMeter" style="grid-template-columns:'+a.usable+'fr '+missing+'fr"><span>已有 '+a.usable+' 秒</span><span>差 '+missing+' 秒</span></div>'+
+   '<small>原片编号 '+esc(a.clip)+'</small></div>';
   break;
  }
  case 'reason': {
-  const cut = (label,times)=>'<div class="evCut"><b>'+label+'</b><div style="grid-template-columns:'+times.map(n=>n+'fr').join(' ')+'">'+
-   times.map((n,i)=>'<span>'+esc(a.shots[i])+' <b>'+n+' 秒</b></span>').join('')+'</div></div>';
-  content = '<div class="evCutSheet">'+cut('原稿',a.original)+cut('B 稿建议',a.proposal)+'</div>';
+  const extra=a.proposal[2]-a.original[2];
+  content = '<div class="evOptions"><div><strong>补拍一个特写</strong><span>还得再拍 '+extra+' 秒，今天来不及。</span></div>'+
+   '<div><strong>多留一会儿结尾</strong><span>工位镜头从 '+a.original[2]+' 秒留到 '+a.proposal[2]+' 秒，用手头的素材就够。</span></div></div>'+
+   '<div class="evProposal"><b>AI 建议用现有镜头</b><p>'+a.shots.map((shot,i)=>esc(shot)+' '+a.proposal[i]+' 秒').join(' ＋ ')+' ＝ 15 秒</p></div>';
   break;
  }
  case 'coding':
-  content = '<div class="evSubtitle"><p class="evTestTime">第三条字幕的入点 <del>'+esc(a.before)+'</del> → <b>'+esc(a.after)+'</b></p>'+
-   '<div class="evCue"><span>3</span><code>'+esc(a.after)+' --&gt; '+esc(a.end)+'</code><strong>'+esc(a.line)+'</strong></div></div>';
+  content = '<div class="evCueCompare"><div class="evCueModes" role="group" aria-label="对照第 9 秒的字幕">'+
+   '<button type="button" data-cue-mode="before" aria-pressed="false">修之前</button><button type="button" data-cue-mode="after" aria-pressed="true">修好后</button></div>'+
+   '<div class="evCueScreen" data-cue-screen>'+picBox(2)+'<b class="evStillAt">第 9 秒 · 工位</b>'+
+   '<div class="evFilmCaption" aria-live="polite"><span data-cue-version="before" hidden>'+esc(spoken(approvedCut)[1])+'</span>'+
+   '<span data-cue-version="after">'+esc(a.line)+'</span></div></div>'+
+   '<p class="evCueNote" aria-live="polite"><span data-cue-version="before" hidden>画面已经切到工位，字幕还停在上一句。再等 2 秒才会换。</span>'+
+   '<span data-cue-version="after">前面两镜一共 9 秒。画面一切到工位，对应的字幕就出现了。</span></p>'+
+   '<details data-cue-source><summary>看字幕文件里的这一行</summary><pre>3\n'+esc(a.after)+' --&gt; '+esc(a.end)+'\n'+esc(a.line)+'</pre></details></div>';
   break;
  case 'openclaw':
-  content = '<div class="evApproval"><b>定稿记录</b><span>'+esc(a.approval)+'</span></div><div class="evFiles">'+
-   a.files.map(([format,name])=>btn('<span>'+esc(format)+'</span><strong>'+esc(name)+'</strong><small>下载 ↓</small>',
-     'cut:'+format.toLowerCase(),'evFile')).join('')+'</div>';
+  content = '<ol class="evGroupChat"><li><b>助手查完原片，回群里问</b><p>装包只有 6 秒。把剩下的 2 秒给结尾，可以吗？</p></li>'+
+   '<li><b>编导拍板</b><p>'+esc(a.approval)+'</p></li>'+
+   '<li><b>助手调用导出工具，把文件交回群里</b><div class="evFiles">'+
+   a.files.map(([format,name])=>btn('<strong>'+(format==='CSV'?'分镜表':'字幕文件')+'</strong><span>'+(format==='CSV'?'每个镜头剪几秒':'每句话何时出现')+'</span><small>下载 ↓</small>',
+     'cut:'+format.toLowerCase(),'evFile','title="'+esc(name)+'"')).join('')+'</div></li></ol>';
   break;
  }
  return '<figure class="evEvidence" data-case-artifact><figcaption>'+esc(item.caption)+'</figcaption>'+content+'</figure>';
@@ -3478,12 +3487,15 @@ function openEvolutionDetail(id, opener) {
  if(modal.open)modal.close();
  opener?.focus({preventScroll:true});
  history.replaceState(null,'','#intro/0/evolution/'+id);
- const more=id==='openclaw'?'<button type="button" data-evolution-claw>看 OpenClaw 怎样调工具 →</button>':'';
- show(esc(item.name)+' <span class="evHeaderDate">'+item.date.slice(0,7)+'</span>',
-  '<article class="evReader" data-evolution-detail="'+id+'">'+
+ const more=id==='openclaw'?'<button type="button" data-evolution-claw>看群里的助手怎样查资料 →</button>':'';
+ const opening=item.takeaway?
+  '<p class="evByline">15 秒通勤杯广告 · 课堂模拟</p><div data-case-request class="evSpokenRequest"><b>'+esc(item.speaker)+'说</b>'+
+  '<h3 id="evCaseTitle" tabindex="-1"><q>'+esc(item.request)+'</q></h3></div>':
   '<p class="evByline">15 秒通勤杯广告 · 课堂模拟</p><h3 id="evCaseTitle" tabindex="-1">'+esc(item.question)+'</h3>'+
-  '<blockquote class="evBrief" data-case-request><cite>'+esc(item.speaker)+'</cite><q>'+esc(item.request)+'</q></blockquote>'+
-  caseArtifact(id,item)+'<p class="evOutcome">'+esc(item.body)+'</p>'+more+
+  '<blockquote class="evBrief" data-case-request><cite>'+esc(item.speaker)+'</cite><q>'+esc(item.request)+'</q></blockquote>';
+ show(esc(item.name)+' <span class="evHeaderDate">'+item.date.slice(0,7)+'</span>',
+  '<article class="evReader" data-evolution-detail="'+id+'">'+opening+caseArtifact(id,item)+
+  (item.takeaway?'<p class="evTakeaway">'+esc(item.takeaway)+'</p>':'')+'<p class="evOutcome">'+esc(item.body)+'</p>'+more+
   '<details class="evHistory" data-case-history><summary>产品背景与出处</summary><p><time datetime="'+item.date+'">'+item.date+'</time> · '+esc(item.fact)+'</p><div>'+
   item.refs.map(key=>introSource(...evolutionSources[key])).join(' ')+'</div></details>'+caseNavigation(id)+'</article>');
  modal.setAttribute('aria-labelledby','evCaseTitle');
@@ -3514,7 +3526,7 @@ function viewButtons(n) {
  return '<nav class="componentViews" aria-label="组件拆解视图">'+componentViews.map(i=>btn(plateNames[i],'intro:'+i,sel(i===n),'aria-pressed="'+(i===n)+'"')).join('')+'</nav>';
 }
 const coaching=[
- ['从写口播到交分镜，中间多了谁？','先把通勤杯任务读给大家。沿图看模型怎样续写、改稿、看图，再点函数调用，看工具怎样查到 6 秒。','模型看了截图，能确定这段动作够剪 8 秒吗？要问谁，才能拿到可用时长？','点 OpenClaw，沿着群消息、工具回执和编导确认走一遍。接着进入第一部分，看两轮执行后剪辑能拿到什么。'],
+ ['从写口播到交分镜，中间多了谁？','用同一条广告举例，看不同年份的 AI 能帮到哪一步。请大家看两张截图挑出装包画面，再点“去素材库查时长”，看原片到底够不够剪 8 秒。','模型看了截图，能确定这段动作够剪 8 秒吗？要问谁，才能拿到可用时长？','点 OpenClaw，沿着群消息、工具回执和编导确认走一遍。接着进入第一部分，看两轮执行后剪辑能拿到什么。'],
  ['谁提议，谁执行，谁拍板？','编导要做一条 15 秒通勤杯广告。沿全景图找出模型的搜索请求，再点工具的回执，看装包镜头有几秒。','原计划要 8 秒，工具只查到 6 秒。这两秒交给谁定？','打开两轮执行演示，等编导确认 B 稿，核对字幕从第 9 秒进入第三镜。剪辑拿到分镜和字幕后，转到第二部分，看同一单用到哪些星邦能力。'],
  ['同一条通勤杯广告，在星邦去哪办？','回到刚才的装包镜头。依次问同事：挑片的方法放哪里？350 mL 出自哪份规格？有素材编号后，谁能取原片？','如果编导另行批准付费补图，到哪里查工具记录，到哪里查模型用量？','打开对应系统看任务与返回物，再选一条接入路径。请大家用自己的项目说出要带哪份材料、取哪个文件、等谁确认。'],
  ['拿同一句挑片需求问三次','先看 Skill 写了什么方法，再问“017 号镜头够剪 8 秒吗？”点 MCP，看媒体服务怎样把实测时长交回工作台。最后拆开插件，比较安装内容。','模型说镜头有 6 秒，这个数字是谁读出来的？','媒体服务运行探测程序。让大家指出哪一步只拿到了工具说明，哪一步才拿到 6 秒的回执。'],
@@ -3642,6 +3654,17 @@ function openingPage(){
    ' aria-label="'+esc(step==='poster'?openingHeading:plates[0].title)+'">'+body+'</section>';
 }
 document.addEventListener('click',event=>{
+ const cue=event.target.closest('[data-cue-mode]');
+ if(cue){
+  const compare=cue.closest('.evCueCompare');
+  for(const button of compare.querySelectorAll('[data-cue-mode]')){
+   button.setAttribute('aria-pressed',String(button===cue));
+  }
+  for(const version of compare.querySelectorAll('[data-cue-version]')){
+   version.hidden=version.dataset.cueVersion!==cue.dataset.cueMode;
+  }
+  return;
+ }
  const caseLink=event.target.closest('[data-case-nav]');
  if(caseLink){
   const target=caseLink.dataset.caseNav;

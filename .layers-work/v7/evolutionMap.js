@@ -13,20 +13,23 @@ function evolutionMapPreview(id, artifact) {
    proof = '<s>'+esc(artifact.before.split('，')[0])+'</s><span>'+esc(artifact.after)+'</span>';
    break;
   case 'vision':
-   proof = artifact.shots.map(([shot])=>'<span class="evMapShot">'+picBox(shot)+'<b>'+['A 取杯','B 装包'][shot]+'</b></span>').join('');
+   proof = artifact.shots.map(([shot],i)=>'<span class="evMapShot'+(i===1?' evMapPicked':'')+'">'+picBox(shot)+'<b>'+['左图','AI 选右图'][i]+'</b></span>').join('');
    break;
   case 'tool':
-   proof = '<span class="evMapLineLabel">'+esc(artifact.clip)+' · 需要 '+artifact.planned+' 秒</span>'+
-    '<span class="evMapDuration" style="--available:'+100*artifact.usable/artifact.planned+'%"><b>可用 '+artifact.usable+' 秒</b><span>差'+(artifact.planned-artifact.usable)+'秒</span></span>';
+   proof = '<span class="evMapLineLabel">想用 '+artifact.planned+' 秒</span>'+
+    '<strong>素材库查到 '+artifact.usable+' 秒</strong><span class="evMapDuration" aria-hidden="true" style="--available:'+100*artifact.usable/artifact.planned+'%"></span>';
    break;
-  case 'reason':
-   proof = '<span class="evMapLineLabel">B 稿配时</span><span class="evMapCut">'+artifact.proposal.map(t=>'<b style="flex-grow:'+Number(t)+'">'+Number(t)+' 秒</b>').join('')+'</span>';
+  case 'reason': {
+   const short = artifact.original[1]-artifact.proposal[1];
+   const extra = artifact.proposal[2]-artifact.original[2];
+   proof = '<span class="evMapLineLabel">装包少 '+short+' 秒</span><strong>→ 结尾多留 '+extra+' 秒</strong>';
    break;
+  }
   case 'coding':
-   proof = '<span class="evMapLineLabel">第三句字幕入点</span><span class="evMapTime"><s>'+esc(artifact.before.slice(3,8))+'</s> → <b>'+esc(artifact.after.slice(3,8))+'</b></span>';
+   proof = '<span class="evMapLineLabel">画面已到工位</span><span>字幕晚 2 秒 → <b>跟上画面</b></span>';
    break;
   case 'openclaw':
-   proof = artifact.files.map(([format])=>'<span class="evMapFile"><b>'+esc(format)+'</b>'+({CSV:'分镜',SRT:'字幕'}[format]||'')+'</span>').join('');
+   proof = '<span class="evMapLineLabel">群里交代 → 等你点头</span><strong>收到分镜表和字幕</strong>';
    break;
  }
  return '<span class="evMapProof evMapProof-'+id+'" data-evolution-preview="'+id+'">'+proof+'</span>';
@@ -34,8 +37,8 @@ function evolutionMapPreview(id, artifact) {
 
 function evolutionFigure() {
  const lanes = [
-  {title:'写稿与选镜',scope:'语言模型与多模态模型',ids:['writing','fewshot','chat','vision']},
-  {title:'查证与交付',scope:'工具、推理模型与 Agent',ids:['tool','reason','coding','openclaw']}
+  {title:'写口播、挑画面',scope:'这句话配什么画面？',ids:['writing','fewshot','chat','vision']},
+  {title:'查素材、交文件',scope:'镜头少了两秒，怎么办？',ids:['tool','reason','coding','openclaw']}
  ];
  const rows = lanes.map(({title,scope,ids}, i)=>{
   const nodes = ids.map(id=>{
@@ -45,12 +48,12 @@ function evolutionFigure() {
     '<strong class="evMapAction">'+esc(step.action)+'</strong>'+evolutionMapPreview(id,step.artifact)+'</button></li>';
   }).join('');
   return '<section class="evMapLane '+(i?'evMapDelivery':'evMapDraft')+'"><div class="evMapLead">'+
-   '<h2>'+title+'</h2><p>'+scope+'</p>'+(i?'':'<small class="evMapHint">点节点读案例 →</small>')+'</div><ol class="evMapRail">'+nodes+'</ol></section>';
+   '<h2>'+title+'</h2><p>'+scope+'</p>'+(i?'':'<small class="evMapHint">点一格看例子 →</small>')+'</div><ol class="evMapRail">'+nodes+'</ol></section>';
  }).join('');
  const sources = Object.values(evolutionSources).map(([label,url])=>'<li>'+introSource(label,url)+'</li>').join('');
  return '<figure class="evMap" data-evolution-map aria-label="用一条通勤杯广告看模型与 Agent 的八个发展节点">'+
   '<div class="evMapSheet">'+rows+'</div><figcaption><details class="evoSources"><summary>查看日期与项目出处</summary>'+
-  '<ul class="evoSourceList">'+sources+'</ul></details><aside class="evMapBranch" aria-label="从 OpenClaw 延伸的项目">'+
-  '<b>OpenClaw 的生态</b><span><strong>nanobot</strong> 受它启发</span><span><strong>NemoClaw</strong> 为它提供隔离运行环境</span>'+
-  '</aside></figcaption></figure>';
+  '<ul class="evoSourceList">'+sources+'</ul></details><details class="evMapBranch"'+(printing?' open':'')+'><summary>从 OpenClaw 延伸的项目</summary>'+
+  '<p><strong>nanobot</strong> 受它启发，做了一个轻量的个人助手。</p><p><strong>NemoClaw</strong> 为它提供独立的运行环境，可以限制助手访问哪些资源。</p>'+
+  '</details></figcaption></figure>';
 }
