@@ -37,75 +37,89 @@ const openingMilestones = [
 function verifyEvolution(home) {
   const map = home.querySelector('[data-evolution-map]');
   check(map?.getBoundingClientRect().width > 250, 'Evolution diagram visible at the opening');
+  const mainIds = ['vision','tool','openclaw'];
+  const mainSteps = [...map.querySelectorAll('[data-story-main] [data-evolution-step]')];
+  check(mainSteps.map(el=>el.dataset.evolutionStep).join() === mainIds.join(), 'The first reading covers choosing a picture, checking the original and handing off files');
+  const preview = id=>map.querySelector('[data-evolution-preview="'+id+'"]');
+  for(const id of mainIds){
+    const proof = preview(id);
+    check(proof?.getBoundingClientRect().width > 0 && proof.innerText.trim(), 'Readable evidence before opening '+id);
+  }
+  check(preview('vision').querySelectorAll('img').length===2 && preview('vision').innerText.includes('装包'),
+    'Both pictured options and the chosen action are on the overview');
+  check(preview('tool').innerText.includes('素材库') && /6\s*秒/.test(preview('tool').innerText),
+    'The overview names the source of the clip duration');
+  check(['编导','剪辑','分镜表','字幕'].every(term=>preview('openclaw').innerText.includes(term)),
+    'The overview shows who approves and what the editor receives');
   const stages = openingMilestones.map(([id])=>id);
-  const buttons = Array.from(map.querySelectorAll('button[data-evolution-step]'));
-  check(buttons.map(button=>button.dataset.evolutionStep).join() === stages.join(), 'Chronological evolution nodes');
-  for (const [index,[stage,date]] of openingMilestones.entries()) {
-    const button = buttons[index];
-    check(button.querySelector('time')?.dateTime === date, 'Diagram milestone date '+stage);
-    check(button.querySelector('[data-evolution-preview]')?.getBoundingClientRect().height > 0, 'Map previews an artifact for '+stage);
-    clickButton('[data-evolution-step="'+stage+'"]', map);
-    const detail = modal.querySelector('[data-evolution-detail="'+stage+'"]');
-    check(modal.open && detail?.getClientRects().length, 'Selected evolution milestone '+stage);
+  check(map.querySelectorAll('button[data-evolution-step]').length === stages.length, 'All eight historical examples have an entry');
+  for(const [index,[stage,date]] of openingMilestones.entries()){
+    const selector = '[data-evolution-step="'+stage+'"]';
+    const button = map.querySelector(selector);
+    const inline = index >= 3;
+    check(button && map.querySelector('time[datetime="'+date+'"]'), 'Diagram milestone date '+stage);
+    if(inline)check(button.getAttribute('aria-expanded') === 'false', 'Inline case starts folded '+stage);
+    clickButton(selector,map);
+    const detail = (inline ? home : modal).querySelector('[data-evolution-detail="'+stage+'"]');
+    check(modal.open === !inline && detail?.getClientRects().length, 'Case opens in its reading surface '+stage);
     check(location.hash === '#intro/0/evolution/'+stage, 'Shareable evolution milestone '+stage);
-    check(modal.innerText.includes('课堂模拟'), 'Example identified as a classroom simulation '+stage);
-    const request = detail.querySelector('[data-case-request],blockquote');
+    if(inline)check(button.getAttribute('aria-expanded') === 'true', 'Expanded case announced '+stage);
+    check((inline ? home : modal).innerText.includes('课堂模拟'), 'Example identified as a classroom simulation '+stage);
+    const request = detail.querySelector('[data-case-request]');
     const artifact = detail.querySelector('[data-case-artifact]');
     const history = detail.querySelector('details[data-case-history]');
     check(request?.innerText.trim() && artifact?.getClientRects().length &&
-      (request.compareDocumentPosition(artifact) & Node.DOCUMENT_POSITION_FOLLOWING),
-      'Read the request before the visible artifact '+stage);
-    const result=artifact.innerText;
+      (request.compareDocumentPosition(artifact) & Node.DOCUMENT_POSITION_FOLLOWING), 'Request leads into evidence '+stage);
     if(stage==='vision'){
-      const pictures=[...artifact.querySelectorAll('img')];
-      check(pictures.length===2 && pictures.every(img=>img.getBoundingClientRect().width>0),'Two visible comparison stills');
+      const pictures = [...artifact.querySelectorAll('img')];
+      check(pictures.length===2 && pictures.every(img=>img.getBoundingClientRect().width>0),'Both candidate stills are visible');
     }
     if(stage==='tool'){
-      const exchange=[...artifact.querySelectorAll('dl > div')];
-      check(exchange.some(row=>/8\s*秒/.test(row.querySelector('dd')?.innerText)) &&
-        exchange.some(row=>/素材库/.test(row.querySelector('dt')?.innerText) && /6\s*秒/.test(row.querySelector('dd')?.innerText)),
-        'The source library returns the measured time in response to the eight-second request');
+      const receipt = artifact.querySelector('[data-case-clip]')?.innerText || '';
+      check(receipt.includes('CLIP-017') && /6\s*秒/.test(receipt), 'An identifiable source clip supplies the usable duration');
     }
-    if(stage==='reason')check(/2\s*秒/.test(detail.innerText) && /补拍|补镜头|重拍|再拍/.test(detail.innerText) &&
-      /工位|收尾|结尾/.test(result),'The editor can compare shooting again with extending the existing ending');
+    if(stage==='reason'){
+      const options = [...artifact.querySelectorAll('[data-cut-option]')];
+      check(options.length===2 && options.every(option=>option.querySelector('img')?.getBoundingClientRect().width>0),
+        'Both creative openings have visible candidate shots');
+      check(options[0].querySelector('.photo.pic0') && options[1].querySelector('.photo.pic1') &&
+        options[0].querySelector('img').alt!==options[1].querySelector('img').alt,
+        'The director compares a morning routine with showing the product in use');
+      check(options[0].querySelector('q')?.innerText.includes('出门') && options[1].querySelector('q')?.innerText.includes('侧袋'),
+        'Each opening pairs its shot with a distinct spoken line');
+      check(request.innerText.includes('早晨') && /编导选了第一种/.test(detail.innerText),
+        'The example names the audience goal and the director’s choice');
+    }
     if(stage==='coding'){
-      const subtitle='到工位，先喝口水。';
-      const screen=()=>artifact.querySelector('[data-cue-screen]');
-      const notes=artifact.querySelector('details[data-cue-source]');
-      check(screen()?.innerText.includes(subtitle) && notes && !notes.open, 'Corrected subtitle visible with timing details collapsed');
-      clickButton('[data-cue-mode="before"]',artifact);
-      check(artifact.querySelector('[data-cue-mode="before"]').getAttribute('aria-pressed')==='true' &&
-        !screen().innerText.includes(subtitle) && screen().innerText.includes(spoken(approvedCut)[1]),
-        'The original export still shows the second cue at nine seconds');
-      clickButton('[data-cue-mode="after"]',artifact);
-      check(screen().innerText.includes(subtitle),'Fixed cue appears on the same frame');
-      clickButton('[data-cue-source] summary',artifact);
-      check(notes.open && notes.innerText.includes('00:00:09') && notes.innerText.includes('00:00:15'),
-        'The expandable SRT entry covers nine through fifteen seconds');
-      clickButton('[data-cue-source] summary',artifact);
+      const rows = [...artifact.querySelectorAll('[data-caption-export] tbody tr')];
+      const expected = ['0–3','3–9','9–15'];
+      check(rows.length===3 && rows.every((row,i)=>row.innerText.includes(expected[i]) &&
+        row.innerText.includes(spoken(approvedCut)[i])), 'The exported captions use all three approved shot timings and lines');
     }
-    if(stage==='openclaw')check(['csv','srt'].every(ext=>artifact.querySelector('[data-a="cut:'+ext+'"]')?.getClientRects().length),
-      'Both confirmed files are available in the handoff');
+    if(stage==='openclaw'){
+      check(artifact.querySelector('[data-case-approval]')?.innerText.trim(), 'Editorial approval before handing off');
+      check(['csv','srt'].every(ext=>artifact.querySelector('[data-a="cut:'+ext+'"]')?.getClientRects().length),
+        'Both confirmed handoff files are available');
+    }
     check(history && !history.open && (artifact.compareDocumentPosition(history) & Node.DOCUMENT_POSITION_FOLLOWING),
       'Historical context follows the case '+stage);
     clickButton('[data-case-history] summary',detail);
     const source=history.querySelector('a[href^="https://"]');
     check(history.open && source?.getClientRects().length && source.innerText.trim(), 'Primary source for '+stage);
-    const neighbors=Array.from(detail.querySelectorAll('[data-case-nav]'),b=>b.dataset.caseNav);
-    const expected=[stages[index-1],stages[index+1]].filter(Boolean);
-    check(neighbors.join()===expected.join(),'Neighbors and boundaries for '+stage);
-    clickVisible('close',modal);
-    check(!modal.open && location.hash === '#intro/0' && button === document.activeElement, 'Close and return to '+stage);
+    if(inline)clickButton('[data-case-collapse]',detail);
+    else clickVisible('close',modal);
+    check(!modal.open && location.hash === '#intro/0' && button === document.activeElement, 'Return to '+stage);
   }
   clickButton('[data-evolution-step="writing"]',map);
-  for (const stage of stages.slice(1)) {
-    clickButton('[data-case-nav="'+stage+'"]');
-    check(modal.querySelector('[data-evolution-detail="'+stage+'"]') && location.hash==='#intro/0/evolution/'+stage,
-      'Continue to the next case '+stage);
+  for(const stage of ['fewshot','chat','vision']){
+    clickButton('[data-case-nav="'+stage+'"]',modal);
+    const host = stage === 'vision' ? home : modal;
+    check(host.querySelector('[data-evolution-detail="'+stage+'"]')?.getClientRects().length && location.hash==='#intro/0/evolution/'+stage,
+      'Continue from text examples into the illustrated story '+stage);
   }
-  clickButton('[data-case-nav="coding"]');
-  clickVisible('close');
-  check(location.hash==='#intro/0' && document.activeElement.dataset.evolutionStep==='coding','Return from the case currently being read');
+  clickButton('[data-evolution-step="vision"]',map);
+  check(!modal.open && location.hash==='#intro/0' && document.activeElement.dataset.evolutionStep==='vision',
+    'Using the open entry again collapses the case and returns to the diagram');
   const evidence=map.querySelector('figcaption details');
   clickButton('figcaption summary',map);
   const links=[...evidence.querySelectorAll('a')];
@@ -483,7 +497,7 @@ const prior = JSON.stringify(S);
 const printPages = printFrames().map(html => new DOMParser().parseFromString(html,'text/html'));
 check(JSON.stringify(S)===prior, 'Printing changed the active example');
 const printedStages=Array.from(printPages[0].querySelectorAll('[data-evolution-step]'), el=>el.dataset.evolutionStep);
-check(printedStages.join()===openingMilestones.map(([id])=>id).join(),'Printed cover must contain all eight evolution milestones');
+check(printedStages.sort().join()===openingMilestones.map(([id])=>id).sort().join(),'Printed cover must contain all eight evolution milestones');
 const original=printPages[1].querySelector('.openingPrintPlate img');
 check(original?.getAttribute('src')===plates[0].img,'Second printed page must contain the original poster');
 const printedCases = printPages.filter(p => p.querySelector('.harnessProof,.modelProof'));

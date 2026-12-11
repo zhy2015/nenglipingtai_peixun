@@ -2140,9 +2140,6 @@ dialog:has([data-lesson=mcp]) .skIntroduction p{color:#d5e6f0}
 .evEvidence .evoStills .mediaLegend { font-size: .92rem; color: #455d52; }
 .evSelect { display: flex; align-items: baseline; gap: .65rem; margin: .75rem .8rem; font-size: 1.02rem; }
 .evSelect b { flex: none; color: #225a42; }
-.evMeter { margin: .8rem 0 .25rem; display: grid; border-radius: .33rem; overflow: hidden; }
-.evMeter span { display: grid; place-items: center; min-height: 2.4rem; font-weight: 660; font-size: .98rem; background: #2e6b58; color: white; }
-.evMeter span + span { background: repeating-linear-gradient(-45deg,#f3e4cd 0 6px,#fbf2e5 6px 12px); color: #784321; }
 .evFiles { display: grid; margin: .45rem 0 0; gap: .4rem; }
 .evFiles .evFile { display: flex; align-items: center; gap: .65rem; min-height: 44px; padding: .35rem .6rem; border: 1px solid #cbd7cb; border-radius: .35rem; background: white; color: var(--case-ink); text-align: left; }
 .evFile span { font-size: .88rem; color: #52675d; }
@@ -2175,35 +2172,6 @@ dialog:has([data-lesson=mcp]) .skIntroduction p{color:#d5e6f0}
 .evSpokenRequest > b { color: var(--case-muted); font-size: .93rem; }
 .evReader .evSpokenRequest h3 { font-size: clamp(1.25rem,2vw,1.62rem); line-height: 1.5; letter-spacing: -.02em; margin: .12rem 0 0; }
 .evReader .evSpokenRequest q { quotes: "“" "”" "‘" "’"; }
-.evTakeaway { margin: .85rem 0 .2rem; font-weight: 650; font-size: 1.09rem; color: #25513f; }
-.evTakeaway + .evOutcome { margin-top: .22rem; }
-.evLookup,.evOptions,.evCueCompare { padding: .76rem .95rem; }
-.evLookup dl { margin: 0; }
-.evLookup dl > div { display: flex; align-items: baseline; gap: .85rem; margin: .2rem 0 .5rem; }
-.evLookup dt { flex: none; min-width: 6em; font-weight: 660; color: var(--case-muted); font-size: .93rem; }
-.evLookup dd { margin: 0; }
-.evLookup > small { color: #586b61; font-size: .8rem; }
-.evOptions { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.evOptions > div { padding: .1rem .3rem; }
-.evOptions > div + div { padding-left: .8rem; border-left: 2px solid #a0ba9f; }
-.evOptions span,.evOptions strong { display: block; }
-.evOptions span { margin-top: .25rem; color: #445a4d; font-size: .98rem; }
-.evProposal { background: #e5efdf; padding: .6rem 1.1rem; }
-.evProposal b { font-size: .91rem; color: #365d47; }
-.evProposal p { margin: .2rem 0 0; font-weight: 650; }
-.evCueModes { display: flex; gap: .4rem; margin-bottom: .6rem; }
-.evCueModes button { min-height: 44px; padding: .28rem .85rem; font-size: .94rem; border-color: #a8bdb0; color: #30503f; background: white; }
-.evCueModes button[aria-pressed="true"] { background: #285441; color: white; border-color: #285441; }
-.evCueScreen { position: relative; isolation: isolate; margin: 0; border-radius: .45rem; overflow: hidden; background: #e2e5dd; }
-.evCueScreen::after { content: ""; position: absolute; z-index: 0; inset: 42% 0 0; background: linear-gradient(transparent,#15231c7d); pointer-events: none; }
-.evCueScreen .photo { min-height: 0; height: clamp(8rem,21vh,12rem); }
-.evCueScreen .evStillAt { position: absolute; z-index: 1; top: .45rem; left: .5rem; color: #fff; background: #172c23dc; padding: .14rem .48rem; border-radius: .25rem; font-size: .83rem; }
-.evFilmCaption { position: absolute; left: .5rem; right: .5rem; bottom: .65rem; z-index: 1; text-align: center; }
-.evFilmCaption span { color: white; font-weight: 650; font-size: 1.05rem; padding: .15rem .4rem; background: #14261fda; }
-.evCueCompare [hidden] { display: none !important; }
-.evCueNote { margin: .5rem 0 .1rem; font-size: .98rem; }
-.evCueCompare summary { width: fit-content; min-height: 44px; align-content: center; color: var(--case-muted); font-size: .91rem; }
-.evCueCompare pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; padding: .55rem .75rem; background: white; border: 1px solid #d2ded4; font: .95rem/1.5 ui-monospace,monospace; }
 .evGroupChat { list-style: none; margin: .95rem 1rem; padding: 0 0 0 1.1rem; }
 .evGroupChat li { position: relative; padding: 0 0 .8rem 1rem; border-left: 2px solid #a6bda9; }
 .evGroupChat li:last-child { padding-bottom: 0; border-left-color: transparent; }
@@ -2211,184 +2179,210 @@ dialog:has([data-lesson=mcp]) .skIntroduction p{color:#d5e6f0}
 .evGroupChat li > b { color: var(--case-muted); font-size: .93rem; }
 .evGroupChat p { margin: .12rem 0 0; }
 @media (max-width: 760px) {
-  .evLookup dl > div { display: block; }
-  .evOptions { grid-template-columns: 1fr; gap: .5rem; }
-  .evOptions > div { padding-left: .65rem; border-left: 2px solid #d2dacf; }
-  .evOptions > div + div { padding-left: .65rem; }
-  .evOptions span { margin: .06rem 0 0; }
   .evGroupChat { margin: .72rem; padding-left: .22rem; }
   .evGroupChat li { padding-left: .7rem; }
   .evFiles .evFile { flex-wrap: wrap; gap: .1rem .4rem; }
   .evFile span { font-size: .82rem; }
 }
 
+.evClipRecord { display: flex; align-items: center; gap: 1rem; padding: .8rem; }
+.evClipRecord .photo { width: clamp(6rem,25%,9rem); height: 6rem; min-height: 0; flex: none; }
+.evClipRecord strong,.evClipRecord small { display: block; }
+.evClipRecord small,.evCutOptions small,.evCaptionExport small { color: #4b6356; font-size: .88rem; }
+.evClipRecord p { margin: .25rem 0 0; }
+.evClipRecord p b { color: #235b43; }
+.evCutOptions { padding: 0 .9rem; }
+.evCutOptions > div { display: grid; grid-template-columns: clamp(4.5rem,23%,7rem) minmax(0,1fr); align-items: center; gap: .75rem; padding: .75rem 0; }
+.evCutOptions .photo { height: clamp(5rem,12vw,6.4rem); min-height: 0; }
+.evCutOptions > div + div { border-top: 1px solid #d4dfd6; }
+.evCutOptions p { margin: .12rem 0 .2rem; }
+.evCaptionExport { width: 100%; border-collapse: collapse; text-align: left; line-height: 1.5; }
+.evCaptionExport th,.evCaptionExport td { padding: .5rem .8rem; border-bottom: 1px solid #d4dfd6; }
+.evCaptionExport thead th { font-size: .9rem; color: #4b6356; }
+.evCaptionExport tbody th { width: 35%; }
+.evCaptionExport small { display: block; font-weight: 500; white-space: nowrap; }
+.evCaptionExport tr:last-child > * { border-bottom: 0; }
+
 .evMap {
+  --ink: #193c33;
+  --quiet: #486257;
+  --rule: #ccd9cf;
+  --case-ink: var(--ink);
+  --case-muted: var(--quiet);
+  --case-rule: var(--rule);
   margin: 0;
-  color: #233b34;
-  --map-line: #ccdad3;
-  --map-accent: #276453;
+  color: var(--ink);
 }
-.evMapSheet {
-  border: 1px solid var(--map-line);
-  border-radius: .65rem;
-  background: white;
-}
-.evMapLane {
+.evMap .evMeta { font-size: max(.82rem,12px); color: var(--quiet); font-weight: 600; line-height: 1.3; }
+.evMeta time { font-variant-numeric: tabular-nums; }
+.earlyStrip {
   display: grid;
-  grid-template-columns: minmax(8rem,.68fr) minmax(0,4fr);
+  grid-template-columns: auto repeat(3,minmax(0,1fr));
+  align-items: center;
+  border-block: 1px solid var(--rule);
+  background: #f7f9f5;
+}
+.earlyStrip h2,.storyAside h2 { font-size: 1rem; margin: 0; color: var(--quiet); }
+.earlyStrip h2 { padding-inline: .85rem; }
+.earlyStrip button {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .1rem .55rem;
+  align-items: baseline;
+  align-content: center;
+  border: 0;
+  border-radius: 0;
+  min-height: 44px;
+  padding: .35rem .75rem;
+  text-align: left;
+  background: transparent;
+  color: var(--ink);
+}
+.earlyStrip button strong { font-size: 1rem; }
+.earlyStrip button:hover { background: #edf2eb; }
+.earlyExample { grid-column: 1/-1; font-size: max(.85rem,12px); line-height: 1.45; color: var(--quiet); font-weight: 450; }
+.evMap .storyHeading { margin: .8rem 0 .5rem; font-size: clamp(1.15rem,1.65vw,1.65rem); line-height: 1.35; }
+.storyGrid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  column-gap: .75rem;
   align-items: stretch;
 }
-.evMapDelivery {
-  --map-accent: #855039;
-  border-top: 1px solid var(--map-line);
-}
-.evMapLead {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: .8rem 1.05rem;
-  background: #edf4ee;
-  color: #1d5142;
-}
-.evMapDraft .evMapLead { border-radius: .6rem 0 0 0; }
-.evMapDelivery .evMapLead { background: #f8efe3; color: #754730; border-radius: 0 0 0 .6rem; }
-.evMapLead h2 { margin: 0 0 .25rem; font-size: clamp(1.02rem,1.46vw,1.45rem); line-height: 1.35; }
-.evMapLead p { margin: 0; font-size: max(.86rem,12px); line-height: 1.4; }
-.evMapHint { display: block; margin-top: .45rem; color: #466458; font-size: max(.81rem,12px); }
-.evMapRail {
+.storyCard { display: contents; }
+.storyGrid .storyFront {
+  grid-column: var(--story-col);
+  grid-row: 1;
+  min-width: 0;
   display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  margin: 0;
-  padding: .6rem 0;
-  list-style: none;
-}
-.evMapRail > li { min-width: 0; display: flex; }
-.evMapRail > li + li { border-left: 1px solid #dde5df; }
-.evMapRail .evMapNode {
-  display: grid;
-  grid-template-rows: auto auto 1fr;
-  align-content: start;
-  gap: .32rem;
-  width: 100%;
-  padding: .1rem clamp(.55rem,1vw,1rem);
-  border: 0;
-  border-radius: .24rem;
-  background: transparent;
-  color: #263d35;
+  grid-template-rows: auto auto auto 1fr auto;
+  gap: .25rem;
+  padding: .7rem .9rem .55rem;
   text-align: left;
+  color: var(--ink);
+  border: 1px solid #cfdbd2;
+  border-top: 3px solid #60816f;
+  border-radius: .45rem;
+  background: #fff;
 }
-.evMapRail .evMapNode:hover { background: #f4f8f3; color: #184e3f; }
-.evMapDelivery .evMapNode:hover { background: #fbf6ef; color: #67422d; }
-.evMapMeta { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .55rem; line-height: 1.2; }
-.evMapMeta time { color: var(--map-accent); font: 650 max(.83rem,12px)/1.2 ui-monospace,monospace; white-space: nowrap; }
-.evMapMeta > span { color: #485950; font-size: max(.9rem,12px); }
-.evMapAction {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .3rem;
-  font-size: clamp(1.09rem,1.33vw,1.4rem);
-  line-height: 1.36;
+.storyGrid .storyFront:hover,.storyGrid .storyFront[aria-expanded="true"] {
+  background: #f5f8f1;
+  border-color: #60816f;
 }
-.evMapAction::after {
-  content: '';
-  width: .34em;
-  height: .34em;
-  margin-right: .1em;
-  border: solid var(--map-accent);
-  border-width: 1.5px 1.5px 0 0;
-  transform: rotate(45deg);
-  flex: none;
-}
-.evMapProof {
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: .16rem;
-  padding: .32rem .55rem;
-  min-height: 3.05rem;
-  border-radius: .28rem;
-  background: #f2f5ef;
-  color: #344d3e;
-  font-size: max(.9rem,12px);
-  line-height: 1.35;
-  font-weight: 480;
-}
-.evMapDelivery .evMapProof { background: #f8f4ec; color: #564331; }
-.evMapProof .evMapLineLabel { font-size: max(.79rem,12px); color: #56635a; }
-.evMapProof-writing > span:last-child { font-weight: 610; }
-.evMapSample { display: flex; gap: .35rem; align-items: baseline; }
-.evMapSample small { flex: none; color: #506351; font-size: .9em; }
-.evMapSample b { color: #285f42; font-weight: 700; }
-.evMapProof-chat s { color: #6b6259; text-decoration-color: #966b50; }
-.evMapProof-chat > span { color: #234f3f; font-weight: 620; }
-.evMapProof-vision { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; padding: 0; background: transparent; }
-.evMapShot { position: relative; }
-.evMapShot .photo { height: 100%; min-height: 3.05rem; }
-.evMapShot .photo > .shot { border-radius: .25rem; }
-.evMapShot b {
+.storyTitle { font-size: clamp(1.13rem,1.48vw,1.48rem); line-height: 1.35; color: #183c31; }
+.storyRequest { font-size: max(.98rem,14px); line-height: 1.45; font-weight: 475; }
+.storyProof { display: grid; margin-top: .12rem; align-self: stretch; min-height: 4.55rem; }
+.storyStills { display: grid; grid-template-columns: 1fr 1fr; gap: .32rem; }
+.storyStills > span { display: grid; position: relative; min-width: 0; overflow: hidden; border-radius: .25rem; }
+.storyStills .photo { min-height: 0; height: 100%; }
+.storyStills .photo > .shot { border-radius: 0; }
+.storyStills small {
   position: absolute;
-  left: .15rem;
-  bottom: .12rem;
-  padding: .02rem .22rem;
-  border-radius: .14rem;
-  background: #14241edb;
-  color: white;
-  font-size: max(.72rem,11px);
-  line-height: 1.3;
-  white-space: nowrap;
+  bottom: .15rem;
+  left: .25rem;
+  color: #fff;
+  background: #222e25e8;
+  border-radius: .12rem;
+  font-size: max(.78rem,12px);
+  padding: .06rem .35rem;
+  line-height: 1.35;
 }
-.evMapPicked { outline: 2px solid #31795b; outline-offset: -2px; border-radius: .25rem; }
-.evMapPicked b { background: #24533e; }
-.evMapDuration {
-  display: block;
-  height: .32rem;
-  margin-top: .08rem;
-  background: linear-gradient(to right,#709681 0 var(--available),transparent var(--available)),
-    repeating-linear-gradient(130deg,#ebdfce 0 4px,#c8b59a 4px 6px);
-  border-radius: .14rem;
+.storyStills > span:last-child small { background: #174936ed; }
+.storyReceipt,.storyHandoff {
+  display: grid;
+  align-content: center;
+  gap: .1rem;
+  padding: .32rem .75rem;
+  border-radius: .3rem;
+  line-height: 1.4;
 }
-.evMapDelivery .evMapProof strong,.evMapProof-coding b { color: #374d3f; font-weight: 650; }
-.evMap figcaption { display: flex; align-items: flex-start; justify-content: space-between; gap: .2rem 1rem; flex-wrap: wrap; }
-.evMap figcaption .evoSources[open] { flex-basis: 100%; }
-.evMapBranch {
-  padding: 0;
-  color: #5d5346;
+.storyReceipt { background: #edf4ee; font-size: max(.92rem,13px); font-weight: 475; }
+.storyReceipt > span:first-child { font-size: max(.83rem,12px); color: #425a4d; }
+.storyReceipt strong { font-size: 1.15rem; }
+.storyReceipt small { margin-left: .5rem; font: 500 max(.8rem,12px)/1.2 ui-monospace,monospace; color: #53665b; }
+.storyReceipt b { padding-left: .6rem; color: #1e5340; }
+.storyHandoff { background: #f8f1e5; font-size: max(.95rem,14px); font-weight: 500; gap: .45rem; }
+.storyHandoff > span { display: flex; align-items: baseline; gap: .4rem; }
+.storyHandoff small { flex: none; font-size: max(.81rem,12px); color: #695238; }
+.storyHandoff b { font-size: .97rem; color: #4e422f; }
+.storyHandoff b + b::before { content: '·'; color: #806a52; margin-right: .4rem; }
+.storyToggle { color: #335e4e; display: flex; align-items: center; gap: .45rem; margin-top: .1rem; font-size: max(.86rem,12px); font-weight: 640; }
+.storyChevron { width: .45em; height: .45em; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-.09em) rotate(45deg); }
+[aria-expanded="true"] .storyChevron { transform: translateY(.12em) rotate(225deg); }
+.inlineStoryBody { grid-column: 1/-1; grid-row: 2; scroll-margin-block-start: 4.5rem; border: 1px solid var(--rule); background: #f6f8f3; margin-top: .5rem; border-radius: .45rem; }
+.inlineStoryBody[hidden] { display: none; }
+.evInlineReader {
+  margin-inline: auto;
+  max-width: 45rem;
+  padding: 1.05rem 1.4rem .8rem;
+  font-size: 1rem;
+  line-height: 1.58;
 }
-.evMapBranch summary { width: fit-content; min-height: 44px; padding: .45rem .15rem; align-content: center; cursor: pointer; font-size: .95rem; }
+.evInlineReader:focus { outline: 0; }
+.evInlineReader .evByline { color: var(--quiet); font-size: .9rem; margin: 0; }
+.evInlineReader .evSpokenRequest { margin: .25rem 0 .8rem; }
+.evInlineReader h3 { margin: .15rem 0 .55rem; font-size: 1.3rem; line-height: 1.45; }
+.evInlineReader .evEvidence { background: #fff; }
+.evInlineReader [data-case-collapse],.evInlineReader [data-evolution-claw] { min-height: 44px; background: white; border: 1px solid var(--rule); color: #264d3c; padding: .3rem .65rem; font-size: .95rem; }
+.storyAside { display: grid; grid-template-columns: auto 1fr; align-items: start; column-gap: .65rem; margin: .65rem 0 0; border-block: 1px solid var(--rule); }
+.storyAside h2 { padding: .85rem 0; }
+.storySides { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: .5rem; }
+.storySides .storyFront {
+  grid-template-columns: minmax(0,1fr) auto;
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: .1rem .35rem;
+  min-height: 44px;
+  border: 0;
+  padding: .42rem .65rem;
+}
+.storySides .evMeta,.storySides .storyTitle { grid-column: 1; }
+.storySides .storyTitle { font-size: 1.06rem; }
+.storySides .storyToggle { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+.storySides .sideExample { grid-column: 1/-1; color: var(--quiet); font-size: max(.87rem,12px); font-weight: 450; line-height: 1.45; }
+.storySides .inlineStoryBody { margin: 0 0 .5rem; }
+.evMap > figcaption { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0 1rem; }
+.evMap > figcaption .evoSources[open] { flex-basis: 100%; }
+.evMapBranch { color: #5d5346; }
+.evMapBranch summary { width: fit-content; min-height: 44px; align-content: center; cursor: pointer; font-size: .95rem; }
 .evMapBranch p { font-size: .95rem; margin: .1rem 0 .4rem; }
-
 @media screen and (max-width: 760px) {
-  .evMapLane { grid-template-columns: 1fr; }
-  .evMapLead { flex-direction: row; align-items: baseline; justify-content: space-between; gap: .4rem; padding: .55rem .68rem; }
-  .evMapLead h2 { margin: 0; font-size: 1.06rem; }
-  .evMapLead p { font-size: .84rem; }
-  .evMapHint { display: none; }
-  .evMapDraft .evMapLead { border-radius: .6rem .6rem 0 0; }
-  .evMapDelivery .evMapLead { border-radius: 0; }
-  .evMapRail { grid-template-columns: 1fr; padding: 0 .62rem; }
-  .evMapRail > li + li { border-left: 0; border-top: 1px solid #e0e7e2; }
-  .evMapRail .evMapNode {
-    grid-template-columns: minmax(0,1fr) minmax(0,1.02fr);
-    grid-template-rows: auto auto;
-    grid-template-areas: 'meta proof' 'action proof';
-    align-items: center;
-    align-content: center;
-    gap: .25rem .65rem;
-    padding: .55rem 0;
-  }
-  .evMapMeta { grid-area: meta; gap: .18rem .4rem; }
-  .evMapMeta > span { font-size: .83rem; }
-  .evMapAction { grid-area: action; justify-content: flex-start; font-size: 1.02rem; }
-  .evMapProof { grid-area: proof; min-height: 3rem; }
-  .evMapProof-vision { min-height: 3.45rem; }
-  .evMap figcaption { gap: 0 .6rem; justify-content: flex-start; }
+  .earlyStrip { grid-template-columns: repeat(3,minmax(0,1fr)); padding: .35rem .15rem; }
+  .earlyStrip h2 { grid-column: 1/-1; padding: 0 .35rem; font-size: .89rem; }
+  .earlyStrip button { display: flex; flex-direction: column; justify-content: center; gap: .15rem; padding: .3rem; }
+  .earlyStrip button strong { font-size: .98rem; }
+  .earlyStrip .earlyExample { font-size: .83rem; }
+  .earlyStrip button { justify-content: start; align-self: stretch; }
+  .evMap .storyHeading { margin: 1.05rem 0 .6rem; font-size: 1.3rem; }
+  .storyGrid { display: block; }
+  .storyCard { display: block; margin-bottom: .65rem; }
+  .storyGrid .storyFront { width: 100%; padding: .8rem .9rem .7rem; gap: .3rem; }
+  .storyTitle { font-size: 1.22rem; }
+  .storyRequest { font-size: 1rem; }
+  .storyProof { min-height: 5.5rem; }
+  .storyStills { min-height: 6.8rem; }
+  .storyReceipt,.storyHandoff { padding: .55rem .7rem; }
+  .storyToggle { font-size: .9rem; margin-top: .16rem; }
+  .storyAside { display: block; }
+  .storyAside h2 { margin: .3rem 0; padding: .25rem .2rem; }
+  .storySides .storyCard { margin: 0; border-top: 1px solid #e0e6dc; }
+  .storySides .storyFront { padding: .48rem .35rem; }
+  .storySides .storyToggle { grid-column: 2; grid-row: 1/3; }
+  .storySides .storyToggle [data-case-toggle-label] { display: none; }
+  .storySides .storyTitle { font-size: 1.05rem; }
+  .storySides .sideExample { grid-column: 1/-1; }
+  .inlineStoryBody { margin-block: .3rem .65rem; }
+  .evInlineReader { padding: .83rem .7rem; }
 }
 @media print {
-  .evoPrint .evMap figcaption .evoSources,.evoPrint .evMapAction::after,.evoPrint .evMapHint,.evoPrint .evMapBranch summary { display: none; }
-  .evoPrint .evMapNode { color: inherit; cursor: default; }
-  .evoPrint .evMap figcaption { justify-content: flex-end; }
+  .evoPrint .evMap > figcaption .evoSources,.evoPrint .evMapBranch summary,.evoPrint .storyToggle,.evoPrint .inlineStoryBody { display: none; }
+  .evoPrint .storyAside h2 { margin: 0; }
+}
+@media screen and (min-width: 761px) {
+  .frame.openingDemo[data-open-step="poster"] { padding-block: .28rem; }
+  .posterLayout { padding-block: 0; gap: .3rem; }
+  .posterLayout .evoIntro { padding-block: .12rem; }
+  .posterLayout .posterPart { padding: .4rem .85rem; }
+  .evMap .storyHeading { margin-block: .42rem .3rem; }
 }
 
 #openingPosterSource{display:block;width:auto;height:auto;max-width:100%;max-height:95vh;object-fit:contain;margin-inline:auto}
@@ -3303,113 +3297,128 @@ const evolutionSteps = {
   refs: ['chat']
  },
  vision: {
-  speaker: '编导', name: 'GPT-4', date: '2023-03-14', action: '发两张图，让 AI 挑',
-  takeaway: '以前要打字描述画面，现在可以把图片发给 AI，让它指给你看。',
-  request: '要让观众看清杯子怎么装进包里，这两张图该用哪张？',
-  caption: '编导发来的两张截图',
-  artifact: {shots: [[0,'左图'],[1,'右图']], chosen: '右图', reason: '左边的杯子还在桌上，右边的手正把杯子往包里放。'},
-  body: '编导打算让这个动作播满 8 秒，还得查查截图对应的原片。',
-  fact: 'OpenAI 公布 GPT-4 的图文输入能力，展示了模型依据图像作答的例子。当时图像输入先与合作方试用。',
+  speaker: '编导', name: 'GPT-4', date: '2023-03-14', action: '挑一张能看清装包动作的图',
+  request: '我想让人一眼看懂，这个杯子能放进包里。用哪张？',
+  caption: '编导发给 AI 的两张图',
+  artifact: {shots: [[0,'玄关拿杯'],[1,'地铁装包']], chosen: '选用右图', reason: '手正把杯子放进侧袋，杯子和袋口都看得清。'},
+  body: 'AI 可以看图说出理由，最后用哪一张由编导定。',
+  fact: 'OpenAI 公布 GPT-4 可以同时读图和文字，用文字回答有关图片的问题。当时图像输入仅与合作方试用。',
   refs: ['vision']
  },
  tool: {
-  speaker: '编导', name: 'AI 用工具', date: '2023-06-13', action: '去素材库查时长',
-  takeaway: 'AI 可以把问题交给素材库，拿到原片的记录再回答。',
-  request: '装包这段我想留 8 秒，帮我到素材库查查，原片够长吗？',
-  caption: '素材库查到的结果',
-  artifact: {clip: 'CLIP-017', planned: 8, usable: 6},
-  body: '原计划还差 2 秒，编导得决定要不要加拍一个镜头。',
-  fact: 'OpenAI 在 API 中推出函数调用。模型可以生成工具名和参数。接入模型的应用执行调用，并把结果交回模型。',
+  speaker: '编导', name: '函数调用', date: '2023-06-13', action: '去素材库找出这条原片',
+  request: '就用地铁装包。帮我找出这条原片，看看够不够剪 8 秒。',
+  caption: '素材库返回的镜头记录',
+  artifact: {clip: 'CLIP-017', scene: '地铁装包', planned: 8, usable: 6},
+  body: '接入的素材库按助手给的条件查片，剪辑拿着原片编号就能找到它。',
+  fact: 'OpenAI 在 API 中推出函数调用。模型写出想用的工具和查询条件，接入它的应用负责执行，并把查询结果交回模型。',
   refs: ['tool']
  },
  reason: {
-  speaker: '编导', name: 'o1-preview', date: '2024-09-12', action: '想办法补上这两秒',
-  takeaway: '把拍摄限制告诉 AI，它能比较几种剪法，提出一个可行的方案。',
-  request: '今天不补拍，结尾的工位镜头拍得挺长。装包少的 2 秒怎么补？',
-  caption: '把 2 秒留给最后的工位镜头',
-  artifact: {shots: ['玄关','地铁','工位'], original: [3,8,4], proposal: [3,6,6]},
-  body: '剪辑先照这个建议试一版，最后用哪版由编导定。',
-  fact: 'OpenAI 发布推理模型 o1-preview，让模型在回答前花更多时间处理多步问题。这个例子用编导提供的数字比较方案。',
+  speaker: '编导', name: 'o1-preview', date: '2024-09-12', action: '玄关找杯和地铁装包，哪个适合开场？',
+  request: '玄关拿杯、地铁装包，我都拍了。我想让上班的人想到自己的早晨，用哪段开场？',
+  caption: 'AI 提的两版开头，配上对应的镜头',
+  artifact: {
+   options: [
+    {title: '先给日常场景', shot: 0, line: '出门前，你也要找水杯吗？', effect: '玄关里伸手拿杯，让观众想起自己赶着出门的时候。'},
+    {title: '先亮产品用法', shot: 1, line: '通勤包的侧袋，刚好放得下这只杯子。', effect: '第一眼就能看出杯子怎么放进包里。'}
+   ]
+  },
+  body: '编导选了第一种。先让观众想起自己出门找杯子的动作，下一镜再看杯子怎么装进包。',
+  fact: 'OpenAI 发布 o1-preview，让模型在作答前花更多时间处理多步问题。当时不能上传图片，编导用文字描述镜头，两张配图供课堂对照。',
   refs: ['reason']
  },
  coding: {
-  speaker: '剪辑', name: 'Claude Code', date: '2025-02-24', action: '把晚到的字幕修好',
-  takeaway: '会编程的 AI 能动手改生成字幕的小程序，让字幕跟着新剪法走。',
-  request: '第 9 秒画面就到工位了，字幕怎么要等到第 11 秒？',
-  caption: '同样停在第 9 秒，看修好前后有什么不同',
-  artifact: {before: '00:00:11,000', after: '00:00:09,000', end: '00:00:15,000', line: '到工位，先喝口水。'},
-  body: '剪辑用改好的工具重新导出，核对画面和字幕一起出现，才把这版交给编导。',
-  fact: 'Anthropic 开放 Claude Code 限量研究预览。开发者可以在终端委托它阅读项目、修改代码和运行测试。',
+  speaker: '剪辑', name: 'Claude Code', date: '2025-02-24', action: '改一次分镜，字幕也跟着更新',
+  request: '每次改分镜，我都得再对一遍字幕时间。能照定稿的分镜表直接导出字幕吗？',
+  caption: '定稿分镜和导出的字幕',
+  artifact: {shots: ['玄关拿杯','地铁装包','工位落杯']},
+  body: '技术同事用 Claude Code 改了导出工具，剪辑再改分镜时就能直接生成新版字幕。',
+  fact: 'Anthropic 开放 Claude Code 限量研究预览，让开发者在终端委托它阅读项目、修改代码并运行测试。这里用改动字幕导出工具举例。',
   refs: ['claude']
  },
  openclaw: {
-  speaker: '编导', name: 'OpenClaw', date: '2026-01-29', action: '在群里交代一件事',
-  takeaway: '编导说好哪些事要拍板，群里的助手就能先查片、等确认、再交稿。',
-  request: '帮我找 8 秒装包镜头，不够先问我，定了再把文件交给剪辑。',
-  caption: '从一条群消息到两份交付文件',
-  artifact: {approval: '用现有镜头，结尾多留 2 秒。可以交给剪辑了。', files: [['CSV','通勤杯-B稿-3-6-6.csv'],['SRT','通勤杯-B稿-3-6-6.srt']]},
-  body: '剪辑用分镜表看每个镜头留几秒，把字幕文件导进剪辑软件，字就能跟上画面。',
-  fact: '从 WhatsApp Relay 起步的项目正式定名 OpenClaw。它把聊天入口、会话和获准使用的工具接在一起。后来 nanobot 受它启发，NVIDIA 也为它推出了 NemoClaw。',
+  speaker: '编导', name: 'OpenClaw', date: '2026-01-29', action: '在群里把交稿这件事托给助手',
+  request: '帮我把通勤杯的分镜和字幕发给剪辑。装包那段得改的话，先问我。',
+  caption: '项目群里的交稿记录',
+  artifact: {
+   reply: '素材库里，装包能用 6 秒。我把工位镜头留长一点，可以吗？',
+   approval: '结尾多留一会儿，就按这版交。',
+   files: [['CSV','通勤杯-B稿-3-6-6.csv'],['SRT','通勤杯-B稿-3-6-6.srt']]
+  },
+  body: '剪辑照分镜表排三个镜头，再把字幕文件导进剪辑软件。',
+  fact: '从 WhatsApp Relay 起步的项目在这一天定名 OpenClaw。它让聊天入口连到模型和获准使用的工具。后来的 nanobot 受它启发，NVIDIA 也为它推出了 NemoClaw。',
   refs: ['openclaw','loop','nanobot','nemo']
  }
 };
 
-// The same case supplies the short proofs on the map and the full examples in the reader.
-function evolutionMapPreview(id, artifact) {
+function milestoneDate(id, yearOnly=false) {
+ const {date}=evolutionSteps[id];
+ return '<time datetime="'+date+'">'+date.slice(0,yearOnly?4:7).replace('-','.')+'</time>';
+}
+
+function earlyWritingStrip() {
+ const samples=[
+  ['writing','续写半句话','…一回头，水杯还在玄关。'],
+  ['fewshot','照着旧稿写','学两条旧稿，也用问句开头。'],
+  ['chat','接着上一稿改','“出门前，你也要找水杯吗？”']
+ ];
+ return '<section class="earlyStrip" aria-label="早期模型如何帮编导写口播"><h2>先从写口播开始</h2>'+
+  samples.map(([id,label,preview])=>'<button type="button" data-evolution-step="'+id+'" aria-haspopup="dialog">'+
+   '<span class="evMeta">'+milestoneDate(id,true)+' · '+esc(evolutionSteps[id].name)+'</span><strong>'+label+'</strong>'+
+   '<span class="earlyExample" data-evolution-preview="'+id+'">'+esc(preview)+'</span></button>').join('')+'</section>';
+}
+
+function storyPreview(id) {
+ const a=evolutionSteps[id].artifact;
  let proof;
- switch (id) {
-  case 'writing':
-   proof = '<span class="evMapLineLabel">续写稿</span><span>…'+esc(artifact.continuation)+'</span>';
-   break;
-  case 'fewshot':
-   proof = [['旧稿',artifact.examples[0][1]],['新稿',artifact.answer]].map(([label,line])=>
-    '<span class="evMapSample"><small>'+label+'</small><span>'+esc(line.split('你也')[0])+'<b>你也</b>…</span></span>').join('');
-   break;
-  case 'chat':
-   proof = '<s>'+esc(artifact.before.split('，')[0])+'</s><span>'+esc(artifact.after)+'</span>';
-   break;
+ switch(id) {
   case 'vision':
-   proof = artifact.shots.map(([shot],i)=>'<span class="evMapShot'+(i===1?' evMapPicked':'')+'">'+picBox(shot)+'<b>'+['左图','AI 选右图'][i]+'</b></span>').join('');
+   proof='<span class="storyStills"><span>'+picBox(0)+'<small>杯子还在桌上</small></span>'+
+    '<span>'+picBox(1)+'<small>选这张 · 正在装包</small></span></span>';
    break;
   case 'tool':
-   proof = '<span class="evMapLineLabel">想用 '+artifact.planned+' 秒</span>'+
-    '<strong>素材库查到 '+artifact.usable+' 秒</strong><span class="evMapDuration" aria-hidden="true" style="--available:'+100*artifact.usable/artifact.planned+'%"></span>';
-   break;
-  case 'reason': {
-   const short = artifact.original[1]-artifact.proposal[1];
-   const extra = artifact.proposal[2]-artifact.original[2];
-   proof = '<span class="evMapLineLabel">装包少 '+short+' 秒</span><strong>→ 结尾多留 '+extra+' 秒</strong>';
-   break;
-  }
-  case 'coding':
-   proof = '<span class="evMapLineLabel">画面已到工位</span><span>字幕晚 2 秒 → <b>跟上画面</b></span>';
+   proof='<span class="storyReceipt"><span>素材库返回的原片记录</span><strong>地铁装包 <small>'+esc(a.clip)+'</small></strong>'+
+    '<span>想剪 '+a.planned+' 秒 <b>可用 '+a.usable+' 秒</b></span></span>';
    break;
   case 'openclaw':
-   proof = '<span class="evMapLineLabel">群里交代 → 等你点头</span><strong>收到分镜表和字幕</strong>';
+   proof='<span class="storyHandoff"><span><small>编导</small>“'+esc(a.approval)+'”</span>'+
+    '<span><small>剪辑收到</small><b>分镜表</b><b>字幕文件</b></span></span>';
    break;
  }
- return '<span class="evMapProof evMapProof-'+id+'" data-evolution-preview="'+id+'">'+proof+'</span>';
+ return '<span class="storyProof" data-evolution-preview="'+id+'">'+proof+'</span>';
+}
+
+function storyCard(id, title, request, label, column, primary) {
+ const step=evolutionSteps[id];
+ const region='evolution-'+id;
+ return '<section class="storyCard" style="--story-col:'+column+'" data-evolution-card="'+id+'">'+
+  '<button type="button" class="storyFront" data-evolution-step="'+id+'" aria-expanded="false" aria-controls="'+region+'">'+
+  '<span class="evMeta">'+milestoneDate(id)+' · '+esc(step.name)+(id==='openclaw'?' 定名':'')+'</span>'+
+  '<strong class="storyTitle">'+esc(title)+'</strong>'+
+  (primary?'<span class="storyRequest">'+esc(request)+'</span>'+storyPreview(id):'<span class="sideExample" data-evolution-preview="'+id+'">'+esc(request)+'</span>')+
+  '<span class="storyToggle"><span data-case-toggle-label>'+esc(label)+'</span><span class="storyChevron" aria-hidden="true"></span></span></button>'+
+  '<div id="'+region+'" class="inlineStoryBody" data-inline-case="'+id+'" hidden></div></section>';
 }
 
 function evolutionFigure() {
- const lanes = [
-  {title:'写口播、挑画面',scope:'这句话配什么画面？',ids:['writing','fewshot','chat','vision']},
-  {title:'查素材、交文件',scope:'镜头少了两秒，怎么办？',ids:['tool','reason','coding','openclaw']}
+ const main=[
+  ['vision','看截图，帮我挑镜头','“哪张能看清杯子装进包？”','看选图理由'],
+  ['tool','查原片，告诉我能剪几秒','“就这条，够剪 8 秒吗？”','看素材库回了什么'],
+  ['openclaw','等我拍板，再发给剪辑','“镜头不够先问我，定了发给剪辑。”','看群聊，下载文件']
  ];
- const rows = lanes.map(({title,scope,ids}, i)=>{
-  const nodes = ids.map(id=>{
-   const step = evolutionSteps[id];
-   return '<li><button type="button" class="evMapNode" data-evolution-step="'+id+'" aria-haspopup="dialog">'+
-    '<span class="evMapMeta"><time datetime="'+step.date+'">'+step.date.slice(0,7)+'</time><span>'+esc(step.name)+'</span></span>'+
-    '<strong class="evMapAction">'+esc(step.action)+'</strong>'+evolutionMapPreview(id,step.artifact)+'</button></li>';
-  }).join('');
-  return '<section class="evMapLane '+(i?'evMapDelivery':'evMapDraft')+'"><div class="evMapLead">'+
-   '<h2>'+title+'</h2><p>'+scope+'</p>'+(i?'':'<small class="evMapHint">点一格看例子 →</small>')+'</div><ol class="evMapRail">'+nodes+'</ol></section>';
- }).join('');
- const sources = Object.values(evolutionSources).map(([label,url])=>'<li>'+introSource(label,url)+'</li>').join('');
- return '<figure class="evMap" data-evolution-map aria-label="用一条通勤杯广告看模型与 Agent 的八个发展节点">'+
-  '<div class="evMapSheet">'+rows+'</div><figcaption><details class="evoSources"><summary>查看日期与项目出处</summary>'+
-  '<ul class="evoSourceList">'+sources+'</ul></details><details class="evMapBranch"'+(printing?' open':'')+'><summary>从 OpenClaw 延伸的项目</summary>'+
+ const others=[
+  ['reason','先演出门找杯，还是直接装包？','同一批素材，试两种开场。','看两版开头'],
+  ['coding','改了分镜，字幕怎么跟着改？','分镜一改，字幕也跟着更新。','看导出结果']
+ ];
+ const sources=Object.values(evolutionSources).map(([label,url])=>'<li>'+introSource(label,url)+'</li>').join('');
+ return '<figure class="evMap" data-evolution-map aria-label="用一条通勤杯广告看模型和助手怎样发展">'+earlyWritingStrip()+
+  '<h2 class="storyHeading">同一条广告，可以把哪些事交给 AI？</h2>'+
+  '<div class="storyGrid" data-story-main>'+main.map((args,i)=>storyCard(...args,i+1,true)).join('')+'</div>'+
+  '<div class="storyAside"><h2>改稿的两种帮手</h2><div class="storyGrid storySides">'+
+  others.map((args,i)=>storyCard(...args,i+1,false)).join('')+'</div></div>'+
+  '<figcaption><details class="evoSources"><summary>查看日期与项目出处</summary><ul class="evoSourceList">'+sources+'</ul></details>'+
+  '<details class="evMapBranch"'+(printing?' open':'')+'><summary>从 OpenClaw 延伸的项目</summary>'+
   '<p><strong>nanobot</strong> 受它启发，做了一个轻量的个人助手。</p><p><strong>NemoClaw</strong> 为它提供独立的运行环境，可以限制助手访问哪些资源。</p>'+
   '</details></figcaption></figure>';
 }
@@ -3430,80 +3439,108 @@ function caseArtifact(id, item) {
   content = '<div class="evRevision"><p><span>原稿</span><del>'+esc(a.before)+'</del></p><p><span>改稿</span><ins>'+esc(a.after)+'</ins></p></div>';
   break;
  case 'vision':
-  content = '<div class="evoStills">'+a.shots.map(([i,label])=>picBox(i,label)).join('')+'</div>'+
-   '<p class="evSelect"><b>AI 选'+esc(a.chosen)+'</b>'+esc(a.reason)+'</p>';
+  content = '<div class="evoStills">'+a.shots.map(([shot,label])=>picBox(shot,label)).join('')+'</div>'+
+   '<p class="evSelect"><b>'+esc(a.chosen)+'</b><span>'+esc(a.reason)+'</span></p>';
   break;
- case 'tool': {
-  const missing = a.planned-a.usable;
-  content = '<div class="evLookup"><dl><div><dt>AI 问素材库</dt><dd>这条装包镜头够剪 '+a.planned+' 秒吗？</dd></div>'+
-   '<div><dt>素材库回复</dt><dd>找到原片了。装包动作可以用 <strong>'+a.usable+' 秒</strong>。</dd></div></dl>'+
-   '<div class="evMeter" style="grid-template-columns:'+a.usable+'fr '+missing+'fr"><span>已有 '+a.usable+' 秒</span><span>差 '+missing+' 秒</span></div>'+
-   '<small>原片编号 '+esc(a.clip)+'</small></div>';
+ case 'tool':
+  content = '<div class="evClipRecord" data-case-clip>'+picBox(1)+
+   '<div><strong>'+esc(a.scene)+'</strong><small>原片编号 '+esc(a.clip)+'</small>'+
+   '<p>可用 <b>'+a.usable+' 秒</b></p></div></div>';
+  break;
+ case 'reason':
+  content = '<div class="evCutOptions">'+a.options.map(option=>
+   '<div data-cut-option>'+picBox(option.shot)+'<div><strong>'+esc(option.title)+'</strong><p><q>'+esc(option.line)+'</q></p>'+
+   '<small>'+esc(option.effect)+'</small></div></div>'
+  ).join('')+'</div>';
+  break;
+ case 'coding': {
+  const times=time(approvedCut), captions=spoken(approvedCut);
+  content = '<table class="evCaptionExport" data-caption-export><thead><tr><th scope="col">定稿分镜</th>'+
+   '<th scope="col">这一镜的字幕</th></tr></thead><tbody>'+
+   a.shots.map((shot,i)=>'<tr><th scope="row">'+esc(shot)+'<small>'+times[i]+'–'+times[i+1]+' 秒</small></th>'+
+    '<td>'+esc(captions[i])+'</td></tr>').join('')+'</tbody></table>';
   break;
  }
- case 'reason': {
-  const extra=a.proposal[2]-a.original[2];
-  content = '<div class="evOptions"><div><strong>补拍一个特写</strong><span>还得再拍 '+extra+' 秒，今天来不及。</span></div>'+
-   '<div><strong>多留一会儿结尾</strong><span>工位镜头从 '+a.original[2]+' 秒留到 '+a.proposal[2]+' 秒，用手头的素材就够。</span></div></div>'+
-   '<div class="evProposal"><b>AI 建议用现有镜头</b><p>'+a.shots.map((shot,i)=>esc(shot)+' '+a.proposal[i]+' 秒').join(' ＋ ')+' ＝ 15 秒</p></div>';
-  break;
- }
- case 'coding':
-  content = '<div class="evCueCompare"><div class="evCueModes" role="group" aria-label="对照第 9 秒的字幕">'+
-   '<button type="button" data-cue-mode="before" aria-pressed="false">修之前</button><button type="button" data-cue-mode="after" aria-pressed="true">修好后</button></div>'+
-   '<div class="evCueScreen" data-cue-screen>'+picBox(2)+'<b class="evStillAt">第 9 秒 · 工位</b>'+
-   '<div class="evFilmCaption" aria-live="polite"><span data-cue-version="before" hidden>'+esc(spoken(approvedCut)[1])+'</span>'+
-   '<span data-cue-version="after">'+esc(a.line)+'</span></div></div>'+
-   '<p class="evCueNote" aria-live="polite"><span data-cue-version="before" hidden>画面已经切到工位，字幕还停在上一句。再等 2 秒才会换。</span>'+
-   '<span data-cue-version="after">前面两镜一共 9 秒。画面一切到工位，对应的字幕就出现了。</span></p>'+
-   '<details data-cue-source><summary>看字幕文件里的这一行</summary><pre>3\n'+esc(a.after)+' --&gt; '+esc(a.end)+'\n'+esc(a.line)+'</pre></details></div>';
-  break;
  case 'openclaw':
-  content = '<ol class="evGroupChat"><li><b>助手查完原片，回群里问</b><p>装包只有 6 秒。把剩下的 2 秒给结尾，可以吗？</p></li>'+
-   '<li><b>编导拍板</b><p>'+esc(a.approval)+'</p></li>'+
-   '<li><b>助手调用导出工具，把文件交回群里</b><div class="evFiles">'+
-   a.files.map(([format,name])=>btn('<strong>'+(format==='CSV'?'分镜表':'字幕文件')+'</strong><span>'+(format==='CSV'?'每个镜头剪几秒':'每句话何时出现')+'</span><small>下载 ↓</small>',
+  content = '<ol class="evGroupChat"><li><b>助手</b><p>'+esc(a.reply)+'</p></li>'+
+   '<li data-case-approval><b>编导</b><p>'+esc(a.approval)+'</p></li>'+
+   '<li><b>助手用导出工具做好文件，发回群里</b><div class="evFiles">'+
+   a.files.map(([format,name])=>btn('<strong>'+(format==='CSV'?'分镜表':'字幕文件')+'</strong><span>'+format+'</span><small>下载 ↓</small>',
      'cut:'+format.toLowerCase(),'evFile','title="'+esc(name)+'"')).join('')+'</div></li></ol>';
   break;
  }
  return '<figure class="evEvidence" data-case-artifact><figcaption>'+esc(item.caption)+'</figcaption>'+content+'</figure>';
 }
 
+function caseHistory(item) {
+ return '<details class="evHistory" data-case-history><summary>产品背景与出处</summary><p><time datetime="'+item.date+'">'+item.date+'</time> · '+esc(item.fact)+'</p><div>'+
+  item.refs.map(key=>introSource(...evolutionSources[key])).join(' ')+'</div></details>';
+}
+
 function caseNavigation(id) {
- const steps=Object.keys(evolutionSteps), position=steps.indexOf(id);
+ const steps=['writing','fewshot','chat','vision'], position=steps.indexOf(id);
  function link(target,label,side) {
   return '<button type="button" data-case-nav="'+target+'" class="evReadLink '+side+'"><small>'+label+'</small><strong>'+esc(evolutionSteps[target].action)+'</strong></button>';
  }
  return '<nav class="evCaseNav" aria-label="按时间阅读案例">'+
   (position>0?link(steps[position-1],'← 上一个案例','evPrev'):'')+
-  '<span class="evPageCount">'+(position+1)+' / '+steps.length+'</span>'+
-  (position+1<steps.length?link(steps[position+1],'下一个案例 →','evNext'):'')+'</nav>';
+  '<span class="evPageCount">'+(position+1)+' / 3</span>'+
+  link(steps[position+1],id==='chat'?'接着看画面 →':'下一个案例 →','evNext')+'</nav>';
 }
 
-function openEvolutionDetail(id, opener) {
- if (!Object.hasOwn(evolutionSteps,id)) return;
- const item=evolutionSteps[id];
- // Let the native dialog remember the current timeline node as its return target.
- if(modal.open)modal.close();
- opener?.focus({preventScroll:true});
- history.replaceState(null,'','#intro/0/evolution/'+id);
- const more=id==='openclaw'?'<button type="button" data-evolution-claw>看群里的助手怎样查资料 →</button>':'';
- const opening=item.takeaway?
-  '<p class="evByline">15 秒通勤杯广告 · 课堂模拟</p><div data-case-request class="evSpokenRequest"><b>'+esc(item.speaker)+'说</b>'+
-  '<h3 id="evCaseTitle" tabindex="-1"><q>'+esc(item.request)+'</q></h3></div>':
-  '<p class="evByline">15 秒通勤杯广告 · 课堂模拟</p><h3 id="evCaseTitle" tabindex="-1">'+esc(item.question)+'</h3>'+
-  '<blockquote class="evBrief" data-case-request><cite>'+esc(item.speaker)+'</cite><q>'+esc(item.request)+'</q></blockquote>';
- show(esc(item.name)+' <span class="evHeaderDate">'+item.date.slice(0,7)+'</span>',
-  '<article class="evReader" data-evolution-detail="'+id+'">'+opening+caseArtifact(id,item)+
-  (item.takeaway?'<p class="evTakeaway">'+esc(item.takeaway)+'</p>':'')+'<p class="evOutcome">'+esc(item.body)+'</p>'+more+
-  '<details class="evHistory" data-case-history><summary>产品背景与出处</summary><p><time datetime="'+item.date+'">'+item.date+'</time> · '+esc(item.fact)+'</p><div>'+
-  item.refs.map(key=>introSource(...evolutionSources[key])).join(' ')+'</div></details>'+caseNavigation(id)+'</article>');
- modal.setAttribute('aria-labelledby','evCaseTitle');
- modal.querySelector('#evCaseTitle').focus({preventScroll:true});
-}
 function currentEvolutionStep(){
  const match=/^#intro\/0\/evolution\/([a-z]+)$/.exec(location.hash);
  return match && Object.hasOwn(evolutionSteps,match[1]) ? match[1] : null;
+}
+
+function setInlineCase(button, expanded) {
+ const panel=document.getElementById(button.getAttribute('aria-controls'));
+ const label=button.querySelector('[data-case-toggle-label]');
+ if(label){
+  if(!label.dataset.original)label.dataset.original=label.textContent;
+  label.textContent=expanded?'收起案例':label.dataset.original;
+ }
+ button.setAttribute('aria-expanded',String(expanded));
+ panel.hidden=!expanded;
+ if(!expanded)panel.replaceChildren();
+ return panel;
+}
+
+function collapseEvolutionCase(button) {
+ setInlineCase(button,false);
+ if(currentEvolutionStep())history.pushState(null,'','#intro/0');
+ button.focus({preventScroll:true});
+ button.scrollIntoView({block:'nearest'});
+}
+
+function openEvolutionDetail(id, opener, restore=false) {
+ const item=evolutionSteps[id];
+ if(!item||!opener)return;
+ const previous=document.querySelector('.openingDemo [data-evolution-step][aria-expanded="true"]');
+ if(previous && previous!==opener)setInlineCase(previous,false);
+ if(modal.open)modal.close();
+ const hash='#intro/0/evolution/'+id;
+ if(opener.hasAttribute('aria-controls')){
+  if(!restore && location.hash!==hash)history.pushState(null,'',hash);
+  const panel=setInlineCase(opener,true);
+  const more=id==='openclaw'?'<button type="button" data-evolution-claw>看 OpenClaw 架构图 →</button>':'';
+  panel.innerHTML='<article class="evInlineReader" data-evolution-detail="'+id+'" tabindex="-1">'+
+   '<p class="evByline">'+esc(item.name)+' · '+esc(item.speaker)+'的提问 · 课堂模拟</p><h3 class="evSpokenRequest" data-case-request><q>'+esc(item.request)+'</q></h3>'+
+   caseArtifact(id,item)+(item.body?'<p class="evOutcome">'+esc(item.body)+'</p>':'')+more+caseHistory(item)+
+   '<button type="button" data-case-collapse>收起案例 ↑</button></article>';
+  panel.firstElementChild.focus({preventScroll:true});
+  panel.scrollIntoView({block:'start'});
+  return;
+ }
+ opener.focus({preventScroll:true});
+ if(location.hash!==hash)history.replaceState(null,'',hash);
+ show(esc(item.name)+' <span class="evHeaderDate">'+item.date.slice(0,7)+'</span>',
+  '<article class="evReader" data-evolution-detail="'+id+'"><p class="evByline">15 秒通勤杯广告 · 课堂模拟</p>'+
+  '<h3 id="evCaseTitle" tabindex="-1">'+esc(item.question)+'</h3>'+
+  '<blockquote class="evBrief" data-case-request><cite>'+esc(item.speaker)+'</cite><q>'+esc(item.request)+'</q></blockquote>'+
+  caseArtifact(id,item)+'<p class="evOutcome">'+esc(item.body)+'</p>'+caseHistory(item)+caseNavigation(id)+'</article>');
+ modal.setAttribute('aria-labelledby','evCaseTitle');
+ modal.querySelector('#evCaseTitle').focus({preventScroll:true});
 }
 
 const plateNames=['能力总览','架构图','星邦对照','概念图','动作流图'];
@@ -3526,7 +3563,7 @@ function viewButtons(n) {
  return '<nav class="componentViews" aria-label="组件拆解视图">'+componentViews.map(i=>btn(plateNames[i],'intro:'+i,sel(i===n),'aria-pressed="'+(i===n)+'"')).join('')+'</nav>';
 }
 const coaching=[
- ['从写口播到交分镜，中间多了谁？','用同一条广告举例，看不同年份的 AI 能帮到哪一步。请大家看两张截图挑出装包画面，再点“去素材库查时长”，看原片到底够不够剪 8 秒。','模型看了截图，能确定这段动作够剪 8 秒吗？要问谁，才能拿到可用时长？','点 OpenClaw，沿着群消息、工具回执和编导确认走一遍。接着进入第一部分，看两轮执行后剪辑能拿到什么。'],
+ ['从写口播到交分镜，中间多了谁？','请大家在首页找三样东西：选中的截图、素材库的原片记录、剪辑收到的文件。问一句：每个结果是谁给的？','模型看了截图，能确定这段动作够剪 8 秒吗？要问谁，才能拿到可用时长？','展开群聊，让大家指出哪句话是编导拍的板。接着进入第一部分，看两轮执行后剪辑能拿到什么。'],
  ['谁提议，谁执行，谁拍板？','编导要做一条 15 秒通勤杯广告。沿全景图找出模型的搜索请求，再点工具的回执，看装包镜头有几秒。','原计划要 8 秒，工具只查到 6 秒。这两秒交给谁定？','打开两轮执行演示，等编导确认 B 稿，核对字幕从第 9 秒进入第三镜。剪辑拿到分镜和字幕后，转到第二部分，看同一单用到哪些星邦能力。'],
  ['同一条通勤杯广告，在星邦去哪办？','回到刚才的装包镜头。依次问同事：挑片的方法放哪里？350 mL 出自哪份规格？有素材编号后，谁能取原片？','如果编导另行批准付费补图，到哪里查工具记录，到哪里查模型用量？','打开对应系统看任务与返回物，再选一条接入路径。请大家用自己的项目说出要带哪份材料、取哪个文件、等谁确认。'],
  ['拿同一句挑片需求问三次','先看 Skill 写了什么方法，再问“017 号镜头够剪 8 秒吗？”点 MCP，看媒体服务怎样把实测时长交回工作台。最后拆开插件，比较安装内容。','模型说镜头有 6 秒，这个数字是谁读出来的？','媒体服务运行探测程序。让大家指出哪一步只拿到了工具说明，哪一步才拿到 6 秒的回执。'],
@@ -3549,7 +3586,7 @@ function openingOverview(){
   'intro:'+plate,'posterPart'
  )).join('');
  return '<div class="posterLayout"><div class="evoIntro"><h1 class="openingTitle" tabindex="-1">'+openingHeading+'</h1>'+
-  '<div class="posterBrief">'+picBox(1)+'<div><p>编导的需求 · 课堂模拟</p><blockquote>“给通勤杯做条 15 秒广告，找个地铁装包镜头。付费出图前，先问我。”</blockquote></div></div></div>'+
+  '<div class="posterBrief">'+picBox(1)+'<div><p>编导的需求 · 课堂模拟</p><blockquote>“做条 15 秒的通勤杯广告。要看清杯子怎么装进包，最后用哪版，我来定。”</blockquote></div></div></div>'+
   evolutionFigure()+
   '<nav class="posterParts" aria-label="两部分课程">'+chapters+'</nav>'+
   '<div class="evoResources"><details class="posterAtlas" data-original-atlas><summary>AI 能力全景原图</summary><figure class="posterBoard"><figcaption><strong>AI 能力全景</strong><span>右侧为 AGI 愿景</span><button type="button" data-poster-section="full" aria-haspopup="dialog">放大原图 ↗</button></figcaption>'+
@@ -3654,27 +3691,15 @@ function openingPage(){
    ' aria-label="'+esc(step==='poster'?openingHeading:plates[0].title)+'">'+body+'</section>';
 }
 document.addEventListener('click',event=>{
- const cue=event.target.closest('[data-cue-mode]');
- if(cue){
-  const compare=cue.closest('.evCueCompare');
-  for(const button of compare.querySelectorAll('[data-cue-mode]')){
-   button.setAttribute('aria-pressed',String(button===cue));
-  }
-  for(const version of compare.querySelectorAll('[data-cue-version]')){
-   version.hidden=version.dataset.cueVersion!==cue.dataset.cueMode;
-  }
-  return;
- }
  const caseLink=event.target.closest('[data-case-nav]');
  if(caseLink){
   const target=caseLink.dataset.caseNav;
   return openEvolutionDetail(target,document.querySelector('.openingDemo [data-evolution-step="'+target+'"]'));
  }
- if(event.target.closest('[data-evolution-claw]')){
-  modal.close();
-  const opener=document.querySelector('[data-evolution-step="openclaw"]');
-  return openClawFromPoster(opener);
- }
+ const collapse=event.target.closest('[data-case-collapse]');
+ if(collapse)return collapseEvolutionCase(collapse.closest('[data-evolution-card]').querySelector('[data-evolution-step]'));
+ const architecture=event.target.closest('[data-evolution-claw]');
+ if(architecture)return openClawFromPoster(architecture);
  const fit=event.target.closest('.posterDetail [data-poster-fit]');
  if(fit){
   const fitting=fit.getAttribute('aria-pressed')!=='true';
@@ -3684,7 +3709,10 @@ document.addEventListener('click',event=>{
  }
  const button=event.target.closest('.openingDemo button');
  if(!button)return;
- if(button.dataset.evolutionStep)return openEvolutionDetail(button.dataset.evolutionStep,button);
+ if(button.dataset.evolutionStep){
+  if(button.getAttribute('aria-expanded')==='true')return collapseEvolutionCase(button);
+  return openEvolutionDetail(button.dataset.evolutionStep,button);
+ }
  if(button.hasAttribute('data-open-claw-map')){
   return openClawFromPoster(button);
  }
@@ -3694,6 +3722,7 @@ document.addEventListener('click',event=>{
  }
  const {capability,openAction,openPick,openFormat,posterSection}=button.dataset;
  if(posterSection)return openPosterSection(posterSection,button);
+ if(openAction==='catalog' && currentEvolutionStep())history.replaceState(null,'','#intro/0');
  const previousCapability=openingLesson.capability;
  if(openAction==='download'){
   const state=openingCut(), ext=openingLesson.format;
@@ -4059,7 +4088,13 @@ function bookmarkArchPanel(id){
 }
 function clearArchBookmark(){
  if(currentArchPanel())history.replaceState(null,'','#intro/1');
- if(currentEvolutionStep()||['#intro/0/openclaw','#intro/0/timeline'].includes(location.hash))history.replaceState(null,'','#intro/0');
+ const step=currentEvolutionStep();
+ if(step && modal.querySelector('[data-evolution-detail="'+step+'"]'))history.replaceState(null,'','#intro/0');
+ if(history.state?.fromEvolutionCase && document.querySelector('.openingDemo [data-evolution-claw]')){
+  history.pushState(null,'','#intro/0/evolution/openclaw');
+ }else if(['#intro/0/openclaw','#intro/0/timeline'].includes(location.hash)){
+  history.replaceState(null,'','#intro/0');
+ }
 }
 
 const toolCards={
@@ -5293,7 +5328,10 @@ function introHistory(){
 
 function openClawFromPoster(opener=document.querySelector('[data-open-claw-map]')){
  opener?.focus({preventScroll:true});
- history.replaceState(null,'','#intro/0/openclaw');
+ if(location.hash!=='#intro/0/openclaw'){
+  if(opener?.hasAttribute('data-evolution-claw'))history.pushState({fromEvolutionCase:true},'','#intro/0/openclaw');
+  else history.replaceState(null,'','#intro/0/openclaw');
+ }
  showOpeningGuide('claw');
 }
 
@@ -5310,7 +5348,7 @@ function showOpeningGuide(initialView='concepts'){
   hero:'',footer:'',
   onSelect:id=>{
    const hash=({claw:'#intro/0/openclaw',timeline:'#intro/0/timeline'})[id]??baseHash;
-   if(location.hash!==hash)history.replaceState(null,'',location.pathname+location.search+hash);
+   if(location.hash!==hash)history.replaceState(history.state,'',location.pathname+location.search+hash);
   },
   views:topics.map(([id,label,render,mount])=>({
    id,label,mount,render:()=>'<article class="igPanel" data-intro-panel="'+id+'">'+render()+'</article>'
@@ -5472,6 +5510,8 @@ function action(a){
 document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b&&!b.disabled)action(b.dataset.a)});
 document.addEventListener('keydown',e=>{
  if(e.target.matches?.('input,video,audio')||modal.open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+ // Let people scroll a worked example with the usual reading keys.
+ if(e.target.closest?.('[data-inline-case]') && [' ','PageUp','PageDown','Home','End'].includes(e.key))return;
  let k=e.key;if(k===' '&&(e.target.tagName==='SUMMARY'||(e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))))return;
  if(['ArrowRight','PageDown',' '].includes(k))action('next');
  else if(['ArrowLeft','PageUp'].includes(k))action('prev');
@@ -5486,6 +5526,14 @@ document.addEventListener('keydown',e=>{
 function openArchPermalink(){
  const step=currentEvolutionStep();
  if(step)return openEvolutionDetail(step,document.querySelector('[data-evolution-step="'+step+'"]'));
+ if(history.state?.fromEvolutionCase){
+  const opener=document.querySelector('.openingDemo [data-evolution-step="openclaw"]');
+  openEvolutionDetail('openclaw',opener,true);
+  document.querySelector('.openingDemo [data-evolution-claw]')?.focus({preventScroll:true});
+  if(location.hash==='#intro/0/timeline')return showOpeningGuide('timeline');
+  if(location.hash==='#intro/0')return showOpeningGuide('concepts');
+  return openClawFromPoster(document.querySelector('.openingDemo [data-evolution-claw]'));
+ }
  if(location.hash==='#intro/0/openclaw')return openClawFromPoster();
  if(location.hash==='#intro/0/timeline'){
   document.querySelector('[data-opening-guide]')?.focus({preventScroll:true});
@@ -5494,7 +5542,17 @@ function openArchPermalink(){
  const id=currentArchPanel();
  if(id)showExhibit(id);
 }
-window.addEventListener('popstate',()=>{releaseTeachingStudio();releaseLoop();if(modal.open)modal.close();readHash();draw(false);openArchPermalink()});
+window.addEventListener('popstate',()=>{
+ const leaving=document.querySelector('.openingDemo [data-evolution-step][aria-expanded="true"]')?.dataset.evolutionStep;
+ releaseTeachingStudio();releaseLoop();
+ if(modal.open)modal.close();
+ readHash();draw(false);openArchPermalink();
+ if(leaving && !modal.open && ['', '#intro/0'].includes(location.hash)){
+  const back=document.querySelector('.openingDemo [data-evolution-step="'+leaving+'"]');
+  back?.focus({preventScroll:true});
+  back?.scrollIntoView({block:'nearest'});
+ }
+});
 modal.addEventListener('close',()=>{
  if(modal.open)return;
  const reader=modal.querySelector('[data-evolution-detail]');

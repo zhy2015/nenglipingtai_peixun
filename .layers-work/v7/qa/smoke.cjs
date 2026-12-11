@@ -24,34 +24,34 @@ async function inspectOpening(page, home, activate, directory) {
   await map.waitFor();
   const mapBounds = await map.boundingBox();
   assert(mapBounds && mapBounds.y < page.viewportSize().height, 'opening diagram starts below the first screen');
+  const mainStages = await map.locator('[data-story-main] [data-evolution-step]').evaluateAll(nodes=>nodes.map(node=>node.dataset.evolutionStep));
+  assert.deepEqual(mainStages,['vision','tool','openclaw'], 'main story reads as three examples without opening a case');
   for (const stage of ['writing','fewshot','chat','vision','tool','reason','coding','openclaw']) {
+    const inline = !['writing','fewshot','chat'].includes(stage);
     const node = map.locator('button[data-evolution-step="'+stage+'"]');
-    assert(await node.locator('[data-evolution-preview]').isVisible(), 'missing preview for '+stage);
+    if(mainStages.includes(stage)){
+      const preview = map.locator('[data-evolution-preview="'+stage+'"]');
+      assert(await preview.isVisible() && (await preview.innerText()).trim(), 'missing evidence before tapping '+stage);
+    }
     const bounds = await node.boundingBox();
     assert(bounds && bounds.width >= 44 && bounds.height >= 44 && bounds.x >= 0 &&
-      bounds.x + bounds.width <= page.viewportSize().width + 1, 'evolution node size or horizontal position: '+stage);
+      bounds.x + bounds.width <= page.viewportSize().width + 1, 'case entry size or horizontal position: '+stage);
     await activate(node);
     await page.waitForURL(url => url.hash === '#intro/0/evolution/'+stage);
-    const detail = dialog.locator('[data-evolution-detail="'+stage+'"]');
+    const detail = (inline ? home : dialog).locator('[data-evolution-detail="'+stage+'"]');
     await detail.waitFor();
-    assert.match(await dialog.innerText(), /课堂模拟/);
-    const artifact = await detail.locator('[data-case-artifact]').boundingBox();
-    const pane = await dialog.boundingBox();
-    assert(artifact && pane && artifact.y < pane.y + pane.height && artifact.y + artifact.height > pane.y,
-      'worked result must start on the first screen of '+stage);
-    if (stage === 'coding') {
-      const screen = detail.locator('[data-cue-screen]');
-      const subtitle = '到工位，先喝口水。';
-      assert((await screen.innerText()).includes(subtitle), 'the corrected cue is shown initially');
-      await activate(detail.locator('[data-cue-mode="before"]'));
-      assert(!(await screen.innerText()).includes(subtitle), 'the old export starts the subtitle late');
-      await activate(detail.locator('[data-cue-mode="after"]'));
-      assert((await screen.innerText()).includes(subtitle), 'the fixed export starts at the cut');
-      const notes = detail.locator('details[data-cue-source]');
-      assert(!(await notes.evaluate(el => el.open)), 'source timecodes start folded');
-      await activate(notes.locator('summary'));
-      assert.match(await notes.innerText(), /00:00:09,000\s*-->\s*00:00:15,000/);
-      await activate(notes.locator('summary'));
+    if(inline){
+      assert(!await dialog.isVisible(), 'inline case covered by a dialog: '+stage);
+      assert.equal(await node.getAttribute('aria-expanded'), 'true');
+    }
+    const evidence = detail.locator('[data-case-artifact]');
+    const artifact = await evidence.boundingBox();
+    assert(artifact && artifact.x >= 0 && artifact.x + artifact.width <= page.viewportSize().width+1,
+      'case evidence exceeds the reading width: '+stage);
+    if(!inline){
+      const pane = await dialog.boundingBox();
+      assert(pane && artifact.y < pane.y + pane.height && artifact.y + artifact.height > pane.y,
+        'worked result must start on the first screen of '+stage);
     }
     const history = detail.locator('details[data-case-history]');
     await activate(history.locator('summary'));
@@ -69,10 +69,14 @@ async function inspectOpening(page, home, activate, directory) {
       await activate(detail.locator('[data-evolution-claw]'));
       await page.waitForURL(url => url.hash === '#intro/0/openclaw');
       await dialog.locator('[data-intro-panel="claw"]:visible').waitFor();
+      await close();
+      await page.waitForURL(url => url.hash === '#intro/0/evolution/openclaw');
+      assert(await detail.isVisible(), 'return from architecture to the handoff case');
     }
-    await close();
-    await home.waitFor();
+    if(inline)await activate(detail.locator('[data-case-collapse]'));
+    else await close();
     await page.waitForURL(url => url.hash === '#intro/0');
+    await home.waitFor();
     assert(await node.evaluate(el => el === document.activeElement), 'focus lost after '+stage);
   }
   const direct = new URL(page.url());
@@ -80,21 +84,26 @@ async function inspectOpening(page, home, activate, directory) {
   const coldPage = await page.context().newPage();
   try {
     await coldPage.goto(direct.href, { waitUntil: 'load' });
-    const detail = coldPage.locator('dialog[open] [data-evolution-detail="openclaw"]');
-    await detail.waitFor();
-    for (const stage of ['coding','reason','coding']) {
-      await activate(coldPage.locator('dialog[open] [data-case-nav="'+stage+'"]'));
-      await coldPage.waitForURL(url => url.hash === '#intro/0/evolution/'+stage);
-      await coldPage.locator('dialog[open] [data-evolution-detail="'+stage+'"] [data-case-artifact]').waitFor();
-    }
-    await activate(action(coldPage.locator('dialog[open]'), 'close'));
-    await coldPage.waitForURL(url => url.hash === '#intro/0');
-    await coldPage.waitForFunction(() => {
-      const el = document.activeElement;
-      if (el?.dataset.evolutionStep !== 'coding') return false;
-      const rect = el.getBoundingClientRect();
-      return rect.bottom > 0 && rect.top < innerHeight;
-    }, null, { timeout: 3000 });
+    const opening = coldPage.locator('.openingDemo[data-open-step="poster"]');
+    const handoff = opening.locator('[data-evolution-detail="openclaw"]');
+    await handoff.locator('[data-case-artifact]').waitFor();
+    await activate(handoff.locator('[data-case-collapse]'));
+    await coldPage.waitForURL(url=>url.hash==='#intro/0');
+    await coldPage.waitForFunction(()=>{
+      const el=document.activeElement, r=el?.getBoundingClientRect();
+      return el?.dataset.evolutionStep==='openclaw' && r.bottom>0 && r.top<innerHeight;
+    });
+    const tool = opening.locator('[data-evolution-step="tool"]');
+    const toolReceipt = opening.locator('[data-evolution-detail="tool"] [data-case-clip]');
+    await activate(tool);
+    await toolReceipt.waitFor();
+    await coldPage.goBack();
+    await coldPage.waitForURL(url=>url.hash==='#intro/0');
+    assert.equal(await tool.getAttribute('aria-expanded'),'false','browser Back folds the case');
+    await coldPage.goForward();
+    await coldPage.waitForURL(url=>url.hash==='#intro/0/evolution/tool');
+    await toolReceipt.waitFor();
+    assert.match(await toolReceipt.innerText(), /CLIP-017/);
   } finally {
     await coldPage.close();
   }
@@ -240,7 +249,7 @@ async function inspect(browser, url, device, expected, directory) {
     const zip = await downloadBytes(page, action(dialog, 'save:commute-ad.zip'), activate, 'commute-ad.zip', directory);
     assert.equal(sha(zip), expected.zip, device + ': downloaded ZIP SHA-256');
     assert.deepEqual(errors, [], device + ': page errors');
-    console.log(device + ': eight milestone previews, worked results, case navigation, OpenClaw architecture, original poster, both sections, course menu, approval, B-cut SRT, company path, return navigation and ZIP passed');
+    console.log(device + ': three immediately readable examples, eight historical entries, inline cases, browser history, OpenClaw architecture, original poster, both sections, course menu, approval, B-cut SRT, company path, return navigation and ZIP passed');
   } finally {
     await context.close();
   }

@@ -47,53 +47,57 @@ const evolutionSteps = {
   refs: ['chat']
  },
  vision: {
-  speaker: '编导', name: 'GPT-4', date: '2023-03-14', action: '发两张图，让 AI 挑',
-  takeaway: '以前要打字描述画面，现在可以把图片发给 AI，让它指给你看。',
-  request: '要让观众看清杯子怎么装进包里，这两张图该用哪张？',
-  caption: '编导发来的两张截图',
-  artifact: {shots: [[0,'左图'],[1,'右图']], chosen: '右图', reason: '左边的杯子还在桌上，右边的手正把杯子往包里放。'},
-  body: '编导打算让这个动作播满 8 秒，还得查查截图对应的原片。',
-  fact: 'OpenAI 公布 GPT-4 的图文输入能力，展示了模型依据图像作答的例子。当时图像输入先与合作方试用。',
+  speaker: '编导', name: 'GPT-4', date: '2023-03-14', action: '挑一张能看清装包动作的图',
+  request: '我想让人一眼看懂，这个杯子能放进包里。用哪张？',
+  caption: '编导发给 AI 的两张图',
+  artifact: {shots: [[0,'玄关拿杯'],[1,'地铁装包']], chosen: '选用右图', reason: '手正把杯子放进侧袋，杯子和袋口都看得清。'},
+  body: 'AI 可以看图说出理由，最后用哪一张由编导定。',
+  fact: 'OpenAI 公布 GPT-4 可以同时读图和文字，用文字回答有关图片的问题。当时图像输入仅与合作方试用。',
   refs: ['vision']
  },
  tool: {
-  speaker: '编导', name: 'AI 用工具', date: '2023-06-13', action: '去素材库查时长',
-  takeaway: 'AI 可以把问题交给素材库，拿到原片的记录再回答。',
-  request: '装包这段我想留 8 秒，帮我到素材库查查，原片够长吗？',
-  caption: '素材库查到的结果',
-  artifact: {clip: 'CLIP-017', planned: 8, usable: 6},
-  body: '原计划还差 2 秒，编导得决定要不要加拍一个镜头。',
-  fact: 'OpenAI 在 API 中推出函数调用。模型可以生成工具名和参数。接入模型的应用执行调用，并把结果交回模型。',
+  speaker: '编导', name: '函数调用', date: '2023-06-13', action: '去素材库找出这条原片',
+  request: '就用地铁装包。帮我找出这条原片，看看够不够剪 8 秒。',
+  caption: '素材库返回的镜头记录',
+  artifact: {clip: 'CLIP-017', scene: '地铁装包', planned: 8, usable: 6},
+  body: '接入的素材库按助手给的条件查片，剪辑拿着原片编号就能找到它。',
+  fact: 'OpenAI 在 API 中推出函数调用。模型写出想用的工具和查询条件，接入它的应用负责执行，并把查询结果交回模型。',
   refs: ['tool']
  },
  reason: {
-  speaker: '编导', name: 'o1-preview', date: '2024-09-12', action: '想办法补上这两秒',
-  takeaway: '把拍摄限制告诉 AI，它能比较几种剪法，提出一个可行的方案。',
-  request: '今天不补拍，结尾的工位镜头拍得挺长。装包少的 2 秒怎么补？',
-  caption: '把 2 秒留给最后的工位镜头',
-  artifact: {shots: ['玄关','地铁','工位'], original: [3,8,4], proposal: [3,6,6]},
-  body: '剪辑先照这个建议试一版，最后用哪版由编导定。',
-  fact: 'OpenAI 发布推理模型 o1-preview，让模型在回答前花更多时间处理多步问题。这个例子用编导提供的数字比较方案。',
+  speaker: '编导', name: 'o1-preview', date: '2024-09-12', action: '玄关找杯和地铁装包，哪个适合开场？',
+  request: '玄关拿杯、地铁装包，我都拍了。我想让上班的人想到自己的早晨，用哪段开场？',
+  caption: 'AI 提的两版开头，配上对应的镜头',
+  artifact: {
+   options: [
+    {title: '先给日常场景', shot: 0, line: '出门前，你也要找水杯吗？', effect: '玄关里伸手拿杯，让观众想起自己赶着出门的时候。'},
+    {title: '先亮产品用法', shot: 1, line: '通勤包的侧袋，刚好放得下这只杯子。', effect: '第一眼就能看出杯子怎么放进包里。'}
+   ]
+  },
+  body: '编导选了第一种。先让观众想起自己出门找杯子的动作，下一镜再看杯子怎么装进包。',
+  fact: 'OpenAI 发布 o1-preview，让模型在作答前花更多时间处理多步问题。当时不能上传图片，编导用文字描述镜头，两张配图供课堂对照。',
   refs: ['reason']
  },
  coding: {
-  speaker: '剪辑', name: 'Claude Code', date: '2025-02-24', action: '把晚到的字幕修好',
-  takeaway: '会编程的 AI 能动手改生成字幕的小程序，让字幕跟着新剪法走。',
-  request: '第 9 秒画面就到工位了，字幕怎么要等到第 11 秒？',
-  caption: '同样停在第 9 秒，看修好前后有什么不同',
-  artifact: {before: '00:00:11,000', after: '00:00:09,000', end: '00:00:15,000', line: '到工位，先喝口水。'},
-  body: '剪辑用改好的工具重新导出，核对画面和字幕一起出现，才把这版交给编导。',
-  fact: 'Anthropic 开放 Claude Code 限量研究预览。开发者可以在终端委托它阅读项目、修改代码和运行测试。',
+  speaker: '剪辑', name: 'Claude Code', date: '2025-02-24', action: '改一次分镜，字幕也跟着更新',
+  request: '每次改分镜，我都得再对一遍字幕时间。能照定稿的分镜表直接导出字幕吗？',
+  caption: '定稿分镜和导出的字幕',
+  artifact: {shots: ['玄关拿杯','地铁装包','工位落杯']},
+  body: '技术同事用 Claude Code 改了导出工具，剪辑再改分镜时就能直接生成新版字幕。',
+  fact: 'Anthropic 开放 Claude Code 限量研究预览，让开发者在终端委托它阅读项目、修改代码并运行测试。这里用改动字幕导出工具举例。',
   refs: ['claude']
  },
  openclaw: {
-  speaker: '编导', name: 'OpenClaw', date: '2026-01-29', action: '在群里交代一件事',
-  takeaway: '编导说好哪些事要拍板，群里的助手就能先查片、等确认、再交稿。',
-  request: '帮我找 8 秒装包镜头，不够先问我，定了再把文件交给剪辑。',
-  caption: '从一条群消息到两份交付文件',
-  artifact: {approval: '用现有镜头，结尾多留 2 秒。可以交给剪辑了。', files: [['CSV','通勤杯-B稿-3-6-6.csv'],['SRT','通勤杯-B稿-3-6-6.srt']]},
-  body: '剪辑用分镜表看每个镜头留几秒，把字幕文件导进剪辑软件，字就能跟上画面。',
-  fact: '从 WhatsApp Relay 起步的项目正式定名 OpenClaw。它把聊天入口、会话和获准使用的工具接在一起。后来 nanobot 受它启发，NVIDIA 也为它推出了 NemoClaw。',
+  speaker: '编导', name: 'OpenClaw', date: '2026-01-29', action: '在群里把交稿这件事托给助手',
+  request: '帮我把通勤杯的分镜和字幕发给剪辑。装包那段得改的话，先问我。',
+  caption: '项目群里的交稿记录',
+  artifact: {
+   reply: '素材库里，装包能用 6 秒。我把工位镜头留长一点，可以吗？',
+   approval: '结尾多留一会儿，就按这版交。',
+   files: [['CSV','通勤杯-B稿-3-6-6.csv'],['SRT','通勤杯-B稿-3-6-6.srt']]
+  },
+  body: '剪辑照分镜表排三个镜头，再把字幕文件导进剪辑软件。',
+  fact: '从 WhatsApp Relay 起步的项目在这一天定名 OpenClaw。它让聊天入口连到模型和获准使用的工具。后来的 nanobot 受它启发，NVIDIA 也为它推出了 NemoClaw。',
   refs: ['openclaw','loop','nanobot','nemo']
  }
 };

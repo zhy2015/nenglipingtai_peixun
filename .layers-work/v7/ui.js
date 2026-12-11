@@ -152,6 +152,8 @@ function action(a){
 document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b&&!b.disabled)action(b.dataset.a)});
 document.addEventListener('keydown',e=>{
  if(e.target.matches?.('input,video,audio')||modal.open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+ // Let people scroll a worked example with the usual reading keys.
+ if(e.target.closest?.('[data-inline-case]') && [' ','PageUp','PageDown','Home','End'].includes(e.key))return;
  let k=e.key;if(k===' '&&(e.target.tagName==='SUMMARY'||(e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))))return;
  if(['ArrowRight','PageDown',' '].includes(k))action('next');
  else if(['ArrowLeft','PageUp'].includes(k))action('prev');
@@ -166,6 +168,14 @@ document.addEventListener('keydown',e=>{
 function openArchPermalink(){
  const step=currentEvolutionStep();
  if(step)return openEvolutionDetail(step,document.querySelector('[data-evolution-step="'+step+'"]'));
+ if(history.state?.fromEvolutionCase){
+  const opener=document.querySelector('.openingDemo [data-evolution-step="openclaw"]');
+  openEvolutionDetail('openclaw',opener,true);
+  document.querySelector('.openingDemo [data-evolution-claw]')?.focus({preventScroll:true});
+  if(location.hash==='#intro/0/timeline')return showOpeningGuide('timeline');
+  if(location.hash==='#intro/0')return showOpeningGuide('concepts');
+  return openClawFromPoster(document.querySelector('.openingDemo [data-evolution-claw]'));
+ }
  if(location.hash==='#intro/0/openclaw')return openClawFromPoster();
  if(location.hash==='#intro/0/timeline'){
   document.querySelector('[data-opening-guide]')?.focus({preventScroll:true});
@@ -174,7 +184,17 @@ function openArchPermalink(){
  const id=currentArchPanel();
  if(id)showExhibit(id);
 }
-window.addEventListener('popstate',()=>{releaseTeachingStudio();releaseLoop();if(modal.open)modal.close();readHash();draw(false);openArchPermalink()});
+window.addEventListener('popstate',()=>{
+ const leaving=document.querySelector('.openingDemo [data-evolution-step][aria-expanded="true"]')?.dataset.evolutionStep;
+ releaseTeachingStudio();releaseLoop();
+ if(modal.open)modal.close();
+ readHash();draw(false);openArchPermalink();
+ if(leaving && !modal.open && ['', '#intro/0'].includes(location.hash)){
+  const back=document.querySelector('.openingDemo [data-evolution-step="'+leaving+'"]');
+  back?.focus({preventScroll:true});
+  back?.scrollIntoView({block:'nearest'});
+ }
+});
 modal.addEventListener('close',()=>{
  if(modal.open)return;
  const reader=modal.querySelector('[data-evolution-detail]');

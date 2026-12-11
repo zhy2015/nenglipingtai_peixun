@@ -14,78 +14,106 @@ function caseArtifact(id, item) {
   content = '<div class="evRevision"><p><span>原稿</span><del>'+esc(a.before)+'</del></p><p><span>改稿</span><ins>'+esc(a.after)+'</ins></p></div>';
   break;
  case 'vision':
-  content = '<div class="evoStills">'+a.shots.map(([i,label])=>picBox(i,label)).join('')+'</div>'+
-   '<p class="evSelect"><b>AI 选'+esc(a.chosen)+'</b>'+esc(a.reason)+'</p>';
+  content = '<div class="evoStills">'+a.shots.map(([shot,label])=>picBox(shot,label)).join('')+'</div>'+
+   '<p class="evSelect"><b>'+esc(a.chosen)+'</b><span>'+esc(a.reason)+'</span></p>';
   break;
- case 'tool': {
-  const missing = a.planned-a.usable;
-  content = '<div class="evLookup"><dl><div><dt>AI 问素材库</dt><dd>这条装包镜头够剪 '+a.planned+' 秒吗？</dd></div>'+
-   '<div><dt>素材库回复</dt><dd>找到原片了。装包动作可以用 <strong>'+a.usable+' 秒</strong>。</dd></div></dl>'+
-   '<div class="evMeter" style="grid-template-columns:'+a.usable+'fr '+missing+'fr"><span>已有 '+a.usable+' 秒</span><span>差 '+missing+' 秒</span></div>'+
-   '<small>原片编号 '+esc(a.clip)+'</small></div>';
+ case 'tool':
+  content = '<div class="evClipRecord" data-case-clip>'+picBox(1)+
+   '<div><strong>'+esc(a.scene)+'</strong><small>原片编号 '+esc(a.clip)+'</small>'+
+   '<p>可用 <b>'+a.usable+' 秒</b></p></div></div>';
+  break;
+ case 'reason':
+  content = '<div class="evCutOptions">'+a.options.map(option=>
+   '<div data-cut-option>'+picBox(option.shot)+'<div><strong>'+esc(option.title)+'</strong><p><q>'+esc(option.line)+'</q></p>'+
+   '<small>'+esc(option.effect)+'</small></div></div>'
+  ).join('')+'</div>';
+  break;
+ case 'coding': {
+  const times=time(approvedCut), captions=spoken(approvedCut);
+  content = '<table class="evCaptionExport" data-caption-export><thead><tr><th scope="col">定稿分镜</th>'+
+   '<th scope="col">这一镜的字幕</th></tr></thead><tbody>'+
+   a.shots.map((shot,i)=>'<tr><th scope="row">'+esc(shot)+'<small>'+times[i]+'–'+times[i+1]+' 秒</small></th>'+
+    '<td>'+esc(captions[i])+'</td></tr>').join('')+'</tbody></table>';
   break;
  }
- case 'reason': {
-  const extra=a.proposal[2]-a.original[2];
-  content = '<div class="evOptions"><div><strong>补拍一个特写</strong><span>还得再拍 '+extra+' 秒，今天来不及。</span></div>'+
-   '<div><strong>多留一会儿结尾</strong><span>工位镜头从 '+a.original[2]+' 秒留到 '+a.proposal[2]+' 秒，用手头的素材就够。</span></div></div>'+
-   '<div class="evProposal"><b>AI 建议用现有镜头</b><p>'+a.shots.map((shot,i)=>esc(shot)+' '+a.proposal[i]+' 秒').join(' ＋ ')+' ＝ 15 秒</p></div>';
-  break;
- }
- case 'coding':
-  content = '<div class="evCueCompare"><div class="evCueModes" role="group" aria-label="对照第 9 秒的字幕">'+
-   '<button type="button" data-cue-mode="before" aria-pressed="false">修之前</button><button type="button" data-cue-mode="after" aria-pressed="true">修好后</button></div>'+
-   '<div class="evCueScreen" data-cue-screen>'+picBox(2)+'<b class="evStillAt">第 9 秒 · 工位</b>'+
-   '<div class="evFilmCaption" aria-live="polite"><span data-cue-version="before" hidden>'+esc(spoken(approvedCut)[1])+'</span>'+
-   '<span data-cue-version="after">'+esc(a.line)+'</span></div></div>'+
-   '<p class="evCueNote" aria-live="polite"><span data-cue-version="before" hidden>画面已经切到工位，字幕还停在上一句。再等 2 秒才会换。</span>'+
-   '<span data-cue-version="after">前面两镜一共 9 秒。画面一切到工位，对应的字幕就出现了。</span></p>'+
-   '<details data-cue-source><summary>看字幕文件里的这一行</summary><pre>3\n'+esc(a.after)+' --&gt; '+esc(a.end)+'\n'+esc(a.line)+'</pre></details></div>';
-  break;
  case 'openclaw':
-  content = '<ol class="evGroupChat"><li><b>助手查完原片，回群里问</b><p>装包只有 6 秒。把剩下的 2 秒给结尾，可以吗？</p></li>'+
-   '<li><b>编导拍板</b><p>'+esc(a.approval)+'</p></li>'+
-   '<li><b>助手调用导出工具，把文件交回群里</b><div class="evFiles">'+
-   a.files.map(([format,name])=>btn('<strong>'+(format==='CSV'?'分镜表':'字幕文件')+'</strong><span>'+(format==='CSV'?'每个镜头剪几秒':'每句话何时出现')+'</span><small>下载 ↓</small>',
+  content = '<ol class="evGroupChat"><li><b>助手</b><p>'+esc(a.reply)+'</p></li>'+
+   '<li data-case-approval><b>编导</b><p>'+esc(a.approval)+'</p></li>'+
+   '<li><b>助手用导出工具做好文件，发回群里</b><div class="evFiles">'+
+   a.files.map(([format,name])=>btn('<strong>'+(format==='CSV'?'分镜表':'字幕文件')+'</strong><span>'+format+'</span><small>下载 ↓</small>',
      'cut:'+format.toLowerCase(),'evFile','title="'+esc(name)+'"')).join('')+'</div></li></ol>';
   break;
  }
  return '<figure class="evEvidence" data-case-artifact><figcaption>'+esc(item.caption)+'</figcaption>'+content+'</figure>';
 }
 
+function caseHistory(item) {
+ return '<details class="evHistory" data-case-history><summary>产品背景与出处</summary><p><time datetime="'+item.date+'">'+item.date+'</time> · '+esc(item.fact)+'</p><div>'+
+  item.refs.map(key=>introSource(...evolutionSources[key])).join(' ')+'</div></details>';
+}
+
 function caseNavigation(id) {
- const steps=Object.keys(evolutionSteps), position=steps.indexOf(id);
+ const steps=['writing','fewshot','chat','vision'], position=steps.indexOf(id);
  function link(target,label,side) {
   return '<button type="button" data-case-nav="'+target+'" class="evReadLink '+side+'"><small>'+label+'</small><strong>'+esc(evolutionSteps[target].action)+'</strong></button>';
  }
  return '<nav class="evCaseNav" aria-label="按时间阅读案例">'+
   (position>0?link(steps[position-1],'← 上一个案例','evPrev'):'')+
-  '<span class="evPageCount">'+(position+1)+' / '+steps.length+'</span>'+
-  (position+1<steps.length?link(steps[position+1],'下一个案例 →','evNext'):'')+'</nav>';
+  '<span class="evPageCount">'+(position+1)+' / 3</span>'+
+  link(steps[position+1],id==='chat'?'接着看画面 →':'下一个案例 →','evNext')+'</nav>';
 }
 
-function openEvolutionDetail(id, opener) {
- if (!Object.hasOwn(evolutionSteps,id)) return;
- const item=evolutionSteps[id];
- // Let the native dialog remember the current timeline node as its return target.
- if(modal.open)modal.close();
- opener?.focus({preventScroll:true});
- history.replaceState(null,'','#intro/0/evolution/'+id);
- const more=id==='openclaw'?'<button type="button" data-evolution-claw>看群里的助手怎样查资料 →</button>':'';
- const opening=item.takeaway?
-  '<p class="evByline">15 秒通勤杯广告 · 课堂模拟</p><div data-case-request class="evSpokenRequest"><b>'+esc(item.speaker)+'说</b>'+
-  '<h3 id="evCaseTitle" tabindex="-1"><q>'+esc(item.request)+'</q></h3></div>':
-  '<p class="evByline">15 秒通勤杯广告 · 课堂模拟</p><h3 id="evCaseTitle" tabindex="-1">'+esc(item.question)+'</h3>'+
-  '<blockquote class="evBrief" data-case-request><cite>'+esc(item.speaker)+'</cite><q>'+esc(item.request)+'</q></blockquote>';
- show(esc(item.name)+' <span class="evHeaderDate">'+item.date.slice(0,7)+'</span>',
-  '<article class="evReader" data-evolution-detail="'+id+'">'+opening+caseArtifact(id,item)+
-  (item.takeaway?'<p class="evTakeaway">'+esc(item.takeaway)+'</p>':'')+'<p class="evOutcome">'+esc(item.body)+'</p>'+more+
-  '<details class="evHistory" data-case-history><summary>产品背景与出处</summary><p><time datetime="'+item.date+'">'+item.date+'</time> · '+esc(item.fact)+'</p><div>'+
-  item.refs.map(key=>introSource(...evolutionSources[key])).join(' ')+'</div></details>'+caseNavigation(id)+'</article>');
- modal.setAttribute('aria-labelledby','evCaseTitle');
- modal.querySelector('#evCaseTitle').focus({preventScroll:true});
-}
 function currentEvolutionStep(){
  const match=/^#intro\/0\/evolution\/([a-z]+)$/.exec(location.hash);
  return match && Object.hasOwn(evolutionSteps,match[1]) ? match[1] : null;
+}
+
+function setInlineCase(button, expanded) {
+ const panel=document.getElementById(button.getAttribute('aria-controls'));
+ const label=button.querySelector('[data-case-toggle-label]');
+ if(label){
+  if(!label.dataset.original)label.dataset.original=label.textContent;
+  label.textContent=expanded?'收起案例':label.dataset.original;
+ }
+ button.setAttribute('aria-expanded',String(expanded));
+ panel.hidden=!expanded;
+ if(!expanded)panel.replaceChildren();
+ return panel;
+}
+
+function collapseEvolutionCase(button) {
+ setInlineCase(button,false);
+ if(currentEvolutionStep())history.pushState(null,'','#intro/0');
+ button.focus({preventScroll:true});
+ button.scrollIntoView({block:'nearest'});
+}
+
+function openEvolutionDetail(id, opener, restore=false) {
+ const item=evolutionSteps[id];
+ if(!item||!opener)return;
+ const previous=document.querySelector('.openingDemo [data-evolution-step][aria-expanded="true"]');
+ if(previous && previous!==opener)setInlineCase(previous,false);
+ if(modal.open)modal.close();
+ const hash='#intro/0/evolution/'+id;
+ if(opener.hasAttribute('aria-controls')){
+  if(!restore && location.hash!==hash)history.pushState(null,'',hash);
+  const panel=setInlineCase(opener,true);
+  const more=id==='openclaw'?'<button type="button" data-evolution-claw>看 OpenClaw 架构图 →</button>':'';
+  panel.innerHTML='<article class="evInlineReader" data-evolution-detail="'+id+'" tabindex="-1">'+
+   '<p class="evByline">'+esc(item.name)+' · '+esc(item.speaker)+'的提问 · 课堂模拟</p><h3 class="evSpokenRequest" data-case-request><q>'+esc(item.request)+'</q></h3>'+
+   caseArtifact(id,item)+(item.body?'<p class="evOutcome">'+esc(item.body)+'</p>':'')+more+caseHistory(item)+
+   '<button type="button" data-case-collapse>收起案例 ↑</button></article>';
+  panel.firstElementChild.focus({preventScroll:true});
+  panel.scrollIntoView({block:'start'});
+  return;
+ }
+ opener.focus({preventScroll:true});
+ if(location.hash!==hash)history.replaceState(null,'',hash);
+ show(esc(item.name)+' <span class="evHeaderDate">'+item.date.slice(0,7)+'</span>',
+  '<article class="evReader" data-evolution-detail="'+id+'"><p class="evByline">15 秒通勤杯广告 · 课堂模拟</p>'+
+  '<h3 id="evCaseTitle" tabindex="-1">'+esc(item.question)+'</h3>'+
+  '<blockquote class="evBrief" data-case-request><cite>'+esc(item.speaker)+'</cite><q>'+esc(item.request)+'</q></blockquote>'+
+  caseArtifact(id,item)+'<p class="evOutcome">'+esc(item.body)+'</p>'+caseHistory(item)+caseNavigation(id)+'</article>');
+ modal.setAttribute('aria-labelledby','evCaseTitle');
+ modal.querySelector('#evCaseTitle').focus({preventScroll:true});
 }
