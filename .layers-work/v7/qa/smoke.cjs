@@ -32,6 +32,10 @@ async function inspectFirstFrame(browser, html) {
   try {
     const page = await context.newPage();
     await page.goto('http://127.0.0.1:' + server.address().port + '/#intro/0', { waitUntil: 'commit' });
+    assert.match(await page.locator('main h1:visible').innerText(), /AI/);
+    await page.locator('[data-trial="miss"]').tap();
+    assert.match(await page.locator('.ruleScreen').innerText(),/请再说一遍/);
+    await page.locator('.historyLead [data-into-movie]').tap();
     assert.match(await page.locator('main h1:visible').innerText(), /看电影/);
     await page.locator('main a[href="#intro/0/evolution/vision"]:visible').tap();
     await page.locator('[data-evolution-detail="vision"] [data-case-artifact]').waitFor();
@@ -54,6 +58,75 @@ async function inspectFirstFrame(browser, html) {
   }
 }
 
+async function inspectHistory(page,home,activate){
+  const stage=home.locator('#historyStage');
+  const choose=async name=>activate(stage.locator('[data-trial="'+name+'"]'));
+  const ids=['rules','learn','vision','language','chat','reason','agent'];
+  const strip=home.locator('.eraStrip');
+  assert.deepEqual(await strip.locator('.eraYear').allTextContents(),['1956–1966','1986','2012','2017–2019','2022','2023–2024','2025–2026']);
+  await choose('miss');
+  assert.match(await stage.innerText(),/请再说一遍/);
+  await activate(stage.locator('.ruleOptions [data-custom-rule]'));
+  await stage.locator('.customRule input').fill('我想学街舞');
+  await activate(stage.locator('.customRule [type="submit"]'));
+  assert.match(await stage.locator('.ruleScreen').innerText(),/你为什么想学街舞/);
+  assert(!await page.evaluate(()=>JSON.stringify(localStorage).includes('学街舞')));
+  await activate(stage.locator('form [data-custom-rule]'));
+  for (const id of ids.slice(1)) {
+    await activate(stage.locator('.eraTurns [data-era="'+id+'"]'));
+    assert.equal(new URL(page.url()).hash,'#intro/0/history/'+id);
+    assert.equal(await strip.locator('[aria-pressed="true"]').getAttribute('data-era'),id);
+    assert(await stage.locator('.eraSources a').first().isVisible());
+    assert(await home.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'history overflow '+id);
+    if(id==='learn'){
+      for(const score of ['3','4','4.5','4.75']){
+        await choose('train');
+        assert.equal(await stage.locator('.rating').getAttribute('data-score'),score);
+      }
+      assert(await stage.locator('[data-trial="train"]').isDisabled());
+      await choose('reset');
+    }else if(id==='vision'){
+      await choose('shape');await choose('ticket');
+      assert(await stage.locator('.ticketLayer').isVisible());
+    }else if(id==='language'){
+      await choose('station');
+      assert.equal(await stage.locator('.tokenBars b').last().innerText(),'85%');
+      await page.reload({waitUntil:'load'});
+      assert.equal(await stage.getAttribute('data-era-id'),id);
+      await page.goBack();assert.equal(await stage.getAttribute('data-era-id'),'vision');
+      await page.goForward();assert.equal(await stage.getAttribute('data-era-id'),id);
+    }else if(id==='chat'){
+      await choose('sent');await choose('draft');
+      assert.match(await stage.innerText(),/草稿/);
+    }else if(id==='reason'){
+      await choose('early');await choose('seats');await choose('late');
+      assert.match(await stage.innerText(),/18:40/);
+    }
+  }
+  for(const [choice,price] of [['earlier','70 元'],['raise','80 元']]){
+    await choose('lookup');await choose('buy');
+    assert.match(await stage.innerText(),/停下来问/);
+    await choose('ask');await choose(choice);
+    assert.match(await home.locator('[data-movie-draft]').innerText(),new RegExp(price));
+    assert.equal(await home.locator('[data-movie-receipt]').count(),0);
+    if(choice==='earlier'){
+      await activate(home.getByRole('button',{name:'18:10',exact:true}));
+      assert.match(await home.locator('[data-movie-paused]').innerText(),/超过预算 5 元/);
+      assert.equal(await home.locator('[data-confirm-movie]').count(),0);
+      await activate(home.locator('[data-movie-budget="80"]'));
+      assert(await home.locator('[data-confirm-movie]').isVisible());
+    }
+    await page.goBack();
+    await stage.locator('[data-trial="lookup"]').waitFor();
+  }
+  await activate(stage.locator('.eraTurns [data-era="reason"]'));
+  await activate(strip.locator('[data-era="rules"]'));
+  assert(await stage.locator('[data-trial="match"]').isVisible());
+  await activate(home.locator('.historyLead [data-into-movie]'));
+  await activate(home.locator('[data-back-history]'));
+  assert.equal(new URL(page.url()).hash,'#intro/0/history/rules');
+}
+
 async function inspectOpening(page, home, activate, directory) {
   const dialog = page.locator('dialog[open]');
   const close = async () => {
@@ -67,7 +140,7 @@ async function inspectOpening(page, home, activate, directory) {
   const mainStages = await map.locator('[data-story-main] [data-evolution-step]').evaluateAll(nodes=>nodes.map(node=>node.dataset.evolutionStep));
   assert.deepEqual(mainStages,['chat','vision','reason','booking','openclaw']);
   assert.deepEqual(await map.locator('[data-story-main] time').allTextContents(),['2022','2023','2024','2025','2026']);
-  assert.match(await map.locator('.yearTakeaway').innerText(),/2023 年至 2024 年初.*问答型 Agent.*2025 年.*任务型 Agent/);
+  assert.match(await map.locator('.yearTakeaway').innerText(),/年份标记产品事件.*更早出现.*课堂模拟/);
   const terms = await map.locator('[data-schedule-concepts] [data-evolution-step]').evaluateAll(nodes=>nodes.map(node=>node.dataset.evolutionStep));
   assert.deepEqual(terms,['call','tool','mcp','skill']);
   const early = map.locator('[data-early-writing]');
@@ -133,7 +206,7 @@ async function inspectOpening(page, home, activate, directory) {
     }
     if(inline)await activate(detail.locator('[data-case-collapse]'));
     else await close();
-    await page.waitForURL(url => url.hash === '#intro/0');
+    await page.waitForURL(url => url.hash === '#intro/0/evolution');
     await home.waitFor();
     assert(await node.evaluate(el => el === document.activeElement), 'focus lost after '+stage);
   }
@@ -215,7 +288,7 @@ async function inspectOpening(page, home, activate, directory) {
     const handoff = opening.locator('[data-evolution-detail="openclaw"]');
     await handoff.locator('[data-case-artifact]').waitFor();
     await activate(handoff.locator('[data-case-collapse]'));
-    await coldPage.waitForURL(url=>url.hash==='#intro/0');
+    await coldPage.waitForURL(url=>url.hash==='#intro/0/evolution');
     await coldPage.waitForFunction(()=>{
       const el=document.activeElement, r=el?.getBoundingClientRect();
       return el?.dataset.evolutionStep==='openclaw' && r.bottom>0 && r.top<innerHeight;
@@ -226,7 +299,7 @@ async function inspectOpening(page, home, activate, directory) {
     await activate(tool);
     await toolReceipt.waitFor();
     await coldPage.goBack();
-    await coldPage.waitForURL(url=>url.hash==='#intro/0');
+    await coldPage.waitForURL(url=>url.hash==='#intro/0/evolution');
     assert.equal(await tool.getAttribute('aria-expanded'),'false','browser Back folds the case');
     await coldPage.goForward();
     await coldPage.waitForURL(url=>url.hash==='#intro/0/evolution/tool');
@@ -465,9 +538,13 @@ async function inspect(browser, url, device, expected, directory) {
     };
     await home.waitFor();
     const task = await home.innerText();
+    assert.match(task, /人工智能发展史/);
     assert.match(task, /周六看电影/);
-    assert.match(task, /小林/);
-    assert.match(task, /两张连座/);
+    await inspectHistory(page,home,activate);
+    await activate(home.locator('.historyLead [data-into-movie]'));
+    const movieText=await home.innerText();
+    assert.match(movieText, /小林/);
+    assert.match(movieText, /两张连座/);
     if (mobile) {
       assert(await home.evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'mobile homepage overflows');
       for (const plate of [1, 2]) {
@@ -515,7 +592,7 @@ async function inspect(browser, url, device, expected, directory) {
     const zip = await downloadBytes(page, action(dialog, 'save:commute-ad.zip'), activate, 'commute-ad.zip', directory);
     assert.equal(sha(zip), expected.zip, device + ': downloaded ZIP SHA-256');
     assert.deepEqual(errors, [], device + ': page errors');
-    console.log(device + ': five movie milestones, all three departure choices, approval and no-show branches, ticket TXT/calendar ICS, four concept cases, eight practice decisions and retries, custom brief TXT, old and new links, both course sections, B-cut CSV/SRT and ZIP passed');
+    console.log(device + ': seven history experiments, two budget decisions, five movie milestones, all three departure choices, approval and no-show branches, ticket TXT/calendar ICS, four concept cases, eight practice decisions and retries, custom brief TXT, old and new links, both course sections, B-cut CSV/SRT and ZIP passed');
   } finally {
     await context.close();
   }

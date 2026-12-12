@@ -13,7 +13,8 @@ function clearArchBookmark(){
  if(history.state?.fromEvolutionCase && document.querySelector('.openingDemo [data-evolution-claw]')){
   history.pushState({evolutionReturn:evolutionReturnHash()},'','#intro/0/evolution/openclaw');
  }else if(['#intro/0/openclaw','#intro/0/timeline'].includes(location.hash)){
-  history.replaceState(null,'','#intro/0');
+  const target=history.state?.openingReturn;
+  history.replaceState(null,'',target?.startsWith('#intro/0/')?target:'#intro/0');
  }
 }
 

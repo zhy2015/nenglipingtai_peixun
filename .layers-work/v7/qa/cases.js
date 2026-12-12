@@ -46,7 +46,7 @@ function verifyEvolution(home) {
   check([...map.querySelectorAll('[data-schedule-concepts] [data-evolution-step]')].map(el=>el.dataset.evolutionStep).join()===termIds.join(),
     'Each of the four roles has a separate case');
   const trend=map.querySelector('.yearTakeaway').innerText;
-  check(['2023 年至 2024 年初','问答型 Agent','2025 年','任务型 Agent'].every(term=>trend.includes(term)), 'Both adoption periods appear before opening any details');
+  check(['年份标记产品事件','更早出现','课堂模拟'].every(term=>trend.includes(term)), 'Product dates and classroom simulation are distinguished from firsts');
   const preview = id=>map.querySelector('[data-evolution-preview="'+id+'"]');
   const glossary=map.querySelector('[data-movie-glossary]');
   check(!glossary.open,'Technical vocabulary starts folded');
@@ -117,7 +117,7 @@ function verifyEvolution(home) {
     check(history.open && source?.getClientRects().length && source.innerText.trim(), 'Primary source for '+stage);
     if(inline)clickButton('[data-case-collapse]',detail);
     else clickVisible('close',modal);
-    check(!modal.open && location.hash === '#intro/0' && button === document.activeElement, 'Return to '+stage);
+    check(!modal.open && location.hash === '#intro/0/evolution' && button === document.activeElement, 'Return to '+stage);
   }
   clickButton('[data-evolution-step="writing"]',map);
   for(const stage of ['fewshot','chat']){
@@ -127,7 +127,7 @@ function verifyEvolution(home) {
       'Continue from text examples into the illustrated story '+stage);
   }
   clickButton('[data-evolution-step="chat"]',map);
-  check(!modal.open && location.hash==='#intro/0' && document.activeElement.dataset.evolutionStep==='chat',
+  check(!modal.open && location.hash==='#intro/0/evolution' && document.activeElement.dataset.evolutionStep==='chat',
     'Using the open entry again collapses the case and returns to the diagram');
   const evidence=map.querySelector('figcaption details');
   clickButton('figcaption summary',map);
@@ -222,7 +222,9 @@ function verifyOpening() {
   download = (blob,name) => files.push([name,blob.size]);
   try {
     follow('intro/0');
+    clickButton('.historyLead [data-into-movie]',stage('poster'));
     verifyEvolution(stage('poster'));
+    follow('intro/0');
     verifyOpeningGuide(stage('poster'));
     const home=stage('poster');
     const atlas=home.querySelector('details[data-original-atlas]');

@@ -9,6 +9,7 @@ function cinemaListing(withSeats) {
 function orderDraft(show) {
  return '<div class="movieOrder" data-movie-draft><div class="orderTop"><strong>'+esc(movieNight.venue)+'</strong><b>待你确认</b></div>'+
   '<p>《'+esc(movieNight.film)+'》 · 周六 '+cinemaTime(show.start)+'</p><p>'+esc(show.seats)+' · '+movieNight.people+' 张连座</p>'+
+  '<p>'+cinemaTime(movieChoice.departure)+' 出门 · 两张票预算 '+movieChoice.budget+' 元</p>'+
   '<p class="moviePrice">'+show.price+' 元 × '+movieNight.people+' 张 <strong>共 '+show.price*movieNight.people+' 元</strong></p></div>';
 }
 
@@ -53,12 +54,15 @@ function caseArtifact(id,item,plan=moviePlan()) {
   break;
  case 'reason':
   content='<dl class="evRecord" data-movie-calculation><div><dt>到影院</dt><dd>'+cinemaTime(plan.departure)+' 出门，加 20 分钟路程，'+cinemaTime(plan.arrival)+' 到。</dd></div>'+
-   '<div><dt>最早可看</dt><dd>还想提前 10 分钟到，所以开场要在 '+cinemaTime(plan.earliest)+' 或之后。</dd></div>'+
-   '<div><dt>挑场次</dt><dd>'+esc(departureOutcome(plan))+'</dd></div></dl>';
+   '<div><dt>最早可看</dt><dd>至少要提前 10 分钟到，所以开场要在 '+cinemaTime(plan.earliest)+' 或之后。</dd></div>'+
+   '<div><dt>两张票预算</dt><dd>'+plan.budget+' 元。</dd></div><div><dt>挑场次</dt><dd>'+esc(departureOutcome(plan))+'</dd></div></dl>';
   break;
  case 'booking':
  case 'openclaw':
-  if(!plan.show){
+  if(plan.overBudget){
+   content='<div class="moviePause" data-movie-paused><strong>先停下来，晚场要 80 元，超过预算 5 元</strong><p>你 18:30 才到，早场已开演。提前出门或调高预算后，请重新核对订单。</p>'+
+    '<button type="button" class="caseRelated" data-change-departure>调整出门时间或预算 ↑</button></div>';
+  }else if(!plan.show){
    content='<div class="moviePause" data-movie-paused><strong>先停下来，两场都不合适</strong><p>'+cinemaTime(plan.arrival)+
     ' 才能到，最早可看 '+cinemaTime(plan.earliest)+' 开场的电影。助手没有选座、订票或通知小林。</p>'+
     '<button type="button" class="caseRelated" data-change-departure>换个出门时间 ↑</button></div>';
@@ -113,7 +117,7 @@ function currentEvolutionStep(){
 }
 
 function evolutionReturnHash(){
- return location.hash===evolutionOverviewHash || history.state?.evolutionReturn===evolutionOverviewHash ? evolutionOverviewHash : '#intro/0';
+ return evolutionOverviewHash;
 }
 
 function setInlineCase(button,expanded) {
@@ -171,6 +175,9 @@ function refreshMoviePlan(map) {
  for(const button of map.querySelectorAll('[data-movie-departure]')){
   button.setAttribute('aria-pressed',String(Number(button.dataset.movieDeparture)===plan.departure));
  }
+ for(const button of map.querySelectorAll('[data-movie-budget]')){
+  button.setAttribute('aria-pressed',String(Number(button.dataset.movieBudget)===plan.budget));
+ }
  map.querySelector('[data-movie-outcome]').textContent=departureOutcome(plan);
  for(const year of evolutionYears){
   map.querySelector('[data-evolution-preview="'+year.id+'"]').innerHTML=yearResult(year,plan);
@@ -185,6 +192,16 @@ function refreshMoviePlan(map) {
 document.addEventListener('click',event=>{
  const target=event.target;
  const map=target.closest('.openingDemo [data-evolution-map]');
+ const budget=target.closest('[data-movie-budget]');
+ if(map && budget){
+  const limit=Number(budget.dataset.movieBudget);
+  if(limit!==movieChoice.budget && [75,80].includes(limit)){
+   movieChoice.budget=limit;
+   movieChoice.confirmed=false;
+   refreshMoviePlan(map);
+  }
+  return;
+ }
  const departure=target.closest('[data-movie-departure]');
  if(map && departure){
   const time=Number(departure.dataset.movieDeparture);

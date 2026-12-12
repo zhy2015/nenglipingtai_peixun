@@ -7,7 +7,7 @@ const movieNight = {
   {start:19*60, price:40, seats:'6 排 7、8 座'}
  ]
 };
-const movieChoice = {departure:movieNight.departures[1], confirmed:false};
+const movieChoice = {departure:movieNight.departures[1], budget:80, confirmed:false};
 
 function cinemaTime(minutes) {
  return String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');
@@ -17,8 +17,11 @@ function moviePlan() {
  const departure=movieChoice.departure;
  const arrival=departure+movieNight.travel;
  const earliest=arrival+movieNight.early;
- const show=movieNight.shows.find(slot=>slot.start>=earliest);
- return {departure,arrival,earliest,show};
+ const budget=movieChoice.budget;
+ const reachable=movieNight.shows.filter(slot=>slot.start>=earliest);
+ const show=reachable.find(slot=>slot.price*movieNight.people<=budget);
+ const overBudget=!show && reachable.length>0;
+ return {departure,arrival,earliest,budget,show,overBudget};
 }
 
 function movieMeeting(show) {

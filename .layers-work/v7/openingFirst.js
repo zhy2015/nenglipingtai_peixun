@@ -1,13 +1,15 @@
 // The opening cases have no media dependencies. They can be read while the rest of the file streams in.
-const openingLead=document.querySelector('#initialOpening .evoIntro').outerHTML;
+const historyLead=document.querySelector('#initialOpening .historyLead').outerHTML;
+const openingLead=$('movieLead').innerHTML;
 const openingHeading=document.querySelector('#initialOpening h1').textContent;
-document.querySelector('#initialOpening .posterLayout').insertAdjacentHTML('beforeend',evolutionFigure());
+document.querySelector('#initialOpening .posterLayout').innerHTML=historyOverview();
 
 const earlyEvents=new AbortController();
 function readFirstRoute(){
  const firstPage=$('initialOpening');
  const step=currentEvolutionStep();
- firstPage.hidden=!step && !['','#intro/0',evolutionOverviewHash].includes(location.hash);
+ showOpeningEntry();
+ firstPage.hidden=!step && !location.hash.startsWith('#intro/0/history/') && !['','#intro/0',evolutionOverviewHash].includes(location.hash);
  if(modal.open)modal.close();
  const active=firstPage.querySelector('[data-evolution-step][aria-expanded="true"]');
  if(active && active.dataset.evolutionStep!==step)setInlineCase(active,false);

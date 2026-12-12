@@ -47,6 +47,7 @@ function draw(sync=true,scroll=true){
  btn('回到总图','intro:'+S.plate)+'<span class="grow extra">平台入口仅在点击时联网　·　以实际账号权限为准</span>'+btn('资料与出处','sources')+btn('上一页','prev')+(S.cat<catalogs.length-1?btn('下一页','next','primary'):btn('讨论与分工','handoff','primary'));
  for(const el of document.querySelectorAll('#nav button,#app button'))if(el.classList.contains('sel')||el.parentElement.querySelector(':scope > button.sel'))el.setAttribute('aria-pressed',el.classList.contains('sel')?'true':'false');
  if(sync&&location.hash!=='#'+route())try{history.pushState(null,'','#'+route())}catch{}
+ if(opening)showOpeningEntry();
  remember();if(scroll)window.scrollTo(0,0);
  if(practice && scroll)$('app').querySelector('h1').focus({preventScroll:true});
 }
@@ -165,7 +166,7 @@ function action(a){
 }
 document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b&&!b.disabled)action(b.dataset.a)});
 document.addEventListener('keydown',e=>{
- if(e.target.matches?.('input,video,audio')||modal.open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+ if(e.defaultPrevented||e.target.matches?.('input,video,audio')||modal.open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
  // Let people scroll a worked example with the usual reading keys.
  if(e.target.closest?.('[data-inline-case]') && [' ','PageUp','PageDown','Home','End'].includes(e.key))return;
  let k=e.key;if(k===' '&&(e.target.tagName==='SUMMARY'||(e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))))return;
@@ -248,7 +249,7 @@ function forPrint(raw){
 window.printFrames=function(){
  const old=S;let a=[];printing=true;try{
  S=initial();
- a.push(forPrint('<section class="frame evoPrint"><h1>'+openingHeading+'</h1>'+evolutionFigure()+'</section>'));
+ a.push(forPrint('<section class="frame evoPrint"><h1>'+openingHeading+'</h1><div class="eraStrip">'+eraStrip(true)+'</div>'+evolutionFigure()+'</section>'));
  for(const n of plateOrder)a.push(forPrint(platePage(n)));a.push(forPrint(mapPage()));
  for(S.cycle=0;S.cycle<4;S.cycle++)a.push(forPrint(structure(false,S.cycle)));
  S.cycle=0;

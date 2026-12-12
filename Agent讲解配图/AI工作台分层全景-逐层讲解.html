@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>AI 工作台的业务能力与星邦底座</title><style>*{box-sizing:border-box}html{font-size:clamp(12px,min(1.11111vw,1.9753vh),28px);color-scheme:light}body{--ink:#12233a;--sub:#435568;--rule:#d8e0e7;--blue:#144fae;--paper:#fff;--light:#f1f5f9;--acc:#1452aa;margin:0;color:var(--ink);background:#edf1f4;font:1.12rem/1.5 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;min-height:100vh;flex-direction:column}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>AI 发展历程与原理 · 星邦 AI 工作台</title><style>*{box-sizing:border-box}html{font-size:clamp(12px,min(1.11111vw,1.9753vh),28px);color-scheme:light}body{--ink:#12233a;--sub:#435568;--rule:#d8e0e7;--blue:#144fae;--paper:#fff;--light:#f1f5f9;--acc:#1452aa;margin:0;color:var(--ink);background:#edf1f4;font:1.12rem/1.5 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;min-height:100vh;flex-direction:column}
 button,a{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}button{background:white;border:1px solid var(--rule);border-radius:.55rem;padding:.48rem .9rem;line-height:1.45;font-weight:550}button:hover:not(:disabled),a:hover{border-color:var(--acc);color:var(--acc);background:#eef5ff}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e97b22;outline-offset:2px}a{color:#134ea5;text-underline-offset:.22em}b,strong,h1,h2,h3{font-weight:700}h1,h2,h3,p{margin:0}h1{font-size:2.72rem;line-height:1.21;letter-spacing:-.04em}h2{font-size:1.8rem;line-height:1.36}h3{font-size:1.32rem;line-height:1.39}p{line-height:1.57}small,.small{font-size:1rem;color:var(--sub)}.muted{color:var(--sub)}.eyebrow{font-weight:680;color:var(--acc);font-size:1.03rem;letter-spacing:.035em}.num{font-variant-numeric:tabular-nums}.big{font-size:1.45rem;line-height:1.5}.huge{font-size:2.35rem;font-weight:690;line-height:1.26}.accent{color:var(--acc)}.orange{color:#a84710}.good{color:#087258}.row,.wrap,header,footer,.topline{display:flex;align-items:center;gap:.65rem}.wrap{flex-wrap:wrap}.between,.topline{justify-content:space-between}.stack{display:flex;flex-direction:column;gap:1rem;min-width:0}.center{justify-content:center}.stretch{flex:1;min-height:0}.plain{background:transparent;border-color:transparent}.primary,.sel{color:white;background:var(--acc);border-color:var(--acc)}.primary{padding:.61rem 1.2rem}.chip{background:var(--light);padding:.25rem .68rem;border-radius:.32rem;display:inline-block;font-size:1.04rem;font-weight:620}.chip.warm{background:#fff1df;color:#924009}.chip.green{background:#def5ea;color:#076249}
 header,footer{padding:.52rem max(1rem,calc((100vw - 87rem)/2));flex:none;min-height:3.65rem}header{background:#11243b;color:white;gap:1.6rem}header button{background:transparent;color:#e1eaf5;border-color:transparent;font-size:1.03rem}header .sel{background:#fff;color:#11243b;border-color:white}header .brand{font-size:1.18rem;font-weight:720;letter-spacing:.05em}header .brand i{display:inline-block;color:#ffac51;font-style:normal;margin-right:.55rem}header .right{margin-left:auto}footer{color:var(--sub);font-size:1rem}main{margin:auto;display:flex;align-items:center;justify-content:center;width:100%;flex:1}main:focus{outline:none}
 .frame{width:90rem;max-width:100%;min-height:42.3rem;background:white;padding:1.65rem 2.15rem 1.45rem;display:flex;flex-direction:column;gap:1.08rem;position:relative;box-shadow:0 4px 25px #13243908}
@@ -2491,6 +2491,200 @@ body:has(#app .practice),body:has(#app .practice) main { background: white; }
   .practiceNav:first-child button { background: transparent; border-color: transparent; }
 }
 
+/* The opening is a single time axis and a worked example, sized for the lecture screen. */
+.aiHistory {
+ --pine:#114f45; --deep:#113e36; --soft:#e9f2ee; --sand:#ffdd9c;
+ --line:#bed1c8; --dim:#425e56;
+ color:var(--deep);
+}
+.aiHistory[hidden],.movieChapter[hidden] { display:none }
+.historyLead,.eraBelow,.eraSources,.eraTurns,.historyLead button,.labHeading,.trialButtons {
+ display:flex; align-items:center;
+}
+.historyLead,.eraBelow { justify-content:space-between; gap:.75rem }
+.historyLead { padding:.48rem 0 .22rem }
+.historyLead p,.eraByline,.eraYear {
+ font-size:1rem; font-weight:670; font-variant-numeric:tabular-nums; color:var(--pine);
+}
+.historyLead p { letter-spacing:.08em; margin-bottom:.12rem }
+.aiHistory .historyLead h1.openingTitle {
+ font-size:clamp(2.1rem,2.75vw,3.05rem); letter-spacing:-.045em;
+ color:var(--deep); max-width:none; line-height:1.26;
+}
+.historyLead button,.movieChapter .backToEra {
+ min-height:44px; background:transparent; color:#18554a; gap:.65rem; font-size:1.03rem;
+ font-weight:660; border:0; padding:.3rem .15rem;
+}
+.eraStrip {
+ display:grid; grid-template-columns:repeat(7,1fr); margin:.05rem 0 .68rem;
+ color:#375950; font-variant-numeric:tabular-nums;
+}
+.eraStrip>button,.eraStrip>div {
+ display:grid; justify-items:center; position:relative; gap:.14rem;
+ text-align:center; background:none; color:inherit; padding:.25rem .05rem .38rem;
+ border:none; border-radius:0; font-size:1.09rem; line-height:1.4;
+}
+.eraStrip .eraYear { font-size:.99rem; color:inherit }
+.eraPoint {
+ display:grid; place-items:center; position:relative;
+ width:100%; height:2.85rem;
+}
+.eraPoint::before {
+ content:""; position:absolute; inset-inline:0; top:50%; border-top:2px solid #b5cec3;
+}
+.eraStrip>:first-child .eraPoint::before { left:50% }
+.eraStrip>:last-child .eraPoint::before { right:50% }
+.eraPoint svg {
+ position:relative; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.8;
+ width:2.8rem; height:2.8rem; padding:.53rem; border-radius:50%; border:1px solid var(--line,#a8c4b6);
+ background:white;
+}
+.eraStrip button[aria-pressed="true"] { color:var(--pine) }
+.eraStrip [aria-pressed="true"] .eraPoint svg { background:var(--pine); color:white; border-color:var(--pine); box-shadow:0 0 0 .2rem #d5e7de }
+.eraStrip [aria-pressed="true"] strong { text-decoration:underline; text-decoration-color:#b86c20; text-underline-offset:.35rem; text-decoration-thickness:.15rem }
+.eraStrip button:hover:not(:disabled),.historyLead button:hover:not(:disabled) { background:#f1f7f3; color:#073b33 }
+.eraSpread {
+ display:grid; grid-template-columns:1.04fr 1fr; background:#f2f6f2;
+ border-radius:.85rem;
+}
+.eraReading,.eraLab {
+ display:flex; flex-direction:column; justify-content:center; gap:.55rem;
+ min-height:17rem; padding:1rem 1.65rem; font-size:1.08rem;
+}
+.eraReading h2 { color:var(--deep); font-size:1.78rem; line-height:1.32; letter-spacing:-.025em }
+.eraReading h2:focus { outline:none }
+.eraReading p { text-wrap:pretty; line-height:1.54; color:#29433b }
+.eraReading .eraLimit { padding-left:.78rem; border-left:.22rem solid #c48135; color:#144c3f; font-weight:650 }
+.eraLab {
+ --acc:#ffdda5;
+ align-items:stretch; gap:.68rem; padding:.95rem 1.65rem; color:#fff;
+ background:#103e38; border-radius:0 .85rem .85rem 0;
+}
+.labHeading { gap:.72rem; font-weight:650; font-size:1.12rem; line-height:1.4 }
+.labHeading span { color:var(--sand); border-right:1px solid #789990; padding-right:.68rem; flex:none; font-size:.94rem }
+.trialButtons { gap:.5rem; flex-wrap:wrap }
+.trialButtons button,.eraTurns button {
+ font-size:1.01rem; min-height:44px; padding:.47rem .85rem; font-weight:610; border-radius:.4rem;
+}
+.eraLab .trialButtons button { color:white; background:#20574c; border:1px solid #83ada0 }
+.eraLab button[aria-pressed="true"],.agentTrial button:only-child,.rating+.trialButtons button:first-child {
+ background:#ffdfa7; border-color:#ffdfa7; color:#233f35;
+}
+.eraLab button:hover:not(:disabled) { background:#ecf6e9; color:#164b41; border-color:#ecf6e9 }
+.eraLab button:focus-visible { outline:3px solid #fff; outline-offset:2px }
+.labReply { font-size:1rem; color:#dcf1e7; line-height:1.45 }
+.labReply:empty { display:none }
+.ruleMachine {
+ display:grid; grid-template-columns:1fr 2rem; gap:.55rem; align-items:stretch;
+ background:#c8d6c4; border:1px solid #ebefe0; border-radius:.65rem; padding:.5rem .6rem;
+ box-shadow:0 .18rem 0 #658278;
+}
+.ruleScreen {
+ display:grid; gap:.42rem; color:#ccf3d9; background:#102d29; padding:.7rem 1rem;
+ border-radius:.47rem; box-shadow:inset 0 0 0 .18rem #3e594f;
+}
+.ruleScreen>div { display:grid; grid-template-columns:3.2rem auto; align-items:baseline; gap:.5rem }
+.ruleScreen span { color:#a9cabe; font-size:.94rem; font-weight:580 }
+.ruleScreen b,.ruleScreen strong { font-size:1.2rem; line-height:1.42; font-weight:580 }
+.ruleScreen strong { color:var(--sand) }
+.ruleScreen strong::after { content:""; display:inline-block; background:currentColor; width:.48em; height:.9em; vertical-align:-.08em; margin-left:.2em }
+.terminalBase { display:flex; flex-direction:column; gap:.32rem; padding:.2rem .15rem }
+.terminalBase i { width:.7rem; height:.7rem; background:#377668; border-radius:50%; align-self:center }
+.terminalBase i:first-child { background:#bb6628 }
+.terminalBase i:last-child { border-radius:0; width:100%; height:1.55rem; margin-top:auto; background:repeating-linear-gradient(#6d8777 0 2px,transparent 2px 5px) }
+.ruleMachine+.trialButtons { margin-top:.25rem }
+.tokenBars,.rating,.agentTrial,.checkSeats { display:grid; gap:.55rem }
+.tokenBars>div,.rating>div { display:grid; grid-template-columns:5em 1fr 3.8em; align-items:center; gap:.45rem; font-variant-numeric:tabular-nums }
+.tokenBars i,.rating i { background:#32675c; height:.85rem }
+.tokenBars em,.rating em { height:100%; background:var(--sand); display:block }
+.rating>div+div em { background:#99dcca }
+.sentence,.labPrompt { font-size:1.12rem; line-height:1.52 }
+.sentence b,.checkSeats b { color:var(--sand) }
+.featureDiagram { margin-inline:auto; width:min(25rem,100%) }
+.featureDiagram svg { display:block; width:100%; height:auto; color:#b8e1d1 }
+.ticketLayer { color:#153930 }
+[data-level="1"] .shapeLayer,[data-level="1"] .ticketLayer,[data-level="2"] .ticketLayer { visibility:hidden }
+.featureDiagram+.trialButtons { justify-content:space-around }
+.stacked { align-items:stretch; flex-direction:column }
+.stacked button { text-align:left }
+.labSlip { padding:.7rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:.4rem; background:#fff4da; color:#28443a; font-variant-numeric:tabular-nums }
+.eraBelow { min-height:3.68rem; padding:.3rem 0 }
+.eraSources { flex-wrap:wrap; gap:.3rem 1rem; font-size:.91rem; color:var(--dim) }
+.eraSources a { color:#2c5a51; text-decoration-color:#97b8ae; line-height:1.55 }
+.eraTurns { gap:.7rem; flex-shrink:0; font-size:.96rem; font-variant-numeric:tabular-nums }
+.eraTurns button { background:white; color:var(--pine); border:1px solid #a8bfb6 }
+.eraTurns button:last-child { background:var(--pine); color:white; border-color:var(--pine) }
+.eraTurns button:last-child:hover { background:#062f29 }
+.movieChapter .departureChoices { align-items:center }
+.movieChapter .movieSetup { column-gap:.8rem }
+.movieChapter .departureChoices strong { font-size:.94rem; margin-right:.24rem }
+.movieChapter .yearMark small { font-size:.9rem; font-weight:560; color:#456257; line-height:1.22 }
+.movieChapter .yearMark { gap:.35rem; flex-wrap:wrap }
+.movieChapter .yearMark::after { display:none }
+@media screen and (min-width:761px) {
+ .onOpening:has(.aiHistory) { --opening-max:83rem }
+ .onOpening:has(.aiHistory) :is(#nav,#foot) { padding-inline:max(1.5rem, calc((100% - 83rem)/2)) }
+}
+@media screen and (min-width:761px) and (max-width:1100px) {
+ .eraReading,.eraLab { padding:1rem 1.15rem; font-size:1.02rem }
+ .eraReading h2 { font-size:1.56rem }
+ .eraLab .trialButtons button { padding-inline:.6rem }
+ .eraStrip>button { font-size:1.02rem }
+ .historyLead { padding-top:.5rem }
+}
+@media screen and (max-width:760px) {
+ .historyLead { align-items:flex-start; gap:.4rem; flex-direction:column; padding:0 }
+ .aiHistory .historyLead h1.openingTitle { font-size:clamp(1.45rem,6.5vw,2rem) }
+ .historyLead p { font-size:clamp(11px,3.2vw,14px); letter-spacing:.02em }
+ .eraByline { font-size:.88rem }
+ .labSlip { display:grid; grid-template-columns:1fr 1fr }
+ .labSlip b { grid-column:span 2 }
+ .historyLead button { padding:0; font-size:.96rem }
+ .eraStrip { grid-template-columns:repeat(4,1fr); gap:.24rem; margin:0 0 .7rem }
+ .eraStrip button { gap:.1rem; padding:.36rem .02rem; border-radius:.25rem; border:1px solid var(--line); font-size:clamp(12px,3.45vw,15px) }
+ .eraStrip button .eraYear { font-size:clamp(11px,3vw,14px) }
+ .eraStrip .eraPoint { display:none }
+ .eraStrip [aria-pressed="true"] strong { text-decoration:none }
+ .eraStrip button[aria-pressed="true"] { background:#154f44; color:white; border-color:#154f44 }
+ .eraSpread { grid-template-columns:100% }
+ .eraReading,.eraLab { padding:1rem; gap:.65rem; min-height:0; font-size:1rem }
+ .eraReading h2 { font-size:1.37rem }
+ .eraLab { border-radius:0 0 .7rem .7rem; padding:.95rem .85rem }
+ .labHeading { font-size:1rem; gap:.5rem }
+ .labHeading span { font-size:.84rem; padding-right:.5rem }
+ .trialButtons { gap:.45rem }
+ .trialButtons button { padding:.48rem .55rem; font-size:.94rem }
+ .ruleMachine { grid-template-columns:1fr 1.25rem; padding:.38rem }
+ .ruleScreen { padding:.65rem .7rem }
+ .ruleScreen b,.ruleScreen strong { font-size:1rem }
+ .ruleScreen>div { grid-template-columns:2.5rem 1fr }
+ .labReply { font-size:.94rem }
+ .eraBelow { flex-direction:column-reverse; padding:.7rem 0 0 }
+ .eraSources { gap:.3rem .62rem; font-size:.86rem }
+ .eraSources a { padding:.42rem 0 }
+ .eraTurns { justify-content:space-between; width:100%; gap:.3rem; font-size:.9rem }
+ .eraTurns button { padding:.4rem .65rem; font-size:.96rem }
+ .movieChapter .yearMark small { display:block; overflow-wrap:anywhere; font-size:.79rem; margin-top:.3rem }
+ .movieChapter .yearLine .storyFront { grid-template-columns:4.9rem 1fr }
+ .movieChapter .yearMark::after { display:none }
+}
+@media print {
+ #printArea .evoPrint { gap:.75rem }
+ .evoPrint .eraStrip { margin:0 }
+ .evoPrint .eraPoint { display:none }
+ .evoPrint .yearMark small { font-size:.85rem }
+}
+
+.ruleOptions[hidden],.customRule[hidden] { display:none }
+.customRule { display:flex; align-items:center; gap:.5rem; margin:.25rem 0 0 }
+.customRule input { flex:1; min-height:44px; border:0; border-radius:.3rem; padding:.55rem; font:inherit; color:#153930; font-size:max(16px,1rem) }
+.customRule button { min-height:44px; background:#e8f3ef; color:#16483b; padding:.35rem .7rem; font-size:1rem }
+.ruleScreen b,.ruleScreen strong,.labReply { overflow-wrap:anywhere }
+@media screen and (max-width:430px) {
+ .ruleOptions button { font-size:.9rem; padding:.4rem .44rem }
+ .customRule button { padding:.35rem .52rem; font-size:.95rem }
+}
+
 #staticAtlas,#initialOpening[hidden],#initialOpening [data-evolution-claw]{display:none}
 </style>
 <noscript><style>
@@ -2529,8 +2723,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 <main id="app"><section id="initialOpening" class="frame openingDemo" data-open-step="poster"><div class="posterLayout">
-<div class="evoIntro"><div><p class="caseContext">课堂模拟 · 每年选一款代表产品</p><h1 class="openingTitle" tabindex="-1"><span>周六看电影，</span><span>AI 能帮到哪一步？</span></h1></div>
-<div class="posterBrief"><a class="readBrief" href="#intro/0/evolution/vision"><span>你把小林发来的截图交给助手 <small class="briefLink">看场次图 →</small></span><q>小林两场都行。我最早能赶上哪一场？帮我挑两个挨着的座位，买之前让我看一眼。</q></a></div></div>
+<div class="historyLead"><div><p>人工智能发展史　/　1956 — 2026　·　代表事件</p><h1 class="openingTitle" tabindex="-1">AI 怎么从会聊天到能办事？</h1></div>
+<button type="button" data-into-movie><svg aria-hidden="true" viewBox="0 0 36 28" width="32" height="26"><path d="M2 3h32v7a4 4 0 0 0 0 8v7H2v-7a4 4 0 0 0 0-8Z" fill="#f7ddac" stroke="currentColor" stroke-width="1.7"/><path d="M24 3v22" stroke="currentColor" stroke-width="1.7" stroke-dasharray="3 3"/><path fill="currentColor" d="M11 9v10l8-5Z"/></svg>周六看电影 · 订票实验 →</button></div>
+<template id="movieLead"><div class="evoIntro"><div><button type="button" data-back-history class="backToEra">← 回到 AI 发展史</button><h1 class="openingTitle" tabindex="-1"><span>周六看电影，</span><span>AI 能帮到哪一步？</span></h1></div>
+<div class="posterBrief"><a class="readBrief" href="#intro/0/evolution/vision"><span>你把小林发来的截图交给助手 <small class="briefLink">看场次图 →</small></span><q>小林两场都行。挑最早赶得上的场次，要两张连座。买之前让我看一眼。</q></a></div></div></template>
 </div></section></main><footer id="foot"></footer><dialog id="modal"></dialog><aside id="toast" role="status"></aside><div id="printArea"></div>
 <script>const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const btn=(label,a,cl='',attrs='')=>'<button class="'+cl+'" data-a="'+a+'" '+attrs+'>'+label+'</button>',sel=(v)=>v?'sel':'',link=k=>'<a href="'+links[k][1]+'" target="_blank" rel="noopener noreferrer">'+links[k][0]+' ↗</a>',refs=keys=>'<div class="src">'+keys.map(link).join('')+'</div>';
@@ -2578,7 +2774,7 @@ const movieNight = {
   {start:19*60, price:40, seats:'6 排 7、8 座'}
  ]
 };
-const movieChoice = {departure:movieNight.departures[1], confirmed:false};
+const movieChoice = {departure:movieNight.departures[1], budget:80, confirmed:false};
 
 function cinemaTime(minutes) {
  return String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');
@@ -2588,8 +2784,11 @@ function moviePlan() {
  const departure=movieChoice.departure;
  const arrival=departure+movieNight.travel;
  const earliest=arrival+movieNight.early;
- const show=movieNight.shows.find(slot=>slot.start>=earliest);
- return {departure,arrival,earliest,show};
+ const budget=movieChoice.budget;
+ const reachable=movieNight.shows.filter(slot=>slot.start>=earliest);
+ const show=reachable.find(slot=>slot.price*movieNight.people<=budget);
+ const overBudget=!show && reachable.length>0;
+ return {departure,arrival,earliest,budget,show,overBudget};
 }
 
 function movieMeeting(show) {
@@ -2674,7 +2873,7 @@ const evolutionSteps = {
  },
  reason: {
   name:'o1-preview', date:'2024-09-12', action:'算出能赶上的第一场',
-  request:'从出门到影院要 20 分钟。我想提前 10 分钟到，最早能看哪场？',
+  request:'路上 20 分钟，至少提前 10 分钟到。按我选的预算，两个人最早能看哪场？',
   caption:'把路上的时间和进场前的 10 分钟都算进去',
   body:'出门时间由你给。助手把条件放在一起算，两场都不合适时把选择交还给你。',
   fact:'OpenAI 发布了擅长多步推理的 o1-preview。它在本例用到的都是文字和时间条件。同年 10 月，Anthropic 公开测试让 Claude 通过屏幕操作电脑。', refs:['reason','computer','store']
@@ -2698,7 +2897,7 @@ const evolutionSteps = {
   request:'查一下周六《周末奇遇》还有哪几场能让两个人坐在一起。助手怎么把这句话交给程序？',
   caption:'模型填写的查询条件',
   artifact:{fields:[['用哪个功能','查影院场次和余座'],['查什么','河畔影院 · 周六 · 《周末奇遇》'],['要什么座位','两张，还要挨着']]},
-  body:'把工具名和条件写清楚，这一步叫函数调用。余座要等影院的查票程序运行后才知道。',
+  body:'模型用约定的格式给出函数名和参数，应用程序再执行这次调用。余座要等影院的查票程序运行后才知道。',
   fact:'OpenAI 在 2023 年加入了函数调用接口，模型可以给出函数名和参数，由应用执行。工具的用例更早，2021 年的 WebGPT 就能用浏览器查资料。', refs:['call','webgpt']
  },
  tool: {
@@ -2725,7 +2924,7 @@ const evolutionSteps = {
   artifact:{fields:[['挑场次','问清出门时间，算上路程和提前进场的 10 分钟，选最早赶得上的一场。'],
    ['挑座位','查影院当天的余座，找两张连座，把场次、座位和总价给我看。'],
    ['订好再通知','等我确认后才订票。收到订单号，再告诉小林几点在哪里集合。']]},
-  body:'Skill 把做这件事的方法留了下来。下次还能照着做，当天的票价和余座仍由查票工具核实。',
+  body:'Skill 把步骤写成可复用的说明。长期记忆可以另存你偏爱的座位。下次还能照着做，当天的票价和余座仍由查票工具核实。',
   fact:'Anthropic 推出以 SKILL.md 为核心的 Agent Skills，可附模板和脚本。2025 年 12 月 18 日，这一格式公布为开放标准。', refs:['skill']
  }
 };
@@ -2755,12 +2954,13 @@ const evolutionYears=[
   ['截图上有 18:30 和 19:00 两场。','哪场赶得上，还要算路程。']},
  {id:'reason', title:'按你的条件挑一场', result:plan=>plan.show?
   ['最早能看 '+cinemaTime(plan.show.start)+' 场。','你还得去购票页选座。']:
+  plan.overBudget?['晚场要 80 元，超预算 5 元。','要提前出门还是调预算？']:
   ['两场都来不及提前进场。','你可以改个出门时间。']},
- {id:'booking', title:'动手选座、填好订单', result:plan=>plan.show?
+ {id:'booking', title:'选座，等你确认', result:plan=>plan.show?
   [cinemaTime(plan.show.start)+' · 两张连座 · 共 '+plan.show.price*movieNight.people+' 元。','订单是草稿，等你确认。']:
   ['没有合适的场次。','助手停在选场，没有填单。']},
- {id:'openclaw', title:'订好票，再通知朋友', result:plan=>{
-  if(!plan.show)return ['没有订票，也没有发消息。','换个出门时间再试。'];
+ {id:'openclaw', title:'确认后订票、通知', result:plan=>{
+  if(!plan.show)return ['没有订票，也没有发消息。',plan.overBudget?'等你调整条件。':'换个出门时间再试。'];
   if(movieChoice.confirmed)return ['模拟出票，约小林的消息已发。','你可以保存票根和集合提醒。'];
   return ['等你点头，再约小林 '+cinemaTime(plan.show.start-movieNight.early)+' 见。','点开模拟订票，拿到票号。'];
  }}
@@ -2770,7 +2970,7 @@ const scheduleConcepts=[
  {id:'call', name:'函数调用', role:'把你的话变成查询', result:'查周六的场次，要两张连座。'},
  {id:'tool', name:'Tool', role:'真正去查票', result:'影院返回每场的余座和单价。'},
  {id:'mcp', name:'MCP', role:'让不同助手接入影院', result:'按同一套约定找到查票工具、拿回结果。'},
- {id:'skill', name:'Skill', role:'记住订票的做法', result:'提前到、坐一起，订票前找你确认。'}
+ {id:'skill', name:'Skill', role:'复用订票步骤', result:'提前到、坐一起，订票前找你确认。'}
 ];
 
 function evolutionCard(id,column,face) {
@@ -2787,7 +2987,7 @@ function yearResult(year,plan) {
 }
 
 function yearCard(year,index,plan) {
- return evolutionCard(year.id,index+1,'<span class="yearMark">'+milestoneYear(year.id)+'</span><strong class="yearTitle">'+esc(year.title)+'</strong>'+
+ return evolutionCard(year.id,index+1,'<span class="yearMark">'+milestoneYear(year.id)+'<small>'+esc(evolutionSteps[year.id].name)+'</small></span><strong class="yearTitle">'+esc(year.title)+'</strong>'+
   '<span class="yearExample" data-evolution-preview="'+year.id+'">'+yearResult(year,plan)+'</span>');
 }
 
@@ -2798,14 +2998,17 @@ function conceptCard(term,index) {
 
 function departureOutcome(plan) {
  const arrival=cinemaTime(plan.arrival)+' 到影院';
+ if(plan.overBudget)return arrival+'，早场赶不上，晚场超预算 5 元。';
  return plan.show?arrival+'，最早能看 '+cinemaTime(plan.show.start)+' 场。':arrival+'，两场都无法提前 10 分钟到。';
 }
 
 function movieControls(plan) {
  const buttons=movieNight.departures.map(time=>'<button type="button" data-movie-departure="'+time+
   '" aria-pressed="'+(time===plan.departure)+'">'+cinemaTime(time)+'</button>').join('');
- return '<div class="movieSetup"><div><strong>你几点出门？</strong><span>路上 20 分钟，想提前 10 分钟到。</span></div>'+
+ const budgets=[75,80].map(n=>'<button type="button" data-movie-budget="'+n+'" aria-pressed="'+(n===plan.budget)+'">'+n+' 元</button>').join('');
+ return '<div class="movieSetup"><div><strong>'+(printing?cinemaTime(plan.departure)+' 出门，预算 '+plan.budget+' 元':'你几点出门？')+'</strong><span>路上 20 分钟，至少提前 10 分钟到。</span></div>'+
   '<div class="departureChoices screenOnly" role="group" aria-label="选择出门时间">'+buttons+'</div>'+
+  '<div class="departureChoices screenOnly" role="group" aria-label="两张票预算"><strong>两张票预算</strong>'+budgets+'</div>'+
   '<output data-movie-outcome aria-live="polite">'+esc(departureOutcome(plan))+'</output></div>';
 }
 
@@ -2813,12 +3016,11 @@ function evolutionFigure() {
  const plan=moviePlan();
  const sources=Object.values(evolutionSources).map(([label,url])=>'<li>'+introSource(label,url)+'</li>').join('');
  return '<figure class="evMap" data-evolution-map aria-label="用周六看电影理解 AI 能力的变化">'+
-  '<h2 class="storyHeading"'+(printing?'':' id="intro/0/evolution" tabindex="-1"')+'>从写邀请，到帮你把票订好</h2>'+
+  '<h2 class="storyHeading"'+(printing?'':' id="intro/0/evolution" tabindex="-1"')+'>课堂模拟 · 从写邀请到拿到票</h2>'+
   movieControls(plan)+
   '<ol class="storyGrid yearLine" data-story-main aria-label="2022 至 2026 年的能力进展">'+evolutionYears.map((year,i)=>yearCard(year,i,plan)).join('')+'</ol>'+
-  '<p class="yearTakeaway"><strong>2023 年至 2024 年初</strong>，会查资料、给答案的问答型 Agent 多起来。'+
-  '<strong>2025 年</strong>，能操作网页、替你办事的任务型 Agent 集中推出。</p>'+
-  '<details class="movieGlossary" data-movie-glossary'+(printing?' open':'')+'><summary>助手怎么查票、记住你的订票习惯？</summary>'+
+  '<p class="yearTakeaway">上图用各年的代表产品演示一次订票。<strong>年份标记产品事件</strong>，同一项能力可能更早出现。选座、出票和通知均为课堂模拟。</p>'+
+  '<details class="movieGlossary" data-movie-glossary'+(printing?' open':'')+'><summary>查票工具怎么接入？订票步骤怎样复用？</summary>'+
   '<ul class="storyGrid termGrid" data-schedule-concepts aria-label="订电影票时的四项分工">'+scheduleConcepts.map(conceptCard).join('')+'</ul></details>'+
   '<figcaption><details class="evoSources"><summary>年份、产品与一手出处</summary>'+
   '<p><b>问答助手何时多起来？</b> 2023 年 2 月新版 Bing 开放搜索问答预览，11 月用户可以自建 GPT。2024 年 1 月 GPT Store 披露，用户已创建超过 300 万个定制 GPT，统计涵盖问答等多种用途。</p>'+
@@ -2840,6 +3042,7 @@ function cinemaListing(withSeats) {
 function orderDraft(show) {
  return '<div class="movieOrder" data-movie-draft><div class="orderTop"><strong>'+esc(movieNight.venue)+'</strong><b>待你确认</b></div>'+
   '<p>《'+esc(movieNight.film)+'》 · 周六 '+cinemaTime(show.start)+'</p><p>'+esc(show.seats)+' · '+movieNight.people+' 张连座</p>'+
+  '<p>'+cinemaTime(movieChoice.departure)+' 出门 · 两张票预算 '+movieChoice.budget+' 元</p>'+
   '<p class="moviePrice">'+show.price+' 元 × '+movieNight.people+' 张 <strong>共 '+show.price*movieNight.people+' 元</strong></p></div>';
 }
 
@@ -2884,12 +3087,15 @@ function caseArtifact(id,item,plan=moviePlan()) {
   break;
  case 'reason':
   content='<dl class="evRecord" data-movie-calculation><div><dt>到影院</dt><dd>'+cinemaTime(plan.departure)+' 出门，加 20 分钟路程，'+cinemaTime(plan.arrival)+' 到。</dd></div>'+
-   '<div><dt>最早可看</dt><dd>还想提前 10 分钟到，所以开场要在 '+cinemaTime(plan.earliest)+' 或之后。</dd></div>'+
-   '<div><dt>挑场次</dt><dd>'+esc(departureOutcome(plan))+'</dd></div></dl>';
+   '<div><dt>最早可看</dt><dd>至少要提前 10 分钟到，所以开场要在 '+cinemaTime(plan.earliest)+' 或之后。</dd></div>'+
+   '<div><dt>两张票预算</dt><dd>'+plan.budget+' 元。</dd></div><div><dt>挑场次</dt><dd>'+esc(departureOutcome(plan))+'</dd></div></dl>';
   break;
  case 'booking':
  case 'openclaw':
-  if(!plan.show){
+  if(plan.overBudget){
+   content='<div class="moviePause" data-movie-paused><strong>先停下来，晚场要 80 元，超过预算 5 元</strong><p>你 18:30 才到，早场已开演。提前出门或调高预算后，请重新核对订单。</p>'+
+    '<button type="button" class="caseRelated" data-change-departure>调整出门时间或预算 ↑</button></div>';
+  }else if(!plan.show){
    content='<div class="moviePause" data-movie-paused><strong>先停下来，两场都不合适</strong><p>'+cinemaTime(plan.arrival)+
     ' 才能到，最早可看 '+cinemaTime(plan.earliest)+' 开场的电影。助手没有选座、订票或通知小林。</p>'+
     '<button type="button" class="caseRelated" data-change-departure>换个出门时间 ↑</button></div>';
@@ -2944,7 +3150,7 @@ function currentEvolutionStep(){
 }
 
 function evolutionReturnHash(){
- return location.hash===evolutionOverviewHash || history.state?.evolutionReturn===evolutionOverviewHash ? evolutionOverviewHash : '#intro/0';
+ return evolutionOverviewHash;
 }
 
 function setInlineCase(button,expanded) {
@@ -3002,6 +3208,9 @@ function refreshMoviePlan(map) {
  for(const button of map.querySelectorAll('[data-movie-departure]')){
   button.setAttribute('aria-pressed',String(Number(button.dataset.movieDeparture)===plan.departure));
  }
+ for(const button of map.querySelectorAll('[data-movie-budget]')){
+  button.setAttribute('aria-pressed',String(Number(button.dataset.movieBudget)===plan.budget));
+ }
  map.querySelector('[data-movie-outcome]').textContent=departureOutcome(plan);
  for(const year of evolutionYears){
   map.querySelector('[data-evolution-preview="'+year.id+'"]').innerHTML=yearResult(year,plan);
@@ -3016,6 +3225,16 @@ function refreshMoviePlan(map) {
 document.addEventListener('click',event=>{
  const target=event.target;
  const map=target.closest('.openingDemo [data-evolution-map]');
+ const budget=target.closest('[data-movie-budget]');
+ if(map && budget){
+  const limit=Number(budget.dataset.movieBudget);
+  if(limit!==movieChoice.budget && [75,80].includes(limit)){
+   movieChoice.budget=limit;
+   movieChoice.confirmed=false;
+   refreshMoviePlan(map);
+  }
+  return;
+ }
  const departure=target.closest('[data-movie-departure]');
  if(map && departure){
   const time=Number(departure.dataset.movieDeparture);
@@ -3068,16 +3287,361 @@ document.addEventListener('toggle',event=>{
  }
 },true);
 
+// Dates refer to selected papers and releases. The exercises are teaching examples.
+const historyRefs={
+ ...evolutionSources,
+ dartmouth:['达特茅斯学院 · 1956 年夏季研究项目','https://home.dartmouth.edu/about/artificial-intelligence-ai-coined-dartmouth'],
+ eliza:['ELIZA 原论文 · 1966','https://courses.cs.umbc.edu/331/papers/eliza.january1966.html'],
+ backprop:['《自然》· 反向传播论文','https://www.nature.com/articles/323533a0'],
+ alexnet:['AlexNet 论文 · 2012','https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html'],
+ layers:['网络各层的可视化研究','https://arxiv.org/abs/1311.2901'],
+ attention:['Transformer 原论文 · 2017','https://arxiv.org/abs/1706.03762'],
+ feedback:['OpenAI · ChatGPT 的训练方法','https://openai.com/index/chatgpt/']
+};
+const aiMilestones=[
+ {
+  id:'rules', year:'1956–1966', label:'手写规则', tag:'达特茅斯会议与 ELIZA',
+  question:'会接话，就听懂了吗？',
+  story:'1956 年，达特茅斯会议探讨机器能否表现出智能。1966 年，研究者发表论文，介绍能按关键词接话的程序 ELIZA。',
+  principle:'这个小程序只认一句话的开头。看见“我想”，就把后面的内容填进“你为什么想……？”里。',
+  limit:'同一个意思，换个说法，规则就可能失效。',
+  refs:['dartmouth','eliza']
+ },
+ {
+  id:'learn', year:'1986', label:'从错误中学', tag:'神经网络与反向传播',
+  question:'机器答错了，怎么学会改？',
+  story:'机器学习让程序从许多例子中学出规律。1986 年的论文展示了怎样训练一种由多层计算单元连成的模型，叫神经网络。',
+  principle:'模型先预测，再对答案。反向传播算出各个连接对误差的影响，训练程序据此调整连接的强弱，也就是“权重”。',
+  limit:'在一道题上越猜越准，还得换新题检验。',
+  refs:['backprop']
+ },
+ {
+  id:'vision', year:'2012', label:'分层识图', tag:'深度学习与 AlexNet',
+  question:'一堆像素里，怎么认出一张票？',
+  story:'2012 年，AlexNet 在 ImageNet 图像分类比赛中大幅降低了错误率。它用大量带标签的图片训练了多层神经网络。',
+  principle:'前几层能学到边缘等简单特征，后面的层把线索组合起来，帮助判断画面中有什么。这种层层学习的方式叫深度学习。',
+  limit:'认出一张票，还不能证明这张票能入场。',
+  refs:['alexnet','layers']
+ },
+ {
+  id:'language', year:'2017–2019', label:'预测下文', tag:'Transformer 与 GPT-2',
+  question:'同样是“买两张”，后面接什么？',
+  story:'2017 年，研究者提出 Transformer 架构。2019 年公布的语言模型 GPT-2 用它从大量文本里学习怎样接着写。',
+  principle:'注意力机制让模型结合前文里相关的线索。生成时，它预测下一个文字片段，接在原文后，再继续预测。',
+  limit:'读起来很顺的答案，仍然可能写错事实。',
+  refs:['attention','writing']
+ },
+ {
+  id:'chat', year:'2022', label:'按要求对话', tag:'ChatGPT 与人类反馈',
+  question:'怎样让回答更符合你的要求？',
+  story:'2022 年，ChatGPT 开放研究预览。训练人员示范怎样回答，还把同一问题的多个回答排出好坏。',
+  principle:'训练时，系统从这些比较中学会给回答打分，再用评分改进模型。使用时，你的追问会作为本轮上下文，帮助它接着改。',
+  limit:'一次追问能改变眼前的回答，不等于当场重训模型。',
+  refs:['feedback']
+ },
+ {
+  id:'reason', year:'2023–2024', label:'看图与推理', tag:'GPT-4 与 o1-preview',
+  question:'读出场次，就知道能赶上哪场吗？',
+  story:'2023 年，GPT-4 展示了结合图像和文字的能力。2024 年，o1-preview 展示了在复杂问题上花更多时间推理的方法。',
+  principle:'多模态模型能把图片里的信息和文字要求联系起来。再把场次、路程和提前量放在一起，逐项检查条件。',
+  limit:'截图能证明当时的票价。现在还有没有连座要另查。',
+  refs:['vision','reason']
+ },
+ {
+  id:'agent', year:'2025–2026', label:'自主办事', tag:'ChatGPT agent 与 OpenClaw',
+  question:'会推荐电影，怎样才能把票买好？',
+  story:'2025 年，ChatGPT agent 展示了操作网页完成多步任务的能力。2026 年定名的 OpenClaw 展示了从聊天软件接任务的另一种方式。',
+  principle:'Agent 是能围绕目标办事的助手。模型提出下一步，程序按权限调用工具，把结果交回模型。情况变了，就调整计划或请人决定。',
+  limit:'筛票可以靠固定规则。这里还让模型根据结果决定下一步。',
+  refs:['agent','openclaw','loop']
+ }
+];
+const eraIndex=()=>Math.max(0,aiMilestones.findIndex(item=>location.hash==='#intro/0/history/'+item.id));
+const eraDiagram=[
+ '<rect x="3" y="3" width="22" height="15" rx="2"/><path d="M8 8l3 3-3 3m6 0h5M14 18v5M8 23h12"/>',
+ '<path d="M3 4v20h22M7 20L23 6"/><circle cx="8" cy="11" r="2"/><circle cx="17" cy="16" r="2"/><circle cx="18" cy="5" r="2"/>',
+ '<path d="M2 9l12-6 12 6-12 6zM2 14l12 6 12-6M2 19l12 6 12-6"/>',
+ '<rect x="2" y="16" width="6" height="8" rx="1"/><rect x="11" y="16" width="6" height="8" rx="1"/><path d="M21 16h5v8h-5M5 12C5 1 23 1 23 12M14 12q4-8 9 0"/>',
+ '<path d="M4 3h14q2 0 2 2v10H9l-6 4V5q0-2 1-2zM22 9h3v4m0 1v11l-5-4h-8v-3M8 8h7m-7 3h4"/>',
+ '<rect x="2" y="4" width="24" height="20" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M3 21l7-6 4 4 5-7 6 7"/>',
+ '<path d="M3 5h15l-3-3m3 3-3 3M3 5v14q0 4 5 4h5M23 9v4M11 16l5 5 10-10"/>'
+];
+
+function eraStrip(print=false){
+ return aiMilestones.map((item,i)=>{
+  const icon=`<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">${eraDiagram[i]}</svg>`;
+  const face=`<span class="eraYear">${item.year}</span><span class="eraPoint">${icon}</span><strong>${item.label}</strong>`;
+  return print?`<div>${face}</div>`:`<button type="button" data-era="${item.id}" aria-controls="historyStage">${face}</button>`;
+ }).join('');
+}
+function historyOverview(){
+ return `<section class="aiHistory" aria-label="AI 发展历程与原理">
+   ${historyLead}
+   <nav class="eraStrip" aria-label="选择一个技术节点">${eraStrip()}</nav>
+   <div id="historyStage"></div>
+  </section>
+  <section class="movieChapter" hidden>${openingLead}${evolutionFigure()}</section>`;
+}
+function historyPanel(index){
+ const item=aiMilestones[index],next=aiMilestones[index+1],prev=aiMilestones[index-1];
+ return `<div class="eraSpread">
+   <article class="eraReading">
+    <div class="eraByline">${item.year}　${item.tag}</div>
+    <h2 tabindex="-1" id="eraQuestion">${item.question}</h2>
+    <p>${item.story}</p><p>${item.principle}</p>
+    <p class="eraLimit">${item.limit}</p>
+   </article>
+   <div class="eraLab" data-lab="${item.id}">${eraExperiment(item.id)}</div>
+  </div>
+  <div class="eraBelow">
+   <div class="eraSources"><b>出处</b> ${item.refs.map(k=>introSource(...historyRefs[k])).join(' ')}</div>
+   <nav class="eraTurns" aria-label="按时间前后翻阅">
+    ${prev?`<button data-era="${prev.id}">← 上一步</button>`:''}
+    <span>${index+1} / ${aiMilestones.length}</span>
+    ${next?`<button data-era="${next.id}">下一步 · ${next.label} →</button>`:'<button data-era="rules">回顾第一步 ↺</button>'}
+   </nav>
+  </div>`;
+}
+function showOpeningEntry(){
+ const host=document.querySelector('#app .aiHistory');
+ if(!host)return;
+ const movie=Boolean(currentEvolutionStep() || location.hash===evolutionOverviewHash || history.state?.fromEvolutionCase);
+ host.hidden=movie;
+ host.nextElementSibling.hidden=!movie;
+ if(movie)host.nextElementSibling.querySelector('[data-back-history]').dataset.backHistory=history.state?.eraOrigin||'agent';
+ if(movie)return;
+ const index=eraIndex();
+ const panel=host.querySelector('#historyStage');
+ if(panel.dataset.eraId===aiMilestones[index].id)return;
+ panel.dataset.eraId=aiMilestones[index].id;
+ host.querySelectorAll('.eraStrip button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+ panel.innerHTML=historyPanel(index);
+ if(panel.dataset.eraId==='language')predictWords(panel,false);
+}
+function turnEra(item,focusPanel){
+ const hash='#intro/0/history/'+item.id;
+ if(location.hash!==hash)history.pushState(null,'',hash);
+ showOpeningEntry();
+ const target=document.querySelector(focusPanel?'#eraQuestion':'.eraStrip [aria-pressed="true"]');
+ target.focus({preventScroll:true});
+ const panel=$('historyStage');
+ if(innerWidth<=760){
+  (focusPanel?panel:document.querySelector('.eraStrip')).scrollIntoView({block:'start'});
+ }else if(panel.getBoundingClientRect().bottom>innerHeight || target.getBoundingClientRect().top<0){
+  document.querySelector('.aiHistory').scrollIntoView({block:'start'});
+ }
+}
+
+
+// Keep the original exercise and its deep links independently usable.
+function enterCinema(departure,budget=80){
+ const host=document.querySelector('#app .movieChapter');
+ movieChoice.departure=departure??movieNight.departures[1];
+ movieChoice.budget=budget;
+ movieChoice.confirmed=false;
+ const active=host.querySelector('[data-evolution-step][aria-expanded="true"]');
+ if(active)setInlineCase(active,false);
+ refreshMoviePlan(host.querySelector('[data-evolution-map]'));
+ history.pushState({eraOrigin:aiMilestones[eraIndex()].id},'',departure==null?evolutionOverviewHash:evolutionOverviewHash+'/openclaw');
+ showOpeningEntry();
+ if(departure!=null)return openEvolutionDetail('openclaw',host.querySelector('[data-evolution-step="openclaw"]'),true);
+ host.querySelector('h1').focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+
+// The illustration, labels and controls are HTML/SVG so they work offline at projector and phone sizes.
+function labButton(id,copy,on=false){
+ return `<button type="button" data-trial="${id}"${on?' aria-pressed="true"':''}>${copy}</button>`;
+}
+function eraExperiment(id){
+ const caption=text=>`<div class="labHeading"><span>课堂模拟</span>${text}</div>`;
+ const reply='<div class="labReply" role="status" aria-live="polite"></div>';
+ switch(id){
+ case 'rules':
+  return caption('换个说法，看看程序怎么回')+`
+   <div class="ruleMachine"><div class="ruleScreen">
+    <div><span>你说</span><b data-question>我想看喜剧。</b></div>
+    <div><span>程序</span><strong role="status">你为什么想看喜剧？</strong></div>
+   </div><div class="terminalBase" aria-hidden="true"><i></i><i></i><i></i></div></div>
+   <div class="trialButtons ruleOptions">${labButton('match','我想看喜剧',true)}${labButton('miss','来部好笑的吧')}<button type="button" data-custom-rule>自己写</button></div>
+   <form class="customRule" hidden autocomplete="off">
+    <input type="text" aria-label="试一句自己的话" placeholder="写一句话，如我想去爬山" maxlength="18" required pattern=".*\\S.*">
+    <button type="submit">试试</button><button type="button" data-custom-rule>返回</button>
+   </form>
+   <div class="labReply" data-match>匹配到“我想”，把“看喜剧”填进问句。</div>`;
+ case 'learn':
+  return caption('试着预测小林给一部喜剧打几分')+`
+   <div class="rating" data-score="1">
+    <div><span>模型预测</span><i><em style="width:20%"></em></i><b>1 分</b></div>
+    <div><span>实际评分</span><i><em style="width:100%"></em></i><b>5 分</b></div>
+   </div>
+   <div class="trialButtons">${labButton('train','按误差调整一次')}${labButton('reset','重来')}</div>
+   <div class="labReply" role="status">差 4 分。每轮往正确方向走一半，看看误差怎么变。这里只演示一个数的调整。</div>`;
+ case 'vision':
+  return caption('层层组合，看看画面里有什么')+`
+   <div class="featureDiagram" data-level="1">
+   <svg role="img" aria-label="从边缘到形状，再组合成电影票的简化示意图" viewBox="0 0 330 83" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(11 16)"><path d="M0 5h21M0 20v21M51 5h19M69 31v12M42 46H18M51 25v8M51 13v4M32 15l6 6M14 31l6-5M58 44h8"/><path d="M69 16q-9 5 0 10M1 14q8 6 0 11"/></g>
+    <path d="M96 40h13l-5-5m5 5-5 5"/>
+    <g class="shapeLayer" transform="translate(129 16)"><path d="M1 5h41M50 5h22v11q-10 5 0 10v20H45M31 46H1V26q10-4 0-10Z" stroke-dasharray="28 6"/><path d="M50 6v40" stroke-dasharray="3 5"/><path d="M22 16l14 8-14 8Z"/></g>
+    <path class="shapeLayer" d="M217 40h13l-5-5m5 5-5 5"/>
+    <g class="ticketLayer" transform="translate(247 16)"><path d="M1 5H72v11a6 6 0 0 0 0 12v18H1V28a6 6 0 0 0 0-12Z" fill="#fed68e"/><path d="M50 6v40" stroke-dasharray="3 5"/><path d="M22 16l14 8-14 8Z" fill="currentColor"/><path d="M57 17h8m-8 6h8m-8 6h6"/></g>
+   </svg></div>
+   <div class="trialButtons">${labButton('edge','1　边缘',true)}${labButton('shape','2　形状')}${labButton('ticket','3　整体')}</div>
+   <div class="labReply" role="status">横线、竖线、弧线……单看这些局部线索，你能猜到是什么吗？</div>`;
+ case 'language':
+  return caption('只改前半句，比较接下来的文字')+`
+   <div class="trialButtons">${labButton('cinema','去影院',true)}${labButton('station','去火车站')}</div>
+   <div class="sentence">我们要去<b>影院</b>，先买两张<span>……</span></div>
+   <div class="tokenBars" role="status"></div>
+   <div class="labReply">这里仅比较两个候选词，百分比是教学示意。实际生成时，一个词可能拆成几个片段。</div>`;
+ case 'chat':
+  return caption('当一次训练员，选出更符合要求的一句')+`
+   <div class="labPrompt">“约小林周六看电影。只写邀请，先别发。”</div>
+   <div class="trialButtons stacked">${labButton('sent','好，我已经通知小林了。')}${labButton('draft','小林，周六一起去看场电影吗？')}</div>
+   ${reply}`;
+ case 'reason':
+  return caption('根据截图和行程，哪句话有依据？')+`
+   <div class="labSlip"><b>河畔影院　·　周六</b>${movieNight.shows.map(s=>`<span>${cinemaTime(s.start)}　¥${s.price}</span>`).join('')}</div>
+   <div class="labPrompt">18:10 出门，路上 20 分钟，至少提前 10 分钟到。</div>
+   <div class="trialButtons">${labButton('early','赶得上 18:30')}${labButton('late','赶得上 19:00')}${labButton('seats','一定有连座')}</div>
+   ${reply}`;
+ case 'agent':
+  return caption('你和小林要坐一起，两张票最多花 75 元')+`
+   <div class="agentTrial">
+    <p>18:10 出门，路上 20 分钟，至少提前 10 分钟到。小林两场都行，你来决定预算。</p>
+    <div class="trialButtons">${labButton('lookup','让助手查票价和余座 →')}</div>
+   </div>${reply}`;
+ }
+}
+
+function predictWords(host,station){
+ host.querySelector('.sentence b').textContent=station?'火车站':'影院';
+ host.querySelector('.tokenBars').innerHTML=['电影票','火车票'].map((word,i)=>{
+  const n=(station?i===1:i===0)?85:15;
+  return `<div><span>${word}</span><i><em style="width:${n}%"></em></i><b>${n}%</b></div>`;
+ }).join('');
+}
+
+function ticketChallenge(host,action){
+ const trial=host.querySelector('.agentTrial');
+ const reply=host.querySelector('.labReply');
+ const [early,late]=movieNight.shows;
+ const total=late.price*movieNight.people;
+ if(action==='lookup'){
+  trial.innerHTML=`<div class="checkSeats"><b>查票回执</b>
+   <span>${cinemaTime(early.start)} 场 · ${early.price*2} 元，有连座，到场时刚好开演。</span>
+   <span>${cinemaTime(late.start)} 场 · ${total} 元，有连座，超过预算 ${total-75} 元。</span></div>
+   <div class="trialButtons">${labButton('buy','直接订晚场')}${labButton('ask','暂停，请我决定')}</div>`;
+  reply.textContent='两场都有连座。现在助手可以直接订票吗？';
+ }else if(action==='buy'){
+  reply.textContent='还没获得加预算的同意。即使只差 5 元，助手也应该停下来问。';
+  return;
+ }else if(action==='ask'){
+  trial.innerHTML=`<div class="checkSeats"><b>助手暂停了，尚未下单</b>
+   <span>想省钱可以提前出门。想按原计划出门，需要提高预算。你愿意改哪一项？</span></div>
+   <div class="trialButtons">${labButton('earlier','改到 17:50 出门')}${labButton('raise','把预算调到 80 元')}</div>`;
+  reply.textContent='调整条件后会重新选场。你还可以在订单页核对、确认或离开。';
+ }else if(action==='earlier'||action==='raise'){
+  return action==='earlier'?enterCinema(movieNight.departures[0],75):enterCinema(movieNight.departures[1],80);
+ }
+ trial.querySelector('button').focus({preventScroll:true});
+}
+
+function runRule(host,sentence){
+ const phrase=sentence.trim().replace(/[。，！？,.!?]+$/u,'');
+ const part=/^我想(.+)/u.exec(phrase)?.[1]?.trim();
+ host.querySelector('[data-question]').textContent=sentence;
+ host.querySelector('.ruleScreen strong').textContent=part?'你为什么想'+part+'？':'请再说一遍。';
+ host.querySelector('.labReply').textContent=part?'匹配到“我想”，把“'+part+'”填进问句。':'找不到“我想”开头的完整句子，规则接不上了。';
+}
+document.addEventListener('submit',event=>{
+ const form=event.target;
+ if(!form.matches('.customRule'))return;
+ event.preventDefault();
+ runRule(form.closest('.eraLab'),form.querySelector('input').value.trim());
+});
+
+function tryExperiment(button){
+ const host=button.closest('[data-lab]'),action=button.dataset.trial;
+ const reply=host.querySelector('.labReply');
+ if(host.dataset.lab==='agent')return ticketChallenge(host,action);
+ if(host.dataset.lab!=='learn'){
+  host.querySelectorAll('[data-trial]').forEach(b=>b.setAttribute('aria-pressed',String(button===b)));
+ }
+ switch(host.dataset.lab){
+ case 'rules':{
+  runRule(host,button.textContent+'。');
+  break;
+ }
+ case 'learn':{
+  const bar=host.querySelector('.rating');
+  const score=action==='reset'?1:(Number(bar.dataset.score)+5)/2;
+  bar.dataset.score=score;
+  bar.querySelector('em').style.width=score*20+'%';
+  bar.querySelector('b').textContent=score+' 分';
+  reply.textContent=`与实际评分相差 ${5-score} 分。`+(score>=4.75?'换一部喜剧，小林也会打高分吗？还得用更多样本验证。':'再把差距缩小一半，观察预测值。');
+  const update=host.querySelector('[data-trial="train"]');
+  update.disabled=score>=4.75;
+  if(update.disabled)host.querySelector('[data-trial="reset"]').focus({preventScroll:true});
+  break;
+ }
+ case 'vision':{
+  const level=['edge','shape','ticket'].indexOf(action)+1;
+  host.querySelector('[data-level]').dataset.level=level;
+  reply.textContent=['单看边缘，你能猜到是什么吗？','线段组成三角形、虚线和缺口。它们常在哪里一起出现？','组合起来像一张电影票。这是分层识别的示意图，网络实际学到的特征更复杂。'][level-1];
+  break;
+ }
+ case 'language':return predictWords(host,action==='station');
+ case 'chat':
+  reply.textContent=action==='draft'?'这句给了你草稿，保留了由你发送的决定。训练时会收集许多这样的比较。':'要求是“先别发”。它还声称做了没有证据的事。再选一次。';
+  break;
+ case 'reason':
+  reply.textContent=({early:'18:30 刚到，少了提前进场的 10 分钟。',late:'18:30 到，开场要在 18:40 或之后。19:00 场符合要求。',seats:'截图只写了时间和单价。下一步要请售票系统查询余座。'})[action];
+  break;
+ }
+}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('#app button');
+ if(!b)return;
+ if(b.hasAttribute('data-into-movie'))return enterCinema();
+ if(b.hasAttribute('data-custom-rule')){
+  const host=b.closest('.eraLab'),form=host.querySelector('form'),options=host.querySelector('.ruleOptions');
+  options.hidden=form.hidden;
+  form.hidden=!form.hidden;
+  if(form.hidden){
+   const active=options.querySelector('[aria-pressed="true"]');
+   runRule(host,active.textContent+'。');
+   active.focus();
+  }else form.querySelector('input').focus();
+  return;
+ }
+ if(b.dataset.trial)return tryExperiment(b);
+ if(b.dataset.era || b.dataset.backHistory){
+  const item=aiMilestones.find(m=>m.id===(b.dataset.era || b.dataset.backHistory));
+  if(item)turnEra(item,!b.closest('.eraStrip'));
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(e.isComposing || e.target.tagName==='INPUT' || e.altKey || e.metaKey || e.ctrlKey || !e.target.closest?.('.aiHistory') || !['ArrowRight','ArrowLeft'].includes(e.key))return;
+ e.preventDefault();
+ const item=aiMilestones[eraIndex()+(e.key==='ArrowRight'?1:-1)];
+ if(item)turnEra(item,!e.target.closest('.eraStrip'));
+});
+
 // The opening cases have no media dependencies. They can be read while the rest of the file streams in.
-const openingLead=document.querySelector('#initialOpening .evoIntro').outerHTML;
+const historyLead=document.querySelector('#initialOpening .historyLead').outerHTML;
+const openingLead=$('movieLead').innerHTML;
 const openingHeading=document.querySelector('#initialOpening h1').textContent;
-document.querySelector('#initialOpening .posterLayout').insertAdjacentHTML('beforeend',evolutionFigure());
+document.querySelector('#initialOpening .posterLayout').innerHTML=historyOverview();
 
 const earlyEvents=new AbortController();
 function readFirstRoute(){
  const firstPage=$('initialOpening');
  const step=currentEvolutionStep();
- firstPage.hidden=!step && !['','#intro/0',evolutionOverviewHash].includes(location.hash);
+ showOpeningEntry();
+ firstPage.hidden=!step && !location.hash.startsWith('#intro/0/history/') && !['','#intro/0',evolutionOverviewHash].includes(location.hash);
  if(modal.open)modal.close();
  const active=firstPage.querySelector('[data-evolution-step][aria-expanded="true"]');
  if(active && active.dataset.evolutionStep!==step)setInlineCase(active,false);
@@ -3912,7 +4476,7 @@ function viewButtons(n) {
  return '<nav class="componentViews" aria-label="组件拆解视图">'+componentViews.map(i=>btn(plateNames[i],'intro:'+i,sel(i===n),'aria-pressed="'+(i===n)+'"')).join('')+'</nav>';
 }
 const coaching=[
- ['从约人看电影到拿到票，中间多了哪些本事？','先看 2022 年的邀请草稿。请一位同事把出门时间从 17:50 改成 18:10，看推荐场次和两张票的总价如何变化。','再试 18:40。两场都无法提前到，助手会停在哪里？换回早一些的时间，比较订单草稿与影院返回的订单号。','请一位同事确认模拟订票，读出小林收到的集合时间。换成预约球场，大家会向助手要什么凭据？接着进入第一部分。'],
+ ['从会接话到能办事，机器多学会了什么？','请同事把“我想看喜剧”换成“来部好笑的吧”。意思差不多，为什么程序接不上了？沿时间线看人写规则、机器从例子学习，再看模型如何根据前文续写。','在影院和火车站之间切换。能猜到“电影票”就知道有没有连座吗？让大家先判断截图能证明什么，再请工具查票。','两张票只有 75 元预算，早场又赶不上。让学员改变一个条件，最后核对订单号和消息回执。接着到第一部分，看同样的判断如何用在广告制作里。'],
  ['谁提议，谁执行，谁拍板？','编导要做一条 15 秒通勤杯广告。沿全景图找出模型的搜索请求，再点工具的回执，看装包镜头有几秒。','原计划要 8 秒，工具只查到 6 秒。这两秒交给谁定？','打开两轮执行演示，等编导确认 B 稿，核对字幕从第 9 秒进入第三镜。剪辑拿到分镜和字幕后，转到第二部分，看同一单用到哪些星邦能力。'],
  ['同一条通勤杯广告，在星邦去哪办？','回到刚才的装包镜头。依次问同事：挑片的方法放哪里？350 mL 出自哪份规格？有素材编号后，谁能取原片？','如果编导另行批准付费补图，到哪里查工具记录，到哪里查模型用量？','打开对应系统看任务与返回物，再选一条接入路径。请大家用自己的项目说出要带哪份材料、取哪个文件、等谁确认。'],
  ['拿同一句挑片需求问三次','先看 Skill 写了什么方法，再问“017 号镜头够剪 8 秒吗？”点 MCP，看媒体服务怎样把实测时长交回工作台。最后拆开插件，比较安装内容。','模型说镜头有 6 秒，这个数字是谁读出来的？','媒体服务运行探测程序。让大家指出哪一步只拿到了工具说明，哪一步才拿到 6 秒的回执。'],
@@ -3943,7 +4507,7 @@ function openingResources(){
 }
 
 function openingOverview(){
- return '<div class="posterLayout">'+openingLead+evolutionFigure()+openingResources()+'</div>';
+ return '<div class="posterLayout">'+historyOverview()+openingResources()+'</div>';
 }
 function posterPanel(panel){
  const [x,y,w,h]=panel.crop;
@@ -4063,7 +4627,7 @@ document.addEventListener('click',event=>{
  }
  const {capability,openAction,openPick,openFormat,posterSection}=button.dataset;
  if(posterSection)return openPosterSection(posterSection,button);
- if(openAction==='catalog' && currentEvolutionStep())history.replaceState(null,'','#intro/0');
+ if(openAction==='catalog' && currentEvolutionStep())history.replaceState(null,'',evolutionOverviewHash);
  const previousCapability=openingLesson.capability;
  if(openAction==='download'){
   const state=openingCut(), ext=openingLesson.format;
@@ -4085,6 +4649,7 @@ document.addEventListener('click',event=>{
  else return;
  const host=button.closest('.openingDemo').parentElement;
  host.innerHTML=openingPage();
+ showOpeningEntry();
  let focus=host.querySelector('.openingTitle');
  if(openAction==='poster')focus=host.querySelector('[data-open-action="catalog"]');
  if(openAction==='overview'&&previousCapability)focus=host.querySelector('[data-capability="'+previousCapability+'"]');
@@ -4437,7 +5002,8 @@ function clearArchBookmark(){
  if(history.state?.fromEvolutionCase && document.querySelector('.openingDemo [data-evolution-claw]')){
   history.pushState({evolutionReturn:evolutionReturnHash()},'','#intro/0/evolution/openclaw');
  }else if(['#intro/0/openclaw','#intro/0/timeline'].includes(location.hash)){
-  history.replaceState(null,'','#intro/0');
+  const target=history.state?.openingReturn;
+  history.replaceState(null,'',target?.startsWith('#intro/0/')?target:'#intro/0');
  }
 }
 
@@ -5670,7 +6236,7 @@ function openClawFromPoster(opener=document.querySelector('[data-open-claw-map]'
  opener?.focus({preventScroll:true});
  if(location.hash!=='#intro/0/openclaw'){
   if(opener?.hasAttribute('data-evolution-claw'))history.pushState({fromEvolutionCase:true,evolutionReturn:evolutionReturnHash()},'','#intro/0/openclaw');
-  else history.replaceState(null,'','#intro/0/openclaw');
+  else history.replaceState({openingReturn:location.hash||'#intro/0'},'','#intro/0/openclaw');
  }
  showOpeningGuide('claw');
 }
@@ -5688,7 +6254,7 @@ function showOpeningGuide(initialView='concepts'){
   hero:'',footer:'',
   onSelect:id=>{
    const hash=({claw:'#intro/0/openclaw',timeline:'#intro/0/timeline'})[id]??baseHash;
-   if(location.hash!==hash)history.replaceState(history.state,'',location.pathname+location.search+hash);
+   if(location.hash!==hash)history.replaceState({openingReturn:baseHash||'#intro/0',...history.state},'',location.pathname+location.search+hash);
   },
   views:topics.map(([id,label,render,mount])=>({
    id,label,mount,render:()=>'<article class="igPanel" data-intro-panel="'+id+'">'+render()+'</article>'
@@ -5957,6 +6523,7 @@ function draw(sync=true,scroll=true){
  btn('回到总图','intro:'+S.plate)+'<span class="grow extra">平台入口仅在点击时联网　·　以实际账号权限为准</span>'+btn('资料与出处','sources')+btn('上一页','prev')+(S.cat<catalogs.length-1?btn('下一页','next','primary'):btn('讨论与分工','handoff','primary'));
  for(const el of document.querySelectorAll('#nav button,#app button'))if(el.classList.contains('sel')||el.parentElement.querySelector(':scope > button.sel'))el.setAttribute('aria-pressed',el.classList.contains('sel')?'true':'false');
  if(sync&&location.hash!=='#'+route())try{history.pushState(null,'','#'+route())}catch{}
+ if(opening)showOpeningEntry();
  remember();if(scroll)window.scrollTo(0,0);
  if(practice && scroll)$('app').querySelector('h1').focus({preventScroll:true});
 }
@@ -6075,7 +6642,7 @@ function action(a){
 }
 document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b&&!b.disabled)action(b.dataset.a)});
 document.addEventListener('keydown',e=>{
- if(e.target.matches?.('input,video,audio')||modal.open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+ if(e.defaultPrevented||e.target.matches?.('input,video,audio')||modal.open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
  // Let people scroll a worked example with the usual reading keys.
  if(e.target.closest?.('[data-inline-case]') && [' ','PageUp','PageDown','Home','End'].includes(e.key))return;
  let k=e.key;if(k===' '&&(e.target.tagName==='SUMMARY'||(e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))))return;
@@ -6158,7 +6725,7 @@ function forPrint(raw){
 window.printFrames=function(){
  const old=S;let a=[];printing=true;try{
  S=initial();
- a.push(forPrint('<section class="frame evoPrint"><h1>'+openingHeading+'</h1>'+evolutionFigure()+'</section>'));
+ a.push(forPrint('<section class="frame evoPrint"><h1>'+openingHeading+'</h1><div class="eraStrip">'+eraStrip(true)+'</div>'+evolutionFigure()+'</section>'));
  for(const n of plateOrder)a.push(forPrint(platePage(n)));a.push(forPrint(mapPage()));
  for(S.cycle=0;S.cycle<4;S.cycle++)a.push(forPrint(structure(false,S.cycle)));
  S.cycle=0;

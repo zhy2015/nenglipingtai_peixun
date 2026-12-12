@@ -35,7 +35,7 @@ function openClawFromPoster(opener=document.querySelector('[data-open-claw-map]'
  opener?.focus({preventScroll:true});
  if(location.hash!=='#intro/0/openclaw'){
   if(opener?.hasAttribute('data-evolution-claw'))history.pushState({fromEvolutionCase:true,evolutionReturn:evolutionReturnHash()},'','#intro/0/openclaw');
-  else history.replaceState(null,'','#intro/0/openclaw');
+  else history.replaceState({openingReturn:location.hash||'#intro/0'},'','#intro/0/openclaw');
  }
  showOpeningGuide('claw');
 }
@@ -53,7 +53,7 @@ function showOpeningGuide(initialView='concepts'){
   hero:'',footer:'',
   onSelect:id=>{
    const hash=({claw:'#intro/0/openclaw',timeline:'#intro/0/timeline'})[id]??baseHash;
-   if(location.hash!==hash)history.replaceState(history.state,'',location.pathname+location.search+hash);
+   if(location.hash!==hash)history.replaceState({openingReturn:baseHash||'#intro/0',...history.state},'',location.pathname+location.search+hash);
   },
   views:topics.map(([id,label,render,mount])=>({
    id,label,mount,render:()=>'<article class="igPanel" data-intro-panel="'+id+'">'+render()+'</article>'

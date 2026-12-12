@@ -18,7 +18,7 @@ function viewButtons(n) {
  return '<nav class="componentViews" aria-label="组件拆解视图">'+componentViews.map(i=>btn(plateNames[i],'intro:'+i,sel(i===n),'aria-pressed="'+(i===n)+'"')).join('')+'</nav>';
 }
 const coaching=[
- ['从约人看电影到拿到票，中间多了哪些本事？','先看 2022 年的邀请草稿。请一位同事把出门时间从 17:50 改成 18:10，看推荐场次和两张票的总价如何变化。','再试 18:40。两场都无法提前到，助手会停在哪里？换回早一些的时间，比较订单草稿与影院返回的订单号。','请一位同事确认模拟订票，读出小林收到的集合时间。换成预约球场，大家会向助手要什么凭据？接着进入第一部分。'],
+ ['从会接话到能办事，机器多学会了什么？','请同事把“我想看喜剧”换成“来部好笑的吧”。意思差不多，为什么程序接不上了？沿时间线看人写规则、机器从例子学习，再看模型如何根据前文续写。','在影院和火车站之间切换。能猜到“电影票”就知道有没有连座吗？让大家先判断截图能证明什么，再请工具查票。','两张票只有 75 元预算，早场又赶不上。让学员改变一个条件，最后核对订单号和消息回执。接着到第一部分，看同样的判断如何用在广告制作里。'],
  ['谁提议，谁执行，谁拍板？','编导要做一条 15 秒通勤杯广告。沿全景图找出模型的搜索请求，再点工具的回执，看装包镜头有几秒。','原计划要 8 秒，工具只查到 6 秒。这两秒交给谁定？','打开两轮执行演示，等编导确认 B 稿，核对字幕从第 9 秒进入第三镜。剪辑拿到分镜和字幕后，转到第二部分，看同一单用到哪些星邦能力。'],
  ['同一条通勤杯广告，在星邦去哪办？','回到刚才的装包镜头。依次问同事：挑片的方法放哪里？350 mL 出自哪份规格？有素材编号后，谁能取原片？','如果编导另行批准付费补图，到哪里查工具记录，到哪里查模型用量？','打开对应系统看任务与返回物，再选一条接入路径。请大家用自己的项目说出要带哪份材料、取哪个文件、等谁确认。'],
  ['拿同一句挑片需求问三次','先看 Skill 写了什么方法，再问“017 号镜头够剪 8 秒吗？”点 MCP，看媒体服务怎样把实测时长交回工作台。最后拆开插件，比较安装内容。','模型说镜头有 6 秒，这个数字是谁读出来的？','媒体服务运行探测程序。让大家指出哪一步只拿到了工具说明，哪一步才拿到 6 秒的回执。'],
@@ -49,7 +49,7 @@ function openingResources(){
 }
 
 function openingOverview(){
- return '<div class="posterLayout">'+openingLead+evolutionFigure()+openingResources()+'</div>';
+ return '<div class="posterLayout">'+historyOverview()+openingResources()+'</div>';
 }
 function posterPanel(panel){
  const [x,y,w,h]=panel.crop;
@@ -169,7 +169,7 @@ document.addEventListener('click',event=>{
  }
  const {capability,openAction,openPick,openFormat,posterSection}=button.dataset;
  if(posterSection)return openPosterSection(posterSection,button);
- if(openAction==='catalog' && currentEvolutionStep())history.replaceState(null,'','#intro/0');
+ if(openAction==='catalog' && currentEvolutionStep())history.replaceState(null,'',evolutionOverviewHash);
  const previousCapability=openingLesson.capability;
  if(openAction==='download'){
   const state=openingCut(), ext=openingLesson.format;
@@ -191,6 +191,7 @@ document.addEventListener('click',event=>{
  else return;
  const host=button.closest('.openingDemo').parentElement;
  host.innerHTML=openingPage();
+ showOpeningEntry();
  let focus=host.querySelector('.openingTitle');
  if(openAction==='poster')focus=host.querySelector('[data-open-action="catalog"]');
  if(openAction==='overview'&&previousCapability)focus=host.querySelector('[data-capability="'+previousCapability+'"]');

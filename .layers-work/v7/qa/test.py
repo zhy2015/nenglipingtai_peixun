@@ -48,6 +48,9 @@ def run():
     print(f'{len(flow["seen"])} lecture states, {flow["printed"]} print pages')
 
     for width, height in [(1366, 768), (390, 844), (360, 760)]:
+        # Keep the two suites in fresh pages to stay within WebKit's History API rate limit.
+        history, = browser(width, height, 'history.js')
+        print(f'{width}×{height}: {history["checks"]} history checks')
         cases, = browser(width, height, 'cases.js')
         assert cases['diagramLinks'] == 7 and cases['casePages'] == 7
         print(f'{width}×{height}: {cases["checks"]} case assertions')
