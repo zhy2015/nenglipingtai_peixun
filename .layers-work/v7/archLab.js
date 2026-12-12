@@ -1,5 +1,5 @@
 // Public bookmarks for the interactive examples on the architecture diagram.
-const archRoutes={'intro/1/loop':'loopDemo','intro/1/tools':'toolExamples','intro/1/mcp':'mcpExamples','intro/1/skill':'skillStructure','intro/1/model':'modelReply'};
+const archRoutes={'intro/1/loop':'loopDemo','intro/1/tools':'toolExamples','intro/1/mcp':'mcpTool','intro/1/mcp/clip':'mcpExamples','intro/1/skill':'skillStructure','intro/1/skill/pack':'skillPack','intro/1/model':'modelReply'};
 const currentArchPanel=()=>archRoutes[location.hash.slice(1)];
 function bookmarkArchPanel(id){
  if(S.mode!=='intro'||S.plate!==1)return;

@@ -470,6 +470,68 @@ async function downloadBytes(page, button, activate, filename, directory) {
   return fs.readFile(saved);
 }
 
+async function inspectOuting(page, activate, mobile) {
+  const dialog=page.locator('dialog[open]');
+  const click=selector=>activate(dialog.locator(selector+':visible'));
+  const at=path=>page.waitForURL(url=>url.hash==='#intro/1'+path);
+  const open=async label=>activate(mobile?page.locator('.archNode:visible').filter({hasText:label}).first()
+    :page.locator('.hot5[aria-label^="展开'+label+'"]:visible'));
+  const report=()=>dialog.locator('[data-report]').innerText();
+  const readable=async()=>{
+    assert(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Outing dialog overflow');
+    assert.match(await dialog.innerText(),/课堂模拟/);
+    assert.equal(await dialog.locator('.outingNotes a[href^="https://"]').count(),2);
+    for(const button of await dialog.locator('.outingLab button:visible').all()){
+      const rect=await button.boundingBox();
+      assert(rect.height>=44 && rect.x>=0 && rect.x+rect.width<=page.viewportSize().width+1,'Outing button bounds');
+    }
+  };
+  await open('Skill 描述');
+  await at('/skill');
+  await readable();
+  assert.doesNotMatch(await dialog.innerText(),/YAML|jsonrpc/);
+  for(const i of [0,1,2]){
+    await click('[data-forecast="'+i+'"]');
+    await click('[data-pack="'+((i+1)%3)+'"]');
+    assert.equal(await dialog.locator('[data-reminder]').getAttribute('data-retry'),'true');
+    await click('[data-pack="'+i+'"]');
+    assert.match(await dialog.locator('[data-reminder]').innerText(),/选对了/);
+  }
+  await click('[data-swap]');
+  await at('/mcp');
+  await readable();
+  for(const [i,value] of ['小雨','晴天','没有收到预报'].entries()){
+    await click('[data-city="'+i+'"]');
+    assert.equal(await report(),'还没查');
+    await click('[data-query]');
+    assert.equal(await report(),value);
+    await click('[data-swap]');
+    await at('/skill');
+    assert.equal(await report(),value);
+    await click('[data-pack="'+i+'"]');
+    assert.match(await dialog.locator('[data-reminder]').innerText(),/选对了/);
+    await click('[data-outing="mcp"]');
+  }
+  await activate(action(dialog,'exhibit:mcpExamples'));
+  await at('/mcp/clip');
+  await dialog.locator('.mcp-trace').waitFor();
+  await activate(action(dialog,'exhibit:mcpTool'));
+  await at('/mcp');
+  await click('[data-outing="skill"]');
+  await activate(action(dialog,'exhibit:skillPack'));
+  await at('/skill/pack');
+  await dialog.locator('.skillStructure').waitFor();
+  await activate(action(dialog,'exhibit:skillStructure'));
+  await at('/skill');
+  await activate(action(dialog,'close'));
+  await at('');
+  await open('通过 MCP 接入');
+  await at('/mcp');
+  assert.equal(await report(),'还没查');
+  await activate(action(dialog,'close'));
+  await at('');
+}
+
 async function inspectExecution(page, activate, directory) {
   const dialog = page.locator('dialog[open]');
   await activate(action(page.locator('footer'), 'exhibit:loopDemo'));
@@ -494,6 +556,9 @@ async function inspectExecution(page, activate, directory) {
   await activate(handover);
   const csv=await downloadBytes(page,action(dialog,'cut:csv'),activate,'通勤杯-B稿-3-6-6.csv',directory);
   const [header,...shots]=csv.toString('utf8').trim().split(/\r?\n/);
+  assert(shots.every(line=>line.includes('编导已确认配时')));
+  assert.match(shots[1],/原片待授权/);
+  assert.doesNotMatch(csv.toString(),/教学草稿|请确认/);
   assert.match(header,/^"镜头","起秒","止秒",/);
   assert.deepEqual(shots.map(line=>line.match(/^"(\d+)","(\d+)","(\d+)",/).slice(1).map(Number)),[[1,0,3],[2,3,9],[3,9,15]]);
   const srt = await downloadBytes(page, action(dialog, 'cut:srt'), activate, '通勤杯-B稿-3-6-6.srt', directory);
@@ -574,7 +639,7 @@ async function inspectPractice(page, activate, directory) {
       assert.match(await feedback.innerText(), evidence);
       await click(foot, 'prev');
       await at('1/practice/3');
-      await activate(next);
+      await click(feedback,'lesson:company');
       await at(hash);
     }
     if (hash === '2/practice/5') {
@@ -593,6 +658,20 @@ async function inspectPractice(page, activate, directory) {
       assert.equal(brief.toString().trim(), '请帮我写一条耳机广告。请参考本款耳机说明书，最后交给我两版带出处的文案。如果续航没有依据，先停下来问我。');
       assert(!await page.evaluate(() => JSON.stringify(localStorage).includes('本款耳机说明书')));
       await click(dialog, 'close');
+    }
+    if(hash==='1/practice/3'||hash==='2/practice/4'){
+      assert.match(await next.innerText(),/同事演示/);
+      if(page.viewportSize().width>700)await page.keyboard.press('PageDown');
+      else await activate(next);
+      if(hash==='1/practice/3'){
+        await at('1/loop');
+        await click(page.locator('dialog[open]'),'close');
+        await at('1');
+        assert.match(await foot.innerText(),/休息 10 分钟/);
+      }else{
+        await at('2');
+        assert.match(await foot.innerText(),/风扇广告/);
+      }
     }
     await activate(next);
   }
@@ -668,6 +747,7 @@ async function inspect(browser, url, device, expected, directory) {
     await clickRoute(footer, 'prev', '#intro/1');
     await clickRoute(page.locator('main'), 'intro:4', '#intro/1/flow');
     await clickRoute(footer, 'prev', '#intro/1');
+    await inspectOuting(page, activate, mobile);
     await inspectExecution(page, activate, directory);
     await clickRoute(footer, 'next', '#intro/2');
     await clickRoute(footer, 'prev', '#intro/1');
@@ -698,10 +778,14 @@ async function inspect(browser, url, device, expected, directory) {
       else await clickRoute(footer, 'next', '#intro/0');
     }
     await activate(action(page, 'more'));
+    await activate(action(dialog,'exhibit:handover'));
+    assert.match(await dialog.innerText(),/B 稿确认版/);
+    await activate(action(dialog,'close'));
+    await activate(action(page,'more'));
     const zip = await downloadBytes(page, action(dialog, 'save:commute-ad.zip'), activate, 'commute-ad.zip', directory);
     assert.equal(sha(zip), expected.zip, device + ': downloaded ZIP SHA-256');
     assert.deepEqual(errors, [], device + ': page errors');
-    console.log(device + ': 180-minute plan, two presenter handoffs, seven live milestones, self-study and return, three rankings of five models and four home AI experiments, two budget decisions, five movie milestones, all three departure choices, approval and no-show branches, ticket TXT/calendar ICS, four concept cases, eight practice decisions and retries, custom brief TXT, old and new links, both course sections, B-cut CSV/SRT and ZIP passed');
+    console.log(device + ': 180-minute plan, two presenter handoffs, weather Skill and MCP with three outcomes, seven live milestones, self-study and return, three rankings of five models and four home AI experiments, two budget decisions, five movie milestones, all three departure choices, approval and no-show branches, ticket TXT/calendar ICS, four concept cases, eight practice decisions and retries, custom brief TXT, old and new links, both course sections, B-cut CSV/SRT and ZIP passed');
   } finally {
     await context.close();
   }

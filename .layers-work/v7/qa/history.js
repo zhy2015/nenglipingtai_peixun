@@ -3,8 +3,8 @@ function check(value,message){
   if(!value)throw Error(message);
   checks++;
 }
-function clickButton(selector,root){
-  const button=root.querySelector(selector);
+function clickButton(selector,root=modal){
+  const button=[...root.querySelectorAll(selector)].find(el=>el.getClientRects().length);
   check(button && !button.disabled && button.getClientRects().length, 'Hidden '+selector);
   button.scrollIntoView({block:'center'});
   const box=button.getBoundingClientRect();
@@ -133,4 +133,24 @@ function verifyComputer(home,panel){
   check(panel.innerText.includes('60 条') && panel.querySelectorAll('.coinLine .paid').length===10,'Ten cents per film');
 }
 verifyHistory(document.querySelector('.openingDemo'));
+clickButton('[data-a="intro:1"]',document.querySelector('.posterParts'));
+const node=plates[1].zones.findIndex(z=>z.exhibit==='mcpTool');
+clickButton('[data-a="spot:'+node+'"]',document.querySelector('#app'));
+check(location.hash==='#intro/1/mcp','Bookmark for the weather tool');
+check(modal.querySelector('[data-view=mcp]') && modal.innerText.includes('课堂模拟'),'Start with a simulated forecast');
+clickButton('[data-query]');
+check(modal.querySelector('[data-report]').innerText==='小雨','Weather reply');
+clickButton('[data-city="2"]');
+check(modal.querySelector('[data-report]').innerText==='还没查','A new city clears the last result');
+clickButton('[data-query]');
+check(modal.innerText.includes('没有收到预报'),'Do not make up missing weather');
+clickButton('[data-swap]');
+check(location.hash==='#intro/1/skill' && modal.querySelector('[data-view=skill]'),'Compare both parts');
+clickButton('[data-pack="1"]');
+check(modal.querySelector('[data-reminder]').dataset.retry==='true','Missing weather cannot be treated as sunny');
+clickButton('[data-pack="2"]');
+check(modal.innerText.includes('选对了'),'Check first');
+clickButton('[data-forecast="1"]');
+clickButton('[data-pack="1"]');
+check(modal.innerText.includes('选对了'),'Same instructions on a sunny day');
 return {checks};

@@ -427,7 +427,7 @@ function finishPlayback(root, playControl, lastStep) {
     window.clearTimeout=originalClear;
   }
 }
-openArchitectureExample('mcpExamples','mcp');
+openArchitectureExample('mcpExamples','mcp/clip');
 check(!/星邦|SkillBox|xbentry/.test(modal.innerText),'Company-specific MCP example on the general diagram');
 const trace=modal.querySelector('.mcp-trace');
 check(trace,'Missing MCP trace');
@@ -455,6 +455,9 @@ for (const exchange of ['list','call']){
   }
 }
 openArchitectureExample('skillStructure','skill');
+check(modal.querySelector('[data-view=skill]') && !modal.innerText.includes('YAML'),'Everyday skill first');
+clickVisible('exhibit:skillPack',modal);
+check(location.hash==='#intro/1/skill/pack','Skill pack bookmark');
 const skill = modal.querySelector('.skillStructure');
 check(skill,'Missing Skill structure');
 for (const term of ['SKILL.md','必需','可选','assets/','references/','scripts/','name:','description:']) {
@@ -479,7 +482,7 @@ skillTab('run');
 let run = modal.querySelector('.sk-run');
 finishPlayback(run,'[data-skr-action="play"]',6);
 check(run.dataset.picked==='A1-B1' && run.innerText.includes('A1-B1.srt'),'Autoplay did not deliver its default draft');
-openArchitectureExample('skillStructure','skill');
+follow('intro/1/skill/pack');
 skillTab('run');
 run=modal.querySelector('.sk-run');
 for (let n=1;n<=4;n++) {

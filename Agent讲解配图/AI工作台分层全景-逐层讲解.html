@@ -2995,6 +2995,7 @@ body:has(#app .practice),body:has(#app .practice) main { background: white; }
  justify-self:end; min-height:44px; font-size:1rem; white-space:nowrap;
  color:#155141; border:1px solid #a7bfb3; padding:.5rem .72rem;
 }
+.planExtra>div { display:flex; gap:.45rem; flex-wrap:wrap; align-items:center }
 .planExtra { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.88rem; background:#f3f6f2 }
 .segmentCue {
  display:grid; grid-template-columns:1fr auto; gap:.16rem .8rem; align-items:center;
@@ -3002,7 +3003,9 @@ body:has(#app .practice),body:has(#app .practice) main { background: white; }
 }
 .segmentCue b { font-size:1rem; color:#184c43 }
 .segmentCue p { font-size:1rem; grid-column:1 }
-.segmentCue button { grid-row:1/3; grid-column:2; white-space:nowrap; color:#184c43 }
+.segmentCue button { grid-column:2; white-space:nowrap; color:#184c43; min-height:44px }
+.segmentCue button:first-of-type { grid-row:1 }
+.segmentCue button:last-child { grid-row:2; border-color:transparent; background:transparent; font-size:.92rem }
 @media screen and (max-width:1100px) {
  #nav:has(.trackSwitch) { gap:1rem }
  #nav .trackSwitch { gap:.6rem }
@@ -3069,6 +3072,99 @@ body:has(#app .practice),body:has(#app .practice) main { background: white; }
  .labHeading [data-teaching] em { padding:0; border:0 }
  .labHeading [data-teaching]:has(em) svg { display:none }
  footer:has(.demoClock) .courseTurn button { font-size:clamp(.79rem,3.65vw,1rem); padding-inline:.44rem }
+}
+
+/* A shared weather card stays on the left while the two questions change. */
+dialog:has(.outingLab){
+ --out:#185b4c;--line:#c9dcd5;--acc:var(--out);--ink:#17352f;
+ width:min(66rem,95vw);max-width:96vw;max-height:94dvh;padding:0;
+ color:var(--ink);border:1px solid #d3e1db;background:#fff;
+}
+dialog:has(.outingLab)>.topline{
+ top:0;position:sticky;z-index:2;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;
+ gap:.9rem;padding:1rem 1.65rem;background:#173e39;color:white;
+}
+dialog:has(.outingLab)>.topline h2{margin:0;font-size:1.72rem;line-height:1.34}
+dialog:has(.outingLab)>.topline button{flex:none;background:transparent;color:#fff;border-color:#91ada6;font-size:.97rem;padding:.43rem .72rem;min-height:44px}
+.outingLab{font-size:1.1rem;line-height:1.55}
+.outingLab [hidden],.outingLab[data-view=skill] .mcpMore,.outingLab[data-view=mcp] .skillMore{display:none}
+.outingLab button{font-size:1em;min-height:44px;border-color:var(--line);padding:.48em .75em}
+.outingLab button:hover{background:#eff8f3;color:var(--out);border-color:#649884}
+.outingLab button:focus-visible{outline-offset:-3px}
+.outingLab>nav{display:flex;gap:1.8rem;border-bottom:1px solid var(--line);padding:0 1.65rem}
+.outingLab>nav button{position:relative;color:#4e665e;padding:.55em .15em;letter-spacing:.01em;border:none;border-radius:0}
+.outingLab>nav span{margin-left:auto;align-self:center;color:#476558;font-size:max(13px,.85em)}
+.outingLab>nav b{font-size:1.14em;margin-right:.22em}
+.outingLab>nav button[aria-pressed=true]{color:var(--out);box-shadow:inset 0 -3px currentColor;font-weight:720}
+.outingTask{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:2rem;padding:1.4rem 1.65rem;align-items:center}
+.outingScene{margin:0;border:1px solid var(--line);border-radius:.72rem;background:#f6f9f5;overflow:hidden}
+.outingPicture svg{display:block;width:100%;aspect-ratio:2/1}
+.outingScene figcaption{padding:1em 1.1em .72em;display:flex;justify-content:space-between;gap:.55em;align-items:center}
+.outingScene figcaption span{font-weight:550;color:#425e56}
+.outingScene figcaption strong{font-size:1.3em}
+.outingPick,.outingPacks{display:grid;grid-template-columns:repeat(3,1fr);gap:.42em}
+.outingPick{padding:0 1em 1em}
+.outingPick button,.outingPacks button{padding:.45em .1em}
+.outingPick button[aria-pressed=true],.outingLab .outingQuery{border-color:var(--out);background:var(--out);color:#fff}
+.outingLesson{display:grid;gap:.66em;align-content:center}
+.outingLesson h3{font-size:1.36em;letter-spacing:-.025em}
+.outingLesson p{font-size:1em;color:#34544c;margin:0}
+.outingLesson h4{font-size:1.08em;margin:.23em 0 0}
+.outingPacks button{display:flex;flex-direction:column;gap:.22em;align-items:center;justify-content:center}
+.outingPacks svg{width:1.92em;height:1.92em;fill:none;stroke:var(--out);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.outingPacks button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--out);background:#e8f5e9;color:var(--out)}
+.outingFeedback{color:var(--out);background:#eef6ef;border-left:3px solid #669777;padding:.45em .65em;font-size:1em;line-height:1.55;min-height:4em;display:flex;align-items:center}
+.outingFeedback[data-retry=true]{background:#fdf4e4;color:#8b440d;border-color:#cd7520}
+.outingRoute{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.65em;margin:.36em 0}
+.outingRoute b{font-size:1em;line-height:1.4}
+.outingRoute div{display:grid;gap:.55em;color:#406457;text-align:center;font-size:.93em;font-weight:580}
+.outingRoute i{height:.65em;border-block:2px solid var(--out);position:relative;border-bottom-color:#99afa8}
+.outingRoute i:before,.outingRoute i:after{content:"";position:absolute;right:0;top:-.38em;border:solid var(--out);border-width:2px 2px 0 0;width:.54em;height:.54em;transform:rotate(45deg)}
+.outingRoute i:after{top:auto;right:auto;left:0;bottom:-.38em;transform:rotate(225deg);border-color:#99afa8}
+.outingRoute[data-sent=true] i,.outingRoute[data-sent=true] i:after{border-color:var(--out)}
+.outingLab .outingQuery:hover{background:#0c483a;color:white}
+.outingBridge{display:flex;align-items:center;flex-wrap:wrap;gap:.35em .6em;border-top:1px solid var(--line);padding:.95rem 1.65rem .5rem}
+.outingBridge p{font-size:1em;flex:1 0 100%;margin-bottom:.15rem}
+.outingBridge b{color:var(--out)}
+.outingBridge button{font-size:.93em;border:0;padding-inline:.5em;color:var(--out);background:#e9f3ee}
+.outingBridge button[data-swap]{color:white;background:var(--out);padding-inline:.85em}
+.outingBridge button[data-swap]:hover{background:#0c483a}
+.outingLab .outingBridge button.outingAdvanced{color:var(--out);background:transparent;text-decoration:underline;text-underline-offset:.22em}
+.outingLab .outingBridge button.outingAdvanced:hover:not(:disabled){color:var(--out);background:#eef6ef}
+.outingNotes{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25em 1em;font-size:max(13px,.85em);padding:.45rem 1.65rem .95rem;color:#526c62}
+.outingNotes a{color:#255d50;display:inline-block}
+.outingNotes a+a{margin-left:.6em}
+@media(max-width:800px){
+ dialog:has(.outingLab){width:96vw}
+ dialog:has(.outingLab)>.topline{padding:.62rem .92rem;gap:.4rem}
+ dialog:has(.outingLab)>.topline h2{font-size:clamp(17px,4.5vw,22px)}
+ dialog:has(.outingLab)>.topline button{padding:.25rem .55rem;font-size:14px}
+ .outingLab{font-size:clamp(15px,3.9vw,17px)}
+ .outingLab>nav{padding:0 1em;gap:1.25em}
+ .outingTask{grid-template-columns:1fr;gap:.86em;padding:.95em}
+ .outingScene{display:grid;grid-template-columns:32% minmax(0,1fr);gap:.3em .66em;align-items:center;padding-right:.55em}
+ .outingScene figcaption{flex-wrap:wrap;gap:0 .35em;padding:.34em 0 0;font-size:.94em}
+ .outingScene figcaption strong{font-size:1.08em}
+ .outingPicture{grid-row:1/3;height:100%}
+ .outingPicture svg{aspect-ratio:auto;width:100%;height:100%;min-height:90px}
+ .outingPick{padding:0 0 .45em;display:flex;gap:.25em}
+ .outingPick button{flex:1 0 auto;font-size:.92em;padding:.23em .28em}
+ .outingLesson{gap:.5em}
+ .outingLesson h3{font-size:1.18em}
+ .outingPacks button{gap:.05em;padding:.25em .1em}
+ .outingPacks svg{width:1.68em;height:1.68em}
+ .outingFeedback{min-height:0}
+ .outingBridge,.outingNotes{padding:.75em .95em}
+ .outingBridge button{font-size:.94em}
+ .outingRoute{gap:.37em}
+ .outingRoute div{font-size:.9em}
+}
+@media(max-width:380px){
+ .outingScene{grid-template-columns:25% minmax(0,1fr);gap:.15em .42em}
+ .outingTask,.outingLab>nav,.outingBridge,.outingNotes{padding-inline:.74em}
+ .outingRoute b{font-size:.92em}
+ .outingLab>nav{gap:.72em}
+ .outingLab>nav button{font-size:.96em}
 }
 
 #staticAtlas,#initialOpening[hidden],#initialOpening [data-evolution-claw]{display:none}
@@ -3686,7 +3782,7 @@ const lessonPlan=[
   cue:'先挑邀请草稿，再看影院截图。点「AI 实测」读回放，核对它有没有凭空保证连座。两张票超了 5 元，等谁同意才能下单？',
   link:'进入订票情境',path:'intro/0/history/chat'},
  {id:'ad',minutes:25,role:'主讲',title:'通勤杯广告，少掉两秒怎么办？',
-  cue:'请大家当编导。计划要 8 秒，工具只查到 6 秒。确认改法后，回到 Agent 全景图找出谁提议、谁查证、谁拍板。',
+  cue:'请大家当编导。计划要 8 秒，工具只查到 6 秒。回到全景图找出谁提议、谁查证、谁拍板。分不清 Skill 和 MCP 时，点「郊游带什么」。',
   link:'当一回编导',path:'intro/1/practice'},
  {id:'cut',minutes:18,role:'同事演示',title:'把编导确认的 B 稿交给剪辑',
   cue:'演示同事走完两轮，停在确认处等大家表态。下载分镜表和字幕，核对第 9 秒是否一起换镜。结尾留个问题，剪辑拿到原片了吗？',
@@ -3791,7 +3887,7 @@ function handoff(){
   <div class="planTotals">${Object.entries(totals).map(([who,time])=>`<span>${who} <b>${time}</b> 分钟</span>`).join('')}</div>
   <p class="planHint">时间从开讲算起。点各段的按钮，可以直接进入对应练习或演示。</p>
   <ol>${rows}</ol>
-  <div class="planExtra"><p><b>选讲</b>　有时间再对照其他 AI 回答，或拆开看一次工具调用。模型排行、四个实验和详细架构留到课后。</p>${btn('课后探索 →','explore')}</div>
+  <div class="planExtra"><p><b>选讲</b>　有时间再对照其他 AI 回答，或拆开看一次工具调用。模型排行、四个实验和详细架构留到课后。</p><div>${btn('郊游带什么 · Skill 和 MCP','exhibit:skillStructure')}${btn('课后探索 →','explore')}</div></div>
  </div>`);
 }
 function segmentCue(id){
@@ -3804,7 +3900,7 @@ function segmentCue(id){
  return `<aside class="segmentCue">
   <b>接下来 · ${item.range} 分钟　${item.role}</b>
   <p>${cues[id]}</p>
-  ${id==='discuss'?'':btn(item.link+' →','lesson:'+id)}
+  ${id==='discuss'?'':btn(item.link+' →','lesson:'+id)+btn('自学跳过演示','lesson:'+(id==='cut'?'company':'fan'))}
  </aside>`;
 }
 
@@ -4744,7 +4840,7 @@ function timeline(){return bar([['玄关',3],...(S.clip===1?(S.plan===1?[['装�
 function spoken(state=S){return [openings[state.open],mid,ends[state.end]]}
 const stamp=n=>'00:00:'+String(n).padStart(2,'0')+',000';
 function srt(state=S){let t=time(state);return spoken(state).map((v,n)=>[n+1,stamp(t[n])+' --> '+stamp(t[n+1]),v].join('\n')).join('\n\n')+'\n'}
-function csv(state=S){let t=time(state);return '\uFEFF'+[['镜头','起秒','止秒','画面','口播','状态','依据'],...spoken(state).map((v,n)=>[n+1,t[n],t[n+1],frameNames[n],v,n===1?planStatus(state):'教学草稿',n===1?'橙色通勤杯规格表示例':'情境创作'])].map(a=>a.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')}
+function csv(state=S){let t=time(state);return '\uFEFF'+[['镜头','起秒','止秒','画面','口播','状态','依据'],...spoken(state).map((v,n)=>[n+1,t[n],t[n+1],frameNames[n],v,state.shotStatus?.[n]??(n===1?planStatus(state):'教学草稿'),n===1?'橙色通勤杯规格表示例':'情境创作'])].map(a=>a.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')}
 function liveDownloads(){return wrap(btn('分镜表 CSV','live:csv','primary')+btn('字幕 SRT','live:srt')+chip('当前口播和时间码'))}
 function riskText(v){if(!/^[1-9][0-9]?$/.test(v))return '输入 1 到 99 的整数试试。';return v==='12'?'规则命中，暂缓导出。仍需核对当前型号。':'规则未命中，可以进入草稿。当前资料仍然没有时长依据。'}
 function riskTest(){return printing?small('默认待核表还包含人工预填的 review.txt 内容。'):'<div class="checkline"><label for="hours">试改一句　保温 </label><input id="hours" type="text" inputmode="numeric" maxlength="2" value="'+S.hours+'"> 小时</div><div class="rule" id="risk" aria-live="polite">'+riskText(String(S.hours))+'</div>'}
@@ -4779,7 +4875,7 @@ step('pack',2,'拆开技能包','投手临时追加六版口播，哪些工作�
  block('同一段代码做四件事','组合首尾，按时间码写字幕，给每套文件编号，汇总版本并标记预设风险词。')+block('换一个工作场景','还可以另外写程序，做素材抽帧、批量重命名、关联投放报表。本包只实现口播和字幕示例。'),
  block('程序已生成的文件','6 份分镜 CSV、6 份字幕 SRT、版本索引和待核清单。只变化首尾口播，没有生成六条视频。')+block('包内保留原始时间','原包是 3 / 8 / 4 秒。下一页可下载本次重新安排时长的版本。')
  ][S.packet]+wrap(btn('下载示例 Skill 包','save:commute-ad.zip','primary')+btn('查看六版索引','save:summary.csv')),'soft center')),'SKILL.md 说明怎么做，附件按需添加。SkillBox 负责团队分发和版本管理，能否运行程序还取决于工作台环境。','打开程序和成品两个标签即可。演讲模式也可通过上下键切换文件。',['skill']);
-step('deliver',2,'交付表格和字幕','这两份文件，跟着你刚才的选择一起变','换一句开头或收尾，核对预览。这里按当前选择在浏览器本地生成文件，无需调用模型。',()=>split('<div class="stack">'+picBox('all','画面保持一致，只切换口播')+wrap(openings.map((a,n)=>btn('开头 '+(n+1),'set:open:'+n,sel(S.open===n))).join('')+ends.map((a,n)=>btn('收尾 '+(n+1),'set:end:'+n,sel(S.end===n))).join(''))+'</div>',card(ey('当前字幕　 /　 15 秒')+spoken().map((v,n)=>block(time()[n]+'–'+time()[n+1]+' 秒　'+frameNames[n],v)).join('')+liveDownloads(),'smallgap')),'当前交付状态　'+planStatus(),'下载 CSV 和 SRT。调整节奏时第三句从第 9 秒开始，其他方案从第 11 秒开始。网页生成草稿，未生成视频。');
+step('deliver',2,'交付表格和字幕','试写草稿 · 跟着你的选择生成两份文件','这里可以换开头和收尾，不会改动课堂 B 稿。要看确认版，请到「资料与导出」打开 B 稿。',()=>split('<div class="stack">'+picBox('all','画面保持一致，只切换口播')+wrap(openings.map((a,n)=>btn('开头 '+(n+1),'set:open:'+n,sel(S.open===n))).join('')+ends.map((a,n)=>btn('收尾 '+(n+1),'set:end:'+n,sel(S.end===n))).join(''))+'</div>',card(ey('当前字幕　 /　 15 秒')+spoken().map((v,n)=>block(time()[n]+'–'+time()[n+1]+' 秒　'+frameNames[n],v)).join('')+liveDownloads(),'smallgap')),'当前交付状态　'+planStatus(),'下载 CSV 和 SRT。调整节奏时第三句从第 9 秒开始，其他方案从第 11 秒开始。网页生成草稿，未生成视频。');
 step('video',5,'从文件到成片','拿到 SRT 文件，画面上就有字幕了吗？','把刚才的教学文件和一个真实的公开工具放在一起看。',()=>split(card(ey('本地已经有的东西')+'<h2>口播文本 + 每句出现的时间</h2><pre>'+esc(srt().split('\n\n').slice(0,2).join('\n\n'))+'</pre>'+small('可导入支持 SRT 的剪辑软件。视频文件本身还没有改变。')),card(ey('公开实例　 /　 火山 AI MediaKit MCP')+block('add_subtitle_to_video','给工具提供可访问的视频和符合要求的字幕输入，可以把文字压进画面，生成新视频。')+block('query_task','如果服务返回异步任务编号，可以查询状态，完成后再取结果。')+link('media'),'soft')),'剪辑可以直接导入 SRT 继续改字。交付带字幕的 MP4，则要合成画面并编码保存。这项公开工具展示了工作台可接入的处理能力。','这页只看公开工具说明。等上半场主讲结束，再由同事统一演示平台。');
 step('cost',5,'选图像模型','给同一个镜头出图，甲每张 1 元，乙每张 2 元。你选哪个？','给两个模型同一张参考图和相同的要求，各生成 10 张。你还想知道什么，才能决定下次用哪个模型？',()=>split(picBox(1,'地铁装包　 /　 参考画面','judgePic'),'<div class="stack center">'+block('两组图用同一套标准验收','手指自然吗？杯盖和提环与实物一致吗？手把杯子放进包里的动作看得清吗？')+option('cost',1,'模型甲　 /　 10 元','单张 1 元，共 10 张。')+option('cost',2,'模型乙　 /　 20 元','单张 2 元，共 10 张。')+'</div>'),'下一步看编导按同一标准留下了多少张。价格和结果均为教学假设。','让大家先按单价选择，再翻页。');
 step('yield',5,'揭晓可用成本','单张更贵的乙，这次交付一张可用图反而更便宜','按同一标准验收。每张可用图成本等于总生成费用除以可用张数。',()=>split(...[2,5].map((n,i)=>card(ey((i?'乙':'甲')+(S.cost===i+1?'　·　刚才选了它':''))+'<h2>10 张里留下 '+n+' 张</h2><div class="dots">'+Array.from({length:10},(_,k)=>'<i class="'+(k<n?'yes':'')+'"></i>').join('')+'</div><div class="kpi">'+[5,4][i]+' 元 / 张</div><p>'+[10,20][i]+' 元 ÷ '+n+' 张可用图</p>',i?'soft':'')))+block('换模型之前，先看换的是哪一个','文字和画面可能来自同一个模型，也可能分别由主模型、渲染程序和出图工具完成。先在调用记录里定位影响这张图的环节。'),'本例只计生成费。实际选型还要看等待时间、修图工时和稳定性。公开榜单适合初筛，再用自己的素材比较。','讲到模型网关时，再区分实际调用的模型和账号可见的模型。',['aa']);
@@ -5121,7 +5217,11 @@ const extraRefs5 = {
 };
 
 // Fixed classroom handoff; the editable workshop keeps its own selections.
-const approvedCut = {clip:1,plan:1,open:1,end:0};
+const approvedCut = {clip:1,plan:1,open:1,end:0,shotStatus:[
+ '课堂 B 稿 · 编导已确认配时',
+ '课堂 B 稿 · 编导已确认配时。017 仅可预览，原片待授权。',
+ '课堂 B 稿 · 编导已确认配时。剪辑已核实工位镜头有 6 秒可用。'
+]};
 function exhibitText(value) {
  return '<pre class="exhibitFile">'+esc(value)+'</pre>';
 }
@@ -5131,18 +5231,20 @@ function cutDownload(ext) {
  download(new Blob([text],{type:mime+';charset=utf-8'}),'通勤杯-B稿-3-6-6.'+ext);
 }
 function showExhibit(id) {
- const isMcpDemo=['mcpExamples','mcpTool','mcpIntro'].includes(id);
- bookmarkArchPanel(isMcpDemo?'mcpExamples':id);
- if(isMcpDemo)return showMcpStudio();
+ if(id==='skillIntro')id='skillStructure';
+ if(id==='mcpIntro')id='mcpTool';
+ bookmarkArchPanel(id);
+ if(id==='skillStructure'||id==='mcpTool')return showOuting(id==='skillStructure'?'skill':'mcp');
+ if(id==='mcpExamples')return showMcpStudio();
  if(id==='loopDemo')return showLoop();
- if(id==='skillStructure'||id==='skillIntro')return showSkillStudio();
+ if(id==='skillPack')return showSkillStudio();
  if(Object.hasOwn(toolCards,id))return showToolExamples(id);
  if(Object.hasOwn(lessonExhibits,id))return showLessonExhibit(lessonExhibits[id]);
  const back=btn('回到图中','close');
  const sampleDownload=btn('下载通勤广告 Skill 包','save:commute-ad.zip','primary');
  switch(id){
  case 'skillFile':
-  return show('打开 commute-ad/SKILL.md', '<p>以下文字直接取自本页可下载的 ZIP。编导的交稿方法在这份文件里；包中的 Python 脚本可以把镜头表和口播写成 CSV 与 SRT。</p>'+exhibitText(specimenFiles['SKILL.md'])+wrap(sampleDownload+btn('看分镜模板','exhibit:template')+(modal.querySelector('[data-lesson="skill"]')?btn('返回 Skill 讲解','exhibit:skillStructure'):'')+back));
+  return show('打开 commute-ad/SKILL.md', '<p>以下文字直接取自本页可下载的 ZIP。编导的交稿方法在这份文件里；包中的 Python 脚本可以把镜头表和口播写成 CSV 与 SRT。</p>'+exhibitText(specimenFiles['SKILL.md'])+wrap(sampleDownload+btn('看分镜模板','exhibit:template')+(modal.querySelector('[data-lesson="skill"]')?btn('返回 Skill 讲解','exhibit:skillPack'):'')+back));
  case 'template':
   return show('assets/shots.csv · 包内模板','<p>这是脚本读取的三镜表。“{开场}”和“{收尾}”是随口播版本替换的字段。</p>'+exhibitText(specimenFiles['assets/shots.csv'])+wrap(sampleDownload+btn('查看使用说明','exhibit:skillFile')+back));
  case 'sourceFile':
@@ -5209,7 +5311,7 @@ const lessonExhibits={
  directTool:{
   title:'直接调用怎样接上工具？',lead:'宿主可以把一个工具名绑定到本地函数，也可以用适配代码把它转换为既有业务 API 请求。接口在任务开始前注册，实际执行仍要核对参数和权限。',
   rows:[['本地例子','宿主把读时长的请求交给已注册函数，函数调用本机媒体程序探测文件，返回秒数。'],['远端例子','同一工作台也可以把素材编号发到媒体服务器。服务器检查该项目的可见范围，查到文件后返回时长或错误。']],
-  actions:[['看本地函数读时长','exhibit:localTool'],['看媒体服务处理请求','exhibit:apiTool'],['对照 MCP 接入','exhibit:mcpTool']],sources:[]
+  actions:[['看本地函数读时长','exhibit:localTool'],['看媒体服务处理请求','exhibit:apiTool'],['对照 MCP 接入','exhibit:mcpExamples']],sources:[]
  },
  environmentOverview:{
   title:'文件和脚本实际在哪里？',lead:'宿主可以在编导电脑、公司服务器或隔离工作目录里调度代码。执行端需要能读输入、能运行所需程序，并能把产物写到可交付的位置。',
@@ -5318,7 +5420,7 @@ const lessonExhibits={
   title:'服务端 API · 同一功能交给媒体服务',lead:'团队的原片存放在媒体服务器时，工作台可以把工具调用转换成业务 API 请求。执行代码与数据放在能访问原片的位置。',
   sample:'调用方传入：项目 B、素材 CLIP-017\n媒体服务：校验身份和项目权限 → 定位原片 → 读取时长\n教学响应：{"clip_id":"CLIP-017","duration_s":6}',
   rows:[['为什么服务化','多台工作台可复用一套实现，媒体服务统一管理文件访问和版本。部署后还要处理认证、超时和错误。'],['如何让更多 Agent 使用','可以为每个客户端单独写 API 适配，也可以给现有 API 加 MCP 服务接口，公布同一工具的名字、用途和参数。']],
-  actions:[['看 MCP 怎样接这项能力','exhibit:mcpTool'],['对照本地实现','exhibit:localTool']],sources:['mcp']
+  actions:[['看 MCP 怎样接这项能力','exhibit:mcpExamples'],['对照本地实现','exhibit:localTool']],sources:['mcp']
  },
  pluginIntro:{
   title:'插件 · 一次安装带来哪些扩展？',lead:'插件是特定工作台识别和安装的扩展包。平台清单描述包的内容。下面用两种教学配置回答“我装完多了什么”。',
@@ -5339,7 +5441,7 @@ const lessonExhibits={
  planChoices:{
   title:'模型推理与任务分解',lead:'本例可以拆成核对商品事实、准备分镜稿和查可用镜头。模型给出下一步或简短计划，工具返回的新事实可以改变余下步骤。',
   rows:[['短任务可直接完成','若只要求把已给口播改短，模型可以直接回复。复杂任务可由模型动态安排，也可由工作台预设固定节点。'],['何时载入 Skill','可以在首次请求前按明确规则选入，也可让模型先看简介、匹配后再读取。若正文是后读的，它要进入后续模型调用才能影响输出。']],
-  actions:[['打开技能说明与模板','exhibit:skillIntro'],['看模型可交付哪些结果','exhibit:modelReply']],sources:['skills','loop']
+  actions:[['打开技能说明与模板','exhibit:skillPack'],['看模型可交付哪些结果','exhibit:modelReply']],sources:['skills','loop']
  },
  executeLoop:{
   title:'一次具体执行 · 从提议到回执',lead:'模型提出要查装包镜头。运行程序检查工具是否开放、参数是否有效、当前项目允许什么操作。获准后才调素材服务。',
@@ -5419,7 +5521,7 @@ const coaching=[
  ['从会接话到能办事，机器多学会了什么？','让大家试试“我想你误会了”。程序把“我想”当成了什么意思？接着猜小林的总评。期末多占一成，总评会升还是降？调到 72 分，换个同学验证。认猫狗时先只看耳朵，猜完再说哪条线索最有用。','在影院和火车站之间切换。能猜到“电影票”就知道有没有连座吗？让大家先判断截图能证明什么，再请工具查票。','两张票预算 75 元，早场又赶不上。让学员改一个条件，再核对订单号和消息回执。接着请大家当编导。买票超出 5 元要问你，广告少了 2 秒又该问谁？模型对比和四个实验留给课后。'],
  ['谁提议，谁执行，谁拍板？','编导要做一条 15 秒通勤杯广告。沿全景图找出模型的搜索请求，再点工具的回执，看装包镜头有几秒。','原计划要 8 秒，工具只查到 6 秒。这两秒交给谁定？','打开两轮执行演示，等编导确认 B 稿，核对字幕从第 9 秒进入第三镜。剪辑拿到分镜和字幕后，转到第二部分，看同一单用到哪些星邦能力。'],
  ['同一条通勤杯广告，在星邦去哪办？','回到刚才的装包镜头。依次问同事：挑片的方法放哪里？350 mL 出自哪份规格？有素材编号后，谁能取原片？','如果编导另行批准付费补图，到哪里查工具记录，到哪里查模型用量？','打开对应系统看任务与返回物，再选一条接入路径。请大家用自己的项目说出要带哪份材料、取哪个文件、等谁确认。'],
- ['拿同一句挑片需求问三次','先看 Skill 写了什么方法，再问“017 号镜头够剪 8 秒吗？”点 MCP，看媒体服务怎样把实测时长交回工作台。最后拆开插件，比较安装内容。','模型说镜头有 6 秒，这个数字是谁读出来的？','媒体服务运行探测程序。让大家指出哪一步只拿到了工具说明，哪一步才拿到 6 秒的回执。'],
+ ['先带大家郊游，再回到广告','请大家照清单选伞或帽子。切到“没给预报”，问怎么查。点 MCP，换城市再查一次。回到广告，点进阶看工作台如何查 017 号镜头。','模型说镜头有 6 秒，这个数字是谁读出来的？','媒体服务运行探测程序。让大家指出哪一步只拿到了工具说明，哪一步才拿到 6 秒的回执。'],
  ['走一轮，再看哪里需要下一轮','从编导原话开始。先点意图改写核对限制，再看组好的模型请求。沿箭头读到工具回执和评估。','查到的素材只有 6 秒，而分镜要 8 秒，下一轮模型要多看到什么？','点“继续一轮”比较前后请求。允许继续找时可再查；涉及新的费用要等确认；交付标准满足即可结束。']
 ];
 function atPlate(n=0){S.mode='intro';S.plate=plates[n]?n:0;if(S.plate===0)restartOpening()}
@@ -5442,7 +5544,7 @@ function openingResources(){
   '<img class="openingPoster" width="1536" height="1024" src="'+plates[0].img+'" alt="上方从专用 AI 到通用智能的愿景，下方展示从目标到交付的任务流程。"></figure>'+
   '<nav class="posterSections" aria-label="分区读图"><strong>分区读图</strong>'+sections+'</nav></details>'+
   '<nav class="posterMore" aria-label="延伸阅读"><button type="button" data-opening-guide aria-haspopup="dialog">AI 概念与产品时间线</button>'+
-  '<button type="button" data-open-claw-map aria-haspopup="dialog">OpenClaw 架构</button>'+
+  btn('郊游带什么？Skill 和 MCP','exhibit:skillStructure')+'<button type="button" data-open-claw-map aria-haspopup="dialog">OpenClaw 架构</button>'+
   '<button type="button" data-open-action="catalog">12 个业务例子</button>'+btn('更多架构与工具','atlasIndex')+'</nav></div>';
 }
 
@@ -5939,7 +6041,7 @@ function guideAdvanceLabel() {
 }
 
 // Public bookmarks for the interactive examples on the architecture diagram.
-const archRoutes={'intro/1/loop':'loopDemo','intro/1/tools':'toolExamples','intro/1/mcp':'mcpExamples','intro/1/skill':'skillStructure','intro/1/model':'modelReply'};
+const archRoutes={'intro/1/loop':'loopDemo','intro/1/tools':'toolExamples','intro/1/mcp':'mcpTool','intro/1/mcp/clip':'mcpExamples','intro/1/skill':'skillStructure','intro/1/skill/pack':'skillPack','intro/1/model':'modelReply'};
 const currentArchPanel=()=>archRoutes[location.hash.slice(1)];
 function bookmarkArchPanel(id){
  if(S.mode!=='intro'||S.plate!==1)return;
@@ -6329,6 +6431,143 @@ function mountSkillRun(root){
  };
 }
 
+// Two views of one classroom exercise. Weather replies are fixtures, never network requests.
+const outingForecasts=[
+ {city:'杭州',weather:'rain',reply:'小雨'},
+ {city:'南京',weather:'sun',reply:'晴天'},
+ {city:'苏州',weather:'missing',reply:'没有收到预报'}
+];
+const outingIcons={
+ rain:'<path d="M3 14C3 7 8 4 14 4s11 3 11 10l-4-1-3 1-4-1-4 1-3-1-4 1ZM14 2v2m0 9v10a3 3 0 0 0 6 0M10 14c0-5 1-8 4-10 3 2 4 5 4 10"/>',
+ sun:'<path d="M4 17v-3a9 9 0 0 1 18 0v3m-18 0c4-2 11-3 18 0l4 3c-4 3-8 2-13 0l-9-3ZM13 5c-3 3-4 6-4 10m3-11h2"/>',
+ missing:'<circle cx="11" cy="11" r="8"/><path d="m17 17 8 8M9 9a2.3 2.3 0 1 1 3.8 1.8L11 12m0 2.5h.01"/>'
+};
+function outingLandscape(weather){
+ const rain=weather==='rain',sun=weather==='sun';
+ const sky=sun?'#ffe5ae':rain?'#c0ddeb':'#e0e9eb';
+ const tree='<path d="M0 0v34" stroke="#734328" stroke-width="4"/><path d="M0-31-19 7h10l-14 19H22L10 7h8Z" fill="#164f45"/>';
+ return `<svg viewBox="0 0 380 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <rect width="380" height="190" fill="${sky}"/>
+  ${sun?'<circle cx="294" cy="64" r="35" fill="#f69b37"/><circle cx="294" cy="64" r="43" stroke="#fff6d8" stroke-width="3" fill="none"/>':''}
+  <g fill="${rain?'#799fb5':'white'}"><path d="M28 55q3-19 22-17c9-25 42-22 47 0q19-7 26 17Z"/>
+   <path transform="translate(${sun?86:200} -2)" d="M20 61q5-28 31-24c6-29 52-39 62 0q22-5 31 24Z"/></g>
+  <path fill="#78a8a0" d="M0 122 76 74l21 13 46-28 102 66 93-43 42 24v84H0Z"/>
+  <path fill="#518e79" d="M0 100q74-9 157 26l60-28q17-10 44 4l119 43v45H0Z"/>
+  <path fill="#bdd89b" d="M0 133q150-38 380 35v22H0Z"/>
+  <path fill="#f9edc0" d="M148 119c-107 13 125 30 12 71h73c55-45-151-57-70-71Z"/>
+  <path fill="#42825d" d="M380 115q-89 3-166 40l166 30Z"/>
+  <g transform="translate(53 118)">${tree}</g><g transform="translate(92 128) scale(.65)">${tree}</g>
+  <g transform="translate(345 122) scale(1.5)">${tree}</g>
+  <g transform="translate(288 116)"><path d="m-60 41 30-50L4 41Z" fill="#ffca65"/><path d="M-30-9 0-6l30 47H4Z" fill="#dd763d"/><path d="m-45 41 15-26 16 26Z" fill="#70442e"/></g>
+  ${rain?'<g stroke="#f8fdff" stroke-width="2.7" stroke-linecap="round">'+Array.from({length:32},(_,i)=>`<path d="M${(i*59)%380} ${60+(i*29)%106}l-4 10"/>`).join('')+'</g>':''}
+ </svg>`;
+}
+function showOuting(initial){
+ const picker=(key,labels)=>labels.map((label,i)=>`<button type="button" data-${key}="${i}">${label}</button>`).join('');
+ const choices=['带雨伞','带帽子','先查天气'].map((label,i)=>{
+  const icon=outingIcons[outingForecasts[i].weather];
+  return `<button type="button" data-pack="${i}"><svg viewBox="0 0 28 28" aria-hidden="true">${icon}</svg>${label}</button>`;
+ }).join('');
+ show('郊游带伞还是带帽子？',`<section class="outingLab">
+  <nav aria-label="郊游的两个问题">
+   <button type="button" data-outing="skill"><b>Skill</b> 怎么选</button>
+   <button type="button" data-outing="mcp"><b>MCP</b> 怎么查</button>
+   <span>课堂模拟</span>
+  </nav>
+  <div class="outingTask">
+   <figure class="outingScene">
+    <div class="outingPicture"></div>
+    <figcaption><span data-report-source></span><strong data-report aria-live="polite"></strong></figcaption>
+    <div class="outingPick" data-given role="group" aria-label="换一份已知条件">${picker('forecast',['小雨','晴天','没给预报'])}</div>
+    <div class="outingPick" data-cities role="group" aria-label="换一个目的地">${picker('city',outingForecasts.map(c=>c.city))}</div>
+   </figure>
+   <div class="outingLesson" data-how="skill">
+    <h3>班长写了一份郊游清单</h3>
+    <p>下雨带伞，晴天带帽子。没给预报，先查天气。</p>
+    <p>把这套做法写成一份 <b>Skill（技能）</b>，AI 助手下次遇到同样的任务，还能照着做。</p>
+    <h4>按这份清单，你会怎么提醒全班？</h4>
+    <div class="outingPacks" role="group" aria-label="选择提醒">${choices}</div>
+    <div class="outingFeedback" role="status" data-reminder></div>
+   </div>
+   <div class="outingLesson" data-how="mcp" hidden>
+    <h3>没给预报，AI 去哪儿查？</h3>
+    <p><b>MCP</b> 是 AI 工作台连接外部服务的一种通用协议。这里，天气工具要求填城市和日期。工作台按约定发出查询，接收结果。</p>
+    <div class="outingRoute">
+     <b>AI 工作台</b><div><span data-request></span><i aria-hidden="true"></i><span data-reply></span></div><b>天气服务</b>
+    </div>
+    <button type="button" class="outingQuery" data-query></button>
+    <div class="outingFeedback" role="status" data-result></div>
+   </div>
+  </div>
+  <div class="outingBridge">
+   <p><b>换回广告</b>　<span></span></p>
+   <button type="button" data-swap></button>
+  </div>
+  <div class="outingNotes">
+   <span>天气为虚构数据，查询不联网</span>
+   <div>${introSource('Agent Skills 官方说明','https://agentskills.io/home')} ${introSource('MCP 官方示例','https://modelcontextprotocol.io/docs/learn/server-concepts')}</div>
+  </div>
+ </section>`);
+ const lab=modal.querySelector('.outingLab'),find=s=>lab.querySelector(s);
+ let view=initial,given=0,city=0,queried=false,answer=null,fromService=false;
+ const press=(key,n)=>lab.querySelectorAll('[data-'+key+']').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset[key]===String(n))));
+ function paint(){
+  const skill=view==='skill',place=outingForecasts[city],data=skill?outingForecasts[given]:queried?place:null;
+  lab.dataset.view=view;
+  press('outing',view);
+  find('[data-how="skill"]').hidden=!skill;
+  find('[data-how="mcp"]').hidden=skill;
+  find('[data-given]').hidden=!skill;
+  find('[data-cities]').hidden=skill;
+  find('.outingPicture').innerHTML=outingLandscape(data?.weather);
+  find('[data-report-source]').textContent=skill&&!fromService?'明天的预报':place.city+' · 明天';
+  find('[data-report]').textContent=!data?'还没查':skill&&given===2&&!fromService?'没给预报':data.reply;
+  press('forecast',given);press('city',city);press('pack',answer);
+  const response=find('[data-reminder]');
+  response.dataset.retry=String(answer!==null&&answer!==given);
+  const reasons=['预报有雨，按清单提醒大家带伞。','预报是晴天，按同一份清单提醒大家带帽子。','没有天气信息，先查预报，再决定带什么。'];
+  const hints=['预报说有小雨，清单上雨天对应哪一件？','已经知道是晴天了，再看一眼晴天那条。','没给预报，既可能晴也可能下雨。先弄清哪件事？'];
+  response.textContent=answer===null?(fromService?(given===2?'刚才没查到预报，能直接判断晴雨吗？':'刚查到的预报已填好。试着按原来的清单选一次。'):'先选一次，再换个天气试试同一份清单。'):answer===given?'选对了。'+reasons[given]:hints[given];
+  find('[data-request]').textContent='问　'+place.city+' · 明天';
+  find('[data-reply]').textContent=!queried?'等待查询':city===2?'未收到回复':'回　'+place.reply;
+  find('.outingRoute').dataset.sent=String(queried&&city!==2);
+  find('[data-query]').textContent=(queried?'再查一次':'模拟查询')+' · '+place.city+'明天的天气';
+  find('[data-result]').textContent=!queried?'先查一次。再换个城市，看预报会不会跟着变。':
+   city===2?'没有收到预报。不能当成晴天，得重试或问班长要预报。':
+   '“'+place.reply+'”来自天气服务。MCP 约定消息怎么传，Skill 说明拿到预报后怎么选。试试苏州。';
+  find('.outingBridge span').textContent=skill?'把“先看动作，再核对时长”写成 Skill，下一条广告还能用。':'工作台也能按 MCP 问素材工具。017 号镜头有 6 秒，这个数是工具量的。';
+  find('[data-swap]').textContent=skill?'没预报？看 MCP 怎么查 →':queried&&city!==2?'用这份预报试试 Skill →':'看 Skill 怎么选 →';
+ }
+ lab.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button)return;
+  const d=button.dataset;
+  if(d.a)return;
+  if(d.outing||'swap' in d){
+   const next=d.outing||(view==='skill'?'mcp':'skill');
+   if(next===view)return;
+   view=next;
+   bookmarkArchPanel(view==='skill'?'skillStructure':'mcpTool');
+   if(view==='skill' && queried){
+    given=city;answer=null;fromService=true;
+   }
+   if(view==='mcp' && given===2){queried=false}
+   paint();
+   if('swap' in d)find('[data-outing="'+view+'"]').focus({preventScroll:true});
+   modal.scrollTop=0;
+   return;
+  }
+  if('forecast' in d){given=Number(d.forecast);answer=null;fromService=false}
+  if('pack' in d)answer=Number(d.pack);
+  if('city' in d){city=Number(d.city);queried=false}
+  if('query' in d)queried=true;
+  paint();
+ });
+ paint();
+ const bridge=find('.outingBridge');
+ bridge.insertAdjacentHTML('beforeend',btn('进阶 · 拆开广告技能包','exhibit:skillPack','outingAdvanced skillMore primary')+btn('进阶 · 追踪镜头查询','exhibit:mcpExamples','outingAdvanced mcpMore primary'));
+}
+
 // Shared dialog navigation, keyboard controls and playback lifecycle for classroom demonstrations.
 let teachingStudioSession = null;
 
@@ -6425,10 +6664,10 @@ const skillViews = [
 function showSkillStudio(){
  showTeachingStudio({
   kind:'skill',title:'一份 Skill 怎样交出六版分镜？',views:skillViews,
-  summaryText:'通勤杯的 15 秒广告，从编导给需求，到剪辑拿到分镜表和字幕。',
+  summaryText:'原版模板按 3、8、4 秒写。核实素材后，课堂 B 稿才改为 3、6、6 秒。',
   hero:'<figure class="skHeroFilm"><img src="'+filmSource+'" alt="分镜示意，玄关拿杯、地铁装包、杯子立在工位">'+
    '<figcaption><span>玄关 · 3 秒</span><span>装包 · 8 秒</span><span>工位 · 4 秒</span></figcaption></figure>',
-  footer:'<div>'+btn('查看完整 SKILL.md','exhibit:skillFile','primary')+btn('下载示例包 ZIP','save:commute-ad.zip')+'</div>'+
+  footer:'<div>'+btn('查看完整 SKILL.md','exhibit:skillFile','primary')+btn('下载示例包 ZIP','save:commute-ad.zip')+btn('回郊游例子','exhibit:skillStructure')+'</div>'+
    '<a href="'+esc(diagramSources.skills[1])+'" target="_blank" rel="noopener noreferrer">Agent Skills 规范 ↗</a>'
  });
 }
@@ -6542,7 +6781,7 @@ function showMcpStudio(){
   summaryText:'剪辑问“017 号装包镜头够剪 8 秒吗？”跟着这条请求，看到模型拿到测量结果。',
   hero:'<figure class="mcClip"><img src="'+filmSource+'" alt="通勤杯放入包侧袋的教学分镜">'+
    '<figcaption>CLIP-017 · 装包镜头</figcaption></figure>',
-  footer:'<div>'+btn('回到图中','close','primary')+'<span class="mcSimulation">教学模拟 · 使用预设媒体回执</span></div>'+
+  footer:'<div>'+btn('回郊游例子','exhibit:mcpTool','primary')+btn('回到图中','close')+'<span class="mcSimulation">教学模拟 · 使用预设媒体回执</span></div>'+
    '<a href="https://modelcontextprotocol.io/specification/2025-11-25/server/tools" target="_blank" rel="noopener noreferrer">MCP 工具规范 ↗</a>',
   bindLinks(studio,openView,signal){
    studio.addEventListener('click',event=>{
@@ -7362,8 +7601,8 @@ function practiceFeedback(q, choice) {
  }
  let extra='';
  if(q===agentPractice[2])extra=wrap(btn('下载分镜表 CSV','cut:csv')+btn('下载字幕 SRT','cut:srt'));
- if(q===agentPractice[2])extra+=segmentCue('cut');
- if(q===companyPractice[3])extra=segmentCue('evidence');
+ const demo=practiceDemo();
+ if(demo)extra+=segmentCue(demo);
  if(q.writeBrief)extra=wrap(btn('换成我的任务，写一张任务单','writeBrief'))+segmentCue('discuss');
  return '<strong>'+esc(q.result)+'</strong><p>'+esc(q.feedback)+'</p>'+extra;
 }
@@ -7378,12 +7617,16 @@ function practicePage() {
   '<div class="practiceWork"><figure>'+practiceFigure(q)+'</figure>'+
   '<div class="practiceTask"><h2 id="practiceAsk">'+esc(q.ask)+'</h2>'+
   '<div role="group" aria-labelledby="practiceAsk" class="practicePicks'+(q.choices?'':' practiceSystems')+'">'+
-   choices.map((label,i)=>btn('<span>'+String.fromCharCode(65+i)+'</span><b>'+label+'</b>','answer:'+i,'','aria-pressed="'+(i===selected)+'"')).join('')+'</div>'+
+   choices.map((label,i)=>btn('<span>'+(q.approvedRecord?i+1:String.fromCharCode(65+i))+'</span><b>'+label+'</b>','answer:'+i,'','aria-pressed="'+(i===selected)+'"')).join('')+'</div>'+
   '<div data-practice-feedback role="status" aria-live="polite" data-solved="'+practiceSolved()+'">'+practiceFeedback(q,selected)+'</div></div></div></section>';
 }
+function practiceDemo() {
+ const q=practiceQuestion();
+ return q===agentPractice[2]?'cut':q===companyPractice[3]?'evidence':null;
+}
 function practiceFoot() {
- const last=S.exercise===practiceParts[S.plate].length-1;
- const next=last?(S.plate===1?'去星邦取原片 →':'完成练习，回开场'):(S.plate===2 && S.exercise===3?'换一单试试 →':'下一步 →');
+ const demo=practiceDemo();
+ const next=demo?'同事演示 · '+segments[demo].link+' →':practiceQuestion().writeBrief?'完成练习，回开场':'下一步 →';
  return '<div class="practiceNav">'+btn(S.plate===1?'看 Agent 全景图':'看星邦底座图','intro:'+S.plate)+
   btn('重练两部分','practiceAgain')+'</div><div class="practiceNav">'+
   btn(S.exercise===0?(S.plate===1?'← 回开场':'← 回交接单'):'← 上一步','prev')+
@@ -7504,13 +7747,13 @@ function showIndex(){
  ].map(([label,action])=>btn(label,action)).join('');
  const topics=guide.map(g=>btn(esc(g.name),'jump:'+g.id,sel(S.mode==='guide'&&g===guide[S.t]))).join('');
  show('课程目录','<nav class="menuTracks" aria-label="课堂与自学">'+btn('<b>现场主线</b><span>七个问题，从认图到订票</span>','lesson:history')+btn('<b>课后探索</b><span>模型对比、四个实验、图解与案例</span>','explore')+agendaButton()+'</nav><nav class="courseParts" aria-label="两段主讲">'+parts+'</nav>'+
-  wrap(btn('练习一 · 处理少掉的两秒','practice:1')+btn('练习二 · 在星邦办这单','practice:2'))+
+  wrap(btn('练习一 · 处理少掉的两秒','practice:1')+btn('练习二 · 在星邦办这单','practice:2')+btn('选讲 · 郊游看懂 Skill 和 MCP','exhibit:skillStructure'))+
   '<details class="courseReferences"><summary>选讲与课后查阅 · 参考图和讲解索引</summary>'+
   '<nav class="courseReferenceLinks" aria-label="参考图与专题">'+references+'</nav>'+
   '<details class="courseTopicIndex"><summary>按讲解点查找（'+guide.length+'）</summary><div class="guideList">'+topics+'</div></details>'+
   '</details><div class="courseMenuTools">'+btn('回到开场图','startCourse')+btn('重置课堂选择','resetAsk')+'</div>');
 }
-function more(){show('讲解与文件',wrap(btn('下载讲解图','artwork','primary')+btn('架构目录','atlasIndex')+btn('讲解目录','index')+btn('演示分工','handoff')+btn('资料与出处','sources'))+block('现场操作','首页用左右键或翻页笔沿当前路线前进。点「演示分工」按时间跳到一段，点「课后探索」查阅扩展内容。按 0 回能力总览，1–9 查阅分层，F 切换全屏。选片、时间安排和口播保存在当前浏览器可用的本地存储中。')+wrap(btn('全屏','full')+btn(S.mode==='intro'&&S.plate===0?'保存能力全景原图 PNG':'保存当前画面 PNG','png')+btn('打印课堂讲义','print')+btn('重置课堂选择','resetAsk'))+block('两套文件怎么区分','示例 Skill 包包含 Python 3.8+ 程序、模板、六份原版分镜和字幕，镜头时长固定为 3 / 8 / 4 秒。现场交付稿会跟着你选的口播和时间分配变化。')+wrap(btn('下载示例 Skill 包','save:commute-ad.zip','primary')+btn('打开当前交付稿','jump:deliver'))+block('打印说明','课堂讲义采用统一示范答案，选用 017 并调整为 3 / 6 / 6 秒，包含全景、讲解要点和平台对照。临场选择请在交付页单独下载。'))}
+function more(){show('讲解与文件',wrap(btn('下载讲解图','artwork','primary')+btn('架构目录','atlasIndex')+btn('讲解目录','index')+btn('演示分工','handoff')+btn('资料与出处','sources'))+block('现场操作','首页用左右键或翻页笔沿当前路线前进。点「演示分工」按时间跳到一段，点「课后探索」查阅扩展内容。按 0 回能力总览，1–9 查阅分层，F 切换全屏。选片、时间安排和口播保存在当前浏览器可用的本地存储中。')+wrap(btn('全屏','full')+btn(S.mode==='intro'&&S.plate===0?'保存能力全景原图 PNG':'保存当前画面 PNG','png')+btn('打印课堂讲义','print')+btn('重置课堂选择','resetAsk'))+block('课堂交付 · 编导确认的 B 稿','装包镜头只有 6 秒，工位镜头加到 6 秒。第 9 秒切到工位。分镜和字幕已定，原片待授权。')+wrap(btn('打开 B 稿 · 3 / 6 / 6 秒','exhibit:handover','primary'))+block('课后试写 · 另存一份','示例 Skill 包保留原计划的六组分镜和字幕。独立草稿按你在试写区选的口播和配时生成。')+wrap(btn('下载示例 Skill 包 · 3 / 8 / 4 秒','save:commute-ad.zip')+btn('打开我的试写草稿','jump:deliver'))+block('打印说明','课堂讲义采用统一示范答案，选用 017 并调整为 3 / 6 / 6 秒，包含全景、讲解要点和平台对照。临场选择请在交付页单独下载。'))}
 function move(n){
  if(presenting==='cut')return n>0?startPractice(2):startPractice(1,2);
  if(presenting==='evidence')return startPractice(2,n>0?4:3);
@@ -7577,7 +7820,9 @@ function action(a){
  case 'set':S[b]=Number(c);if(b==='clip')S.assumedClip=false;break;
  case 'live':return live(b);
  case 'prev':move(-1);break;
- case 'next':move(1);break;
+ case 'next':
+  if(S.mode==='practice' && practiceDemo())return openSegment(practiceDemo());
+  move(1);break;
  case 'related':jump(['brief','agent','control','fact','pack','fact','method','service','cap','result'][group4()]);break;
  case 'index':return showIndex();
  case 'more':return more();

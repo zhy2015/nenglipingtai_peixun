@@ -38,7 +38,7 @@ opening_script='const teachingSets='+s(exercises)+';\n'
 opening_script+='const petPhotos='+s({key:'data:image/jpeg;base64,'+b('photos/'+key+'.jpg') for key in ('tabby','shiba')})+';\n'
 opening_script+='const modelScores='+s(json.loads(P('modelScores.json').read_text()))+';\n'
 opening_script+='\n'.join(P(name+'.js').read_text() for name in ['core','movieNight','evolutionCases','evolutionMap','openingEvolution','lessonPlan','localModels','aiHistory','learningLabs','historyLabs','teachingLab','openingFirst'])
-script+='\n'.join(P(p+'.js').read_text() for p in ['sources','media','receipt','lessons','talk','atlas','routes','tt','notes','exhibits','intro','harness6','model6','extensions6','archLab','skillFiles','skillRun','teachingStudio','skillStudio','mcpStudio','mcpTrace','openingClaw','openingConceptMap','openingHistoryMap','openingGuide','practice','ui'])
+script+='\n'.join(P(p+'.js').read_text() for p in ['sources','media','receipt','lessons','talk','atlas','routes','tt','notes','exhibits','intro','harness6','model6','extensions6','archLab','skillFiles','skillRun','outing','teachingStudio','skillStudio','mcpStudio','mcpTrace','openingClaw','openingConceptMap','openingHistoryMap','openingGuide','practice','ui'])
 cover=data['plates'][0]
 no_script=[]
 for section in poster_sections:
@@ -53,5 +53,5 @@ for section in poster_sections:
 shell=P('shell.html').read_text()
 shell=shell.replace('@@poster_alt',escape(cover['lead'])).replace('@@poster_text',''.join(no_script))
 cover_source='data:image/png;base64,'+b('opening-ai-map.png')
-P('site.html').write_text(shell.replace('@@css','\n'.join(P(n+'.css').read_text() for n in ['style','media','receipt','routes','tt','design','intro','opening','harness6','model6','archLab','skillStudio','skillFiles','skillRun','mcpStudio','mcpTrace','openingGuide','openingClawMap','openingHistoryMap','openingEvolution','evolutionMap','practice','aiHistory','teachingLab','localModels','learningLabs','lessonPlan'])).replace('@@cover',cover_source).replace('@@license',P('LICENSE-icons.txt').read_text().replace('--','- -')).replace('@@opening_js',opening_script).replace('@@js',script))
+P('site.html').write_text(shell.replace('@@css','\n'.join(P(n+'.css').read_text() for n in ['style','media','receipt','routes','tt','design','intro','opening','harness6','model6','archLab','skillStudio','skillFiles','skillRun','mcpStudio','mcpTrace','openingGuide','openingClawMap','openingHistoryMap','openingEvolution','evolutionMap','practice','aiHistory','teachingLab','localModels','learningLabs','lessonPlan','outing'])).replace('@@cover',cover_source).replace('@@license',P('LICENSE-icons.txt').read_text().replace('--','- -')).replace('@@opening_js',opening_script).replace('@@js',script))
 P('combined.js').write_text(opening_script+'\n'+script)

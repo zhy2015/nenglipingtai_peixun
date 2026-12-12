@@ -1,0 +1,92 @@
+/* A shared weather card stays on the left while the two questions change. */
+dialog:has(.outingLab){
+ --out:#185b4c;--line:#c9dcd5;--acc:var(--out);--ink:#17352f;
+ width:min(66rem,95vw);max-width:96vw;max-height:94dvh;padding:0;
+ color:var(--ink);border:1px solid #d3e1db;background:#fff;
+}
+dialog:has(.outingLab)>.topline{
+ top:0;position:sticky;z-index:2;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;
+ gap:.9rem;padding:1rem 1.65rem;background:#173e39;color:white;
+}
+dialog:has(.outingLab)>.topline h2{margin:0;font-size:1.72rem;line-height:1.34}
+dialog:has(.outingLab)>.topline button{flex:none;background:transparent;color:#fff;border-color:#91ada6;font-size:.97rem;padding:.43rem .72rem;min-height:44px}
+.outingLab{font-size:1.1rem;line-height:1.55}
+.outingLab [hidden],.outingLab[data-view=skill] .mcpMore,.outingLab[data-view=mcp] .skillMore{display:none}
+.outingLab button{font-size:1em;min-height:44px;border-color:var(--line);padding:.48em .75em}
+.outingLab button:hover{background:#eff8f3;color:var(--out);border-color:#649884}
+.outingLab button:focus-visible{outline-offset:-3px}
+.outingLab>nav{display:flex;gap:1.8rem;border-bottom:1px solid var(--line);padding:0 1.65rem}
+.outingLab>nav button{position:relative;color:#4e665e;padding:.55em .15em;letter-spacing:.01em;border:none;border-radius:0}
+.outingLab>nav span{margin-left:auto;align-self:center;color:#476558;font-size:max(13px,.85em)}
+.outingLab>nav b{font-size:1.14em;margin-right:.22em}
+.outingLab>nav button[aria-pressed=true]{color:var(--out);box-shadow:inset 0 -3px currentColor;font-weight:720}
+.outingTask{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:2rem;padding:1.4rem 1.65rem;align-items:center}
+.outingScene{margin:0;border:1px solid var(--line);border-radius:.72rem;background:#f6f9f5;overflow:hidden}
+.outingPicture svg{display:block;width:100%;aspect-ratio:2/1}
+.outingScene figcaption{padding:1em 1.1em .72em;display:flex;justify-content:space-between;gap:.55em;align-items:center}
+.outingScene figcaption span{font-weight:550;color:#425e56}
+.outingScene figcaption strong{font-size:1.3em}
+.outingPick,.outingPacks{display:grid;grid-template-columns:repeat(3,1fr);gap:.42em}
+.outingPick{padding:0 1em 1em}
+.outingPick button,.outingPacks button{padding:.45em .1em}
+.outingPick button[aria-pressed=true],.outingLab .outingQuery{border-color:var(--out);background:var(--out);color:#fff}
+.outingLesson{display:grid;gap:.66em;align-content:center}
+.outingLesson h3{font-size:1.36em;letter-spacing:-.025em}
+.outingLesson p{font-size:1em;color:#34544c;margin:0}
+.outingLesson h4{font-size:1.08em;margin:.23em 0 0}
+.outingPacks button{display:flex;flex-direction:column;gap:.22em;align-items:center;justify-content:center}
+.outingPacks svg{width:1.92em;height:1.92em;fill:none;stroke:var(--out);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.outingPacks button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--out);background:#e8f5e9;color:var(--out)}
+.outingFeedback{color:var(--out);background:#eef6ef;border-left:3px solid #669777;padding:.45em .65em;font-size:1em;line-height:1.55;min-height:4em;display:flex;align-items:center}
+.outingFeedback[data-retry=true]{background:#fdf4e4;color:#8b440d;border-color:#cd7520}
+.outingRoute{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.65em;margin:.36em 0}
+.outingRoute b{font-size:1em;line-height:1.4}
+.outingRoute div{display:grid;gap:.55em;color:#406457;text-align:center;font-size:.93em;font-weight:580}
+.outingRoute i{height:.65em;border-block:2px solid var(--out);position:relative;border-bottom-color:#99afa8}
+.outingRoute i:before,.outingRoute i:after{content:"";position:absolute;right:0;top:-.38em;border:solid var(--out);border-width:2px 2px 0 0;width:.54em;height:.54em;transform:rotate(45deg)}
+.outingRoute i:after{top:auto;right:auto;left:0;bottom:-.38em;transform:rotate(225deg);border-color:#99afa8}
+.outingRoute[data-sent=true] i,.outingRoute[data-sent=true] i:after{border-color:var(--out)}
+.outingLab .outingQuery:hover{background:#0c483a;color:white}
+.outingBridge{display:flex;align-items:center;flex-wrap:wrap;gap:.35em .6em;border-top:1px solid var(--line);padding:.95rem 1.65rem .5rem}
+.outingBridge p{font-size:1em;flex:1 0 100%;margin-bottom:.15rem}
+.outingBridge b{color:var(--out)}
+.outingBridge button{font-size:.93em;border:0;padding-inline:.5em;color:var(--out);background:#e9f3ee}
+.outingBridge button[data-swap]{color:white;background:var(--out);padding-inline:.85em}
+.outingBridge button[data-swap]:hover{background:#0c483a}
+.outingLab .outingBridge button.outingAdvanced{color:var(--out);background:transparent;text-decoration:underline;text-underline-offset:.22em}
+.outingLab .outingBridge button.outingAdvanced:hover:not(:disabled){color:var(--out);background:#eef6ef}
+.outingNotes{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25em 1em;font-size:max(13px,.85em);padding:.45rem 1.65rem .95rem;color:#526c62}
+.outingNotes a{color:#255d50;display:inline-block}
+.outingNotes a+a{margin-left:.6em}
+@media(max-width:800px){
+ dialog:has(.outingLab){width:96vw}
+ dialog:has(.outingLab)>.topline{padding:.62rem .92rem;gap:.4rem}
+ dialog:has(.outingLab)>.topline h2{font-size:clamp(17px,4.5vw,22px)}
+ dialog:has(.outingLab)>.topline button{padding:.25rem .55rem;font-size:14px}
+ .outingLab{font-size:clamp(15px,3.9vw,17px)}
+ .outingLab>nav{padding:0 1em;gap:1.25em}
+ .outingTask{grid-template-columns:1fr;gap:.86em;padding:.95em}
+ .outingScene{display:grid;grid-template-columns:32% minmax(0,1fr);gap:.3em .66em;align-items:center;padding-right:.55em}
+ .outingScene figcaption{flex-wrap:wrap;gap:0 .35em;padding:.34em 0 0;font-size:.94em}
+ .outingScene figcaption strong{font-size:1.08em}
+ .outingPicture{grid-row:1/3;height:100%}
+ .outingPicture svg{aspect-ratio:auto;width:100%;height:100%;min-height:90px}
+ .outingPick{padding:0 0 .45em;display:flex;gap:.25em}
+ .outingPick button{flex:1 0 auto;font-size:.92em;padding:.23em .28em}
+ .outingLesson{gap:.5em}
+ .outingLesson h3{font-size:1.18em}
+ .outingPacks button{gap:.05em;padding:.25em .1em}
+ .outingPacks svg{width:1.68em;height:1.68em}
+ .outingFeedback{min-height:0}
+ .outingBridge,.outingNotes{padding:.75em .95em}
+ .outingBridge button{font-size:.94em}
+ .outingRoute{gap:.37em}
+ .outingRoute div{font-size:.9em}
+}
+@media(max-width:380px){
+ .outingScene{grid-template-columns:25% minmax(0,1fr);gap:.15em .42em}
+ .outingTask,.outingLab>nav,.outingBridge,.outingNotes{padding-inline:.74em}
+ .outingRoute b{font-size:.92em}
+ .outingLab>nav{gap:.72em}
+ .outingLab>nav button{font-size:.96em}
+}

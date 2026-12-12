@@ -1,5 +1,9 @@
 // Fixed classroom handoff; the editable workshop keeps its own selections.
-const approvedCut = {clip:1,plan:1,open:1,end:0};
+const approvedCut = {clip:1,plan:1,open:1,end:0,shotStatus:[
+ '课堂 B 稿 · 编导已确认配时',
+ '课堂 B 稿 · 编导已确认配时。017 仅可预览，原片待授权。',
+ '课堂 B 稿 · 编导已确认配时。剪辑已核实工位镜头有 6 秒可用。'
+]};
 function exhibitText(value) {
  return '<pre class="exhibitFile">'+esc(value)+'</pre>';
 }
@@ -9,18 +13,20 @@ function cutDownload(ext) {
  download(new Blob([text],{type:mime+';charset=utf-8'}),'通勤杯-B稿-3-6-6.'+ext);
 }
 function showExhibit(id) {
- const isMcpDemo=['mcpExamples','mcpTool','mcpIntro'].includes(id);
- bookmarkArchPanel(isMcpDemo?'mcpExamples':id);
- if(isMcpDemo)return showMcpStudio();
+ if(id==='skillIntro')id='skillStructure';
+ if(id==='mcpIntro')id='mcpTool';
+ bookmarkArchPanel(id);
+ if(id==='skillStructure'||id==='mcpTool')return showOuting(id==='skillStructure'?'skill':'mcp');
+ if(id==='mcpExamples')return showMcpStudio();
  if(id==='loopDemo')return showLoop();
- if(id==='skillStructure'||id==='skillIntro')return showSkillStudio();
+ if(id==='skillPack')return showSkillStudio();
  if(Object.hasOwn(toolCards,id))return showToolExamples(id);
  if(Object.hasOwn(lessonExhibits,id))return showLessonExhibit(lessonExhibits[id]);
  const back=btn('回到图中','close');
  const sampleDownload=btn('下载通勤广告 Skill 包','save:commute-ad.zip','primary');
  switch(id){
  case 'skillFile':
-  return show('打开 commute-ad/SKILL.md', '<p>以下文字直接取自本页可下载的 ZIP。编导的交稿方法在这份文件里；包中的 Python 脚本可以把镜头表和口播写成 CSV 与 SRT。</p>'+exhibitText(specimenFiles['SKILL.md'])+wrap(sampleDownload+btn('看分镜模板','exhibit:template')+(modal.querySelector('[data-lesson="skill"]')?btn('返回 Skill 讲解','exhibit:skillStructure'):'')+back));
+  return show('打开 commute-ad/SKILL.md', '<p>以下文字直接取自本页可下载的 ZIP。编导的交稿方法在这份文件里；包中的 Python 脚本可以把镜头表和口播写成 CSV 与 SRT。</p>'+exhibitText(specimenFiles['SKILL.md'])+wrap(sampleDownload+btn('看分镜模板','exhibit:template')+(modal.querySelector('[data-lesson="skill"]')?btn('返回 Skill 讲解','exhibit:skillPack'):'')+back));
  case 'template':
   return show('assets/shots.csv · 包内模板','<p>这是脚本读取的三镜表。“{开场}”和“{收尾}”是随口播版本替换的字段。</p>'+exhibitText(specimenFiles['assets/shots.csv'])+wrap(sampleDownload+btn('查看使用说明','exhibit:skillFile')+back));
  case 'sourceFile':
@@ -87,7 +93,7 @@ const lessonExhibits={
  directTool:{
   title:'直接调用怎样接上工具？',lead:'宿主可以把一个工具名绑定到本地函数，也可以用适配代码把它转换为既有业务 API 请求。接口在任务开始前注册，实际执行仍要核对参数和权限。',
   rows:[['本地例子','宿主把读时长的请求交给已注册函数，函数调用本机媒体程序探测文件，返回秒数。'],['远端例子','同一工作台也可以把素材编号发到媒体服务器。服务器检查该项目的可见范围，查到文件后返回时长或错误。']],
-  actions:[['看本地函数读时长','exhibit:localTool'],['看媒体服务处理请求','exhibit:apiTool'],['对照 MCP 接入','exhibit:mcpTool']],sources:[]
+  actions:[['看本地函数读时长','exhibit:localTool'],['看媒体服务处理请求','exhibit:apiTool'],['对照 MCP 接入','exhibit:mcpExamples']],sources:[]
  },
  environmentOverview:{
   title:'文件和脚本实际在哪里？',lead:'宿主可以在编导电脑、公司服务器或隔离工作目录里调度代码。执行端需要能读输入、能运行所需程序，并能把产物写到可交付的位置。',
@@ -196,7 +202,7 @@ const lessonExhibits={
   title:'服务端 API · 同一功能交给媒体服务',lead:'团队的原片存放在媒体服务器时，工作台可以把工具调用转换成业务 API 请求。执行代码与数据放在能访问原片的位置。',
   sample:'调用方传入：项目 B、素材 CLIP-017\n媒体服务：校验身份和项目权限 → 定位原片 → 读取时长\n教学响应：{"clip_id":"CLIP-017","duration_s":6}',
   rows:[['为什么服务化','多台工作台可复用一套实现，媒体服务统一管理文件访问和版本。部署后还要处理认证、超时和错误。'],['如何让更多 Agent 使用','可以为每个客户端单独写 API 适配，也可以给现有 API 加 MCP 服务接口，公布同一工具的名字、用途和参数。']],
-  actions:[['看 MCP 怎样接这项能力','exhibit:mcpTool'],['对照本地实现','exhibit:localTool']],sources:['mcp']
+  actions:[['看 MCP 怎样接这项能力','exhibit:mcpExamples'],['对照本地实现','exhibit:localTool']],sources:['mcp']
  },
  pluginIntro:{
   title:'插件 · 一次安装带来哪些扩展？',lead:'插件是特定工作台识别和安装的扩展包。平台清单描述包的内容。下面用两种教学配置回答“我装完多了什么”。',
@@ -217,7 +223,7 @@ const lessonExhibits={
  planChoices:{
   title:'模型推理与任务分解',lead:'本例可以拆成核对商品事实、准备分镜稿和查可用镜头。模型给出下一步或简短计划，工具返回的新事实可以改变余下步骤。',
   rows:[['短任务可直接完成','若只要求把已给口播改短，模型可以直接回复。复杂任务可由模型动态安排，也可由工作台预设固定节点。'],['何时载入 Skill','可以在首次请求前按明确规则选入，也可让模型先看简介、匹配后再读取。若正文是后读的，它要进入后续模型调用才能影响输出。']],
-  actions:[['打开技能说明与模板','exhibit:skillIntro'],['看模型可交付哪些结果','exhibit:modelReply']],sources:['skills','loop']
+  actions:[['打开技能说明与模板','exhibit:skillPack'],['看模型可交付哪些结果','exhibit:modelReply']],sources:['skills','loop']
  },
  executeLoop:{
   title:'一次具体执行 · 从提议到回执',lead:'模型提出要查装包镜头。运行程序检查工具是否开放、参数是否有效、当前项目允许什么操作。获准后才调素材服务。',

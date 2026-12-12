@@ -34,7 +34,7 @@ function showMcpStudio(){
   summaryText:'剪辑问“017 号装包镜头够剪 8 秒吗？”跟着这条请求，看到模型拿到测量结果。',
   hero:'<figure class="mcClip"><img src="'+filmSource+'" alt="通勤杯放入包侧袋的教学分镜">'+
    '<figcaption>CLIP-017 · 装包镜头</figcaption></figure>',
-  footer:'<div>'+btn('回到图中','close','primary')+'<span class="mcSimulation">教学模拟 · 使用预设媒体回执</span></div>'+
+  footer:'<div>'+btn('回郊游例子','exhibit:mcpTool','primary')+btn('回到图中','close')+'<span class="mcSimulation">教学模拟 · 使用预设媒体回执</span></div>'+
    '<a href="https://modelcontextprotocol.io/specification/2025-11-25/server/tools" target="_blank" rel="noopener noreferrer">MCP 工具规范 ↗</a>',
   bindLinks(studio,openView,signal){
    studio.addEventListener('click',event=>{

@@ -146,8 +146,8 @@ function practiceFeedback(q, choice) {
  }
  let extra='';
  if(q===agentPractice[2])extra=wrap(btn('下载分镜表 CSV','cut:csv')+btn('下载字幕 SRT','cut:srt'));
- if(q===agentPractice[2])extra+=segmentCue('cut');
- if(q===companyPractice[3])extra=segmentCue('evidence');
+ const demo=practiceDemo();
+ if(demo)extra+=segmentCue(demo);
  if(q.writeBrief)extra=wrap(btn('换成我的任务，写一张任务单','writeBrief'))+segmentCue('discuss');
  return '<strong>'+esc(q.result)+'</strong><p>'+esc(q.feedback)+'</p>'+extra;
 }
@@ -162,12 +162,16 @@ function practicePage() {
   '<div class="practiceWork"><figure>'+practiceFigure(q)+'</figure>'+
   '<div class="practiceTask"><h2 id="practiceAsk">'+esc(q.ask)+'</h2>'+
   '<div role="group" aria-labelledby="practiceAsk" class="practicePicks'+(q.choices?'':' practiceSystems')+'">'+
-   choices.map((label,i)=>btn('<span>'+String.fromCharCode(65+i)+'</span><b>'+label+'</b>','answer:'+i,'','aria-pressed="'+(i===selected)+'"')).join('')+'</div>'+
+   choices.map((label,i)=>btn('<span>'+(q.approvedRecord?i+1:String.fromCharCode(65+i))+'</span><b>'+label+'</b>','answer:'+i,'','aria-pressed="'+(i===selected)+'"')).join('')+'</div>'+
   '<div data-practice-feedback role="status" aria-live="polite" data-solved="'+practiceSolved()+'">'+practiceFeedback(q,selected)+'</div></div></div></section>';
 }
+function practiceDemo() {
+ const q=practiceQuestion();
+ return q===agentPractice[2]?'cut':q===companyPractice[3]?'evidence':null;
+}
 function practiceFoot() {
- const last=S.exercise===practiceParts[S.plate].length-1;
- const next=last?(S.plate===1?'去星邦取原片 →':'完成练习，回开场'):(S.plate===2 && S.exercise===3?'换一单试试 →':'下一步 →');
+ const demo=practiceDemo();
+ const next=demo?'同事演示 · '+segments[demo].link+' →':practiceQuestion().writeBrief?'完成练习，回开场':'下一步 →';
  return '<div class="practiceNav">'+btn(S.plate===1?'看 Agent 全景图':'看星邦底座图','intro:'+S.plate)+
   btn('重练两部分','practiceAgain')+'</div><div class="practiceNav">'+
   btn(S.exercise===0?(S.plate===1?'← 回开场':'← 回交接单'):'← 上一步','prev')+

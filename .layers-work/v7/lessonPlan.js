@@ -8,7 +8,7 @@ const lessonPlan=[
   cue:'先挑邀请草稿，再看影院截图。点「AI 实测」读回放，核对它有没有凭空保证连座。两张票超了 5 元，等谁同意才能下单？',
   link:'进入订票情境',path:'intro/0/history/chat'},
  {id:'ad',minutes:25,role:'主讲',title:'通勤杯广告，少掉两秒怎么办？',
-  cue:'请大家当编导。计划要 8 秒，工具只查到 6 秒。确认改法后，回到 Agent 全景图找出谁提议、谁查证、谁拍板。',
+  cue:'请大家当编导。计划要 8 秒，工具只查到 6 秒。回到全景图找出谁提议、谁查证、谁拍板。分不清 Skill 和 MCP 时，点「郊游带什么」。',
   link:'当一回编导',path:'intro/1/practice'},
  {id:'cut',minutes:18,role:'同事演示',title:'把编导确认的 B 稿交给剪辑',
   cue:'演示同事走完两轮，停在确认处等大家表态。下载分镜表和字幕，核对第 9 秒是否一起换镜。结尾留个问题，剪辑拿到原片了吗？',
@@ -113,7 +113,7 @@ function handoff(){
   <div class="planTotals">${Object.entries(totals).map(([who,time])=>`<span>${who} <b>${time}</b> 分钟</span>`).join('')}</div>
   <p class="planHint">时间从开讲算起。点各段的按钮，可以直接进入对应练习或演示。</p>
   <ol>${rows}</ol>
-  <div class="planExtra"><p><b>选讲</b>　有时间再对照其他 AI 回答，或拆开看一次工具调用。模型排行、四个实验和详细架构留到课后。</p>${btn('课后探索 →','explore')}</div>
+  <div class="planExtra"><p><b>选讲</b>　有时间再对照其他 AI 回答，或拆开看一次工具调用。模型排行、四个实验和详细架构留到课后。</p><div>${btn('郊游带什么 · Skill 和 MCP','exhibit:skillStructure')}${btn('课后探索 →','explore')}</div></div>
  </div>`);
 }
 function segmentCue(id){
@@ -126,6 +126,6 @@ function segmentCue(id){
  return `<aside class="segmentCue">
   <b>接下来 · ${item.range} 分钟　${item.role}</b>
   <p>${cues[id]}</p>
-  ${id==='discuss'?'':btn(item.link+' →','lesson:'+id)}
+  ${id==='discuss'?'':btn(item.link+' →','lesson:'+id)+btn('自学跳过演示','lesson:'+(id==='cut'?'company':'fan'))}
  </aside>`;
 }

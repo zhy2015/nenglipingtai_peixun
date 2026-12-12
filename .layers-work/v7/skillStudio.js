@@ -7,10 +7,10 @@ const skillViews = [
 function showSkillStudio(){
  showTeachingStudio({
   kind:'skill',title:'一份 Skill 怎样交出六版分镜？',views:skillViews,
-  summaryText:'通勤杯的 15 秒广告，从编导给需求，到剪辑拿到分镜表和字幕。',
+  summaryText:'原版模板按 3、8、4 秒写。核实素材后，课堂 B 稿才改为 3、6、6 秒。',
   hero:'<figure class="skHeroFilm"><img src="'+filmSource+'" alt="分镜示意，玄关拿杯、地铁装包、杯子立在工位">'+
    '<figcaption><span>玄关 · 3 秒</span><span>装包 · 8 秒</span><span>工位 · 4 秒</span></figcaption></figure>',
-  footer:'<div>'+btn('查看完整 SKILL.md','exhibit:skillFile','primary')+btn('下载示例包 ZIP','save:commute-ad.zip')+'</div>'+
+  footer:'<div>'+btn('查看完整 SKILL.md','exhibit:skillFile','primary')+btn('下载示例包 ZIP','save:commute-ad.zip')+btn('回郊游例子','exhibit:skillStructure')+'</div>'+
    '<a href="'+esc(diagramSources.skills[1])+'" target="_blank" rel="noopener noreferrer">Agent Skills 规范 ↗</a>'
  });
 }
