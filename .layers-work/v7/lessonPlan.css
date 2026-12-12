@@ -1,0 +1,159 @@
+/* The lesson has one live sequence. The five self-study tabs share its reading area. */
+#nav .trackSwitch { display:flex; align-items:stretch; align-self:stretch; margin-right:auto; gap:1.1rem }
+#nav .trackSwitch button {
+ display:flex; gap:.46rem; align-items:center; justify-content:center; min-height:44px;
+ font-size:1.07rem; color:#51605f; border:none; border-radius:0; padding:0 .48rem;
+}
+#nav .trackSwitch svg {
+ width:1.35rem; height:1.35rem; fill:none; stroke:currentColor; stroke-width:1.75;
+ stroke-linejoin:round; stroke-linecap:round;
+}
+#nav .trackSwitch [aria-pressed="true"] {
+ color:#0a5849; box-shadow:inset 0 -3px #0f6451; font-weight:710;
+}
+#nav .trackSwitch button:hover { background:#eff6f2 }
+#nav:has(.trackSwitch) { gap:2rem; padding-block:0 }
+#nav .openingUtilities .agendaButton { color:#0b594b; font-weight:680 }
+#nav .agendaButton,#nav .trackSwitch button { white-space:nowrap }
+#nav .trackSwitch button:focus-visible,.menuTracks button:focus-visible,.lessonAgenda button:focus-visible {
+ outline:3px solid #995c1b; outline-offset:-3px;
+}
+.onOpening .posterLayout[data-track="live"] .evoResources,
+.onOpening .posterLayout[data-track="study"] .posterParts,
+#initialOpening .toPractice { display:none }
+.eraByline span {
+ display:inline-block; margin-right:.68rem; padding:.08rem .46rem;
+ background:#dbece4; color:#115343; border-radius:.25rem; font-size:.91rem;
+}
+.aiHistory .studyIntro .historyLead { padding-block:.85rem .7rem }
+.studyIntro .localNav {
+ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); padding:0; background:none;
+ gap:0; margin:0 0 1.14rem; border:1px solid #aec9be; overflow:hidden;
+}
+.studyIntro .localNav button {
+ display:grid; justify-content:center; justify-items:start; padding:.55rem .5rem; gap:.08rem; border:none;
+ border-radius:0; text-align:left;
+}
+.studyIntro .localNav button+button { border-left:1px solid #aec9be }
+.studyIntro .localNav small { font-weight:530; color:inherit; font-size:.91rem; font-variant-numeric:tabular-nums }
+.studyIntro .localNav strong { font-size:1.24rem }
+.studyIntro .localNav [aria-pressed=true] small { color:#ffdf9c }
+.studyIntro .localNav button:focus-visible { outline-color:#bc7637 }
+.posterLayout[data-track="study"] .evoResources {
+ margin-top:.25rem; border-top:1px solid #c7d7cf; padding:.82rem 0 .4rem;
+ align-items:baseline; column-gap:1.45rem;
+}
+.evoResources h2 { font-size:1.12rem; color:#15483f }
+.posterLayout[data-track="study"] .evoResources :is(button,summary) { font-size:1.02rem; min-height:44px }
+.menuTracks {
+ display:grid; align-items:stretch; gap:.56rem; grid-template-columns:1fr 1.12fr auto;
+ padding-block:.35rem .95rem;
+}
+.menuTracks button { text-align:left; background:#f2f7f3; color:#114e40; padding:.7rem; min-height:44px }
+.menuTracks span { display:block; font-size:.96rem; line-height:1.45; color:#345a51; margin-top:.18rem }
+.menuTracks button:hover,.planExtra button:hover,.planRow button:hover { background:#dcece5; color:#144639 }
+.menuTracks .agendaButton { background:#114f45; color:white }
+.menuTracks .agendaButton:hover { color:white; background:#0c392e }
+#modal:has(.lessonAgenda) { width:min(96vw,69rem); padding:1.4rem 1.8rem }
+#modal:has(.lessonAgenda)>.topline {
+ position:sticky; top:-1.42rem; z-index:1; background:white; padding:.6rem 0;
+}
+.lessonAgenda { color:#163f35; line-height:1.5 }
+.planTotals {
+ display:flex; justify-content:space-around; gap:.4rem; padding:.8rem .5rem;
+ background:#114f45; color:#fff; border-radius:.48rem; font-size:1rem;
+}
+.planTotals b { font-size:1.35rem; color:#ffdfaa; font-variant-numeric:tabular-nums }
+.planHint { margin:.65rem 0; color:#48635b; font-size:1rem }
+.lessonAgenda ol { margin:0; padding:0; list-style:none }
+.planRow {
+ display:grid; grid-template-columns:6.7rem minmax(0,1fr) 10rem; align-items:center; gap:1rem;
+ padding:.84rem .72rem; border-top:1px solid #cddbd4;
+}
+.planRow[aria-current] { background:#eff7f1; box-shadow:inset .25rem 0 #226955 }
+.planTime { display:grid; gap:.15rem; font-variant-numeric:tabular-nums; align-self:start }
+.planTime b { color:#0a5849; font-size:1.21rem }
+.planTime span { font-size:.94rem; color:#435f57 }
+.planContent h3 { display:flex; align-items:baseline; gap:.61rem; font-size:1.18rem; color:#153b34 }
+.planContent h3 span { flex:none; color:#175c4b; font-size:.96rem; font-weight:600 }
+.planContent p,.planExtra p { color:#364f47; font-size:1.01rem; line-height:1.52; margin-top:.26rem }
+.planRow[data-period="cut"] h3 span,.planRow[data-period="evidence"] h3 span { color:#8a480e }
+.planRow button,.planExtra button {
+ justify-self:end; min-height:44px; font-size:1rem; white-space:nowrap;
+ color:#155141; border:1px solid #a7bfb3; padding:.5rem .72rem;
+}
+.planExtra { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.88rem; background:#f3f6f2 }
+.segmentCue {
+ display:grid; grid-template-columns:1fr auto; gap:.16rem .8rem; align-items:center;
+ margin-top:.7rem; padding:.65rem 0 0; border-top:1px solid #a3b8b4;
+}
+.segmentCue b { font-size:1rem; color:#184c43 }
+.segmentCue p { font-size:1rem; grid-column:1 }
+.segmentCue button { grid-row:1/3; grid-column:2; white-space:nowrap; color:#184c43 }
+@media screen and (max-width:1100px) {
+ #nav:has(.trackSwitch) { gap:1rem }
+ #nav .trackSwitch { gap:.6rem }
+ #nav .courseUtilities button { padding-inline:.48rem }
+ .planRow { grid-template-columns:6rem minmax(0,1fr) 9.4rem; gap:.68rem }
+ .segmentCue { display:block }
+ .segmentCue button { margin-top:.45rem }
+}
+@media screen and (max-width:760px) {
+ #nav:has(.trackSwitch) { gap:0; padding-top:.15rem; flex-wrap:wrap }
+ #nav .trackSwitch { order:3; width:100%; gap:0; border-top:1px solid #edf1ee }
+ #nav .trackSwitch button { flex:1; font-size:1rem }
+ #nav .openingUtilities { gap:.02rem }
+ #nav .openingUtilities button,#nav .courseUtilities button { padding-inline:.31rem; font-size:clamp(12px,3.45vw,15px); min-height:44px }
+ #nav .courseUtilities { gap:.15rem }
+ .liveIntro .eraStrip { grid-template-columns:repeat(12,minmax(0,1fr)) }
+ .liveIntro .eraStrip button { grid-column:span 3 }
+ .liveIntro .eraStrip button:nth-child(n+5) { grid-column:span 4 }
+ .aiHistory .studyIntro .historyLead { gap:.06rem; padding-top:0 }
+ .aiHistory .studyIntro .historyLead button { font-size:.9rem }
+ .studyIntro .localNav { grid-template-columns:repeat(4,minmax(0,1fr)) }
+ .studyIntro .localNav button { padding:.45rem .15rem; justify-items:center }
+ .studyIntro .localNav button:first-child {
+  grid-column:span 4; grid-auto-flow:column; align-items:center; gap:.57rem; border-bottom:1px solid #aec9be;
+ }
+ .studyIntro .localNav button:nth-child(2) { border-left:none }
+ .studyIntro .localNav strong { font-size:clamp(13px,3.75vw,16px) }
+ .studyIntro .localNav small { font-size:.8rem }
+ .posterLayout[data-track="study"] .evoResources { gap:.4rem 1rem; display:grid; grid-template-columns:100% }
+ .evoResources .posterMore { display:grid; grid-area:auto; justify-items:start; gap:0 }
+ .posterLayout[data-track="study"] .evoResources summary { padding-block:.7rem }
+ .eraTurns .toPractice { font-size:.9rem; padding-inline:.44rem }
+ .menuTracks { grid-template-columns:1fr 1fr }
+ .menuTracks .agendaButton { grid-column:1/-1; text-align:center }
+ #modal:has(.lessonAgenda) { padding:.9rem }
+ #modal:has(.lessonAgenda)>.topline { top:-.93rem; padding:.48rem 0 }
+ #modal:has(.lessonAgenda) h2 { font-size:1.28rem }
+ .planTotals { display:grid; grid-template-columns:auto auto; gap:.26rem .5rem; font-size:.9rem }
+ .planTotals b { font-size:1.08rem }
+ .planRow { grid-template-columns:5.1rem 1fr; gap:.53rem; padding:.76rem .42rem }
+ .planRow button { grid-column:2; justify-self:start }
+ .planTime b { font-size:1.02rem }
+ .planTime span,.planContent h3 span { font-size:.88rem }
+ .planContent h3 { display:grid; gap:.14rem; font-size:1.08rem }
+ .planContent p,.planExtra p { font-size:.94rem }
+ .planExtra { display:grid; gap:.65rem }
+ .planExtra button { justify-self:start }
+ .practiceTop { flex-wrap:wrap; gap:.28rem .4rem }
+ .practiceClock { order:3; width:100% }
+}
+@media screen and (max-width:410px) {
+ #nav:has(.trackSwitch) .brand span,#nav:has(.courseNav) .brand span { display:none }
+ #nav .openingUtilities { gap:.4rem }
+ .eraTurns .toPractice { font-size:.85rem; padding-inline:.25rem }
+}
+
+.labHeading [data-teaching] em {
+ font-size:.9em; font-style:normal; color:inherit; padding-right:.5em;
+ border-right:1px solid currentColor;
+}
+.demoClock { color:#24574a; font-size:1rem; font-variant-numeric:tabular-nums }
+@media screen and (max-width:760px){
+ .labHeading [data-teaching]:has(em) { flex-direction:column; gap:0; line-height:1.32 }
+ .labHeading [data-teaching] em { padding:0; border:0 }
+ .labHeading [data-teaching]:has(em) svg { display:none }
+ footer:has(.demoClock) .courseTurn button { font-size:clamp(.79rem,3.65vw,1rem); padding-inline:.44rem }
+}

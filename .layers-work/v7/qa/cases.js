@@ -202,11 +202,11 @@ function verifyOpeningGuide(posterPage){
   clickButton('[data-open-claw-map]',posterPage);
   check(location.hash==='#intro/0/openclaw' && panel('claw'),'Direct route opens the architecture');
   clickVisible('close',modal);
-  check(location.hash==='#intro/0' && document.activeElement===posterPage.querySelector('[data-open-claw-map]'),'Closing architecture restores the opening button');
+  check(location.hash===studyHash && document.activeElement===posterPage.querySelector('[data-open-claw-map]'),'Closing architecture restores the opening button');
   follow('intro/0/timeline');
   check(modal.open && panel('timeline'),'Timeline deep link opens on the chart');
   clickVisible('close',modal);
-  check(location.hash==='#intro/0' && document.activeElement?.hasAttribute('data-opening-guide'),'Closing timeline restores the opening guide button');
+  check(location.hash===studyHash && document.activeElement?.hasAttribute('data-opening-guide'),'Closing timeline restores the opening guide button');
 }
 function verifyOpening() {
   const expected = ['钥匙、手机，还有我的水。','出门前，你也要找水杯吗？','赶地铁，顺手带杯水。'];
@@ -224,7 +224,7 @@ function verifyOpening() {
     follow('intro/0');
     clickButton('.historyLead [data-into-movie]',stage('poster'));
     verifyEvolution(stage('poster'));
-    follow('intro/0');
+    follow('intro/0/explore');
     verifyOpeningGuide(stage('poster'));
     const home=stage('poster');
     const atlas=home.querySelector('details[data-original-atlas]');
@@ -258,7 +258,7 @@ function verifyOpening() {
     for(const id of groups.flat()){
       clickButton('[data-capability="'+id+'"]',stage('overview'));
       const example=stage('example');
-      check(example.dataset.capId===id && location.hash==='#intro/0','Wrong inline example for '+id);
+      check(example.dataset.capId===id && location.hash===studyHash,'Wrong inline example for '+id);
       const item=capabilityGroups.flatMap(group=>group.items).find(item=>item.id===id);
       check(item && [item.request,item.resultTitle,...item.results,item.condition].every(text=>example.innerText.includes(text)),'Incomplete business example for '+id);
       check(!examples.has(example.innerText),'Duplicate example for '+id);

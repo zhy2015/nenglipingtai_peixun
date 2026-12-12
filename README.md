@@ -1,6 +1,6 @@
 # 星邦内部培训网页
 
-面向编导、设计、剪辑和投放同事的交互课件。部署物是一份可离线打开的 HTML。[线上首页](https://test.bondtechdigital.com/#intro/0) · [产品时间线](https://test.bondtechdigital.com/#intro/0/timeline) · [Agent 全景图](https://test.bondtechdigital.com/#intro/1)
+面向编导、设计、剪辑和投放同事的交互课件。部署物是一份可离线打开的 HTML。[现场主线](https://test.bondtechdigital.com/#intro/0) · [演示分工](https://test.bondtechdigital.com/#intro/0/agenda) · [课后探索](https://test.bondtechdigital.com/#intro/0/explore) · [产品时间线](https://test.bondtechdigital.com/#intro/0/timeline) · [Agent 全景图](https://test.bondtechdigital.com/#intro/1)
 
 ## 发给 HarryBot 的提示词
 

@@ -134,14 +134,11 @@ document.addEventListener('click',e=>{
  if(b.dataset.trial)return tryExperiment(b);
  if(b.dataset.era || b.dataset.backHistory){
   const item=historyPages.find(m=>m.id===(b.dataset.era || b.dataset.backHistory));
-  if(item)turnEra(item,!b.closest('.eraStrip'));
+  if(item)turnEra(item,!b.closest('.eraStrip,.localNav'));
  }
 });
 document.addEventListener('keydown',e=>{
  if(e.isComposing || e.target.tagName==='INPUT' || e.altKey || e.metaKey || e.ctrlKey || !e.target.closest?.('.aiHistory') || !['ArrowRight','ArrowLeft'].includes(e.key))return;
  e.preventDefault();
- const strip=e.target.closest('.eraStrip');
- const i=strip?Math.min(eraIndex(),aiMilestones.length-1):eraIndex();
- const item=(strip?aiMilestones:historyPages)[i+(e.key==='ArrowRight'?1:-1)];
- if(item)turnEra(item,!e.target.closest('.eraStrip'));
+ stepHistory(e.key==='ArrowRight',!!e.target.closest('.eraStrip,.localNav'));
 });

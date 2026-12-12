@@ -5,7 +5,7 @@ const onlineTeaching=location.origin===teachingSite;
 
 function teachingButton(id){
  if(!teachingSets[id])return '';
- return `<button type="button" data-teaching="${id}" aria-haspopup="dialog">AI 实测 <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>`;
+ return `<button type="button" data-teaching="${id}" aria-haspopup="dialog">${id==='reason'?'':'<em>选讲</em>'}AI 实测 <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>`;
 }
 
 function teachingPrompt(item){

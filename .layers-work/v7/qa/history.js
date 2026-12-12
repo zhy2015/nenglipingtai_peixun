@@ -12,14 +12,14 @@ function clickButton(selector,root){
   button.click();
 }
 function verifyHistory(home){
-  const ids=['rules','learn','vision','language','chat','reason','agent','local'];
+  const ids=['rules','learn','vision','language','chat','reason','agent'];
   const strip=home.querySelector('.eraStrip'),panel=home.querySelector('#historyStage');
-  check([...strip.querySelectorAll('[data-era]')].map(b=>b.dataset.era).join()===ids.join(),'Eight milestones on the opening timeline');
+  check([...strip.querySelectorAll('[data-era]')].map(b=>b.dataset.era).join()===ids.join(),'Seven milestones on the live timeline');
   const trigger=name=>clickButton('[data-trial="'+name+'"]',panel);
   for(const id of ids){
     clickButton('[data-era="'+id+'"]',strip);
     check(location.hash==='#intro/0/history/'+id && panel.dataset.eraId===id,'Correct chapter '+id);
-    check(panel.querySelector('.eraSources a[href^="https://"]') && panel.innerText.includes(id==='local'?'公开评测':'课堂模拟'),'Dated history and simulation '+id);
+    check(panel.querySelector('.eraSources a[href^="https://"]') && panel.innerText.includes('课堂模拟'),'Dated history and simulation '+id);
     check(home.scrollWidth<=home.clientWidth+2,'Readable history '+id);
     if(['rules','language','chat','reason','agent'].includes(id)){
       clickButton('[data-teaching="'+id+'"]',panel);
@@ -78,13 +78,30 @@ function verifyHistory(home){
       clickButton('[data-case-collapse]',home);
       clickButton('[data-back-history]',home);
     }
-    if(id==='local')verifyComputer(home,panel);
   }
+  check(!!panel.querySelector('.toPractice')&&!panel.querySelector('[data-era="local"]'),'Live sequence goes straight to the ad');
+  check(!home.querySelector('.evoResources').getClientRects().length,'Optional resources are off the live route');
+  clickButton('[data-track-option="study"]',document);
+  const study=document.querySelector('.openingDemo');
+  check(location.hash===studyHash && study.querySelectorAll('.localNav button').length===5,'Five independent topics');
+  check(study.scrollWidth<=study.clientWidth+2 && study.innerText.includes('公开评测'),'Readable scores and resources');
+  check(!study.querySelector('.liveIntro').getClientRects().length && !!study.querySelector('.evoResources').getClientRects().length,'Self-study material and resources');
+  verifyComputer(study,study.querySelector('#historyStage'));
+  clickButton('[data-track-option="live"]',document);
+  check(location.hash==='#intro/0/history/agent','Resume the live problem');
+  clickButton('#nav [data-a="handoff"]',document);
+  const rows=modal.querySelectorAll('.planRow');
+  check(rows.length===9 && modal.querySelectorAll('.planRow button').length===8,'Every teaching slot has a link');
+  check(Array.from(rows,r=>r.querySelector('.planTime b').textContent).join()==='00–20,20–35,35–60,60–78,78–88,88–118,118–130,130–150,150–180','A full 3-hour class');
+  check(modal.innerText.includes('110 分钟') && modal.scrollWidth<=modal.clientWidth+2,'Readable live plan');
+  clickButton('[data-period="ad"] button',modal);
+  check(location.hash==='#intro/1/practice' && !modal.open,'Start teaching at the ad');
+  clickButton('#nav [data-a="intro:0"]',document);
 }
 function verifyComputer(home,panel){
   const pick=value=>clickButton('[data-pick="'+value+'"]',panel);
   const exercise=slug=>{
-    clickButton('.localNav [data-era="local/'+slug+'"]',panel);
+    clickButton('.localNav [data-era="local/'+slug+'"]',home);
     check(location.hash==='#intro/0/history/local/'+slug && panel.dataset.eraId==='local/'+slug,'Experiment URL '+slug);
     check(panel.querySelector('.eraSources a[href^="https://"]') && panel.innerText.includes('课堂模拟'),'Simulation and source '+slug);
     check(home.scrollWidth<=home.clientWidth+2 && panel.scrollWidth<=panel.clientWidth+2,'Readable '+slug);

@@ -9,7 +9,7 @@ function readFirstRoute(){
  const firstPage=$('initialOpening');
  const step=currentEvolutionStep();
  showOpeningEntry();
- firstPage.hidden=!step && !location.hash.startsWith('#intro/0/history/') && !['','#intro/0',evolutionOverviewHash].includes(location.hash);
+ firstPage.hidden=!step && !location.hash.startsWith('#intro/0/history/') && !['','#intro/0',evolutionOverviewHash,studyHash,agendaHash].includes(location.hash);
  if(modal.open)modal.close();
  const active=firstPage.querySelector('[data-evolution-step][aria-expanded="true"]');
  if(active && active.dataset.evolutionStep!==step)setInlineCase(active,false);

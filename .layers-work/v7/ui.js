@@ -5,7 +5,8 @@ const remember=()=>{try{localStorage.setItem(key,JSON.stringify(S))}catch{}};
 const book=[['system',0],['system',1],...['sys','path','tt'].flatMap(op=>[0,1,2,3].map(n=>[op,n])),['future',0]],inBook=()=>S.mode==='book';
 function openBook(op,n){S.mode='book';S.section=Math.max(0,book.findIndex(x=>x[0]===op&&x[1]===n))}
 function bookPage(t=S.section){let [op,n]=book[t];return ({system:()=>structure(n,S.cycle),sys:()=>systemDetail(n),path:()=>routes(n),tt:()=>ttPage(n),future:future4})[op]()}
-function readHash(){
+function readHash(state=history.state){
+ presenting=state?.presenting||null;
  let h=location.hash.slice(1).split('/'),n=h.slice(1).map(Number);
  if(h[0]==='intro' && practiceParts[n[0]] && h[2]==='practice')return startPractice(n[0],n[2]-1);
  if(currentArchPanel()){atPlate(1);return}
@@ -23,6 +24,7 @@ function download(blob,name){let a=document.createElement('a');a.href=URL.create
 function save(n){let raw=Uint8Array.from(atob(files[n]),c=>c.charCodeAt(0));download(new Blob([raw],{type:n.endsWith('.zip')?'application/zip':n.endsWith('.csv')?'text/csv;charset=utf-8':'application/x-subrip'}),n)}
 function live(ext){download(new Blob([ext==='csv'?csv():srt()],{type:ext==='csv'?'text/csv;charset=utf-8':'application/x-subrip'}),'通勤广告-开头'+(S.open+1)+'-收尾'+(S.end+1)+'-'+time().slice(1).map((n,i)=>n-time()[i]).join('-')+'.'+ext)}
 function draw(sync=true,scroll=true){
+ if(sync)presenting=null;
  let m=S.mode,talk=m==='guide',deepMode=m==='deep';
  const opening=m==='intro'&&S.plate===0;
  const practice=m==='practice';
@@ -30,10 +32,10 @@ function draw(sync=true,scroll=true){
  document.body.classList.toggle('onOpening',opening);
  const brand=btn('星邦　<span>AI 工作台</span>','intro:0','brand');
  $('nav').innerHTML=opening
-  ?brand+'<nav class="openingUtilities" aria-label="课程工具">'+btn('课程目录','index')+btn('资料与导出','more')+'</nav>'
+  ?brand+trackSwitch()+'<nav class="openingUtilities" aria-label="课程工具">'+agendaButton()+btn('课程目录','index')+btn('资料与导出','more')+'</nav>'
   :brand+'<nav class="courseNav" aria-label="课程主线">'+courseParts.map(p=>
    btn((p.plate===1?'第一部分':'第二部分')+' · '+p.nav,(practice?'practice:':'intro:')+p.plate,sel(part===p.plate),'aria-pressed="'+(part===p.plate)+'"')
-  ).join('')+'</nav><div class="right courseUtilities">'+btn('课程目录','index')+btn('全屏','full')+btn('资料与导出','more')+'</div>';
+  ).join('')+'</nav><div class="right courseUtilities">'+agendaButton()+btn('课程目录','index')+btn('全屏','full')+btn('资料与导出','more')+'</div>';
  const firstPage=$('initialOpening');
  if(opening && firstPage && openingLesson.step==='poster'){
   firstPage.removeAttribute('id');
@@ -47,7 +49,7 @@ function draw(sync=true,scroll=true){
  btn('回到总图','intro:'+S.plate)+'<span class="grow extra">平台入口仅在点击时联网　·　以实际账号权限为准</span>'+btn('资料与出处','sources')+btn('上一页','prev')+(S.cat<catalogs.length-1?btn('下一页','next','primary'):btn('讨论与分工','handoff','primary'));
  for(const el of document.querySelectorAll('#nav button,#app button'))if(el.classList.contains('sel')||el.parentElement.querySelector(':scope > button.sel'))el.setAttribute('aria-pressed',el.classList.contains('sel')?'true':'false');
  if(sync&&location.hash!=='#'+route())try{history.pushState(null,'','#'+route())}catch{}
- if(opening)showOpeningEntry();
+ if(opening){showOpeningEntry();setTrack(studyPath(studyTopic()))}
  remember();if(scroll)window.scrollTo(0,0);
  if(practice && scroll)$('app').querySelector('h1').focus({preventScroll:true});
 }
@@ -70,23 +72,17 @@ function showIndex(){
   ['星邦底座全景','system:1'],['四种接入方式','path:0'],['TT 交付案例','tt:0'],['平台实看','mode:cat']
  ].map(([label,action])=>btn(label,action)).join('');
  const topics=guide.map(g=>btn(esc(g.name),'jump:'+g.id,sel(S.mode==='guide'&&g===guide[S.t]))).join('');
- show('课程目录','<nav class="courseParts" aria-label="两段主讲">'+parts+'</nav>'+
+ show('课程目录','<nav class="menuTracks" aria-label="课堂与自学">'+btn('<b>现场主线</b><span>七个问题，从认图到订票</span>','lesson:history')+btn('<b>课后探索</b><span>模型对比、四个实验、图解与案例</span>','explore')+agendaButton()+'</nav><nav class="courseParts" aria-label="两段主讲">'+parts+'</nav>'+
   wrap(btn('练习一 · 处理少掉的两秒','practice:1')+btn('练习二 · 在星邦办这单','practice:2'))+
-  '<details class="courseReferences"><summary>参考图与讲解索引</summary>'+
+  '<details class="courseReferences"><summary>选讲与课后查阅 · 参考图和讲解索引</summary>'+
   '<nav class="courseReferenceLinks" aria-label="参考图与专题">'+references+'</nav>'+
   '<details class="courseTopicIndex"><summary>按讲解点查找（'+guide.length+'）</summary><div class="guideList">'+topics+'</div></details>'+
-  '</details><div class="courseMenuTools">'+btn('回到开场图','startCourse')+btn('演示分工','handoff')+btn('重置课堂选择','resetAsk')+'</div>');
+  '</details><div class="courseMenuTools">'+btn('回到开场图','startCourse')+btn('重置课堂选择','resetAsk')+'</div>');
 }
-function more(){show('讲解与文件',wrap(btn('下载讲解图','artwork','primary')+btn('架构目录','atlasIndex')+btn('讲解目录','index')+btn('演示分工','handoff')+btn('资料与出处','sources'))+block('现场操作','左右键、空格或翻页笔推进讲解。按 0 回能力总览，1–9 查阅分层，F 切换全屏。选片、时间安排和口播保存在当前浏览器可用的本地存储中。')+wrap(btn('全屏','full')+btn(S.mode==='intro'&&S.plate===0?'保存能力全景原图 PNG':'保存当前画面 PNG','png')+btn('打印课堂讲义','print')+btn('重置课堂选择','resetAsk'))+block('两套文件怎么区分','示例 Skill 包包含 Python 3.8+ 程序、模板、六份原版分镜和字幕，镜头时长固定为 3 / 8 / 4 秒。现场交付稿会跟着你选的口播和时间分配变化。')+wrap(btn('下载示例 Skill 包','save:commute-ad.zip','primary')+btn('打开当前交付稿','jump:deliver'))+block('打印说明','课堂讲义采用统一示范答案，选用 017 并调整为 3 / 6 / 6 秒，包含全景、讲解要点和平台对照。临场选择请在交付页单独下载。'))}
-function handoff(){
- show('两段主讲与同事演示',
-  block('上半场 · '+esc(courseParts[0].title),'先约小林看电影。请大家指出查场次和确认购票各是谁做的。再请大家当编导，处理 15 秒广告里少掉的两秒。回到 Agent 全景图，找出谁提议、谁查证、谁拍板。')+
-  block('同事演示 · 18 分钟','打开一条教学任务，展示需求、工具回执、确认稿和下载文件。现场有人问到其他工作台时，可用腾讯的会议授权、阿里的技能导入或火山的字幕工具作对照。')+
-  block('中场休息 · 10 分钟','回来后继续用同一条通勤杯广告，找公司里实际可用的资料和能力。')+
-  block('下半场 · '+esc(courseParts[1].title),'从剪辑还缺的原片开始，请大家判断该用哪套服务。组内同事用 12 分钟展示已授权、脱敏的一份技能、一个商品出处、一条工具回执和一笔模型用量。最后换成风扇广告，让大家独立说出能写什么、何时要停。')+
-  block('讨论 · 带一项明天要做的任务','全课 3 小时，主讲合计 90–120 分钟。扣去两次演示和休息，讨论约 20–50 分钟。各组说清可复用的做法、缺的资料、需要的工具，以及哪一步等人拍板。'));
-}
+function more(){show('讲解与文件',wrap(btn('下载讲解图','artwork','primary')+btn('架构目录','atlasIndex')+btn('讲解目录','index')+btn('演示分工','handoff')+btn('资料与出处','sources'))+block('现场操作','首页用左右键或翻页笔沿当前路线前进。点「演示分工」按时间跳到一段，点「课后探索」查阅扩展内容。按 0 回能力总览，1–9 查阅分层，F 切换全屏。选片、时间安排和口播保存在当前浏览器可用的本地存储中。')+wrap(btn('全屏','full')+btn(S.mode==='intro'&&S.plate===0?'保存能力全景原图 PNG':'保存当前画面 PNG','png')+btn('打印课堂讲义','print')+btn('重置课堂选择','resetAsk'))+block('两套文件怎么区分','示例 Skill 包包含 Python 3.8+ 程序、模板、六份原版分镜和字幕，镜头时长固定为 3 / 8 / 4 秒。现场交付稿会跟着你选的口播和时间分配变化。')+wrap(btn('下载示例 Skill 包','save:commute-ad.zip','primary')+btn('打开当前交付稿','jump:deliver'))+block('打印说明','课堂讲义采用统一示范答案，选用 017 并调整为 3 / 6 / 6 秒，包含全景、讲解要点和平台对照。临场选择请在交付页单独下载。'))}
 function move(n){
+ if(presenting==='cut')return n>0?startPractice(2):startPractice(1,2);
+ if(presenting==='evidence')return startPractice(2,n>0?4:3);
  if(S.mode==='practice')return movePractice(n>0);
  if(S.mode==='intro'){atPlate(courseNeighbor(S.plate,n>0));return}
  if(inBook()){
@@ -117,6 +113,9 @@ function action(a){
  if(modal.open){releaseTeachingStudio();releaseLoop();clearArchBookmark()}
  if(modal.open)modal.close();
  switch(op){
+ case 'lesson':return openSegment(b);
+ case 'explore':return exploreCourse();
+ case 'resumeClass':return resumeClass();
  case 'practice':startPractice(n);break;
  case 'practiceAgain':S.practiceAnswers={};startPractice(1);break;
  case 'writeBrief':return writePracticeBrief();
@@ -124,9 +123,7 @@ function action(a){
  case 'startCourse':atPlate(0);break;
  case 'intro':atPlate(n);break;
  case 'timeline':
-  atPlate(0);draw(true);
-  document.querySelector('[data-opening-guide]')?.focus({preventScroll:true});
-  return showOpeningGuide('timeline');
+  return bringLesson('#intro/0/timeline');
  case 'spot':return spot5(n);
  case 'exhibit':return showExhibit(b);
  case 'coach':return teach5();
@@ -170,6 +167,12 @@ document.addEventListener('keydown',e=>{
  // Let people scroll a worked example with the usual reading keys.
  if(e.target.closest?.('[data-inline-case]') && [' ','PageUp','PageDown','Home','End'].includes(e.key))return;
  let k=e.key;if(k===' '&&(e.target.tagName==='SUMMARY'||(e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))))return;
+ if(['ArrowRight','PageDown',' ','ArrowLeft','PageUp'].includes(k) && document.querySelector('#app .aiHistory:not([hidden])')){
+  stepHistory(['ArrowRight','PageDown',' '].includes(k));e.preventDefault();return;
+ }
+ if(['ArrowRight','PageDown',' '].includes(k)&&document.querySelector('.movieChapter:not([hidden])')){
+  action('practice:1');e.preventDefault();return;
+ }
  if(['ArrowRight','PageDown',' '].includes(k))action('next');
  else if(['ArrowLeft','PageUp'].includes(k))action('prev');
  else if(k==='0'||k==='Home')action('intro:0');
@@ -181,6 +184,7 @@ document.addEventListener('keydown',e=>{
  else return;e.preventDefault()
 });
 function openArchPermalink(){
+ if(location.hash===agendaHash)return handoff();
  if(location.hash===evolutionOverviewHash){
   document.getElementById(evolutionOverviewHash.slice(1))?.scrollIntoView({block:'start'});
   return;

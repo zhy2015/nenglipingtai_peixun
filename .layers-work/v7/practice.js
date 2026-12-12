@@ -146,15 +146,18 @@ function practiceFeedback(q, choice) {
  }
  let extra='';
  if(q===agentPractice[2])extra=wrap(btn('下载分镜表 CSV','cut:csv')+btn('下载字幕 SRT','cut:srt'));
- if(q.writeBrief)extra=wrap(btn('换成我的任务，写一张任务单','writeBrief'));
+ if(q===agentPractice[2])extra+=segmentCue('cut');
+ if(q===companyPractice[3])extra=segmentCue('evidence');
+ if(q.writeBrief)extra=wrap(btn('换成我的任务，写一张任务单','writeBrief'))+segmentCue('discuss');
  return '<strong>'+esc(q.result)+'</strong><p>'+esc(q.feedback)+'</p>'+extra;
 }
 function practicePage() {
  const q=practiceQuestion(), part=S.plate, index=S.exercise, count=practiceParts[part].length;
  const choices=q.choices ? q.choices.map(esc) : serviceUses.map((use,i)=>esc(use)+'<small>'+esc(domains[i][4])+'</small>');
  const selected=practiceSelection();
+ const slot=segments[part===1?'ad':q.writeBrief?'fan':'company'];
  return '<section class="frame practice" data-practice="'+part+'">'+
-  '<div class="practiceTop"><b>'+(part===1?'第一部分 · Agent 怎么工作':'第二部分 · 星邦 AI 底座')+'</b><span>课堂模拟　'+(index+1)+' / '+count+'</span></div>'+
+  '<div class="practiceTop"><b>'+(part===1?'第一部分 · Agent 怎么工作':q.writeBrief?'独立练习 · 风扇广告':'第二部分 · 星邦 AI 底座')+'</b><span class="practiceClock">现场主线　'+slot.range+' 分钟</span><span>课堂模拟　'+(index+1)+' / '+count+'</span></div>'+
   '<h1 tabindex="-1">'+esc(q.title)+'</h1><p class="practiceLead">'+esc(q.lead)+'</p>'+
   '<div class="practiceWork"><figure>'+practiceFigure(q)+'</figure>'+
   '<div class="practiceTask"><h2 id="practiceAsk">'+esc(q.ask)+'</h2>'+

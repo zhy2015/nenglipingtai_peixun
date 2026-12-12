@@ -2,7 +2,13 @@ let tests=0;const ok=(c,m)=>{if(!c)throw Error(m);tests++};
 const click=a=>{let b=Array.from(document.querySelectorAll('button')).find(x=>x.dataset.a===a&&x.getBoundingClientRect().width>0);ok(b,'missing '+a);b.click()};
 const key=k=>document.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}));
 let seen=[];
-for(const [command,plate] of [['PageDown',1],['PageDown',2],['PageUp',1],['PageUp',0],['PageDown',1],['PageDown',2],['PageDown',0]]){
+for(const id of ['learn','vision','language','chat','reason','agent']){
+ key('PageDown');
+ ok(location.hash==='#intro/0/history/'+id,'Presenter advances on live track '+id);
+}
+key('PageDown');ok(S.mode==='practice'&&S.plate===1,'Presenter advances to the advertisement');
+action('intro:1');
+for(const [command,plate] of [['PageDown',2],['PageUp',1],['PageUp',0]]){
  key(command);
  ok(S.mode==='intro'&&S.plate===plate&&location.hash==='#intro/'+plate,'Course navigation after '+command+': '+location.hash);
 }

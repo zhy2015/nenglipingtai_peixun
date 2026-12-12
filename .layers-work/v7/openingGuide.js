@@ -35,13 +35,13 @@ function openClawFromPoster(opener=document.querySelector('[data-open-claw-map]'
  opener?.focus({preventScroll:true});
  if(location.hash!=='#intro/0/openclaw'){
   if(opener?.hasAttribute('data-evolution-claw'))history.pushState({fromEvolutionCase:true,evolutionReturn:evolutionReturnHash()},'','#intro/0/openclaw');
-  else history.replaceState({openingReturn:location.hash||'#intro/0'},'','#intro/0/openclaw');
+  else history.replaceState({...history.state,openingReturn:location.hash||studyHash},'','#intro/0/openclaw');
  }
  showOpeningGuide('claw');
 }
 
 function showOpeningGuide(initialView='concepts'){
- const baseHash=['#intro/0/openclaw','#intro/0/timeline'].includes(location.hash)?'#intro/0':location.hash;
+ const baseHash=['#intro/0/openclaw','#intro/0/timeline'].includes(location.hash)?(history.state?.openingReturn||studyHash):location.hash;
  const topics=[
   ['concepts','概念入门',introConcepts],
   ['timeline','产品时间线',introHistory,mountHistoryMap],

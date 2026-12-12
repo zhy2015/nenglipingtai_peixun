@@ -48,7 +48,8 @@ async function inspectFirstFrame(browser, html) {
     const receipt=page.locator('[data-movie-receipt] [download$=".ics"]');
     await receipt.waitFor();
     finish();
-    await page.locator('[data-original-atlas]').waitFor();
+    await page.locator('[data-track-option="study"]').waitFor();
+    assert(!await page.locator('[data-original-atlas]').isVisible());
     assert(await receipt.isVisible() && (await page.locator('[data-movie-receipt]').innerText()).includes('DEMO-1830'), 'finishing the download must preserve the chosen show and approved case');
     console.log('Slow first visit: read, compare and approve before the media finish; no poster flash or lost approval');
   } finally {
@@ -58,12 +59,44 @@ async function inspectFirstFrame(browser, html) {
   }
 }
 
+async function inspectLessonPlan(page,home,activate){
+  const dialog=page.locator('dialog[open]'),nav=page.locator('#nav'),footer=page.locator('#foot');
+  const agenda=()=>activate(action(nav,'handoff'));
+  const jump=id=>activate(action(dialog,'lesson:'+id));
+  const at=async hash=>page.waitForURL(url=>url.hash==='#intro/'+hash);
+  assert.equal(await nav.locator('[data-track-option="live"]').getAttribute('aria-pressed'),'true');
+  await agenda();
+  assert.equal(await dialog.locator('.planRow').count(),9);
+  assert.deepEqual(await dialog.locator('.planTotals b').allTextContents(),['110','30','10','30']);
+  assert.equal(await dialog.locator('[aria-current="step"]').getAttribute('data-period'),'history');
+  assert(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'agenda overflow');
+  await jump('movie');await at('0/history/chat');
+  await page.keyboard.press('PageDown');await at('0/history/reason');
+  assert.match(await home.locator('.liveIntro').innerText(),/20–35 分钟/);
+  await page.keyboard.press('PageDown');await at('0/history/agent');
+  await activate(home.locator('.toPractice'));await at('1/practice');
+  await agenda();await jump('cut');await at('1/loop');
+  await activate(action(dialog,'close'));await at('1');
+  assert.match(await footer.innerText(),/休息 10 分钟/);
+  await activate(action(footer,'next'));await at('2/practice');
+  await agenda();await jump('evidence');await at('2');
+  assert.match(await footer.innerText(),/风扇广告/);
+  await activate(action(footer,'next'));await at('2/practice/5');
+  await agenda();await jump('discuss');
+  assert.equal(await dialog.locator('.practiceDraft input').count(),4);
+  await activate(action(dialog,'close'));
+  await activate(action(nav,'index'));
+  await activate(action(dialog,'explore'));await at('0/explore');
+  await activate(nav.locator('[data-track-option="live"]'));await at('2/practice/5');
+  await activate(action(nav,'intro:0'));await at('0');
+}
+
 async function inspectHistory(page,home,activate){
   const stage=home.locator('#historyStage');
   const choose=async name=>activate(stage.locator('[data-trial="'+name+'"]'));
   const ids=['rules','learn','vision','language','chat','reason','agent'];
   const strip=home.locator('.eraStrip');
-  assert.deepEqual(await strip.locator('.eraYear').allTextContents(),['1956–1966','1986','2012','2017–2019','2022','2023–2024','2025–2026','2026.12']);
+  assert.deepEqual(await strip.locator('.eraYear').allTextContents(),['1956–1966','1986','2012','2017–2019','2022','2023–2024','2025–2026']);
   await choose('miss');
   assert.match(await stage.innerText(),/请再说一遍/);
   await choose('meaning');
@@ -160,7 +193,13 @@ async function inspectLocalModel(page,home,activate){
     assert.equal(await panel.getAttribute('data-era-id'),id);
     assert(await home.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Experiment overflow '+id);
   };
-  await turn('local');
+  assert(await panel.locator('.toPractice').isVisible());
+  assert(!await home.locator('.evoResources').isVisible());
+  await activate(page.locator('[data-track-option="study"]'));
+  assert.equal(new URL(page.url()).hash,'#intro/0/explore');
+  assert.equal(await home.locator('.localNav button').count(),5);
+  assert(!await home.locator('.eraStrip').isVisible());
+  assert(await home.locator('.evoResources').isVisible());
   await pick('math');
   assert.equal(await panel.locator('.thisQwen b').textContent(),'96.7%');
   await pick('science');
@@ -182,11 +221,12 @@ async function inspectLocalModel(page,home,activate){
   await turn('local/cost');
   await pick('two');
   assert.match(await panel.locator('.rentLedger').innerText(),/5 分钱/);
-  await activate(home.locator('.historyLead [data-into-movie]'));
-  await activate(home.locator('[data-back-history]'));
+  await page.keyboard.press('PageDown');
   assert.equal(await panel.getAttribute('data-era-id'),'local/cost');
-  await activate(panel.locator('.localNav [data-era="local"]'));
-  await turn('agent');
+  await activate(home.locator('.localNav [data-era="local"]'));
+  assert.equal(new URL(page.url()).hash,'#intro/0/history/local');
+  await activate(page.locator('[data-track-option="live"]'));
+  assert.equal(await panel.getAttribute('data-era-id'),'agent');
 }
 
 async function inspectOpening(page, home, activate, directory) {
@@ -381,6 +421,7 @@ async function inspectOpening(page, home, activate, directory) {
   } finally {
     await coldPage.close();
   }
+  await activate(page.locator('[data-track-option="study"]'));
   await activate(home.locator('[data-open-claw-map]'));
   await page.waitForURL(url => url.hash === '#intro/0/openclaw');
   await dialog.locator('[data-intro-panel="claw"]:visible').waitFor();
@@ -416,6 +457,8 @@ async function inspectOpening(page, home, activate, directory) {
   assert.equal(await overview.locator('[data-capability]').count(), 12);
   await activate(overview.locator('[data-open-action="poster"]'));
   await home.waitFor();
+  assert(await home.locator('.studyIntro').isVisible());
+  await activate(page.locator('[data-track-option="live"]'));
 }
 
 async function downloadBytes(page, button, activate, filename, directory) {
@@ -517,7 +560,10 @@ async function inspectPractice(page, activate, directory) {
       await at(hash);
       assert.match(await feedback.innerText(), evidence);
     }
+    if(hash==='2/practice/4')assert.match(await feedback.innerText(),/118–130 分钟/);
+    if(hash==='2/practice/5')assert.match(await feedback.innerText(),/150–180 分钟/);
     if (hash === '1/practice/3') {
+      assert.match(await feedback.innerText(),/60–78 分钟/);
       const csv = await downloadBytes(page, action(feedback, 'cut:csv'), activate, '通勤杯-B稿-3-6-6.csv', directory);
       assert(csv.toString().includes('"2","3","9"'));
       const srt = await downloadBytes(page, action(feedback, 'cut:srt'), activate, '通勤杯-B稿-3-6-6.srt', directory);
@@ -602,6 +648,7 @@ async function inspect(browser, url, device, expected, directory) {
     const task = await home.innerText();
     assert.match(task, /人工智能发展史/);
     assert.match(task, /周六看电影/);
+    await inspectLessonPlan(page,home,activate);
     await inspectHistory(page,home,activate);
     await activate(home.locator('.historyLead [data-into-movie]'));
     const movieText=await home.innerText();
@@ -654,7 +701,7 @@ async function inspect(browser, url, device, expected, directory) {
     const zip = await downloadBytes(page, action(dialog, 'save:commute-ad.zip'), activate, 'commute-ad.zip', directory);
     assert.equal(sha(zip), expected.zip, device + ': downloaded ZIP SHA-256');
     assert.deepEqual(errors, [], device + ': page errors');
-    console.log(device + ': eight milestones, three rankings of five models and four home AI experiments, two budget decisions, five movie milestones, all three departure choices, approval and no-show branches, ticket TXT/calendar ICS, four concept cases, eight practice decisions and retries, custom brief TXT, old and new links, both course sections, B-cut CSV/SRT and ZIP passed');
+    console.log(device + ': 180-minute plan, two presenter handoffs, seven live milestones, self-study and return, three rankings of five models and four home AI experiments, two budget decisions, five movie milestones, all three departure choices, approval and no-show branches, ticket TXT/calendar ICS, four concept cases, eight practice decisions and retries, custom brief TXT, old and new links, both course sections, B-cut CSV/SRT and ZIP passed');
   } finally {
     await context.close();
   }

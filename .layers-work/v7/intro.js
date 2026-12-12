@@ -18,7 +18,7 @@ function viewButtons(n) {
  return '<nav class="componentViews" aria-label="组件拆解视图">'+componentViews.map(i=>btn(plateNames[i],'intro:'+i,sel(i===n),'aria-pressed="'+(i===n)+'"')).join('')+'</nav>';
 }
 const coaching=[
- ['从会接话到能办事，机器多学会了什么？','让大家试试“我想你误会了”。程序把“我想”当成了什么意思？接着猜小林的总评。期末多占一成，总评会升还是降？调到 72 分，换个同学验证。认猫狗时先只看耳朵，猜完再说哪条线索最有用。','在影院和火车站之间切换。能猜到“电影票”就知道有没有连座吗？让大家先判断截图能证明什么，再请工具查票。','两张票预算 75 元，早场又赶不上。让学员改一个条件，再核对订单号和消息回执。最后看“电脑跑 AI”，把数学题换成科学题。千问的名次怎么变了？如果要请 AI 写一条广告，你会出什么题来选模型？'],
+ ['从会接话到能办事，机器多学会了什么？','让大家试试“我想你误会了”。程序把“我想”当成了什么意思？接着猜小林的总评。期末多占一成，总评会升还是降？调到 72 分，换个同学验证。认猫狗时先只看耳朵，猜完再说哪条线索最有用。','在影院和火车站之间切换。能猜到“电影票”就知道有没有连座吗？让大家先判断截图能证明什么，再请工具查票。','两张票预算 75 元，早场又赶不上。让学员改一个条件，再核对订单号和消息回执。接着请大家当编导。买票超出 5 元要问你，广告少了 2 秒又该问谁？模型对比和四个实验留给课后。'],
  ['谁提议，谁执行，谁拍板？','编导要做一条 15 秒通勤杯广告。沿全景图找出模型的搜索请求，再点工具的回执，看装包镜头有几秒。','原计划要 8 秒，工具只查到 6 秒。这两秒交给谁定？','打开两轮执行演示，等编导确认 B 稿，核对字幕从第 9 秒进入第三镜。剪辑拿到分镜和字幕后，转到第二部分，看同一单用到哪些星邦能力。'],
  ['同一条通勤杯广告，在星邦去哪办？','回到刚才的装包镜头。依次问同事：挑片的方法放哪里？350 mL 出自哪份规格？有素材编号后，谁能取原片？','如果编导另行批准付费补图，到哪里查工具记录，到哪里查模型用量？','打开对应系统看任务与返回物，再选一条接入路径。请大家用自己的项目说出要带哪份材料、取哪个文件、等谁确认。'],
  ['拿同一句挑片需求问三次','先看 Skill 写了什么方法，再问“017 号镜头够剪 8 秒吗？”点 MCP，看媒体服务怎样把实测时长交回工作台。最后拆开插件，比较安装内容。','模型说镜头有 6 秒，这个数字是谁读出来的？','媒体服务运行探测程序。让大家指出哪一步只拿到了工具说明，哪一步才拿到 6 秒的回执。'],
@@ -40,12 +40,12 @@ function openingResources(){
   'practice:'+plate,'posterPart'
  )+btn(plate===1?'全景图':'底座图','intro:'+plate,'practiceMap')+'</div>').join('');
  return '<nav class="posterParts" aria-label="两部分课程">'+chapters+'</nav>'+
-  '<div class="evoResources"><details class="posterAtlas" data-original-atlas><summary>AI 能力全景原图</summary><figure class="posterBoard"><figcaption><strong>AI 能力全景</strong><span>右侧为 AGI 愿景</span><button type="button" data-poster-section="full" aria-haspopup="dialog">放大原图 ↗</button></figcaption>'+
+  '<div class="evoResources"><h2>图解与案例</h2><details class="posterAtlas" data-original-atlas><summary>AI 能力全景原图</summary><figure class="posterBoard"><figcaption><strong>AI 能力全景</strong><span>右侧为 AGI 愿景</span><button type="button" data-poster-section="full" aria-haspopup="dialog">放大原图 ↗</button></figcaption>'+
   '<img class="openingPoster" width="1536" height="1024" src="'+plates[0].img+'" alt="上方从专用 AI 到通用智能的愿景，下方展示从目标到交付的任务流程。"></figure>'+
   '<nav class="posterSections" aria-label="分区读图"><strong>分区读图</strong>'+sections+'</nav></details>'+
   '<nav class="posterMore" aria-label="延伸阅读"><button type="button" data-opening-guide aria-haspopup="dialog">AI 概念与产品时间线</button>'+
   '<button type="button" data-open-claw-map aria-haspopup="dialog">OpenClaw 架构</button>'+
-  '<button type="button" data-open-action="catalog">12 个业务例子</button></nav></div>';
+  '<button type="button" data-open-action="catalog">12 个业务例子</button>'+btn('更多架构与工具','atlasIndex')+'</nav></div>';
 }
 
 function openingOverview(){
@@ -282,8 +282,14 @@ function practiceEntry(n){
  return n===1||n===2 ? btn(n===1?'跟着做 · 当一回编导':'跟着做 · 帮剪辑取片','practice:'+n,'tryPractice') : '';
 }
 function plateFoot(n){
- if(n===0)return btn('主讲提示','coach')+btn('跟着做 · 进入第一部分 →','practice:1');
+ if(n===0)return btn('主讲提示','coach')+btn('跟着做 · 进入第一部分 →','practice:1','classForward');
  const company=n===2;
+ if(presenting){
+  const demo=segments[presenting];
+  return '<div class="courseTools">'+agendaButton()+'<strong class="demoClock">'+demo.range+' 分钟 · 同事演示</strong></div>'+
+   '<div class="courseTurn">'+btn(company?'← 回补图费用':'← 回交接单','prev')+
+   btn(company?'换一单 · 风扇广告 →':'休息 10 分钟后 · 取原片 →','next','primary')+'</div>';
+ }
  const lessonAction=company?btn('看四种接入方式','path:0'):n===1?btn('8 秒只找到 6 秒 · 看两轮演示','exhibit:loopDemo','','aria-haspopup="dialog"'):'';
  const back=n===1?'← 回开场':'← 回 Agent 全景';
  return '<div class="courseTools">'+btn('主讲提示','coach')+practiceEntry(n)+lessonAction+(company?link('manual'):'')+'</div><div class="courseTurn">'+
@@ -314,7 +320,12 @@ function spot5(i){
  const refsHTML=n>=0?refs([sysText[n][5]]):'<div class="src">'+(extraRefs5[k]||[]).map(([t,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+' ↗</a>').join('')+'</div>';
  show(h,'<p class="big">'+esc(def)+'</p>'+blocks(items)+note(esc(tip))+wrap(btn(label+'　→',a,'primary')+other+btn('回到这张图','close'))+refsHTML)
 }
-function teach5(){let [h,a,b,c]=coaching[S.plate];show(h,block('可以这样讲',a)+block('问现场同学',b)+note(c)+wrap(btn('继续看图','close')+btn('讲解目录','index')))}
+function teach5(){
+ if(S.plate===0&&studyPath(location.hash))return show('课后怎么学',block('自选一个问题','先比较同一款模型在两张考卷上的名次。再任选一个实验，试着说清省了什么，有什么代价。')+block('带回工作里','如果要请 AI 写一条广告，你会出什么题来选模型？')+wrap(btn('继续探索','close')+btn('回到现场主线','resumeClass')));
+ const [h,a,b,c]=coaching[S.plate];
+ const opening=S.plate===0;
+ show(h,block(opening?'必讲 · 开场 20 分钟':'可以这样讲',a)+block(opening?'互动 · 再用 15 分钟订票':'问现场同学',b)+note(c)+(opening?block('选讲 · 时间充足再展开','用一组「AI 实测」核对回答。想知道怎么查票，可以再看工具回执。其余内容可从「课后探索」或课程目录打开。'):'')+wrap(btn('继续讲','close')+agendaButton()+btn('课程目录','index')));
+}
 async function plateFile(ext,n){
  const p=plates[n],name='AI工作台-'+plateNames[n]+'.'+ext;
  if(n===0){

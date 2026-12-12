@@ -68,11 +68,14 @@ const aiMilestones=[
   principle:'能用工具一步步办事的助手叫 Agent。2025 年，ChatGPT agent 展示了怎样操作网页。2026 年定名的 OpenClaw 可以从聊天软件接任务。',
   limit:'你让助手查票，等于同意它多花 5 元吗？',
   refs:['agent','openclaw','loop']
- },
- localLessons[0]
+ }
 ];
-const historyPages=[...aiMilestones,...localLessons.slice(1)];
-const eraIndex=()=>Math.max(0,historyPages.findIndex(item=>location.hash==='#intro/0/history/'+item.id));
+const historyPages=[...aiMilestones,...localLessons];
+function eraIndex(){
+ const hash=studyTopic();
+ if(hash===studyHash)return aiMilestones.length;
+ return Math.max(0,historyPages.findIndex(item=>hash==='#intro/0/history/'+item.id));
+}
 const eraDiagram=[
  '<rect x="3" y="3" width="22" height="15" rx="2"/><path d="M8 8l3 3-3 3m6 0h5M14 18v5M8 23h12"/>',
  '<path d="M3 4v20h22M7 20L23 6"/><circle cx="8" cy="11" r="2"/><circle cx="17" cy="16" r="2"/><circle cx="18" cy="5" r="2"/>',
@@ -85,7 +88,7 @@ const eraDiagram=[
 ];
 
 function eraStrip(print=false){
- return aiMilestones.map((item,i)=>{
+ return (print?[...aiMilestones,localLessons[0]]:aiMilestones).map((item,i)=>{
   const icon=`<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">${eraDiagram[i]}</svg>`;
   const face=`<span class="eraYear">${item.year}</span><span class="eraPoint">${icon}</span><strong>${item.label}</strong>`;
   return print?`<div>${face}</div>`:`<button type="button" data-era="${item.id}" aria-controls="historyStage">${face}</button>`;
@@ -93,32 +96,40 @@ function eraStrip(print=false){
 }
 function historyOverview(){
  return `<section class="aiHistory" aria-label="AI 发展历程与原理">
-   ${historyLead}
-   <nav class="eraStrip" aria-label="选择一个技术节点">${eraStrip()}</nav>
+   <div class="liveIntro">${historyLead}
+    <nav class="eraStrip" aria-label="现场主线的七个问题">${eraStrip()}</nav>
+   </div>
+   <div class="studyIntro" hidden>
+    <div class="historyLead"><div><p>课后探索　/　公开评测与四个自选实验</p>
+     <h1 class="openingTitle" tabindex="-1">家里的电脑，能跑多强的 AI？</h1></div>
+     ${btn('← 返回现场主线','resumeClass')}</div>
+    ${localNav()}
+   </div>
    <div id="historyStage"></div>
   </section>
   <section class="movieChapter" hidden>${openingLead}${evolutionFigure()}</section>`;
 }
 function historyPanel(index){
- const item=historyPages[index],next=historyPages[index+1],prev=historyPages[index-1];
- const part=localLessons.indexOf(item);
- const counter=part>0?('实验 '+part+' / '+(localLessons.length-1)):((index+1)+' / '+aiMilestones.length);
+ const item=historyPages[index],part=localLessons.indexOf(item),study=part!==-1;
+ const list=study?localLessons:aiMilestones;
+ const position=list.indexOf(item),next=list[position+1],prev=list[position-1];
+ const category=['learn','vision','reason','agent'].includes(item.id)?'互动':'必讲';
+ const turn=next?`<button data-era="${next.id}">下一步 · ${next.label} →</button>`:
+  study?'<button data-era="local">再比一次 ↺</button>':btn('当编导 · 处理缺的 2 秒 →','practice:1','toPractice');
  return `<div class="eraSpread">
    <article class="eraReading">
-    <div class="eraByline">${item.year||'动手试一试'}　${item.tag}</div>
+    <div class="eraByline">${study?'':'<span>'+category+'</span>'}${item.year||'实验 0'+part}　${item.tag}</div>
     <h2 tabindex="-1" id="eraQuestion">${item.question}</h2>
     <p class="eraStory">${item.story}</p><p class="eraPrinciple">${item.principle}</p>
     <p class="eraLimit">${item.limit}</p>
-    ${part<0?'':localNav(item)}
    </article>
-   <div class="eraLab" data-lab="${item.id}">${part<0?eraExperiment(item.id):showLocalLab(item)}</div>
+   <div class="eraLab" data-lab="${item.id}">${study?showLocalLab(item):eraExperiment(item.id)}</div>
   </div>
   <div class="eraBelow">
    <div class="eraSources"><b>出处</b> ${item.refs.map(k=>introSource(...historyRefs[k])).join(' ')}</div>
-   <nav class="eraTurns" aria-label="按时间前后翻阅">
+   <nav class="eraTurns" aria-label="${study?'自选实验':'现场讲课'}翻页">
     ${prev?`<button data-era="${prev.id}">← 上一步</button>`:''}
-    <span>${counter}</span>
-    ${next?`<button data-era="${next.id}">${part===0?'做实验':'下一步'} · ${next.label} →</button>`:'<button data-era="rules">回顾第一步 ↺</button>'}
+    <span>${position+1} / ${list.length}</span>${turn}
    </nav>
   </div>`;
 }
@@ -126,31 +137,50 @@ function showOpeningEntry(){
  const host=document.querySelector('#app .aiHistory');
  if(!host)return;
  const movie=Boolean(currentEvolutionStep() || location.hash===evolutionOverviewHash || history.state?.fromEvolutionCase);
+ const index=eraIndex(),item=historyPages[index],study=!movie&&localLessons.includes(item);
+ host.closest('.posterLayout').dataset.track=study?'study':'live';
+ setTrack(study);
  host.hidden=movie;
  host.nextElementSibling.hidden=!movie;
- if(movie)host.nextElementSibling.querySelector('[data-back-history]').dataset.backHistory=history.state?.eraOrigin||'agent';
- if(movie)return;
- const index=eraIndex();
+ if(movie){
+  host.nextElementSibling.querySelector('[data-back-history]').dataset.backHistory=history.state?.eraOrigin||'agent';
+  return;
+ }
+ host.querySelector('.liveIntro').hidden=study;
+ host.querySelector('.studyIntro').hidden=!study;
  const panel=host.querySelector('#historyStage');
- if(panel.dataset.eraId===historyPages[index].id)return;
- panel.dataset.eraId=historyPages[index].id;
- const marker=Math.min(index,aiMilestones.length-1);
- host.querySelectorAll('.eraStrip button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===marker)));
+ if(panel.dataset.eraId===item.id)return;
+ panel.dataset.eraId=item.id;
+ if(!study){
+  const intro=index<4;
+  host.querySelector('.liveIntro .historyLead p').textContent=`现场主线　/　${segments[intro?'history':'movie'].range} 分钟　·　${intro?'人工智能发展史':'订票与 AI 实测'}`;
+  host.querySelector('.liveIntro h1').textContent=intro?openingHeading:'从写邀请到买票，哪步要你点头？';
+ }
+ host.querySelectorAll('.eraStrip button,.localNav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.era===item.id)));
  panel.innerHTML=historyPanel(index);
- if(panel.dataset.eraId==='learn')updateGrade(panel,'reset');
- if(panel.dataset.eraId==='vision')updateAnimal(panel,'ear');
- if(panel.dataset.eraId==='language')updateWords(panel);
+ if(item.id==='learn')updateGrade(panel,'reset');
+ if(item.id==='vision')updateAnimal(panel,'ear');
+ if(item.id==='language')updateWords(panel);
 }
 function turnEra(item,focusPanel){
  const hash='#intro/0/history/'+item.id;
- if(location.hash!==hash)history.pushState(null,'',hash);
+ const study=localLessons.includes(item);
+ if(location.hash!==hash)history.pushState(study?{classRoute:history.state?.classRoute}:null,'',hash);
  showOpeningEntry();
- const target=document.querySelector(focusPanel?'#eraQuestion':'.eraStrip [aria-pressed="true"]');
+ const strip=document.querySelector(study?'.localNav':'.eraStrip');
+ const target=focusPanel?$('eraQuestion'):strip.querySelector('[aria-pressed="true"]');
  target.focus({preventScroll:true});
  const panel=$('historyStage');
  if(innerWidth<=760){
-  (focusPanel?panel:document.querySelector('.eraStrip')).scrollIntoView({block:'start'});
+  (focusPanel?panel:strip).scrollIntoView({block:'start'});
  }else if(panel.getBoundingClientRect().bottom>innerHeight || target.getBoundingClientRect().top<0){
   document.querySelector('.aiHistory').scrollIntoView({block:'start'});
  }
+}
+function stepHistory(forward,fromStrip=false){
+ const current=historyPages[eraIndex()];
+ const list=localLessons.includes(current)?localLessons:aiMilestones;
+ const next=list[list.indexOf(current)+(forward?1:-1)];
+ if(next)turnEra(next,!fromStrip);
+ else if(forward&&!fromStrip&&list===aiMilestones)$('historyStage').querySelector('.toPractice')?.click();
 }

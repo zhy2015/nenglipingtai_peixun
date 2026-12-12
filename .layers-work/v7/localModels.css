@@ -76,11 +76,11 @@
  .aiHistory .historyLead { padding:.15rem 0 }
  .eraStrip { margin-bottom:.45rem }
  .eraLab { gap:.56rem; padding-block:.8rem }
- .eraSpread:has(.localNav) .eraReading { gap:.38rem; padding-block:.75rem }
+ .posterLayout[data-track=study] .eraReading { gap:.38rem; padding-block:.75rem }
  .eraLab[data-lab^="local"] { gap:.5rem; padding-block:.7rem }
  .eraLab [data-demo-result]:not(.labReply) { gap:.48rem }
  .nightCinema { width:90%; margin-inline:auto; max-height:7.4rem; background:#151515 }
- .eraSpread:has(.localNav) .eraReading p { line-height:1.46 }
- .eraSpread:has(.localNav) .eraReading h2 { font-size:1.64rem }
+ .posterLayout[data-track=study] .eraReading p { line-height:1.46 }
+ .posterLayout[data-track=study] .eraReading h2 { font-size:1.64rem }
  .localNav { margin-top:0 }
 }

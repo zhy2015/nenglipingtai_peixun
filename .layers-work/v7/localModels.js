@@ -13,7 +13,7 @@ const localSources={
 const localLessons=[
  {
   id:'local',year:'2026.12',label:'电脑跑 AI',tab:'比成绩',tag:'千问 Qwen4-35B-A3B',
-  question:'家里的电脑，能跑多强的 AI？',
+  question:'换张考卷，谁的成绩更好？',
   story:'2025 年底，GPT-5.2 等四款模型相继发布。一年后，有人在高配家用电脑上跑通了新版千问的压缩版。电脑配有一张 RTX 4090 显卡和 128 GB 内存。',
   principle:'在这五款里，千问能排第几？先看数学，再看科学。',
   limit:'评测时各模型的设置有差异。家用压缩版的成绩也可能不同。',
@@ -52,9 +52,9 @@ const localLessons=[
   refs:['pricing']
  }
 ];
-function localNav(item){
- return `<nav class="localNav" aria-label="家用电脑上的 AI，成绩与四个实验">${localLessons.map(entry=>
-  `<button type="button" data-era="${entry.id}" aria-pressed="${entry===item}">${entry.tab||entry.label}</button>`).join('')}</nav>`;
+function localNav(){
+ return `<nav class="localNav" aria-label="家用电脑上的 AI，成绩与四个实验">${localLessons.map((entry,i)=>
+  `<button type="button" data-era="${entry.id}" aria-controls="historyStage"><small>${i===0?'公开评测':'实验 0'+i}</small><strong>${['模型成绩','量化','混合专家','模型蒸馏','推理成本'][i]}</strong></button>`).join('')}</nav>`;
 }
 
 const modelExams={

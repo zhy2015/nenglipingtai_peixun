@@ -23,7 +23,7 @@
  font-weight:660; border:0; padding:.3rem .15rem;
 }
 .eraStrip {
- display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); margin:.05rem 0 .68rem;
+ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); margin:.05rem 0 .68rem;
  color:#375950; font-variant-numeric:tabular-nums;
 }
 .eraStrip>button,.eraStrip>div {
@@ -168,7 +168,7 @@
 }
 @media print {
  #printArea .evoPrint { gap:.75rem }
- .evoPrint .eraStrip { margin:0 }
+ .evoPrint .eraStrip { margin:0; grid-template-columns:repeat(8,minmax(0,1fr)) }
  .evoPrint .eraPoint { display:none }
  .evoPrint .yearMark small { font-size:.85rem }
 }

@@ -4,17 +4,18 @@ const currentArchPanel=()=>archRoutes[location.hash.slice(1)];
 function bookmarkArchPanel(id){
  if(S.mode!=='intro'||S.plate!==1)return;
  const path=Object.keys(archRoutes).find(key=>archRoutes[key]===id);
- if(path && location.hash!=='#'+path)history.replaceState(null,'','#'+path);
+ if(path && location.hash!=='#'+path)history.replaceState(history.state,'','#'+path);
 }
 function clearArchBookmark(){
- if(currentArchPanel())history.replaceState(null,'','#intro/1');
+ if(location.hash===agendaHash)history.replaceState(null,'','#intro/0');
+ if(currentArchPanel())history.replaceState(history.state,'','#intro/1');
  const step=currentEvolutionStep();
  if(step && modal.querySelector('[data-evolution-detail="'+step+'"]'))history.replaceState(null,'',evolutionReturnHash());
  if(history.state?.fromEvolutionCase && document.querySelector('.openingDemo [data-evolution-claw]')){
   history.pushState({evolutionReturn:evolutionReturnHash()},'','#intro/0/evolution/openclaw');
  }else if(['#intro/0/openclaw','#intro/0/timeline'].includes(location.hash)){
   const target=history.state?.openingReturn;
-  history.replaceState(null,'',target?.startsWith('#intro/0/')?target:'#intro/0');
+  history.replaceState({classRoute:history.state?.classRoute},'',target?.startsWith('#intro/0/')?target:studyHash);
  }
 }
 
