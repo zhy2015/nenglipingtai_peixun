@@ -9,9 +9,9 @@ function bookmarkArchPanel(id){
 function clearArchBookmark(){
  if(currentArchPanel())history.replaceState(null,'','#intro/1');
  const step=currentEvolutionStep();
- if(step && modal.querySelector('[data-evolution-detail="'+step+'"]'))history.replaceState(null,'','#intro/0');
+ if(step && modal.querySelector('[data-evolution-detail="'+step+'"]'))history.replaceState(null,'',evolutionReturnHash());
  if(history.state?.fromEvolutionCase && document.querySelector('.openingDemo [data-evolution-claw]')){
-  history.pushState(null,'','#intro/0/evolution/openclaw');
+  history.pushState({evolutionReturn:evolutionReturnHash()},'','#intro/0/evolution/openclaw');
  }else if(['#intro/0/openclaw','#intro/0/timeline'].includes(location.hash)){
   history.replaceState(null,'','#intro/0');
  }

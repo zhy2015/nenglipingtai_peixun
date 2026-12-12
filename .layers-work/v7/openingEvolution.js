@@ -16,8 +16,14 @@ function caseArtifact(id, item) {
  case 'vision':
   content = comparedMaterials()+'<p class="evSelect"><b>核对结果</b><span>'+esc(a.difference)+'</span></p>';
   break;
+ case 'call':
+ case 'mcp':
+ case 'skill':
+  content = '<dl class="evRecord">'+a.fields.map(([key,value])=>
+   '<div><dt>'+esc(key)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>';
+  break;
  case 'tool':
-  content = '<p class="lookupRequest">助手给表格工具的条件　<strong>活动名 = '+esc(a.event)+'</strong></p>'+
+  content = '<p class="lookupRequest">工作台执行查表工具，筛选 <strong>'+esc(a.event)+' · '+esc(a.status)+'</strong></p>'+
    '<table class="evTable" data-case-schedule><caption>'+esc(a.table)+'</caption><thead><tr><th>活动</th><th>开播时间</th><th>状态</th></tr></thead>'+
    '<tbody><tr><td>'+esc(a.event)+'</td><td>'+esc(a.start)+'</td><td>'+esc(a.status)+'</td></tr></tbody></table>';
   break;
@@ -41,8 +47,22 @@ function caseArtifact(id, item) {
 }
 
 function caseHistory(item) {
- return '<details class="evHistory" data-case-history><summary>产品背景与出处</summary><p><time datetime="'+item.date+'">'+item.date+'</time> · '+esc(item.fact)+'</p><div>'+
+ const label=item===evolutionSteps.tool?'工具的早期用例':'发布背景与出处';
+ return '<details class="evHistory" data-case-history><summary>'+label+' · <time datetime="'+item.date+'">'+item.date+'</time></summary><p>'+esc(item.fact)+'</p><div>'+
   item.refs.map(key=>introSource(...evolutionSources[key])).join(' ')+'</div></details>';
+}
+
+function inlineNavigation(id) {
+ const years=evolutionYears.some(item=>item.id===id);
+ const cards=years?evolutionYears:scheduleConcepts;
+ const index=cards.findIndex(item=>item.id===id);
+ function neighbor(card,previous){
+  if(!card)return '';
+  const label=years?evolutionSteps[card.id].date.slice(0,4)+' 年':card.name;
+  return '<button type="button" data-case-nav="'+card.id+'">'+(previous?'← ':'')+esc(label)+(previous?'':' →')+'</button>';
+ }
+ return '<nav class="evInlineNav" aria-label="'+(years?'按年份翻阅':'查看相邻分工')+'">'+
+  neighbor(cards[index-1],true)+'<button type="button" data-case-collapse>收起案例 ↑</button>'+neighbor(cards[index+1],false)+'</nav>';
 }
 
 function caseNavigation(id) {
@@ -61,13 +81,12 @@ function currentEvolutionStep(){
  return match && Object.hasOwn(evolutionSteps,match[1]) ? match[1] : null;
 }
 
+function evolutionReturnHash(){
+ return location.hash===evolutionOverviewHash || history.state?.evolutionReturn===evolutionOverviewHash ? evolutionOverviewHash : '#intro/0';
+}
+
 function setInlineCase(button, expanded) {
  const panel=document.getElementById(button.getAttribute('aria-controls'));
- const label=button.querySelector('[data-case-toggle-label]');
- if(label){
-  if(!label.dataset.original)label.dataset.original=label.textContent;
-  label.textContent=expanded?'收起案例':label.dataset.original;
- }
  button.setAttribute('aria-expanded',String(expanded));
  panel.hidden=!expanded;
  if(!expanded)panel.replaceChildren();
@@ -76,7 +95,7 @@ function setInlineCase(button, expanded) {
 
 function collapseEvolutionCase(button) {
  setInlineCase(button,false);
- if(currentEvolutionStep())history.pushState(null,'','#intro/0');
+ if(currentEvolutionStep())history.pushState(null,'',evolutionReturnHash());
  button.focus({preventScroll:true});
  button.scrollIntoView({block:'nearest'});
 }
@@ -89,19 +108,24 @@ function openEvolutionDetail(id, opener, restore=false) {
  if(modal.open)modal.close();
  const hash='#intro/0/evolution/'+id;
  if(opener.hasAttribute('aria-controls')){
-  if(!restore && location.hash!==hash)history.pushState(null,'',hash);
+  if(!restore && location.hash!==hash){
+   history.pushState({evolutionReturn:evolutionReturnHash()},'',hash);
+  }
   const panel=setInlineCase(opener,true);
-  const more=id==='openclaw'?'<a href="#intro/0/openclaw" data-evolution-claw>看 OpenClaw 架构图 →</a>':'';
+  let more='';
+  if(id==='vision')more='<button type="button" class="caseRelated" data-case-nav="call">接着看助手怎样查正式排期 →</button>';
+  if(id==='openclaw')more='<a class="caseRelated" href="#intro/0/openclaw" data-evolution-claw>看 OpenClaw 架构图 →</a>';
   panel.innerHTML='<article class="evInlineReader" data-evolution-detail="'+id+'" tabindex="-1">'+
    '<p class="evByline">'+esc(item.name)+' · '+esc(item.speaker)+'的提问 · 课堂模拟</p><h3 class="evSpokenRequest" data-case-request><q>'+esc(item.request)+'</q></h3>'+
    caseArtifact(id,item)+(item.body?'<p class="evOutcome">'+esc(item.body)+'</p>':'')+more+caseHistory(item)+
-   '<button type="button" data-case-collapse>收起案例 ↑</button></article>';
+   inlineNavigation(id)+'</article>';
   panel.firstElementChild.focus({preventScroll:true});
   panel.scrollIntoView({block:'start'});
   return;
  }
+ opener.closest('[data-early-writing]').open=true;
  opener.focus({preventScroll:true});
- if(location.hash!==hash)history.replaceState(null,'',hash);
+ if(location.hash!==hash)history.replaceState({evolutionReturn:evolutionReturnHash()},'',hash);
  show(esc(item.name)+' <span class="evHeaderDate">'+item.date.slice(0,7)+'</span>',
   '<article class="evReader" data-evolution-detail="'+id+'"><p class="evByline">通勤杯直播预告 · 课堂模拟</p>'+
   '<h3 id="evCaseTitle" tabindex="-1">'+esc(item.question)+'</h3>'+

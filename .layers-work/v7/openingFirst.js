@@ -7,17 +7,18 @@ const earlyEvents=new AbortController();
 function readFirstRoute(){
  const firstPage=$('initialOpening');
  const step=currentEvolutionStep();
- firstPage.hidden=!step && !['','#intro/0'].includes(location.hash);
+ firstPage.hidden=!step && !['','#intro/0',evolutionOverviewHash].includes(location.hash);
  if(modal.open)modal.close();
  const active=firstPage.querySelector('[data-evolution-step][aria-expanded="true"]');
  if(active && active.dataset.evolutionStep!==step)setInlineCase(active,false);
  if(step)openEvolutionDetail(step,firstPage.querySelector('[data-evolution-step="'+step+'"]'),true);
+ else if(location.hash===evolutionOverviewHash)firstPage.querySelector('.storyHeading').scrollIntoView({block:'start'});
  else if(active && !firstPage.hidden)active.focus();
 }
 window.addEventListener('popstate',readFirstRoute,{signal:earlyEvents.signal});
 function closeFirstDialog(){
  if(currentEvolutionStep()===modal.querySelector('[data-evolution-detail]')?.dataset.evolutionDetail){
-  history.replaceState(null,'','#intro/0');
+  history.replaceState(null,'',evolutionReturnHash());
  }
  modal.removeAttribute('aria-labelledby');
 }

@@ -32,32 +32,40 @@ function follow(hash) {
 }
 const openingMilestones = [
   ['writing','2019-02-14'], ['fewshot','2020-05-28'], ['chat','2022-11-30'], ['vision','2023-03-14'],
-  ['tool','2023-06-13'], ['reason','2024-09-12'], ['coding','2025-02-24'], ['openclaw','2026-01-29']
+  ['reason','2024-09-12'], ['coding','2025-02-24'], ['openclaw','2026-01-29'],
+  ['call','2023-06-13'], ['tool','2021-12-16'], ['mcp','2024-11-25'], ['skill','2025-10-16']
 ];
 function verifyEvolution(home) {
   const map = home.querySelector('[data-evolution-map]');
   check(map?.getBoundingClientRect().width > 250, 'Evolution diagram visible at the opening');
-  const mainIds = ['vision','tool','openclaw'];
+  const mainIds = ['vision','reason','coding','openclaw'];
+  const termIds = ['call','tool','mcp','skill'];
   const mainSteps = [...map.querySelectorAll('[data-story-main] [data-evolution-step]')];
-  check(mainSteps.map(el=>el.dataset.evolutionStep).join() === mainIds.join(), 'The first reading covers proofreading, verifying the schedule and approving the handoff');
+  check(mainSteps.map(el=>el.dataset.evolutionStep).join() === mainIds.join() &&
+    mainSteps.map(el=>el.querySelector('time').innerText).join()==='2023,2024,2025,2026', 'Four consecutive years appear in reading order');
+  check([...map.querySelectorAll('[data-schedule-concepts] [data-evolution-step]')].map(el=>el.dataset.evolutionStep).join()===termIds.join(),
+    'Each of the four roles has a separate case');
+  const trend=map.querySelector('.yearTakeaway').innerText;
+  check(['2023 年至 2024 年初','问答型 Agent','2025 年','任务型 Agent'].every(term=>trend.includes(term)), 'Both adoption periods appear before opening any details');
   const preview = id=>map.querySelector('[data-evolution-preview="'+id+'"]');
-  for(const id of mainIds){
+  for(const id of [...mainIds,...termIds]){
     const proof = preview(id);
     check(proof?.getBoundingClientRect().width > 0 && proof.innerText.trim(), 'Readable evidence before opening '+id);
   }
-  check(preview('vision').querySelector('.livePoster').innerText.includes('周五') && preview('vision').querySelector('.liveMessage').innerText.includes('周六'),
+  check(['海报写周五','群消息写周六'].every(term=>preview('vision').innerText.includes(term)),
     'A reader can spot the discrepancy in the two original materials');
   check(['直播排期表','周六 20:00','已确认'].every(term=>preview('tool').innerText.includes(term)),
     'The time comes from the confirmed schedule');
   check(['编导','项目群','改期通知','换稿清单'].every(term=>preview('openclaw').innerText.includes(term)),
     'The overview identifies the approver, recipient and both documents');
   const stages = openingMilestones.map(([id])=>id);
-  check(map.querySelectorAll('button[data-evolution-step]').length === stages.length, 'All eight historical examples have an entry');
+  check(map.querySelectorAll('button[data-evolution-step]').length === stages.length, 'All historical and concept cases have an entry');
+  clickButton('[data-early-writing] summary',map);
   for(const [index,[stage,date]] of openingMilestones.entries()){
     const selector = '[data-evolution-step="'+stage+'"]';
     const button = map.querySelector(selector);
     const inline = index >= 3;
-    check(button && map.querySelector('time[datetime="'+date+'"]'), 'Diagram milestone date '+stage);
+    check(button, 'Case entry '+stage);
     if(inline)check(button.getAttribute('aria-expanded') === 'false', 'Inline case starts folded '+stage);
     clickButton(selector,map);
     const detail = (inline ? home : modal).querySelector('[data-evolution-detail="'+stage+'"]');
@@ -68,6 +76,7 @@ function verifyEvolution(home) {
     const request = detail.querySelector('[data-case-request]');
     const artifact = detail.querySelector('[data-case-artifact]');
     const history = detail.querySelector('details[data-case-history]');
+    check(history?.querySelector('time[datetime="'+date+'"]'), 'Case has a dated source '+stage);
     check(request?.innerText.trim() && artifact?.getClientRects().length &&
       (request.compareDocumentPosition(artifact) & Node.DOCUMENT_POSITION_FOLLOWING), 'Request leads into evidence '+stage);
     if(stage==='vision'){
@@ -77,6 +86,14 @@ function verifyEvolution(home) {
     if(stage==='tool'){
       const receipt = artifact.querySelector('[data-case-schedule]')?.innerText || '';
       check(['直播排期表','通勤杯直播','周六 20:00','已确认'].every(term=>receipt.includes(term)), 'A confirmed schedule row supplies the time');
+    }
+    if(stage==='call' || stage==='mcp' || stage==='skill'){
+      const expected={
+        call:['lookup_live_schedule','通勤杯直播','已确认'],
+        mcp:['tools/list','tools/call','周六 20:00'],
+        skill:['SKILL.md','预约卡','编导确认后']
+      };
+      check(expected[stage].every(term=>artifact.innerText.includes(term)), 'The concept shows its part in this reschedule '+stage);
     }
     if(stage==='reason'){
       const tasks=[...artifact.querySelectorAll('.workTimes li')];
@@ -491,7 +508,7 @@ const prior = JSON.stringify(S);
 const printPages = printFrames().map(html => new DOMParser().parseFromString(html,'text/html'));
 check(JSON.stringify(S)===prior, 'Printing changed the active example');
 const printedStages=Array.from(printPages[0].querySelectorAll('[data-evolution-step]'), el=>el.dataset.evolutionStep);
-check(printedStages.sort().join()===openingMilestones.map(([id])=>id).sort().join(),'Printed cover must contain all eight evolution milestones');
+check(printedStages.sort().join()===openingMilestones.map(([id])=>id).sort().join(),'Printed cover must contain all year and concept cases');
 const original=printPages[1].querySelector('.openingPrintPlate img');
 check(original?.getAttribute('src')===plates[0].img,'Second printed page must contain the original poster');
 const printedCases = printPages.filter(p => p.querySelector('.harnessProof,.modelProof'));

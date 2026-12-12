@@ -64,11 +64,17 @@ async function inspectOpening(page, home, activate, directory) {
   const mapBounds = await map.boundingBox();
   assert(mapBounds && mapBounds.y < page.viewportSize().height, 'opening diagram starts below the first screen');
   const mainStages = await map.locator('[data-story-main] [data-evolution-step]').evaluateAll(nodes=>nodes.map(node=>node.dataset.evolutionStep));
-  assert.deepEqual(mainStages,['vision','tool','openclaw'], 'main story reads as three examples without opening a case');
-  for (const stage of ['writing','fewshot','chat','vision','tool','reason','coding','openclaw']) {
+  assert.deepEqual(mainStages,['vision','reason','coding','openclaw']);
+  assert.deepEqual(await map.locator('[data-story-main] time').allTextContents(),['2023','2024','2025','2026']);
+  assert.match(await map.locator('.yearTakeaway').innerText(),/2023 年至 2024 年初.*问答型 Agent.*2025 年.*任务型 Agent/);
+  const terms = await map.locator('[data-schedule-concepts] [data-evolution-step]').evaluateAll(nodes=>nodes.map(node=>node.dataset.evolutionStep));
+  assert.deepEqual(terms,['call','tool','mcp','skill']);
+  const early = map.locator('[data-early-writing]');
+  for (const stage of [...mainStages,...terms,'writing','fewshot','chat']) {
     const inline = !['writing','fewshot','chat'].includes(stage);
+    if(stage==='writing')await activate(early.locator('summary'));
     const node = map.locator('button[data-evolution-step="'+stage+'"]');
-    if(mainStages.includes(stage)){
+    if(inline){
       const preview = map.locator('[data-evolution-preview="'+stage+'"]');
       assert(await preview.isVisible() && (await preview.innerText()).trim(), 'missing evidence before tapping '+stage);
     }
@@ -84,6 +90,16 @@ async function inspectOpening(page, home, activate, directory) {
       assert.equal(await node.getAttribute('aria-expanded'), 'true');
     }
     const evidence = detail.locator('[data-case-artifact]');
+    const expectedEvidence={
+      call:['lookup_live_schedule','通勤杯直播','已确认'],
+      tool:['直播排期表','周六 20:00','已确认'],
+      mcp:['tools/list','tools/call','服务端的查表工具'],
+      skill:['SKILL.md','通知模板','编导确认后']
+    };
+    if(expectedEvidence[stage]){
+      const content=await evidence.innerText();
+      for(const term of expectedEvidence[stage])assert(content.includes(term),stage+' is missing '+term);
+    }
     const artifact = await evidence.boundingBox();
     assert(artifact && artifact.x >= 0 && artifact.x + artifact.width <= page.viewportSize().width+1,
       'case evidence exceeds the reading width: '+stage);
@@ -119,10 +135,49 @@ async function inspectOpening(page, home, activate, directory) {
     await home.waitFor();
     assert(await node.evaluate(el => el === document.activeElement), 'focus lost after '+stage);
   }
+  await activate(early.locator('summary'));
   const direct = new URL(page.url());
   direct.hash = '#intro/0/evolution/openclaw';
   const coldPage = await page.context().newPage();
   try {
+    const overview = new URL(page.url());
+    overview.hash='#intro/0/evolution';
+    await coldPage.goto(overview.href,{waitUntil:'load'});
+    const reader=coldPage.locator('main [data-evolution-map]');
+    await reader.locator('.storyHeading').waitFor();
+    const heading=await reader.locator('.storyHeading').boundingBox();
+    assert(heading.y>=0 && heading.y+heading.height<coldPage.viewportSize().height,'the overview permalink lands on the visible timeline');
+    assert.equal(await reader.locator('[aria-expanded="true"]').count(),0);
+    await activate(reader.locator('[data-evolution-step="vision"]'));
+    await activate(reader.locator('[data-case-nav="call"]'));
+    await reader.locator('[data-evolution-detail="call"] [data-case-artifact]').waitFor();
+    await activate(reader.locator('[data-case-collapse]:visible'));
+    await coldPage.waitForURL(url=>url.hash==='#intro/0/evolution');
+    await activate(reader.locator('[data-evolution-step="reason"]'));
+    await activate(reader.locator('[data-case-nav="coding"]'));
+    await coldPage.waitForURL(url=>url.hash==='#intro/0/evolution/coding');
+    await activate(reader.locator('[data-case-nav="reason"]'));
+    await activate(reader.locator('[data-case-collapse]:visible'));
+    await coldPage.waitForURL(url=>url.hash==='#intro/0/evolution');
+    await activate(reader.locator('[data-evolution-step="call"]'));
+    for(const stage of ['tool','mcp','skill']){
+      await activate(reader.locator('[data-case-nav="'+stage+'"]'));
+      await coldPage.waitForURL(url=>url.hash==='#intro/0/evolution/'+stage);
+    }
+    await coldPage.reload({waitUntil:'load'});
+    await reader.locator('[data-evolution-detail="skill"] [data-case-artifact]').waitFor();
+    await coldPage.goBack();
+    await reader.locator('[data-evolution-detail="mcp"] [data-case-artifact]').waitFor();
+    await coldPage.goForward();
+    await reader.locator('[data-evolution-detail="skill"] [data-case-artifact]').waitFor();
+    await activate(reader.locator('[data-case-collapse]:visible'));
+    await coldPage.waitForURL(url=>url.hash==='#intro/0/evolution');
+    await activate(reader.locator('[data-evolution-step="openclaw"]'));
+    await activate(reader.locator('[data-evolution-claw]'));
+    await activate(action(coldPage.locator('dialog[open]'),'close'));
+    await coldPage.waitForURL(url=>url.hash==='#intro/0/evolution/openclaw');
+    await activate(reader.locator('[data-case-collapse]:visible'));
+    await coldPage.waitForURL(url=>url.hash==='#intro/0/evolution');
     await coldPage.goto(direct.href, { waitUntil: 'load' });
     const opening = coldPage.locator('.openingDemo[data-open-step="poster"]');
     const handoff = opening.locator('[data-evolution-detail="openclaw"]');
@@ -306,7 +361,7 @@ async function inspect(browser, url, device, expected, directory) {
     const zip = await downloadBytes(page, action(dialog, 'save:commute-ad.zip'), activate, 'commute-ad.zip', directory);
     assert.equal(sha(zip), expected.zip, device + ': downloaded ZIP SHA-256');
     assert.deepEqual(errors, [], device + ': page errors');
-    console.log(device + ': opening, eight cases, confirmed notice and checklist, original poster, timeline, both sections, B-cut CSV/SRT, return navigation and ZIP passed');
+    console.log(device + ': four years, four concept cases, early examples, permalinks, approvals, TXT/CSV, both sections, B-cut CSV/SRT, return navigation and ZIP passed');
   } finally {
     await context.close();
   }

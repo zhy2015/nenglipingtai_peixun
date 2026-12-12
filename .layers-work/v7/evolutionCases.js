@@ -3,14 +3,27 @@ const evolutionSources = {
  fewshot: ['OpenAI · GPT-3 从几个例子理解任务', 'https://openai.com/index/language-models-are-few-shot-learners/'],
  chat: ['OpenAI · ChatGPT 研究预览', 'https://openai.com/index/chatgpt/'],
  vision: ['OpenAI · GPT-4 的图像输入', 'https://openai.com/index/gpt-4-research/'],
- tool: ['OpenAI · 函数调用', 'https://openai.com/index/function-calling-and-other-api-updates/'],
+ bing: ['Microsoft · 2023 年的搜索问答', 'https://blogs.microsoft.com/blog/2023/02/07/reinventing-search-with-a-new-ai-powered-microsoft-bing-and-edge-your-copilot-for-the-web/'],
+ call: ['OpenAI · 函数调用接口', 'https://openai.com/index/function-calling-and-other-api-updates/'],
+ webgpt: ['OpenAI · WebGPT 使用浏览器工具', 'https://openai.com/index/webgpt/'],
+ store: ['OpenAI · GPT Store 的定制助手数据', 'https://openai.com/index/introducing-the-gpt-store/'],
+ gpts: ['OpenAI · 开放自建 GPT', 'https://openai.com/index/introducing-gpts/'],
+ autogpt: ['Auto-GPT · 2023 年春的实验版本', 'https://github.com/Significant-Gravitas/AutoGPT/blob/8152f636ad795ea6aa5ba9d71f3f1bd254ac8a99/README.md'],
  reason: ['OpenAI · o1-preview 发布说明', 'https://openai.com/index/introducing-openai-o1-preview/'],
+ computer: ['Anthropic · 电脑操作公开测试', 'https://www.anthropic.com/news/3-5-models-and-computer-use'],
+ mcp: ['Anthropic · MCP 发布公告', 'https://www.anthropic.com/news/model-context-protocol'],
+ protocol: ['MCP 规范 · 发现和调用工具', 'https://modelcontextprotocol.io/specification/2025-06-18/server/tools'],
  claude: ['Anthropic · Claude Code 研究预览', 'https://www.anthropic.com/news/claude-3-7-sonnet'],
+ agent: ['OpenAI · ChatGPT agent 发布公告', 'https://openai.com/index/introducing-chatgpt-agent/'],
+ skill: ['Anthropic · Agent Skills 发布与开放标准', 'https://claude.com/resources/articles/skills'],
+ index: ['2025 AI Agent Index · 30 个产品的发布记录', 'https://aiagentindex.mit.edu/'],
  openclaw: ['OpenClaw · 创始人定名公告', 'https://openclaw.ai/blog/introducing-openclaw'],
  loop: ['OpenClaw · 消息、模型与工具怎样协作', 'https://docs.openclaw.ai/concepts/agent-loop'],
  nanobot: ['HKUDS · nanobot 项目说明', 'https://github.com/HKUDS/nanobot/blob/ef10df9acb27cad69f6064e59fd8071d2ab0143e/README.md'],
  nemo: ['NVIDIA · NemoClaw 发布公告', 'https://nvidianews.nvidia.com/news/nvidia-announces-nemoclaw']
 };
+
+const liveSchedule = {table: '直播排期表', event: '通勤杯直播', start: '周六 20:00', status: '已确认'};
 
 const evolutionSteps = {
  writing: {
@@ -53,16 +66,47 @@ const evolutionSteps = {
   artifact: {poster: '周五', message: '这场改到周六晚8点。', difference: '海报写周五，消息写周六。相差一天，钟点相同。'},
   body: '模型读出图上的字，和消息逐项对照。设计圈出海报上的“周五”，请运营查正式排期再换字。',
   fact: 'OpenAI 公布 GPT-4 能同时接收图片和文字，用文字回答有关图像的问题。图像输入当时处于研究预览阶段。',
-  refs: ['vision']
+  refs: ['vision','bing']
+ },
+ call: {
+  speaker: '运营', name: '函数调用', date: '2023-06-13',
+  request: '只查通勤杯这一场，而且我要的是已经确认的排期。助手怎样把这句话交给程序？',
+  caption: '模型根据运营的话填好查询请求，交给工作台执行',
+  artifact: {fields: [['调用哪个工具','查直播排期（lookup_live_schedule）'],['查哪一场',liveSchedule.event],['只取哪种记录',liveSchedule.status]]},
+  body: '模型负责选函数、填参数。开播时间要等表格工具查完才知道。',
+  fact: 'OpenAI 在 API 中加入函数调用。开发者描述可用函数，模型可给出函数名和参数，应用据此执行。',
+  refs: ['call']
  },
  tool: {
-  speaker: '运营', name: '函数调用', date: '2023-06-13', action: '查直播排期表',
+  speaker: '运营', name: 'Tool（工具）', date: '2021-12-16',
   request: '大家说的日子不一样。帮我去直播排期表查“通勤杯”这场，把已确认的那一行给我。',
   caption: '授权查询返回的排期记录',
-  artifact: {table: '直播排期表', event: '通勤杯直播', start: '周六 20:00', status: '已确认'},
-  body: '模型提出按活动名查询，接入的表格工具去读排期。运营拿到这行记录，才让设计把“周五”换成“周六”。',
-  fact: 'OpenAI 为 API 增加函数调用。模型给出函数名和参数，由接入的应用执行查询并把结果送回。',
-  refs: ['tool']
+  artifact: liveSchedule,
+  body: '工作台运行获准读表的工具。模型收到这一行，才能回答运营“周六晚 8 点”，并指出依据是直播排期表里的已确认记录。',
+  fact: '一个更早的工具用例是 2021 年公开的 WebGPT。它用浏览器查资料。今天的助手也可以使用应用提供的查表、写文件或发消息工具。',
+  refs: ['webgpt','call']
+ },
+ mcp: {
+  speaker: '运营', name: 'MCP', date: '2024-11-25',
+  request: '设计和运营用不同的工作台，怎样让两边都能查同一张正式排期表？',
+  caption: '两个获准接入的工作台，都按 MCP 的约定和同一个排期服务通信',
+  artifact: {fields: [['发现工具 · tools/list','工作台询问有哪些工具。排期服务列出“查直播排期”，并说明要填活动名和状态。'],
+   ['发起调用 · tools/call','工作台把查询交给排期服务，条件是“通勤杯直播、已确认”。'],
+   ['传回结果','服务端的查表工具读出“周六 20:00”。工作台沿同一连接收到这行记录，交给模型。']]},
+  body: 'MCP（模型上下文协议）约定了怎样发现工具、传递请求和收回结果。排期服务管理数据与访问权限。',
+  fact: 'Anthropic 公布了开放协议 MCP，让 AI 应用能按统一约定连接外部数据和工具。',
+  refs: ['mcp','protocol']
+ },
+ skill: {
+  speaker: '编导', name: 'Agent Skill', date: '2025-10-16',
+  request: '换个同事值班，怎样让助手也记得先核时间、列全要换的稿，再来找我签字？',
+  caption: '直播改期技能包里的核稿步骤 · SKILL.md 摘录（课堂模拟）',
+  artifact: {fields: [['核时间','对照海报和运营消息。有冲突就查正式排期，取已确认的那一行。'],
+   ['备材料','按通知模板写清旧时间和新时间。清单分别列出设计的海报、剪辑的片尾字幕、投放的预约卡。'],
+   ['请编导拍板','先交改期通知和换稿清单。编导确认后，助手再用获准的消息工具发群，保留发送回执。']]},
+  body: 'Skill 把团队的做法、模板和检查项放在一起。助手接到下一场改期也能照着做，每场的实际时间仍要查当期排期表。',
+  fact: 'Anthropic 推出 Agent Skills。技能包以 SKILL.md 说明任务做法，可附模板或脚本。2025 年 12 月 18 日，这一格式公布为开放标准。',
+  refs: ['skill']
  },
  reason: {
   speaker: '编导', name: 'o1-preview', date: '2024-09-12', action: '算出预告最早几点能发',
@@ -70,8 +114,8 @@ const evolutionSteps = {
   caption: '今晚的改稿安排 · 两份材料都交齐才开始审',
   artifact: {tasks: [['设计改海报','19:00','19:20',0,20],['运营改通知','19:00','19:05',0,5],['编导一起审','19:20','19:30',20,10]]},
   body: '最快 19:30。19:25 时编导还要再审 5 分钟，所以编导把发预告的时间挪到 19:30。',
-  fact: 'OpenAI 发布了适合多步推理的 o1-preview。当时的预览版接收文字，这里的工时和先后条件都由编导写给模型。',
-  refs: ['reason']
+  fact: 'OpenAI 发布了适合多步推理的 o1-preview。这个工时例子只用文字条件。到 10 月，Anthropic 已向开发者开放 Claude 操作电脑的测试。11 月又公布了 MCP。',
+  refs: ['reason','store','computer','mcp']
  },
  coding: {
   speaker: '技术同事', name: 'Claude Code', date: '2025-02-24', action: '修掉海报总留着旧日期的问题',
@@ -79,8 +123,8 @@ const evolutionSteps = {
   caption: '用“周六 20:00”这条排期重新生成两份预告',
   artifact: {rows: [['海报','周五 20:00','周六 20:00'],['群通知','周六 20:00','周六 20:00']]},
   body: 'Claude Code 在获准的项目里找到海报模板写死的“周五”，修改代码，让模板也读排期表。技术同事核对两份测试输出后再采用这次改动。',
-  fact: 'Anthropic 开放 Claude Code 限量研究预览。它可以在开发者的终端读项目、编辑代码并运行测试。',
-  refs: ['claude']
+  fact: 'Anthropic 开放 Claude Code 限量研究预览。它可以在终端读项目、编辑代码并运行测试。7 月发布的 ChatGPT agent 还能使用浏览器和终端完成任务。',
+  refs: ['claude','agent','skill']
  },
  openclaw: {
   speaker: '编导', name: 'OpenClaw', date: '2026-01-29', action: '确认后把换稿材料发项目群',
@@ -92,7 +136,7 @@ const evolutionSteps = {
    approval: '确认周六晚8点，发项目群', files: [['txt','改期通知'],['csv','换稿清单']]
   },
   body: '助手用获准的工具读取排期、整理两份文件。编导确认后，消息工具把文件交给项目组，设计、剪辑和投放各自换掉手里的旧版。',
-  fact: '从 WhatsApp Relay 起步的项目在这一天定名 OpenClaw。它是能从聊天软件接任务的 Agent 平台。实际能查哪张表、能往哪个群发，要看配置和授权。',
+  fact: '这个项目在 2025 年 11 月从 WhatsApp Relay 起步，2026 年 1 月 29 日定名 OpenClaw。它能从聊天软件接任务。实际能查哪张表、能往哪个群发，取决于配置和授权。',
   refs: ['openclaw','loop']
  }
 };

@@ -170,6 +170,10 @@ document.addEventListener('keydown',e=>{
  else return;e.preventDefault()
 });
 function openArchPermalink(){
+ if(location.hash===evolutionOverviewHash){
+  document.getElementById(evolutionOverviewHash.slice(1))?.scrollIntoView({block:'start'});
+  return;
+ }
  const step=currentEvolutionStep();
  if(step){
   const opener=document.querySelector('[data-evolution-step="'+step+'"]');
@@ -197,7 +201,7 @@ window.addEventListener('popstate',()=>{
  releaseTeachingStudio();releaseLoop();
  if(modal.open)modal.close();
  readHash();draw(false);openArchPermalink();
- if(leaving && !modal.open && ['', '#intro/0'].includes(location.hash)){
+ if(leaving && !modal.open && ['', '#intro/0',evolutionOverviewHash].includes(location.hash)){
   const back=document.querySelector('.openingDemo [data-evolution-step="'+leaving+'"]');
   back?.focus({preventScroll:true});
   back?.scrollIntoView({block:'nearest'});
@@ -282,7 +286,8 @@ async function exportPng(){
 }
 earlyEvents.abort();
 draw(false,false);
-openArchPermalink();
+// The streamed opening already positioned this heading. Keep the reader's scroll.
+if(location.hash!==evolutionOverviewHash)openArchPermalink();
 // PNG fallback for WebKit builds without a platform image encoder.
 // RGB scanlines with filter 0, stored deflate blocks, Adler-32 and PNG CRC-32.
 function rawPng(ctx,w,h){

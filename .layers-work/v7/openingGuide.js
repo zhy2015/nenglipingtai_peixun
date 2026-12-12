@@ -34,7 +34,7 @@ function introHistory(){
 function openClawFromPoster(opener=document.querySelector('[data-open-claw-map]')){
  opener?.focus({preventScroll:true});
  if(location.hash!=='#intro/0/openclaw'){
-  if(opener?.hasAttribute('data-evolution-claw'))history.pushState({fromEvolutionCase:true},'','#intro/0/openclaw');
+  if(opener?.hasAttribute('data-evolution-claw'))history.pushState({fromEvolutionCase:true,evolutionReturn:evolutionReturnHash()},'','#intro/0/openclaw');
   else history.replaceState(null,'','#intro/0/openclaw');
  }
  showOpeningGuide('claw');
