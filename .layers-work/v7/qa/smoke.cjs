@@ -32,19 +32,20 @@ async function inspectFirstFrame(browser, html) {
   try {
     const page = await context.newPage();
     await page.goto('http://127.0.0.1:' + server.address().port + '/#intro/0', { waitUntil: 'commit' });
-    assert.match(await page.locator('main h1:visible').innerText(), /直播/);
+    assert.match(await page.locator('main h1:visible').innerText(), /看电影/);
     await page.locator('main a[href="#intro/0/evolution/vision"]:visible').tap();
     await page.locator('[data-evolution-detail="vision"] [data-case-artifact]').waitFor();
     sendPoster();
     await page.locator('#openingPosterSource').waitFor({ state: 'attached' });
     assert(!await page.locator('#openingPosterSource').isVisible(), 'the full-screen poster covers the lesson during download');
+    await page.getByRole('button',{name:'17:50',exact:true}).tap();
     await page.locator('[data-evolution-step="openclaw"]').tap();
-    await page.locator('[data-approve-notice]').tap();
-    const receipt=page.locator('[data-case-approval] [download$=".csv"]');
+    await page.locator('[data-confirm-movie]').tap();
+    const receipt=page.locator('[data-movie-receipt] [download$=".ics"]');
     await receipt.waitFor();
     finish();
     await page.locator('[data-original-atlas]').waitFor();
-    assert(await receipt.isVisible(), 'finishing the download must preserve the approved case');
+    assert(await receipt.isVisible() && (await page.locator('[data-movie-receipt]').innerText()).includes('DEMO-1830'), 'finishing the download must preserve the chosen show and approved case');
     console.log('Slow first visit: read, compare and approve before the media finish; no poster flash or lost approval');
   } finally {
     await context.close();
@@ -64,15 +65,18 @@ async function inspectOpening(page, home, activate, directory) {
   const mapBounds = await map.boundingBox();
   assert(mapBounds && mapBounds.y < page.viewportSize().height, 'opening diagram starts below the first screen');
   const mainStages = await map.locator('[data-story-main] [data-evolution-step]').evaluateAll(nodes=>nodes.map(node=>node.dataset.evolutionStep));
-  assert.deepEqual(mainStages,['vision','reason','coding','openclaw']);
-  assert.deepEqual(await map.locator('[data-story-main] time').allTextContents(),['2023','2024','2025','2026']);
+  assert.deepEqual(mainStages,['chat','vision','reason','booking','openclaw']);
+  assert.deepEqual(await map.locator('[data-story-main] time').allTextContents(),['2022','2023','2024','2025','2026']);
   assert.match(await map.locator('.yearTakeaway').innerText(),/2023 年至 2024 年初.*问答型 Agent.*2025 年.*任务型 Agent/);
   const terms = await map.locator('[data-schedule-concepts] [data-evolution-step]').evaluateAll(nodes=>nodes.map(node=>node.dataset.evolutionStep));
   assert.deepEqual(terms,['call','tool','mcp','skill']);
   const early = map.locator('[data-early-writing]');
-  for (const stage of [...mainStages,...terms,'writing','fewshot','chat']) {
-    const inline = !['writing','fewshot','chat'].includes(stage);
+  const glossary = map.locator('[data-movie-glossary]');
+  assert(!await glossary.evaluate(el=>el.open));
+  for (const stage of [...mainStages,...terms,'writing','fewshot']) {
+    const inline = !['writing','fewshot'].includes(stage);
     if(stage==='writing')await activate(early.locator('summary'));
+    if(stage==='call')await activate(glossary.locator('summary').first());
     const node = map.locator('button[data-evolution-step="'+stage+'"]');
     if(inline){
       const preview = map.locator('[data-evolution-preview="'+stage+'"]');
@@ -91,10 +95,10 @@ async function inspectOpening(page, home, activate, directory) {
     }
     const evidence = detail.locator('[data-case-artifact]');
     const expectedEvidence={
-      call:['lookup_live_schedule','通勤杯直播','已确认'],
-      tool:['直播排期表','周六 20:00','已确认'],
-      mcp:['tools/list','tools/call','服务端的查表工具'],
-      skill:['SKILL.md','通知模板','编导确认后']
+      call:['查影院场次和余座','周末奇遇','两张'],
+      tool:['票务系统查询回执','18:30','6 排 7、8 座'],
+      mcp:['tools/list','tools/call','余座'],
+      skill:['SKILL.md','提前进场','等我确认']
     };
     if(expectedEvidence[stage]){
       const content=await evidence.innerText();
@@ -113,15 +117,13 @@ async function inspectOpening(page, home, activate, directory) {
     const source = history.locator('a[href^="https://"]').first();
     assert(await source.isVisible(), 'missing milestone source: '+stage);
     if (stage === 'openclaw') {
-      assert.equal(await detail.locator('[download]').count(), 0, 'group files must wait for approval');
-      await activate(detail.locator('[data-approve-notice]'));
-      const notice=await downloadBytes(page,detail.locator('[download$=".txt"]'),activate,'通勤杯直播-改期通知.txt',directory);
-      assert.equal(notice.toString('utf8').trim(),'通勤杯直播从周五改到周六晚8点，记得改一下开播提醒。');
-      const list=await downloadBytes(page,detail.locator('[download$=".csv"]'),activate,'通勤杯直播-换稿清单.csv',directory);
-      assert.deepEqual(list.toString('utf8').trim().split(/\r?\n/).map(row=>row.split(',')),[
-        ['负责人','要换的材料','修改内容'],['设计','直播海报','把周五改为周六晚8点'],
-        ['剪辑','预告片尾字幕','把开播时间改为周六晚8点'],['投放','预约卡','把预约时间改为周六20:00']
-      ]);
+      assert.equal(await detail.locator('[download]').count(),0,'tickets must wait for approval');
+      await activate(detail.locator('[data-confirm-movie]'));
+      const ticket=await downloadBytes(page,detail.locator('[download$=".txt"]'),activate,'周六看电影-模拟票根.txt',directory);
+      for(const term of ['课堂模拟票根','2026-12-19 19:00','6 排 7、8 座','80 元','DEMO-1900'])assert(ticket.toString('utf8').includes(term));
+      const reminder=await downloadBytes(page,detail.locator('[download$=".ics"]'),activate,'周六看电影-集合提醒.ics',directory);
+      const calendar=reminder.toString('utf8').split('\r\n');
+      for(const line of ['BEGIN:VCALENDAR','BEGIN:VEVENT','DTSTART:20261219T105000Z','DTEND:20261219T110000Z','LOCATION:河畔影院门口','END:VCALENDAR'])assert(calendar.includes(line));
       await activate(detail.locator('[data-evolution-claw]'));
       await page.waitForURL(url => url.hash === '#intro/0/openclaw');
       await dialog.locator('[data-intro-panel="claw"]:visible').waitFor();
@@ -136,6 +138,36 @@ async function inspectOpening(page, home, activate, directory) {
     assert(await node.evaluate(el => el === document.activeElement), 'focus lost after '+stage);
   }
   await activate(early.locator('summary'));
+  await activate(glossary.locator('summary').first());
+  const choose=time=>activate(map.getByRole('button',{name:time,exact:true}));
+  const handoff=map.locator('[data-evolution-detail="openclaw"]');
+  await activate(map.locator('[data-evolution-step="openclaw"]'));
+  await handoff.locator('[data-movie-receipt]').waitFor();
+  await choose('17:50');
+  assert.match(await map.locator('[data-movie-outcome]').innerText(),/18:10 到影院.*18:30 场/);
+  assert.match(await handoff.locator('[data-movie-draft]').innerText(),/70 元/);
+  assert.equal(await handoff.locator('[download]').count(),0,'a new show needs a new approval');
+  await activate(handoff.locator('[data-confirm-movie]'));
+  assert.match(await handoff.locator('[data-movie-receipt]').innerText(),/18:20 在河畔影院门口见/);
+  const earlyTicket=await downloadBytes(page,handoff.locator('[download$=".txt"]'),activate,'周六看电影-模拟票根.txt',directory);
+  assert.match(earlyTicket.toString('utf8'),/DEMO-1830/);
+  const earlyCalendar=await downloadBytes(page,handoff.locator('[download$=".ics"]'),activate,'周六看电影-集合提醒.ics',directory);
+  assert(earlyCalendar.toString('utf8').includes('DTSTART:20261219T102000Z'));
+  await activate(handoff.locator('[data-replay-movie]'));
+  assert.equal(await handoff.locator('[download]').count(),0,'replaying the order waits for approval again');
+  await activate(handoff.locator('[data-confirm-movie]'));
+  assert.match(await handoff.locator('[data-movie-receipt]').innerText(),/DEMO-1830/);
+  await choose('18:40');
+  await handoff.locator('[data-movie-paused]').waitFor();
+  assert.equal(await handoff.locator('[data-confirm-movie], [download]').count(),0,'no booking or notification when neither show fits');
+  await activate(handoff.locator('[data-case-nav="booking"]'));
+  const lateDraft=map.locator('[data-evolution-detail="booking"]');
+  assert.equal(await lateDraft.locator('[data-movie-draft]').count(),0);
+  await activate(lateDraft.locator('[data-change-departure]'));
+  assert(await map.getByRole('button',{name:'18:40',exact:true}).evaluate(el=>document.activeElement===el));
+  await choose('18:10');
+  assert.match(await lateDraft.locator('[data-movie-draft]').innerText(),/80 元/);
+  await activate(lateDraft.locator('[data-case-collapse]'));
   const direct = new URL(page.url());
   direct.hash = '#intro/0/evolution/openclaw';
   const coldPage = await page.context().newPage();
@@ -154,8 +186,8 @@ async function inspectOpening(page, home, activate, directory) {
     await activate(reader.locator('[data-case-collapse]:visible'));
     await coldPage.waitForURL(url=>url.hash==='#intro/0/evolution');
     await activate(reader.locator('[data-evolution-step="reason"]'));
-    await activate(reader.locator('[data-case-nav="coding"]'));
-    await coldPage.waitForURL(url=>url.hash==='#intro/0/evolution/coding');
+    await activate(reader.locator('[data-case-nav="booking"]'));
+    await coldPage.waitForURL(url=>url.hash==='#intro/0/evolution/booking');
     await activate(reader.locator('[data-case-nav="reason"]'));
     await activate(reader.locator('[data-case-collapse]:visible'));
     await coldPage.waitForURL(url=>url.hash==='#intro/0/evolution');
@@ -189,7 +221,8 @@ async function inspectOpening(page, home, activate, directory) {
       return el?.dataset.evolutionStep==='openclaw' && r.bottom>0 && r.top<innerHeight;
     });
     const tool = opening.locator('[data-evolution-step="tool"]');
-    const toolReceipt = opening.locator('[data-evolution-detail="tool"] [data-case-schedule]');
+    const toolReceipt = opening.locator('[data-evolution-detail="tool"] [data-movie-listing]');
+    if(!await tool.isVisible())await activate(opening.locator('[data-movie-glossary] > summary'));
     await activate(tool);
     await toolReceipt.waitFor();
     await coldPage.goBack();
@@ -198,15 +231,18 @@ async function inspectOpening(page, home, activate, directory) {
     await coldPage.goForward();
     await coldPage.waitForURL(url=>url.hash==='#intro/0/evolution/tool');
     await toolReceipt.waitFor();
-    assert.match(await toolReceipt.innerText(), /周六 20:00/);
+    assert.match(await toolReceipt.innerText(), /6 排 7、8 座/);
     const directVision=new URL(page.url());
     directVision.hash='#intro/0/evolution/vision';
     await coldPage.goto(directVision.href);
     await coldPage.reload({waitUntil:'load'});
     const vision=coldPage.locator('[data-evolution-detail="vision"]');
-    assert.match(await vision.locator('.livePoster').innerText(), /周五/);
-    assert.match(await vision.locator('.liveMessage').innerText(), /周六/);
+    assert.deepEqual(await vision.locator('[data-movie-listing] tbody th').allTextContents(),['18:30','19:00']);
     await activate(vision.locator('[data-case-collapse]'));
+    directVision.hash='#intro/0/evolution/coding';
+    await coldPage.goto(directVision.href);
+    await coldPage.waitForURL(url=>url.hash==='#intro/0/evolution/booking');
+    await reader.locator('[data-evolution-detail="booking"] [data-movie-draft]').waitFor();
   } finally {
     await coldPage.close();
   }
@@ -312,9 +348,9 @@ async function inspect(browser, url, device, expected, directory) {
     };
     await home.waitFor();
     const task = await home.innerText();
-    assert.match(task, /通勤杯/);
-    assert.match(task, /直播改期/);
-    assert.match(task, /编导/);
+    assert.match(task, /周六看电影/);
+    assert.match(task, /小林/);
+    assert.match(task, /两张连座/);
     if (mobile) {
       assert(await home.evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'mobile homepage overflows');
       for (const plate of [1, 2]) {
@@ -361,7 +397,7 @@ async function inspect(browser, url, device, expected, directory) {
     const zip = await downloadBytes(page, action(dialog, 'save:commute-ad.zip'), activate, 'commute-ad.zip', directory);
     assert.equal(sha(zip), expected.zip, device + ': downloaded ZIP SHA-256');
     assert.deepEqual(errors, [], device + ': page errors');
-    console.log(device + ': four years, four concept cases, early examples, permalinks, approvals, TXT/CSV, both sections, B-cut CSV/SRT, return navigation and ZIP passed');
+    console.log(device + ': five movie milestones, all three departure choices, approval and no-show branches, ticket TXT/calendar ICS, four concept cases, old and new links, both course sections, B-cut CSV/SRT and ZIP passed');
   } finally {
     await context.close();
   }

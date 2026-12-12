@@ -161,35 +161,15 @@
 .evSpokenRequest > b { color: var(--case-muted); font-size: .93rem; }
 .evReader .evSpokenRequest h3 { font-size: clamp(1.25rem,2vw,1.62rem); line-height: 1.5; letter-spacing: -.02em; margin: .12rem 0 0; }
 .evReader .evSpokenRequest q { quotes: "“" "”" "‘" "’"; }
-.evGroupChat { list-style: none; margin: .95rem 1rem; padding: 0 0 0 1.1rem; }
-.evGroupChat li { position: relative; padding: 0 0 .8rem 1rem; border-left: 2px solid #a6bda9; }
-.evGroupChat li:last-child { padding-bottom: 0; border-left-color: transparent; }
-.evGroupChat li::before { content: ""; position: absolute; top: .55em; left: -5px; width: 8px; height: 8px; border-radius: 50%; background: #456e58; }
-.evGroupChat li > b { color: var(--case-muted); font-size: .93rem; }
-.evGroupChat p { margin: .12rem 0 0; }
 @media (max-width: 760px) {
-  .evGroupChat { margin: .72rem; padding-left: .22rem; }
-  .evGroupChat li { padding-left: .7rem; }
   .evFiles .evFile { flex-wrap: wrap; gap: .1rem .4rem; }
   .evFile span { font-size: .82rem; }
 }
 
 
-.evEvidence > .compareMaterials { margin: .75rem .85rem .45rem; }
-.lookupRequest { padding: .65rem .85rem; margin: 0; font-size: .98rem; }
 .evTable { width: 100%; border-collapse: collapse; text-align: left; line-height: 1.5; }
 .evTable caption { padding: .35rem .85rem; text-align: left; font-weight: 650; }
 .evTable th,.evTable td { padding: .52rem .85rem; border-top: 1px solid #d1dfd3; }
 .evTable thead { background: #f2f6ef; font-size: .9rem; color: #455e50; }
-.workTimes { display: grid; gap: .65rem; list-style: none; margin: 0; padding: .85rem 1rem; }
-.workTimes li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .15rem .6rem; }
-.workTimes li > span { font-variant-numeric: tabular-nums; }
-.workTrack { grid-column: 1/-1; height: .45rem; background: #e9eee7; position: relative; border-radius: 2px; }
-.workTrack i { position: absolute; height: 100%; background: #50725f; border-radius: 2px; }
-.workTimes li:last-child .workTrack i { background: #a2692f; }
-.changeList { display: flex; flex-wrap: wrap; gap: .1rem .9rem; margin: .2rem 0; padding: 0; list-style: none; }
-.evGroupChat .changeList li { padding: 0; border: 0; }
-.evGroupChat .changeList li::before { content: none; }
-.evGroupChat [data-approve-notice] { min-height: 44px; background: #24573f; color: white; padding: .4rem .75rem; }
 .evFiles .evFile { text-decoration: none; }
 .evFiles .evFile:hover { border-color: #2f624c; }

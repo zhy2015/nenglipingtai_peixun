@@ -32,7 +32,7 @@ poster_sections=json.loads(P('posterSections.json').read_text())
 data=dict(openingTimeline=json.loads(P('openingTimeline.json').read_text()),posterSections=poster_sections,capabilityGroups=capability_groups,loopDocument=loopDocument,specimenFiles=specimenFiles,plates=json.loads(P('plates.json').read_text()),D=D,pic='data:image/png;base64,'+b('../../generated_images/exec-94ad5e7c-4a64-4f1a-8adb-08dd34b2de53.png'),icons=[],files=files)
 script=('const {openingTimeline,posterSections,capabilityGroups,plates,D,pic,icons,files,specimenFiles,loopDocument}='+s(data)+';\n'
         "plates[0].img=document.getElementById('openingPosterSource').getAttribute('src');\ndocument.getElementById('staticAtlas').remove();\n")
-opening_script='\n'.join(P(name+'.js').read_text() for name in ['core','evolutionCases','evolutionMap','openingEvolution','openingFirst'])
+opening_script='\n'.join(P(name+'.js').read_text() for name in ['core','movieNight','evolutionCases','evolutionMap','openingEvolution','openingFirst'])
 script+='\n'.join(P(p+'.js').read_text() for p in ['sources','media','receipt','lessons','talk','atlas','routes','tt','notes','exhibits','intro','harness6','model6','extensions6','archLab','skillFiles','skillRun','teachingStudio','skillStudio','mcpStudio','mcpTrace','openingClaw','openingConceptMap','openingHistoryMap','openingGuide','ui'])
 cover=data['plates'][0]
 no_script=[]

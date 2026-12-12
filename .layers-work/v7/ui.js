@@ -203,6 +203,8 @@ window.addEventListener('popstate',()=>{
  readHash();draw(false);openArchPermalink();
  if(leaving && !modal.open && ['', '#intro/0',evolutionOverviewHash].includes(location.hash)){
   const back=document.querySelector('.openingDemo [data-evolution-step="'+leaving+'"]');
+  const glossary=back?.closest('[data-movie-glossary]');
+  if(glossary)glossary.open=true;
   back?.focus({preventScroll:true});
   back?.scrollIntoView({block:'nearest'});
  }

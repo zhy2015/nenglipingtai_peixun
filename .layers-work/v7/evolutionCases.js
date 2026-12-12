@@ -13,7 +13,7 @@ const evolutionSources = {
  computer: ['Anthropic · 电脑操作公开测试', 'https://www.anthropic.com/news/3-5-models-and-computer-use'],
  mcp: ['Anthropic · MCP 发布公告', 'https://www.anthropic.com/news/model-context-protocol'],
  protocol: ['MCP 规范 · 发现和调用工具', 'https://modelcontextprotocol.io/specification/2025-06-18/server/tools'],
- claude: ['Anthropic · Claude Code 研究预览', 'https://www.anthropic.com/news/claude-3-7-sonnet'],
+ operator: ['OpenAI · Operator 的浏览器操作', 'https://openai.com/index/introducing-operator/'],
  agent: ['OpenAI · ChatGPT agent 发布公告', 'https://openai.com/index/introducing-chatgpt-agent/'],
  skill: ['Anthropic · Agent Skills 发布与开放标准', 'https://claude.com/resources/articles/skills'],
  index: ['2025 AI Agent Index · 30 个产品的发布记录', 'https://aiagentindex.mit.edu/'],
@@ -23,120 +23,92 @@ const evolutionSources = {
  nemo: ['NVIDIA · NemoClaw 发布公告', 'https://nvidianews.nvidia.com/news/nvidia-announces-nemoclaw']
 };
 
-const liveSchedule = {table: '直播排期表', event: '通勤杯直播', start: '周六 20:00', status: '已确认'};
-
 const evolutionSteps = {
  writing: {
-  speaker: '编导', name: 'GPT-2', date: '2019-02-14', action: '接着半句话往下写',
-  question: '直播预告的第一句话，怎么接？',
-  request: '通勤包的侧袋这么窄，',
-  caption: '编导写了前半句，标绿的是模型续写的部分',
-  artifact: {lead: '通勤包的侧袋这么窄，', continuation: '这只杯子放得下吗？'},
-  body: '编导读了一遍，留下这个问句。开播时，主播可以拿一只包现场试。',
-  fact: 'OpenAI 公布 GPT-2 的研究结果，展示给定一段文字后继续生成文本的能力。这里用中文模拟这种用法。',
-  refs: ['writing']
+  name:'GPT-2', date:'2019-02-14', action:'把半句话接下去', speaker:'你',
+  question:'邀请写到一半，后面能怎么接？', request:'小林，周六你有空的话，',
+  caption:'你开头，模型接着写', artifact:{lead:'小林，周六你有空的话，',continuation:'要不要一起去看场电影？'},
+  body:'你拿到了一种接法，读一遍，再决定采用哪句话。',
+  fact:'OpenAI 展示了 GPT-2 根据一段文字继续生成文本的能力。这个中文邀请是课堂模拟。', refs:['writing']
  },
  fewshot: {
-  speaker: '运营', name: 'GPT-3', date: '2020-05-28', action: '照两条旧预告写第三条',
-  question: '排期表多了一行，怎么写得和前两条群预告一样？',
-  request: '这是前两场的排期和群预告。第三场是周五晚 8 点试通勤杯，照这个格式写。',
-  caption: '上面两条是运营给的例子，最后一条是新稿',
-  artifact: {
-   examples: [['雨伞 · 周二 19:00','周二晚7点，直播间试雨伞。'], ['背包 · 周四 20:00','周四晚8点，直播间试背包。']],
-   input: '通勤杯 · 周五 20:00', answer: '周五晚8点，直播间试通勤杯。'
-  },
-  body: '运营给出了商品、时间和两条样稿，模型照样把新的一行写成群里能用的句子。',
-  fact: 'GPT-3 论文展示了少样本学习。把少量输入和对应答案放进提示，模型就能尝试用相同格式回答新题。',
-  refs: ['fewshot']
+  name:'GPT-3', date:'2020-05-28', action:'照样子再写一句', speaker:'你',
+  question:'给两个例子，它能照样写第三句吗？', request:'前两条都是我的口气。第三条要约周六看电影，也照这样写。',
+  caption:'给模型两个例子，再看它怎么写第三条',
+  artifact:{examples:[['周二散步','小林，周二一起散个步？'],['周四打球','小林，周四一起打场球？']],
+   input:'周六看电影',answer:'小林，周六一起看场电影？'},
+  body:'你给了想做的事和说话的口气，模型据此写出邀请。',
+  fact:'GPT-3 论文展示了用少量例子让模型按相同格式作答的能力。', refs:['fewshot']
  },
  chat: {
-  speaker: '运营', name: 'ChatGPT', date: '2022-11-30', action: '在上一稿上改时间',
-  question: '周五那条已经发过了，怎么提醒约过的人？',
-  request: '改到周六，还是晚 8 点。把刚才那句改成一条通知，让约了周五的人知道要改提醒。',
-  caption: '同一段对话里的两版文案',
-  artifact: {before: '周五晚8点，直播间试通勤杯。', after: '通勤杯直播从周五改到周六晚8点，记得改一下开播提醒。'},
-  body: '模型沿用上一句里的商品和活动，按运营给的新时间改稿。运营得到一条待核对的通知。',
-  fact: 'ChatGPT 以研究预览形式开放。用户可以在同一段对话里追问、补充条件和要求改写。',
-  refs: ['chat']
+  name:'ChatGPT', date:'2022-11-30', action:'跟它聊着改邀请',
+  request:'帮我约小林周六去看电影。我们很熟，写得像我平时发微信，一句话就行。',
+  caption:'同一段对话里的两版邀请',
+  artifact:{before:'小林，你愿意在周六与我一同观看电影吗？',after:'小林，周六一起看场电影？'},
+  body:'你可以接着让它改短、换种口气。邀请草稿已经有了，什么时候发给小林由你定。',
+  fact:'ChatGPT 开放研究预览，用户可以在一段对话里追问、补充要求、修改先前的回答。', refs:['chat']
  },
  vision: {
-  speaker: '设计', name: 'GPT-4', date: '2023-03-14', action: '对照海报和群消息',
-  request: '这是待发海报和运营发来的消息。两边的开播时间对得上吗？把有出入的字指出来。',
-  caption: '设计交给模型核对的两份材料',
-  artifact: {poster: '周五', message: '这场改到周六晚8点。', difference: '海报写周五，消息写周六。相差一天，钟点相同。'},
-  body: '模型读出图上的字，和消息逐项对照。设计圈出海报上的“周五”，请运营查正式排期再换字。',
-  fact: 'OpenAI 公布 GPT-4 能同时接收图片和文字，用文字回答有关图像的问题。图像输入当时处于研究预览阶段。',
-  refs: ['vision','bing']
- },
- call: {
-  speaker: '运营', name: '函数调用', date: '2023-06-13',
-  request: '只查通勤杯这一场，而且我要的是已经确认的排期。助手怎样把这句话交给程序？',
-  caption: '模型根据运营的话填好查询请求，交给工作台执行',
-  artifact: {fields: [['调用哪个工具','查直播排期（lookup_live_schedule）'],['查哪一场',liveSchedule.event],['只取哪种记录',liveSchedule.status]]},
-  body: '模型负责选函数、填参数。开播时间要等表格工具查完才知道。',
-  fact: 'OpenAI 在 API 中加入函数调用。开发者描述可用函数，模型可给出函数名和参数，应用据此执行。',
-  refs: ['call']
- },
- tool: {
-  speaker: '运营', name: 'Tool（工具）', date: '2021-12-16',
-  request: '大家说的日子不一样。帮我去直播排期表查“通勤杯”这场，把已确认的那一行给我。',
-  caption: '授权查询返回的排期记录',
-  artifact: liveSchedule,
-  body: '工作台运行获准读表的工具。模型收到这一行，才能回答运营“周六晚 8 点”，并指出依据是直播排期表里的已确认记录。',
-  fact: '一个更早的工具用例是 2021 年公开的 WebGPT。它用浏览器查资料。今天的助手也可以使用应用提供的查表、写文件或发消息工具。',
-  refs: ['webgpt','call']
- },
- mcp: {
-  speaker: '运营', name: 'MCP', date: '2024-11-25',
-  request: '设计和运营用不同的工作台，怎样让两边都能查同一张正式排期表？',
-  caption: '两个获准接入的工作台，都按 MCP 的约定和同一个排期服务通信',
-  artifact: {fields: [['发现工具 · tools/list','工作台询问有哪些工具。排期服务列出“查直播排期”，并说明要填活动名和状态。'],
-   ['发起调用 · tools/call','工作台把查询交给排期服务，条件是“通勤杯直播、已确认”。'],
-   ['传回结果','服务端的查表工具读出“周六 20:00”。工作台沿同一连接收到这行记录，交给模型。']]},
-  body: 'MCP（模型上下文协议）约定了怎样发现工具、传递请求和收回结果。排期服务管理数据与访问权限。',
-  fact: 'Anthropic 公布了开放协议 MCP，让 AI 应用能按统一约定连接外部数据和工具。',
-  refs: ['mcp','protocol']
- },
- skill: {
-  speaker: '编导', name: 'Agent Skill', date: '2025-10-16',
-  request: '换个同事值班，怎样让助手也记得先核时间、列全要换的稿，再来找我签字？',
-  caption: '直播改期技能包里的核稿步骤 · SKILL.md 摘录（课堂模拟）',
-  artifact: {fields: [['核时间','对照海报和运营消息。有冲突就查正式排期，取已确认的那一行。'],
-   ['备材料','按通知模板写清旧时间和新时间。清单分别列出设计的海报、剪辑的片尾字幕、投放的预约卡。'],
-   ['请编导拍板','先交改期通知和换稿清单。编导确认后，助手再用获准的消息工具发群，保留发送回执。']]},
-  body: 'Skill 把团队的做法、模板和检查项放在一起。助手接到下一场改期也能照着做，每场的实际时间仍要查当期排期表。',
-  fact: 'Anthropic 推出 Agent Skills。技能包以 SKILL.md 说明任务做法，可附模板或脚本。2025 年 12 月 18 日，这一格式公布为开放标准。',
-  refs: ['skill']
+  name:'GPT-4', date:'2023-03-14', action:'读懂影院场次图',
+  request:'小林发了张影院截图。这部电影周六晚上有哪两场？每张票多少钱？',
+  caption:'小林发来的影院场次截图（课堂示意）',
+  body:'AI 可以读出图里的场次和单价。要知道此刻还能不能买到两个连座，得再查影院的售票记录。',
+  fact:'OpenAI 在 2023 年 3 月展示 GPT-4 同时接收图像与文字的能力。当时图像输入处于研究预览。同期新版 Bing 已公开预览带检索和出处的问答。', refs:['vision','bing']
  },
  reason: {
-  speaker: '编导', name: 'o1-preview', date: '2024-09-12', action: '算出预告最早几点能发',
-  request: '19:00 开工。设计改海报要 20 分钟，运营改群通知要 5 分钟，两个人能同时做。两份都好后我再审 10 分钟。19:25 来得及发吗？',
-  caption: '今晚的改稿安排 · 两份材料都交齐才开始审',
-  artifact: {tasks: [['设计改海报','19:00','19:20',0,20],['运营改通知','19:00','19:05',0,5],['编导一起审','19:20','19:30',20,10]]},
-  body: '最快 19:30。19:25 时编导还要再审 5 分钟，所以编导把发预告的时间挪到 19:30。',
-  fact: 'OpenAI 发布了适合多步推理的 o1-preview。这个工时例子只用文字条件。到 10 月，Anthropic 已向开发者开放 Claude 操作电脑的测试。11 月又公布了 MCP。',
-  refs: ['reason','store','computer','mcp']
+  name:'o1-preview', date:'2024-09-12', action:'算出能赶上的第一场',
+  request:'从出门到影院要 20 分钟。我想提前 10 分钟到，最早能看哪场？',
+  caption:'把路上的时间和进场前的 10 分钟都算进去',
+  body:'出门时间由你给。助手把条件放在一起算，两场都不合适时把选择交还给你。',
+  fact:'OpenAI 发布了擅长多步推理的 o1-preview。它在本例用到的都是文字和时间条件。同年 10 月，Anthropic 公开测试让 Claude 通过屏幕操作电脑。', refs:['reason','computer','store']
  },
- coding: {
-  speaker: '技术同事', name: 'Claude Code', date: '2025-02-24', action: '修掉海报总留着旧日期的问题',
-  request: '运营在表里改了时间，群通知跟着变，海报却还是周五。帮我查预告生成工具，把这处修好，再用同一场直播试一次。',
-  caption: '用“周六 20:00”这条排期重新生成两份预告',
-  artifact: {rows: [['海报','周五 20:00','周六 20:00'],['群通知','周六 20:00','周六 20:00']]},
-  body: 'Claude Code 在获准的项目里找到海报模板写死的“周五”，修改代码，让模板也读排期表。技术同事核对两份测试输出后再采用这次改动。',
-  fact: 'Anthropic 开放 Claude Code 限量研究预览。它可以在终端读项目、编辑代码并运行测试。7 月发布的 ChatGPT agent 还能使用浏览器和终端完成任务。',
-  refs: ['claude','agent','skill']
+ booking: {
+  name:'ChatGPT agent', date:'2025-07-17', action:'替你选座、填订票单',
+  request:'按刚算好的场次，帮我选两张挨着的座位。填到确认页，先让我看时间和总价。',
+  caption:'助手在模拟售票页查连座、选座后交给你的订单草稿',
+  body:'查余座、选两张票、算总价这些点击可以交给助手。你决定这张单要不要提交。',
+  fact:'2025 年 1 月，OpenAI 预览能操作网页的 Operator。7 月发布的 ChatGPT agent 可以在浏览器等工具中执行多步任务。本课用模拟影院演示选座填单。', refs:['operator','agent','index']
  },
  openclaw: {
-  speaker: '编导', name: 'OpenClaw', date: '2026-01-29', action: '确认后把换稿材料发项目群',
-  request: '按确认过的排期拟一条改期通知，再列出哪些地方要换。先给我看，我点头再发项目群。',
-  caption: '编导和助手的工作对话 · 课堂模拟',
-  artifact: {
-   notice: '通勤杯直播从周五改到周六晚8点，记得改一下开播提醒。',
-   changes: [['设计','直播海报','把周五改为周六晚8点'],['剪辑','预告片尾字幕','把开播时间改为周六晚8点'],['投放','预约卡','把预约时间改为周六20:00']],
-   approval: '确认周六晚8点，发项目群', files: [['txt','改期通知'],['csv','换稿清单']]
-  },
-  body: '助手用获准的工具读取排期、整理两份文件。编导确认后，消息工具把文件交给项目组，设计、剪辑和投放各自换掉手里的旧版。',
-  fact: '这个项目在 2025 年 11 月从 WhatsApp Relay 起步，2026 年 1 月 29 日定名 OpenClaw。它能从聊天软件接任务。实际能查哪张表、能往哪个群发，取决于配置和授权。',
-  refs: ['openclaw','loop']
+  name:'OpenClaw', date:'2026-01-29', action:'确认后订票、通知朋友',
+  request:'我点头之后再订票。拿到影院的订单号，把集合时间和座位发给小林。',
+  caption:'同一句交代，连到模拟售票和消息工具',
+  body:'通过聊天接任务的助手可以把几步连起来。影院给订单号，消息工具给发送回执，你可以分别核对。',
+  fact:'这个项目于 2025 年 11 月起步，2026 年 1 月 29 日定名 OpenClaw。它能从聊天软件接任务，使用已配置、已授权的工具。这里的影院与联系人是课堂模拟。', refs:['openclaw','loop']
+ },
+ call: {
+  name:'函数调用', date:'2023-06-13',
+  request:'查一下周六《周末奇遇》还有哪几场能让两个人坐在一起。助手怎么把这句话交给程序？',
+  caption:'模型填写的查询条件',
+  artifact:{fields:[['用哪个功能','查影院场次和余座'],['查什么','河畔影院 · 周六 · 《周末奇遇》'],['要什么座位','两张，还要挨着']]},
+  body:'把工具名和条件写清楚，这一步叫函数调用。余座要等影院的查票程序运行后才知道。',
+  fact:'OpenAI 在 2023 年加入了函数调用接口，模型可以给出函数名和参数，由应用执行。工具的用例更早，2021 年的 WebGPT 就能用浏览器查资料。', refs:['call','webgpt']
+ },
+ tool: {
+  name:'Tool（工具）', date:'2021-12-16',
+  request:'截图可能是昨天的。能去影院查一下，现在这两场还有哪两个座位可选吗？',
+  caption:'模拟影院查票工具返回的余座记录',
+  body:'能实际查余座的程序就是一个 Tool。助手读到影院返回的记录，才有依据告诉你两个人可以坐哪里。',
+  fact:'2021 年公开的 WebGPT 已用浏览器工具查资料。查票、记日历、发消息也可以分别由应用提供工具。', refs:['webgpt','call']
+ },
+ mcp: {
+  name:'MCP', date:'2024-11-25',
+  request:'我用手机助手，小林用电脑助手，怎么让两边查到同一家影院的余座？',
+  caption:'两个获准接入的助手，都能按同一套约定和影院服务通信',
+  artifact:{fields:[['找到工具 · tools/list','影院列出“查场次和余座”，说明要填影片、日期和人数。'],
+   ['交给工具 · tools/call','助手把“周六、《周末奇遇》、两张连座”交给影院。'],
+   ['拿到答复','影院的查票程序读座位记录，按同一约定把场次、余座和单价送回来。']]},
+  body:'MCP 约定了怎样找到工具、传递请求、收回结果。影院负责提供数据并决定谁可以访问。',
+  fact:'Anthropic 公布开放的模型上下文协议 MCP，使 AI 应用能够按统一方式连接外部数据和工具。', refs:['mcp','protocol']
+ },
+ skill: {
+  name:'Agent Skill', date:'2025-10-16',
+  request:'下次再约电影，怎么让助手记得我想坐一起、要提前到，而且买票前要问我？',
+  caption:'把你的订票习惯写成下次能复用的做法 · SKILL.md 课堂示例',
+  artifact:{fields:[['挑场次','问清出门时间，算上路程和提前进场的 10 分钟，选最早赶得上的一场。'],
+   ['挑座位','查影院当天的余座，找两张连座，把场次、座位和总价给我看。'],
+   ['订好再通知','等我确认后才订票。收到订单号，再告诉小林几点在哪里集合。']]},
+  body:'Skill 把做这件事的方法留了下来。下次还能照着做，当天的票价和余座仍由查票工具核实。',
+  fact:'Anthropic 推出以 SKILL.md 为核心的 Agent Skills，可附模板和脚本。2025 年 12 月 18 日，这一格式公布为开放标准。', refs:['skill']
  }
 };

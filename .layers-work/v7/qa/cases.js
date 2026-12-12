@@ -32,39 +32,38 @@ function follow(hash) {
 }
 const openingMilestones = [
   ['writing','2019-02-14'], ['fewshot','2020-05-28'], ['chat','2022-11-30'], ['vision','2023-03-14'],
-  ['reason','2024-09-12'], ['coding','2025-02-24'], ['openclaw','2026-01-29'],
+  ['reason','2024-09-12'], ['booking','2025-07-17'], ['openclaw','2026-01-29'],
   ['call','2023-06-13'], ['tool','2021-12-16'], ['mcp','2024-11-25'], ['skill','2025-10-16']
 ];
 function verifyEvolution(home) {
   const map = home.querySelector('[data-evolution-map]');
   check(map?.getBoundingClientRect().width > 250, 'Evolution diagram visible at the opening');
-  const mainIds = ['vision','reason','coding','openclaw'];
+  const mainIds = ['chat','vision','reason','booking','openclaw'];
   const termIds = ['call','tool','mcp','skill'];
   const mainSteps = [...map.querySelectorAll('[data-story-main] [data-evolution-step]')];
   check(mainSteps.map(el=>el.dataset.evolutionStep).join() === mainIds.join() &&
-    mainSteps.map(el=>el.querySelector('time').innerText).join()==='2023,2024,2025,2026', 'Four consecutive years appear in reading order');
+    mainSteps.map(el=>el.querySelector('time').innerText).join()==='2022,2023,2024,2025,2026', 'Five consecutive years appear in reading order');
   check([...map.querySelectorAll('[data-schedule-concepts] [data-evolution-step]')].map(el=>el.dataset.evolutionStep).join()===termIds.join(),
     'Each of the four roles has a separate case');
   const trend=map.querySelector('.yearTakeaway').innerText;
   check(['2023 年至 2024 年初','问答型 Agent','2025 年','任务型 Agent'].every(term=>trend.includes(term)), 'Both adoption periods appear before opening any details');
   const preview = id=>map.querySelector('[data-evolution-preview="'+id+'"]');
+  const glossary=map.querySelector('[data-movie-glossary]');
+  check(!glossary.open,'Technical vocabulary starts folded');
+  clickButton('[data-movie-glossary] summary',map);
   for(const id of [...mainIds,...termIds]){
     const proof = preview(id);
     check(proof?.getBoundingClientRect().width > 0 && proof.innerText.trim(), 'Readable evidence before opening '+id);
   }
-  check(['海报写周五','群消息写周六'].every(term=>preview('vision').innerText.includes(term)),
-    'A reader can spot the discrepancy in the two original materials');
-  check(['直播排期表','周六 20:00','已确认'].every(term=>preview('tool').innerText.includes(term)),
-    'The time comes from the confirmed schedule');
-  check(['编导','项目群','改期通知','换稿清单'].every(term=>preview('openclaw').innerText.includes(term)),
-    'The overview identifies the approver, recipient and both documents');
+  check(['18:30','19:00'].every(term=>preview('vision').innerText.includes(term)), 'The screenshot has two distinct showtimes');
+  check(preview('booking').innerText.includes('80 元') && preview('openclaw').innerText.includes('18:50'), 'The selected departure drives the order and meeting');
   const stages = openingMilestones.map(([id])=>id);
   check(map.querySelectorAll('button[data-evolution-step]').length === stages.length, 'All historical and concept cases have an entry');
   clickButton('[data-early-writing] summary',map);
   for(const [index,[stage,date]] of openingMilestones.entries()){
     const selector = '[data-evolution-step="'+stage+'"]';
     const button = map.querySelector(selector);
-    const inline = index >= 3;
+    const inline = index >= 2;
     check(button, 'Case entry '+stage);
     if(inline)check(button.getAttribute('aria-expanded') === 'false', 'Inline case starts folded '+stage);
     clickButton(selector,map);
@@ -80,39 +79,38 @@ function verifyEvolution(home) {
     check(request?.innerText.trim() && artifact?.getClientRects().length &&
       (request.compareDocumentPosition(artifact) & Node.DOCUMENT_POSITION_FOLLOWING), 'Request leads into evidence '+stage);
     if(stage==='vision'){
-      check(artifact.querySelector('.livePoster')?.innerText.includes('周五') && artifact.querySelector('.liveMessage')?.innerText.includes('周六'),
-        'The poster and the producer message can be compared inside the case');
+      const listing=artifact.querySelector('[data-movie-listing]');
+      check(['18:30','35 元','19:00','40 元'].every(term=>listing?.innerText.includes(term)) && !listing.innerText.includes('连座'),
+        'A screenshot supplies prices but a seat lookup is still needed');
     }
     if(stage==='tool'){
-      const receipt = artifact.querySelector('[data-case-schedule]')?.innerText || '';
-      check(['直播排期表','通勤杯直播','周六 20:00','已确认'].every(term=>receipt.includes(term)), 'A confirmed schedule row supplies the time');
+      const receipt = artifact.querySelector('[data-movie-listing]')?.innerText || '';
+      check(['票务系统查询回执','5 排 7、8 座','6 排 7、8 座'].every(term=>receipt.includes(term)), 'The cinema tool returns the seats for both showtimes');
     }
     if(stage==='call' || stage==='mcp' || stage==='skill'){
       const expected={
-        call:['lookup_live_schedule','通勤杯直播','已确认'],
-        mcp:['tools/list','tools/call','周六 20:00'],
-        skill:['SKILL.md','预约卡','编导确认后']
+        call:['查影院场次和余座','周末奇遇','两张'],
+        mcp:['tools/list','tools/call','余座'],
+        skill:['SKILL.md','提前进场','等我确认']
       };
       check(expected[stage].every(term=>artifact.innerText.includes(term)), 'The concept shows its part in this reschedule '+stage);
     }
     if(stage==='reason'){
-      const tasks=[...artifact.querySelectorAll('.workTimes li')];
-      check(tasks.length===3 && tasks[0].innerText.includes('19:00–19:20') && tasks[1].innerText.includes('19:00–19:05') &&
-        tasks[2].innerText.includes('19:20–19:30'), 'Review starts after both concurrent edits are complete');
+      check(['18:10 出门','18:30 到','18:40','19:00 场'].every(term=>artifact.innerText.includes(term)),'Travel and the arrival buffer are both included');
     }
-    if(stage==='coding'){
-      const rows=[...artifact.querySelectorAll('[data-template-test] tbody tr')];
-      check(rows.length===2 && rows[0].cells[1].textContent.includes('周五') && rows.every(row=>row.cells[2].textContent==='周六 20:00'),
-        'The repaired generator uses the schedule in both outputs');
+    if(stage==='booking'){
+      const order=artifact.querySelector('[data-movie-draft]');
+      check(['待你确认','19:00','6 排 7、8 座','80 元'].every(term=>order?.innerText.includes(term)) && !artifact.querySelector('[download]'),
+        'The selected seats and total are shown in a draft');
     }
     if(stage==='openclaw'){
-      check(!artifact.querySelector('[download]'),'The group does not receive documents before approval');
-      clickButton('[data-approve-notice]',detail);
-      const receipt=artifact.querySelector('[data-case-approval]');
-      check(receipt?.innerText.includes('项目群已收到') && ['txt','csv'].every(ext=>receipt.querySelector('[download$=".'+ext+'"]')?.getClientRects().length),
-        'Approval produces a group receipt and both usable files');
+      check(!artifact.querySelector('[download]'),'The cinema and friend do not have receipts before approval');
+      clickButton('[data-confirm-movie]',detail);
+      const receipt=detail.querySelector('[data-movie-receipt]');
+      check(['DEMO-1900','18:50','已发给小林'].every(term=>receipt?.innerText.includes(term)) &&
+        ['txt','ics'].every(ext=>receipt.querySelector('[download$=".'+ext+'"]')?.getClientRects().length),'Approval produces both receipts and downloadable files');
     }
-    check(history && !history.open && (artifact.compareDocumentPosition(history) & Node.DOCUMENT_POSITION_FOLLOWING),
+    check(history && !history.open && (detail.querySelector('[data-case-artifact]').compareDocumentPosition(history) & Node.DOCUMENT_POSITION_FOLLOWING),
       'Historical context follows the case '+stage);
     clickButton('[data-case-history] summary',detail);
     const source=history.querySelector('a[href^="https://"]');
@@ -122,14 +120,14 @@ function verifyEvolution(home) {
     check(!modal.open && location.hash === '#intro/0' && button === document.activeElement, 'Return to '+stage);
   }
   clickButton('[data-evolution-step="writing"]',map);
-  for(const stage of ['fewshot','chat','vision']){
+  for(const stage of ['fewshot','chat']){
     clickButton('[data-case-nav="'+stage+'"]',modal);
-    const host = stage === 'vision' ? home : modal;
+    const host = stage === 'chat' ? home : modal;
     check(host.querySelector('[data-evolution-detail="'+stage+'"]')?.getClientRects().length && location.hash==='#intro/0/evolution/'+stage,
       'Continue from text examples into the illustrated story '+stage);
   }
-  clickButton('[data-evolution-step="vision"]',map);
-  check(!modal.open && location.hash==='#intro/0' && document.activeElement.dataset.evolutionStep==='vision',
+  clickButton('[data-evolution-step="chat"]',map);
+  check(!modal.open && location.hash==='#intro/0' && document.activeElement.dataset.evolutionStep==='chat',
     'Using the open entry again collapses the case and returns to the diagram');
   const evidence=map.querySelector('figcaption details');
   clickButton('figcaption summary',map);

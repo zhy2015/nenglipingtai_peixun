@@ -2175,36 +2175,16 @@ dialog:has([data-lesson=mcp]) .skIntroduction p{color:#d5e6f0}
 .evSpokenRequest > b { color: var(--case-muted); font-size: .93rem; }
 .evReader .evSpokenRequest h3 { font-size: clamp(1.25rem,2vw,1.62rem); line-height: 1.5; letter-spacing: -.02em; margin: .12rem 0 0; }
 .evReader .evSpokenRequest q { quotes: "“" "”" "‘" "’"; }
-.evGroupChat { list-style: none; margin: .95rem 1rem; padding: 0 0 0 1.1rem; }
-.evGroupChat li { position: relative; padding: 0 0 .8rem 1rem; border-left: 2px solid #a6bda9; }
-.evGroupChat li:last-child { padding-bottom: 0; border-left-color: transparent; }
-.evGroupChat li::before { content: ""; position: absolute; top: .55em; left: -5px; width: 8px; height: 8px; border-radius: 50%; background: #456e58; }
-.evGroupChat li > b { color: var(--case-muted); font-size: .93rem; }
-.evGroupChat p { margin: .12rem 0 0; }
 @media (max-width: 760px) {
-  .evGroupChat { margin: .72rem; padding-left: .22rem; }
-  .evGroupChat li { padding-left: .7rem; }
   .evFiles .evFile { flex-wrap: wrap; gap: .1rem .4rem; }
   .evFile span { font-size: .82rem; }
 }
 
 
-.evEvidence > .compareMaterials { margin: .75rem .85rem .45rem; }
-.lookupRequest { padding: .65rem .85rem; margin: 0; font-size: .98rem; }
 .evTable { width: 100%; border-collapse: collapse; text-align: left; line-height: 1.5; }
 .evTable caption { padding: .35rem .85rem; text-align: left; font-weight: 650; }
 .evTable th,.evTable td { padding: .52rem .85rem; border-top: 1px solid #d1dfd3; }
 .evTable thead { background: #f2f6ef; font-size: .9rem; color: #455e50; }
-.workTimes { display: grid; gap: .65rem; list-style: none; margin: 0; padding: .85rem 1rem; }
-.workTimes li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .15rem .6rem; }
-.workTimes li > span { font-variant-numeric: tabular-nums; }
-.workTrack { grid-column: 1/-1; height: .45rem; background: #e9eee7; position: relative; border-radius: 2px; }
-.workTrack i { position: absolute; height: 100%; background: #50725f; border-radius: 2px; }
-.workTimes li:last-child .workTrack i { background: #a2692f; }
-.changeList { display: flex; flex-wrap: wrap; gap: .1rem .9rem; margin: .2rem 0; padding: 0; list-style: none; }
-.evGroupChat .changeList li { padding: 0; border: 0; }
-.evGroupChat .changeList li::before { content: none; }
-.evGroupChat [data-approve-notice] { min-height: 44px; background: #24573f; color: white; padding: .4rem .75rem; }
 .evFiles .evFile { text-decoration: none; }
 .evFiles .evFile:hover { border-color: #2f624c; }
 
@@ -2220,9 +2200,17 @@ dialog:has([data-lesson=mcp]) .skIntroduction p{color:#d5e6f0}
 }
 .evMeta time,.yearMark time { font-variant-numeric: tabular-nums; }
 .evMap .storyHeading { margin: .55rem 0 .14rem; font-size: clamp(1.2rem,1.65vw,1.65rem); line-height: 1.3; scroll-margin-top: 4rem; }
-.yearTakeaway { margin: 0 0 .65rem; font-size: max(.98rem,14px); line-height: 1.5; }
+.yearTakeaway { margin: .45rem 0 .15rem; font-size: max(.98rem,14px); line-height: 1.5; }
 .yearTakeaway strong { color: #205e49; }
+.movieSetup { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.1rem; margin: .45rem 0 .65rem; padding: .45rem .8rem; border: 1px solid #c9d6cc; border-radius: .45rem; background: #f4f7f1; }
+.movieSetup > div:first-child { display: grid; line-height: 1.4; }
+.movieSetup > div:first-child span { font-size: max(.9rem,13px); color: var(--quiet); }
+.departureChoices { display: flex; gap: .28rem; }
+.departureChoices button { min-width: 4.25rem; min-height: 44px; padding: .3rem .6rem; border: 1px solid #9bb2a3; color: #204933; background: white; font-weight: 650; font-variant-numeric: tabular-nums; }
+.departureChoices button[aria-pressed="true"] { background: #245b46; border-color: #245b46; color: white; }
+.movieSetup output { font-weight: 620; color: #264934; }
 .storyGrid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; padding: 0; margin: 0; }
+.yearLine { grid-template-columns: repeat(5,minmax(0,1fr)); }
 .storyCard { display: contents; }
 .storyGrid .storyFront {
   position: relative; grid-column: var(--story-col); grid-row: 1; min-width: 0;
@@ -2231,17 +2219,20 @@ dialog:has([data-lesson=mcp]) .skIntroduction p{color:#d5e6f0}
 }
 .storyGrid .storyFront:hover,.storyGrid .storyFront[aria-expanded="true"] { background: #f0f5ee; border-color: #a1bba9; }
 .storyFront:focus-visible { outline: 2px solid #14654e; outline-offset: -2px; }
-.yearLine .storyFront { grid-template-rows: auto auto 1fr auto; padding: .15rem .72rem .44rem; }
+.yearLine .storyFront { grid-template-rows: auto auto 1fr; padding: .15rem .52rem .35rem; }
 .yearMark { display: flex; gap: .48rem; align-items: center; font-size: clamp(1.25rem,1.55vw,1.5rem); font-weight: 740; color: #245d49; line-height: 1.2; }
 .yearMark::after { content: ''; flex: 1; border-top: 2px solid #adbfb0; }
 .yearTitle { font-size: clamp(1.06rem,1.3vw,1.32rem); line-height: 1.35; }
-.yearContext { color: var(--quiet); font-weight: 450; font-size: max(.9rem,13px); line-height: 1.48; }
 .yearExample { margin-top: .2rem; padding: .36rem 1.45rem .36rem .55rem; border-left: 3px solid #8eaf98; border-radius: .12rem; background: #edf4ed; font-size: max(.91rem,13px); line-height: 1.45; font-weight: 475; }
 .yearExample b { display: block; font-weight: 690; }
-.yearLine .storyCard:nth-child(n+3) .yearExample { background: #f8f1e7; border-left-color: #b18a5c; }
+.yearExample > span { display: block; color: var(--quiet); margin-top: .12rem; }
+.yearLine .storyCard:nth-child(n+4) .yearExample { background: #f8f1e7; border-left-color: #b18a5c; }
 .storyChevron { position: absolute; right: 1.24rem; bottom: 1.05rem; height: .48rem; width: .48rem; border: solid #416553; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
 [aria-expanded="true"] .storyChevron { transform: rotate(225deg); }
-.evMap .conceptHeading { font-size: 1.12rem; margin: .5rem 0 .24rem; line-height: 1.4; }
+.movieGlossary { border-block: 1px solid var(--rule); }
+.movieGlossary > summary,.movieTransfer > summary { width: fit-content; align-content: center; min-height: 44px; cursor: pointer; font-weight: 650; }
+.movieGlossary:not([open]) > .termGrid { display: none; }
+.movieGlossary[open] .termGrid { margin-bottom: .55rem; }
 .termGrid { gap: 0 .45rem; }
 .termGrid .storyFront { align-content: start; padding: .43rem 1.45rem .44rem .62rem; border-color: var(--rule); }
 .termTitle { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .5rem; line-height: 1.4; }
@@ -2264,16 +2255,20 @@ dialog:has([data-lesson=mcp]) .skIntroduction p{color:#d5e6f0}
 .evRecord > div + div { border-top: 1px solid var(--rule); }
 .evRecord dt { font-weight: 650; color: #345c47; }
 .evRecord dd { margin: 0; }
-.compareMaterials { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
-.livePoster,.liveMessage { display: flex; flex-direction: column; justify-content: center; gap: .25rem; padding: .6rem; text-align: left; border-radius: .25rem; }
-.livePoster { background: #164b40; color: #fff; border-left: .36rem solid #ecb06a; }
-.livePoster small,.liveMessage small { font-size: max(.8rem,12px); line-height: 1.3; }
-.livePoster small { color: #e0efde; }
-.livePoster strong { font-size: 1.3rem; line-height: 1.3; }
-.livePoster b { font: 580 .98rem/1.3 ui-monospace,monospace; }
-.liveMessage { background: #eef3eb; color: #304c39; }
-.liveMessage > span { font-size: max(.95rem,14px); }
-.earlyStrip { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: center; border-block: 1px solid var(--rule); background: #f7f9f5; }
+.cinemaListing caption { background: #204d40; color: #fff; }
+.cinemaListing caption small { display: block; font-size: .87rem; font-weight: 500; color: #e8f1e8; }
+.movieOrder,.movieStub { margin: .8rem; padding: .65rem .9rem; background: #faf4e8; border-left: .3rem solid #ad8454; }
+.orderTop,.moviePrice { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.orderTop b { color: #76532e; font-size: .91rem; }
+.movieOrder p,.movieDelivery p,.movieApproval p,.moviePause p { margin: .3rem 0; }
+.moviePrice { border-top: 1px dashed #bda784; padding-top: .4rem; font-variant-numeric: tabular-nums; }
+.movieStub { display: grid; gap: .15rem; margin: 0; color: #213f31; }
+.movieStub strong { font-size: 1.18rem; }
+.movieDelivery,.movieApproval,.moviePause { padding: .6rem .8rem; }
+.movieApproval [data-confirm-movie] { min-height: 44px; margin: .3rem 0; padding: .35rem .75rem; color: white; background: #245b46; border: 1px solid #245b46; }
+.movieDelivery p { margin: .65rem 0; }
+.movieTransfer { margin-top: .5rem; }
+.earlyStrip { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; border-block: 1px solid var(--rule); background: #f7f9f5; }
 .earlyHistory:not([open]) > .earlyStrip { display: none; }
 .earlyStrip button { display: grid; grid-template-columns: auto 1fr; gap: .1rem .5rem; align-items: baseline; align-content: center; min-height: 44px; border: 0; border-radius: 0; padding: .3rem .65rem; text-align: left; background: transparent; color: var(--ink); }
 .earlyStrip button:hover { background: #edf2eb; }
@@ -2295,20 +2290,20 @@ dialog:has([data-lesson=mcp]) .skIntroduction p{color:#d5e6f0}
 @media screen and (max-width: 760px) {
   .evMap .storyHeading { font-size: 1.32rem; margin-top: .75rem; }
   .yearTakeaway { font-size: 1rem; margin: .4rem 0 .7rem; }
+  .movieSetup { display: grid; padding: .58rem .65rem; gap: .38rem; }
+  .movieSetup output { font-size: .98rem; }
   .storyGrid,.storyCard { display: block; }
   .yearLine .storyFront { width: 100%; grid-template-columns: 3.8rem 1fr; grid-template-rows: auto; gap: .16rem .65rem; padding: .48rem .25rem .55rem; }
-  .yearMark { grid-column: 1; grid-row: 1/4; position: relative; align-self: stretch; display: block; font-size: 1.28rem; }
+  .yearMark { grid-column: 1; grid-row: 1/3; position: relative; align-self: stretch; display: block; font-size: 1.28rem; }
   .yearMark::after { position: absolute; top: 1.75rem; bottom: -.55rem; left: .3rem; border: 0; border-left: 2px solid #bacdbc; }
   .yearLine .storyCard:last-child .yearMark::after { bottom: .2rem; }
-  .yearTitle,.yearContext,.yearExample { grid-column: 2; }
+  .yearTitle,.yearExample { grid-column: 2; }
   .yearTitle { font-size: 1.12rem; }
-  .yearContext,.yearExample { font-size: .96rem; }
-  .yearExample b { display: inline; margin-right: .4rem; }
+  .yearExample { font-size: .96rem; }
   .yearLine .storyChevron { right: .85rem; bottom: 1.28rem; }
   .termGrid .storyCard + .storyCard { margin-top: .35rem; }
   .termGrid .storyFront { width: 100%; padding: .5rem 1.7rem .5rem .7rem; }
   .termResult { font-size: .95rem; }
-  .evMap .conceptHeading { margin: 1rem 0 .45rem; }
   .inlineStoryBody { margin: .2rem 0 .6rem; }
   .evInlineReader { padding: .83rem .65rem; }
   .evRecord > div { display: block; padding: .5rem .65rem; }
@@ -2359,8 +2354,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 <main id="app"><section id="initialOpening" class="frame openingDemo" data-open-step="poster"><div class="posterLayout">
-<div class="evoIntro"><div><p class="caseContext">课堂模拟 · 通勤杯直播</p><h1 class="openingTitle" tabindex="-1"><span>直播改期了，</span><span>哪份预告能发？</span></h1></div>
-<div class="posterBrief"><a class="readBrief" href="#intro/0/evolution/vision"><span>编导交代给助手 <small class="briefLink">对照原稿 →</small></span><q>海报写周五，群里说周六。帮我查清楚，发项目群前给我看一眼。</q></a></div></div>
+<div class="evoIntro"><div><p class="caseContext">课堂模拟 · 每年选一款代表产品</p><h1 class="openingTitle" tabindex="-1"><span>周六看电影，</span><span>AI 能帮到哪一步？</span></h1></div>
+<div class="posterBrief"><a class="readBrief" href="#intro/0/evolution/vision"><span>你把小林发来的截图交给助手 <small class="briefLink">看场次图 →</small></span><q>小林两场都行。我最早能赶上哪一场？帮我挑两个挨着的座位，买之前让我看一眼。</q></a></div></div>
 </div></section></main><footer id="foot"></footer><dialog id="modal"></dialog><aside id="toast" role="status"></aside><div id="printArea"></div>
 <script>const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const btn=(label,a,cl='',attrs='')=>'<button class="'+cl+'" data-a="'+a+'" '+attrs+'>'+label+'</button>',sel=(v)=>v?'sel':'',link=k=>'<a href="'+links[k][1]+'" target="_blank" rel="noopener noreferrer">'+links[k][0]+' ↗</a>',refs=keys=>'<div class="src">'+keys.map(link).join('')+'</div>';
@@ -2399,6 +2394,52 @@ function introSource(label,url){
  return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
 }
 
+// Offline fixtures for the Saturday cinema exercise. All times use the cinema's local time.
+const movieNight = {
+ day:'2026-12-19', venue:'河畔影院', film:'周末奇遇', people:2, travel:20, early:10,
+ departures:[17*60+50,18*60+10,18*60+40],
+ shows:[
+  {start:18*60+30, price:35, seats:'5 排 7、8 座'},
+  {start:19*60, price:40, seats:'6 排 7、8 座'}
+ ]
+};
+const movieChoice = {departure:movieNight.departures[1], confirmed:false};
+
+function cinemaTime(minutes) {
+ return String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');
+}
+
+function moviePlan() {
+ const departure=movieChoice.departure;
+ const arrival=departure+movieNight.travel;
+ const earliest=arrival+movieNight.early;
+ const show=movieNight.shows.find(slot=>slot.start>=earliest);
+ return {departure,arrival,earliest,show};
+}
+
+function movieMeeting(show) {
+ return '小林，周六 '+cinemaTime(show.start-movieNight.early)+' 在'+movieNight.venue+'门口见。我们看 '+cinemaTime(show.start)+' 场，'+show.seats+'。';
+}
+
+function movieReceiptId(show) {
+ return 'DEMO-'+cinemaTime(show.start).replace(':','');
+}
+
+function movieDownloads(show) {
+ const date=movieNight.day.replaceAll('-','');
+ const code=movieReceiptId(show);
+ const clock=cinemaTime(show.start);
+ const receipt=['课堂模拟票根',movieNight.venue+' · 《'+movieNight.film+'》',movieNight.day+' '+clock,
+  show.seats+' · '+movieNight.people+' 张 · 共 '+show.price*movieNight.people+' 元','示例订单号 '+code].join('\n')+'\n';
+ // Convert this Shanghai meeting to UTC so an imported event has the same instant anywhere.
+ const stamp=minutes=>date+'T'+cinemaTime(minutes-8*60).replace(':','')+'00Z';
+ const calendar=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Xingbang//Cinema lesson//ZH','BEGIN:VEVENT',
+  'UID:'+date+'-'+code+'@training.invalid','DTSTAMP:'+date+'T000000Z','DTSTART:'+stamp(show.start-movieNight.early),
+  'DTEND:'+stamp(show.start),'SUMMARY:课堂模拟 · 和小林在影院门口集合','LOCATION:'+movieNight.venue+'门口',
+  'DESCRIPTION:《'+movieNight.film+'》 '+clock+' 场 · '+show.seats,'END:VEVENT','END:VCALENDAR',''].join('\r\n');
+ return [['模拟票根','txt','text/plain',receipt],['集合提醒','ics','text/calendar',calendar]];
+}
+
 const evolutionSources = {
  writing: ['OpenAI · GPT-2 的文本续写', 'https://openai.com/index/better-language-models/'],
  fewshot: ['OpenAI · GPT-3 从几个例子理解任务', 'https://openai.com/index/language-models-are-few-shot-learners/'],
@@ -2414,7 +2455,7 @@ const evolutionSources = {
  computer: ['Anthropic · 电脑操作公开测试', 'https://www.anthropic.com/news/3-5-models-and-computer-use'],
  mcp: ['Anthropic · MCP 发布公告', 'https://www.anthropic.com/news/model-context-protocol'],
  protocol: ['MCP 规范 · 发现和调用工具', 'https://modelcontextprotocol.io/specification/2025-06-18/server/tools'],
- claude: ['Anthropic · Claude Code 研究预览', 'https://www.anthropic.com/news/claude-3-7-sonnet'],
+ operator: ['OpenAI · Operator 的浏览器操作', 'https://openai.com/index/introducing-operator/'],
  agent: ['OpenAI · ChatGPT agent 发布公告', 'https://openai.com/index/introducing-chatgpt-agent/'],
  skill: ['Anthropic · Agent Skills 发布与开放标准', 'https://claude.com/resources/articles/skills'],
  index: ['2025 AI Agent Index · 30 个产品的发布记录', 'https://aiagentindex.mit.edu/'],
@@ -2424,166 +2465,137 @@ const evolutionSources = {
  nemo: ['NVIDIA · NemoClaw 发布公告', 'https://nvidianews.nvidia.com/news/nvidia-announces-nemoclaw']
 };
 
-const liveSchedule = {table: '直播排期表', event: '通勤杯直播', start: '周六 20:00', status: '已确认'};
-
 const evolutionSteps = {
  writing: {
-  speaker: '编导', name: 'GPT-2', date: '2019-02-14', action: '接着半句话往下写',
-  question: '直播预告的第一句话，怎么接？',
-  request: '通勤包的侧袋这么窄，',
-  caption: '编导写了前半句，标绿的是模型续写的部分',
-  artifact: {lead: '通勤包的侧袋这么窄，', continuation: '这只杯子放得下吗？'},
-  body: '编导读了一遍，留下这个问句。开播时，主播可以拿一只包现场试。',
-  fact: 'OpenAI 公布 GPT-2 的研究结果，展示给定一段文字后继续生成文本的能力。这里用中文模拟这种用法。',
-  refs: ['writing']
+  name:'GPT-2', date:'2019-02-14', action:'把半句话接下去', speaker:'你',
+  question:'邀请写到一半，后面能怎么接？', request:'小林，周六你有空的话，',
+  caption:'你开头，模型接着写', artifact:{lead:'小林，周六你有空的话，',continuation:'要不要一起去看场电影？'},
+  body:'你拿到了一种接法，读一遍，再决定采用哪句话。',
+  fact:'OpenAI 展示了 GPT-2 根据一段文字继续生成文本的能力。这个中文邀请是课堂模拟。', refs:['writing']
  },
  fewshot: {
-  speaker: '运营', name: 'GPT-3', date: '2020-05-28', action: '照两条旧预告写第三条',
-  question: '排期表多了一行，怎么写得和前两条群预告一样？',
-  request: '这是前两场的排期和群预告。第三场是周五晚 8 点试通勤杯，照这个格式写。',
-  caption: '上面两条是运营给的例子，最后一条是新稿',
-  artifact: {
-   examples: [['雨伞 · 周二 19:00','周二晚7点，直播间试雨伞。'], ['背包 · 周四 20:00','周四晚8点，直播间试背包。']],
-   input: '通勤杯 · 周五 20:00', answer: '周五晚8点，直播间试通勤杯。'
-  },
-  body: '运营给出了商品、时间和两条样稿，模型照样把新的一行写成群里能用的句子。',
-  fact: 'GPT-3 论文展示了少样本学习。把少量输入和对应答案放进提示，模型就能尝试用相同格式回答新题。',
-  refs: ['fewshot']
+  name:'GPT-3', date:'2020-05-28', action:'照样子再写一句', speaker:'你',
+  question:'给两个例子，它能照样写第三句吗？', request:'前两条都是我的口气。第三条要约周六看电影，也照这样写。',
+  caption:'给模型两个例子，再看它怎么写第三条',
+  artifact:{examples:[['周二散步','小林，周二一起散个步？'],['周四打球','小林，周四一起打场球？']],
+   input:'周六看电影',answer:'小林，周六一起看场电影？'},
+  body:'你给了想做的事和说话的口气，模型据此写出邀请。',
+  fact:'GPT-3 论文展示了用少量例子让模型按相同格式作答的能力。', refs:['fewshot']
  },
  chat: {
-  speaker: '运营', name: 'ChatGPT', date: '2022-11-30', action: '在上一稿上改时间',
-  question: '周五那条已经发过了，怎么提醒约过的人？',
-  request: '改到周六，还是晚 8 点。把刚才那句改成一条通知，让约了周五的人知道要改提醒。',
-  caption: '同一段对话里的两版文案',
-  artifact: {before: '周五晚8点，直播间试通勤杯。', after: '通勤杯直播从周五改到周六晚8点，记得改一下开播提醒。'},
-  body: '模型沿用上一句里的商品和活动，按运营给的新时间改稿。运营得到一条待核对的通知。',
-  fact: 'ChatGPT 以研究预览形式开放。用户可以在同一段对话里追问、补充条件和要求改写。',
-  refs: ['chat']
+  name:'ChatGPT', date:'2022-11-30', action:'跟它聊着改邀请',
+  request:'帮我约小林周六去看电影。我们很熟，写得像我平时发微信，一句话就行。',
+  caption:'同一段对话里的两版邀请',
+  artifact:{before:'小林，你愿意在周六与我一同观看电影吗？',after:'小林，周六一起看场电影？'},
+  body:'你可以接着让它改短、换种口气。邀请草稿已经有了，什么时候发给小林由你定。',
+  fact:'ChatGPT 开放研究预览，用户可以在一段对话里追问、补充要求、修改先前的回答。', refs:['chat']
  },
  vision: {
-  speaker: '设计', name: 'GPT-4', date: '2023-03-14', action: '对照海报和群消息',
-  request: '这是待发海报和运营发来的消息。两边的开播时间对得上吗？把有出入的字指出来。',
-  caption: '设计交给模型核对的两份材料',
-  artifact: {poster: '周五', message: '这场改到周六晚8点。', difference: '海报写周五，消息写周六。相差一天，钟点相同。'},
-  body: '模型读出图上的字，和消息逐项对照。设计圈出海报上的“周五”，请运营查正式排期再换字。',
-  fact: 'OpenAI 公布 GPT-4 能同时接收图片和文字，用文字回答有关图像的问题。图像输入当时处于研究预览阶段。',
-  refs: ['vision','bing']
- },
- call: {
-  speaker: '运营', name: '函数调用', date: '2023-06-13',
-  request: '只查通勤杯这一场，而且我要的是已经确认的排期。助手怎样把这句话交给程序？',
-  caption: '模型根据运营的话填好查询请求，交给工作台执行',
-  artifact: {fields: [['调用哪个工具','查直播排期（lookup_live_schedule）'],['查哪一场',liveSchedule.event],['只取哪种记录',liveSchedule.status]]},
-  body: '模型负责选函数、填参数。开播时间要等表格工具查完才知道。',
-  fact: 'OpenAI 在 API 中加入函数调用。开发者描述可用函数，模型可给出函数名和参数，应用据此执行。',
-  refs: ['call']
- },
- tool: {
-  speaker: '运营', name: 'Tool（工具）', date: '2021-12-16',
-  request: '大家说的日子不一样。帮我去直播排期表查“通勤杯”这场，把已确认的那一行给我。',
-  caption: '授权查询返回的排期记录',
-  artifact: liveSchedule,
-  body: '工作台运行获准读表的工具。模型收到这一行，才能回答运营“周六晚 8 点”，并指出依据是直播排期表里的已确认记录。',
-  fact: '一个更早的工具用例是 2021 年公开的 WebGPT。它用浏览器查资料。今天的助手也可以使用应用提供的查表、写文件或发消息工具。',
-  refs: ['webgpt','call']
- },
- mcp: {
-  speaker: '运营', name: 'MCP', date: '2024-11-25',
-  request: '设计和运营用不同的工作台，怎样让两边都能查同一张正式排期表？',
-  caption: '两个获准接入的工作台，都按 MCP 的约定和同一个排期服务通信',
-  artifact: {fields: [['发现工具 · tools/list','工作台询问有哪些工具。排期服务列出“查直播排期”，并说明要填活动名和状态。'],
-   ['发起调用 · tools/call','工作台把查询交给排期服务，条件是“通勤杯直播、已确认”。'],
-   ['传回结果','服务端的查表工具读出“周六 20:00”。工作台沿同一连接收到这行记录，交给模型。']]},
-  body: 'MCP（模型上下文协议）约定了怎样发现工具、传递请求和收回结果。排期服务管理数据与访问权限。',
-  fact: 'Anthropic 公布了开放协议 MCP，让 AI 应用能按统一约定连接外部数据和工具。',
-  refs: ['mcp','protocol']
- },
- skill: {
-  speaker: '编导', name: 'Agent Skill', date: '2025-10-16',
-  request: '换个同事值班，怎样让助手也记得先核时间、列全要换的稿，再来找我签字？',
-  caption: '直播改期技能包里的核稿步骤 · SKILL.md 摘录（课堂模拟）',
-  artifact: {fields: [['核时间','对照海报和运营消息。有冲突就查正式排期，取已确认的那一行。'],
-   ['备材料','按通知模板写清旧时间和新时间。清单分别列出设计的海报、剪辑的片尾字幕、投放的预约卡。'],
-   ['请编导拍板','先交改期通知和换稿清单。编导确认后，助手再用获准的消息工具发群，保留发送回执。']]},
-  body: 'Skill 把团队的做法、模板和检查项放在一起。助手接到下一场改期也能照着做，每场的实际时间仍要查当期排期表。',
-  fact: 'Anthropic 推出 Agent Skills。技能包以 SKILL.md 说明任务做法，可附模板或脚本。2025 年 12 月 18 日，这一格式公布为开放标准。',
-  refs: ['skill']
+  name:'GPT-4', date:'2023-03-14', action:'读懂影院场次图',
+  request:'小林发了张影院截图。这部电影周六晚上有哪两场？每张票多少钱？',
+  caption:'小林发来的影院场次截图（课堂示意）',
+  body:'AI 可以读出图里的场次和单价。要知道此刻还能不能买到两个连座，得再查影院的售票记录。',
+  fact:'OpenAI 在 2023 年 3 月展示 GPT-4 同时接收图像与文字的能力。当时图像输入处于研究预览。同期新版 Bing 已公开预览带检索和出处的问答。', refs:['vision','bing']
  },
  reason: {
-  speaker: '编导', name: 'o1-preview', date: '2024-09-12', action: '算出预告最早几点能发',
-  request: '19:00 开工。设计改海报要 20 分钟，运营改群通知要 5 分钟，两个人能同时做。两份都好后我再审 10 分钟。19:25 来得及发吗？',
-  caption: '今晚的改稿安排 · 两份材料都交齐才开始审',
-  artifact: {tasks: [['设计改海报','19:00','19:20',0,20],['运营改通知','19:00','19:05',0,5],['编导一起审','19:20','19:30',20,10]]},
-  body: '最快 19:30。19:25 时编导还要再审 5 分钟，所以编导把发预告的时间挪到 19:30。',
-  fact: 'OpenAI 发布了适合多步推理的 o1-preview。这个工时例子只用文字条件。到 10 月，Anthropic 已向开发者开放 Claude 操作电脑的测试。11 月又公布了 MCP。',
-  refs: ['reason','store','computer','mcp']
+  name:'o1-preview', date:'2024-09-12', action:'算出能赶上的第一场',
+  request:'从出门到影院要 20 分钟。我想提前 10 分钟到，最早能看哪场？',
+  caption:'把路上的时间和进场前的 10 分钟都算进去',
+  body:'出门时间由你给。助手把条件放在一起算，两场都不合适时把选择交还给你。',
+  fact:'OpenAI 发布了擅长多步推理的 o1-preview。它在本例用到的都是文字和时间条件。同年 10 月，Anthropic 公开测试让 Claude 通过屏幕操作电脑。', refs:['reason','computer','store']
  },
- coding: {
-  speaker: '技术同事', name: 'Claude Code', date: '2025-02-24', action: '修掉海报总留着旧日期的问题',
-  request: '运营在表里改了时间，群通知跟着变，海报却还是周五。帮我查预告生成工具，把这处修好，再用同一场直播试一次。',
-  caption: '用“周六 20:00”这条排期重新生成两份预告',
-  artifact: {rows: [['海报','周五 20:00','周六 20:00'],['群通知','周六 20:00','周六 20:00']]},
-  body: 'Claude Code 在获准的项目里找到海报模板写死的“周五”，修改代码，让模板也读排期表。技术同事核对两份测试输出后再采用这次改动。',
-  fact: 'Anthropic 开放 Claude Code 限量研究预览。它可以在终端读项目、编辑代码并运行测试。7 月发布的 ChatGPT agent 还能使用浏览器和终端完成任务。',
-  refs: ['claude','agent','skill']
+ booking: {
+  name:'ChatGPT agent', date:'2025-07-17', action:'替你选座、填订票单',
+  request:'按刚算好的场次，帮我选两张挨着的座位。填到确认页，先让我看时间和总价。',
+  caption:'助手在模拟售票页查连座、选座后交给你的订单草稿',
+  body:'查余座、选两张票、算总价这些点击可以交给助手。你决定这张单要不要提交。',
+  fact:'2025 年 1 月，OpenAI 预览能操作网页的 Operator。7 月发布的 ChatGPT agent 可以在浏览器等工具中执行多步任务。本课用模拟影院演示选座填单。', refs:['operator','agent','index']
  },
  openclaw: {
-  speaker: '编导', name: 'OpenClaw', date: '2026-01-29', action: '确认后把换稿材料发项目群',
-  request: '按确认过的排期拟一条改期通知，再列出哪些地方要换。先给我看，我点头再发项目群。',
-  caption: '编导和助手的工作对话 · 课堂模拟',
-  artifact: {
-   notice: '通勤杯直播从周五改到周六晚8点，记得改一下开播提醒。',
-   changes: [['设计','直播海报','把周五改为周六晚8点'],['剪辑','预告片尾字幕','把开播时间改为周六晚8点'],['投放','预约卡','把预约时间改为周六20:00']],
-   approval: '确认周六晚8点，发项目群', files: [['txt','改期通知'],['csv','换稿清单']]
-  },
-  body: '助手用获准的工具读取排期、整理两份文件。编导确认后，消息工具把文件交给项目组，设计、剪辑和投放各自换掉手里的旧版。',
-  fact: '这个项目在 2025 年 11 月从 WhatsApp Relay 起步，2026 年 1 月 29 日定名 OpenClaw。它能从聊天软件接任务。实际能查哪张表、能往哪个群发，取决于配置和授权。',
-  refs: ['openclaw','loop']
+  name:'OpenClaw', date:'2026-01-29', action:'确认后订票、通知朋友',
+  request:'我点头之后再订票。拿到影院的订单号，把集合时间和座位发给小林。',
+  caption:'同一句交代，连到模拟售票和消息工具',
+  body:'通过聊天接任务的助手可以把几步连起来。影院给订单号，消息工具给发送回执，你可以分别核对。',
+  fact:'这个项目于 2025 年 11 月起步，2026 年 1 月 29 日定名 OpenClaw。它能从聊天软件接任务，使用已配置、已授权的工具。这里的影院与联系人是课堂模拟。', refs:['openclaw','loop']
+ },
+ call: {
+  name:'函数调用', date:'2023-06-13',
+  request:'查一下周六《周末奇遇》还有哪几场能让两个人坐在一起。助手怎么把这句话交给程序？',
+  caption:'模型填写的查询条件',
+  artifact:{fields:[['用哪个功能','查影院场次和余座'],['查什么','河畔影院 · 周六 · 《周末奇遇》'],['要什么座位','两张，还要挨着']]},
+  body:'把工具名和条件写清楚，这一步叫函数调用。余座要等影院的查票程序运行后才知道。',
+  fact:'OpenAI 在 2023 年加入了函数调用接口，模型可以给出函数名和参数，由应用执行。工具的用例更早，2021 年的 WebGPT 就能用浏览器查资料。', refs:['call','webgpt']
+ },
+ tool: {
+  name:'Tool（工具）', date:'2021-12-16',
+  request:'截图可能是昨天的。能去影院查一下，现在这两场还有哪两个座位可选吗？',
+  caption:'模拟影院查票工具返回的余座记录',
+  body:'能实际查余座的程序就是一个 Tool。助手读到影院返回的记录，才有依据告诉你两个人可以坐哪里。',
+  fact:'2021 年公开的 WebGPT 已用浏览器工具查资料。查票、记日历、发消息也可以分别由应用提供工具。', refs:['webgpt','call']
+ },
+ mcp: {
+  name:'MCP', date:'2024-11-25',
+  request:'我用手机助手，小林用电脑助手，怎么让两边查到同一家影院的余座？',
+  caption:'两个获准接入的助手，都能按同一套约定和影院服务通信',
+  artifact:{fields:[['找到工具 · tools/list','影院列出“查场次和余座”，说明要填影片、日期和人数。'],
+   ['交给工具 · tools/call','助手把“周六、《周末奇遇》、两张连座”交给影院。'],
+   ['拿到答复','影院的查票程序读座位记录，按同一约定把场次、余座和单价送回来。']]},
+  body:'MCP 约定了怎样找到工具、传递请求、收回结果。影院负责提供数据并决定谁可以访问。',
+  fact:'Anthropic 公布开放的模型上下文协议 MCP，使 AI 应用能够按统一方式连接外部数据和工具。', refs:['mcp','protocol']
+ },
+ skill: {
+  name:'Agent Skill', date:'2025-10-16',
+  request:'下次再约电影，怎么让助手记得我想坐一起、要提前到，而且买票前要问我？',
+  caption:'把你的订票习惯写成下次能复用的做法 · SKILL.md 课堂示例',
+  artifact:{fields:[['挑场次','问清出门时间，算上路程和提前进场的 10 分钟，选最早赶得上的一场。'],
+   ['挑座位','查影院当天的余座，找两张连座，把场次、座位和总价给我看。'],
+   ['订好再通知','等我确认后才订票。收到订单号，再告诉小林几点在哪里集合。']]},
+  body:'Skill 把做这件事的方法留了下来。下次还能照着做，当天的票价和余座仍由查票工具核实。',
+  fact:'Anthropic 推出以 SKILL.md 为核心的 Agent Skills，可附模板和脚本。2025 年 12 月 18 日，这一格式公布为开放标准。', refs:['skill']
  }
 };
 
-function milestoneDate(id, yearOnly=false) {
- const {date}=evolutionSteps[id];
- return '<time datetime="'+date+'">'+date.slice(0,yearOnly?4:7).replace('-','.')+'</time>';
+const evolutionOverviewHash='#intro/0/evolution';
+
+function milestoneYear(id) {
+ const date=evolutionSteps[id].date;
+ return '<time datetime="'+date+'">'+date.slice(0,4)+'</time>';
 }
 
 function earlyWritingStrip() {
  const samples=[
-  ['writing','接半句话','侧袋这么窄，…杯子放得下吗？'],
-  ['fewshot','照两条旧稿写','把一行排期写成一句群预告。'],
-  ['chat','接着上一稿改','把周五的预告改成改期提醒。']
+  ['writing','接半句话','“小林，周六你有空的话……”'],
+  ['fewshot','照样写一句','给两条旧消息，照这个口气约电影。']
  ];
- return '<details class="earlyHistory" data-early-writing'+(printing?' open':'')+'><summary>回看 2019–2022 的写稿案例</summary>'+
-  '<div class="earlyStrip">'+
-  samples.map(([id,label,preview])=>'<button type="button" data-evolution-step="'+id+'" aria-haspopup="dialog">'+
-   '<span class="evMeta">'+milestoneDate(id,true)+' · '+esc(evolutionSteps[id].name)+'</span><strong>'+label+'</strong>'+
+ return '<details class="earlyHistory" data-early-writing'+(printing?' open':'')+'><summary>更早的 AI 怎么写邀请？</summary>'+
+  '<div class="earlyStrip">'+samples.map(([id,label,preview])=>'<button type="button" data-evolution-step="'+id+'" aria-haspopup="dialog">'+
+   '<span class="evMeta">'+milestoneYear(id)+' · '+esc(evolutionSteps[id].name)+'</span><strong>'+label+'</strong>'+
    '<span class="earlyExample" data-evolution-preview="'+id+'">'+esc(preview)+'</span></button>').join('')+'</div></details>';
 }
 
-function comparedMaterials() {
- const a=evolutionSteps.vision.artifact;
- return '<span class="compareMaterials"><span class="livePoster"><small>待发海报 · 通勤杯直播</small><strong>'+esc(a.poster)+' <b>20:00</b></strong></span>'+
-  '<span class="liveMessage"><small>运营发来的消息</small><span>“'+esc(a.message)+'”</span></span></span>';
-}
-
-const evolutionOverviewHash='#intro/0/evolution';
-
 const evolutionYears=[
- {id:'vision', title:'查资料，带着依据回答', context:'新版 Bing 能搜索并给出处。GPT-4 展示了对照图片和文字的能力。',
-  example:'GPT-4 核稿', result:'海报写周五，群消息写周六。'},
- {id:'reason', title:'排工时、试着操作电脑', context:'1 月，用户自建的 GPT 已超 300 万个。10 月，Claude 开始公开测试看屏幕、点按钮。',
-  example:'o1 排工时', result:'19:25 赶不上，最快 19:30 发。'},
- {id:'coding', title:'接手改文件，跑测试', context:'2 月 Claude Code 能改项目文件。7 月 ChatGPT agent 能操作浏览器完成任务。',
-  example:'Claude Code 修模板', result:'修好后，海报和群通知都用新时间。'},
- {id:'openclaw', title:'在聊天里接单、交稿', context:'2025 年 11 月起步的个人助手，次年 1 月定名 OpenClaw。',
-  example:'OpenClaw 发项目群', result:'编导确认后发改期通知和换稿清单。'}
+ {id:'chat', title:'帮你写一句话', result:()=>
+  ['“小林，周六一起看场电影？”','你来发邀请、查场次。']},
+ {id:'vision', title:'读懂你发来的图', result:()=>
+  ['截图上有 18:30 和 19:00 两场。','哪场赶得上，还要算路程。']},
+ {id:'reason', title:'按你的条件挑一场', result:plan=>plan.show?
+  ['最早能看 '+cinemaTime(plan.show.start)+' 场。','你还得去购票页选座。']:
+  ['两场都来不及提前进场。','你可以改个出门时间。']},
+ {id:'booking', title:'动手选座、填好订单', result:plan=>plan.show?
+  [cinemaTime(plan.show.start)+' · 两张连座 · 共 '+plan.show.price*movieNight.people+' 元。','订单是草稿，等你确认。']:
+  ['没有合适的场次。','助手停在选场，没有填单。']},
+ {id:'openclaw', title:'订好票，再通知朋友', result:plan=>{
+  if(!plan.show)return ['没有订票，也没有发消息。','换个出门时间再试。'];
+  if(movieChoice.confirmed)return ['模拟出票，约小林的消息已发。','你可以保存票根和集合提醒。'];
+  return ['等你点头，再约小林 '+cinemaTime(plan.show.start-movieNight.early)+' 见。','点开模拟订票，拿到票号。'];
+ }}
 ];
 
 const scheduleConcepts=[
- {id:'call', name:'函数调用', role:'模型提出请求', result:'请查“通勤杯直播”，只取已确认记录。'},
- {id:'tool', name:'Tool', role:'程序执行查询', result:'直播排期表返回“周六 20:00，已确认”。'},
- {id:'mcp', name:'MCP', role:'工作台接入工具', result:'两个工作台按同一协议找到并调用查表工具。'},
- {id:'skill', name:'Skill', role:'团队留下做法', result:'先核时间，再列换稿清单，发群前请编导确认。'}
+ {id:'call', name:'函数调用', role:'把你的话变成查询', result:'查周六的场次，要两张连座。'},
+ {id:'tool', name:'Tool', role:'真正去查票', result:'影院返回每场的余座和单价。'},
+ {id:'mcp', name:'MCP', role:'让不同助手接入影院', result:'按同一套约定找到查票工具、拿回结果。'},
+ {id:'skill', name:'Skill', role:'记住订票的做法', result:'提前到、坐一起，订票前找你确认。'}
 ];
 
 function evolutionCard(id,column,face) {
@@ -2594,80 +2606,126 @@ function evolutionCard(id,column,face) {
   '<div id="'+region+'" class="inlineStoryBody" data-inline-case="'+id+'" hidden></div></li>';
 }
 
-function yearCard(year,index) {
- const face='<span class="yearMark">'+milestoneDate(year.id,true)+'</span><strong class="yearTitle">'+esc(year.title)+'</strong>'+
-  '<span class="yearContext">'+esc(year.context)+'</span>'+
-  '<span class="yearExample" data-evolution-preview="'+year.id+'"><b>'+esc(year.example)+'</b>'+esc(year.result)+'</span>';
- return evolutionCard(year.id,index+1,face);
+function yearResult(year,plan) {
+ const [result,decision]=year.result(plan);
+ return '<b>'+esc(result)+'</b><span>'+esc(decision)+'</span>';
+}
+
+function yearCard(year,index,plan) {
+ return evolutionCard(year.id,index+1,'<span class="yearMark">'+milestoneYear(year.id)+'</span><strong class="yearTitle">'+esc(year.title)+'</strong>'+
+  '<span class="yearExample" data-evolution-preview="'+year.id+'">'+yearResult(year,plan)+'</span>');
 }
 
 function conceptCard(term,index) {
- const face='<span class="termTitle"><b>'+esc(term.name)+'</b><strong>'+esc(term.role)+'</strong></span>'+
-  '<span class="termResult" data-evolution-preview="'+term.id+'">'+esc(term.result)+'</span>';
- return evolutionCard(term.id,index+1,face);
+ return evolutionCard(term.id,index+1,'<span class="termTitle"><b>'+esc(term.name)+'</b><strong>'+esc(term.role)+'</strong></span>'+
+  '<span class="termResult" data-evolution-preview="'+term.id+'">'+esc(term.result)+'</span>');
+}
+
+function departureOutcome(plan) {
+ const arrival=cinemaTime(plan.arrival)+' 到影院';
+ return plan.show?arrival+'，最早能看 '+cinemaTime(plan.show.start)+' 场。':arrival+'，两场都无法提前 10 分钟到。';
+}
+
+function movieControls(plan) {
+ const buttons=movieNight.departures.map(time=>'<button type="button" data-movie-departure="'+time+
+  '" aria-pressed="'+(time===plan.departure)+'">'+cinemaTime(time)+'</button>').join('');
+ return '<div class="movieSetup"><div><strong>你几点出门？</strong><span>路上 20 分钟，想提前 10 分钟到。</span></div>'+
+  '<div class="departureChoices screenOnly" role="group" aria-label="选择出门时间">'+buttons+'</div>'+
+  '<output data-movie-outcome aria-live="polite">'+esc(departureOutcome(plan))+'</output></div>';
 }
 
 function evolutionFigure() {
+ const plan=moviePlan();
  const sources=Object.values(evolutionSources).map(([label,url])=>'<li>'+introSource(label,url)+'</li>').join('');
- return '<figure class="evMap" data-evolution-map aria-label="从 GPT-4 到 OpenClaw 的年份和直播改期分工">'+
-  '<h2 class="storyHeading"'+(printing?'':' id="intro/0/evolution" tabindex="-1"')+'>从 GPT-4 到 OpenClaw，助手能接什么活？</h2>'+
-  '<p class="yearTakeaway"><strong>2023 年至 2024 年初</strong>，自己查依据、给答案的问答型 Agent 多起来。'+
-  '<strong>2025 年</strong>，能改文件、交结果的任务型 Agent 集中推出。</p>'+
-  '<ol class="storyGrid yearLine" data-story-main aria-label="2023 至 2026 年的能力进展">'+evolutionYears.map(yearCard).join('')+'</ol>'+
-  '<h3 class="conceptHeading">同一场直播改期，四个概念各管什么？</h3>'+
-  '<ul class="storyGrid termGrid" data-schedule-concepts aria-label="直播改期的四项分工">'+scheduleConcepts.map(conceptCard).join('')+'</ul>'+
-  '<figcaption><details class="evoSources"><summary>查看年份、趋势与一手出处</summary>'+
+ return '<figure class="evMap" data-evolution-map aria-label="用周六看电影理解 AI 能力的变化">'+
+  '<h2 class="storyHeading"'+(printing?'':' id="intro/0/evolution" tabindex="-1"')+'>从写邀请，到帮你把票订好</h2>'+
+  movieControls(plan)+
+  '<ol class="storyGrid yearLine" data-story-main aria-label="2022 至 2026 年的能力进展">'+evolutionYears.map((year,i)=>yearCard(year,i,plan)).join('')+'</ol>'+
+  '<p class="yearTakeaway"><strong>2023 年至 2024 年初</strong>，会查资料、给答案的问答型 Agent 多起来。'+
+  '<strong>2025 年</strong>，能操作网页、替你办事的任务型 Agent 集中推出。</p>'+
+  '<details class="movieGlossary" data-movie-glossary'+(printing?' open':'')+'><summary>助手怎么查票、记住你的订票习惯？</summary>'+
+  '<ul class="storyGrid termGrid" data-schedule-concepts aria-label="订电影票时的四项分工">'+scheduleConcepts.map(conceptCard).join('')+'</ul></details>'+
+  '<figcaption><details class="evoSources"><summary>年份、产品与一手出处</summary>'+
   '<p><b>问答助手何时多起来？</b> 2023 年 2 月新版 Bing 开放搜索问答预览，11 月用户可以自建 GPT。2024 年 1 月 GPT Store 披露，用户已创建超过 300 万个定制 GPT，统计涵盖问答等多种用途。</p>'+
-  '<p><b>任务型 Agent 何时多起来？</b> 2023 年春已有 Auto-GPT 实验原型，2024 年有电脑操作公开测试，2025 年多款任务产品相继开放。2025 AI Agent Index 追踪的 30 个代表性 Agent 中，有 24 个在 2024 至 2025 年推出或加入重要的自主执行能力。</p>'+
+  '<p><b>任务型 Agent 何时多起来？</b> 2023 年春已有 Auto-GPT 实验原型，2024 年有电脑操作公开测试，2025 年多款任务产品相继开放。2025 AI Agent Index 追踪的 30 个代表性 Agent 中，有 24 个在 2024 至 2025 年推出或加入重要的自主执行能力。图中年份取各产品的公开节点，影院操作是课堂模拟。</p>'+
   '<ul class="evoSourceList">'+sources+'</ul></details>'+earlyWritingStrip()+
   '<details class="evMapBranch"'+(printing?' open':'')+'><summary>从 OpenClaw 延伸的项目</summary>'+
   '<p><strong>nanobot</strong> 受它启发，做了一个轻量的个人助手。</p><p><strong>NemoClaw</strong> 为它提供独立的运行环境，可以限制助手访问哪些资源。</p>'+
   '</details></figcaption></figure>';
 }
 
-function caseArtifact(id, item) {
- const a = item.artifact;
+function cinemaListing(withSeats) {
+ return '<table class="evTable cinemaListing" data-movie-listing><caption>'+esc(movieNight.venue)+' · 《'+esc(movieNight.film)+'》'+
+  '<small>'+movieNight.day+'（周六） · '+(withSeats?'票务系统查询回执':'小林发来的截图')+'</small></caption>'+
+  '<thead><tr><th scope="col">开场</th><th scope="col">每张票</th>'+(withSeats?'<th scope="col">可选连座</th>':'')+'</tr></thead><tbody>'+
+  movieNight.shows.map(slot=>'<tr><th scope="row">'+cinemaTime(slot.start)+'</th><td>'+slot.price+' 元</td>'+
+   (withSeats?'<td>'+esc(slot.seats)+'</td>':'')+'</tr>').join('')+'</tbody></table>';
+}
+
+function orderDraft(show) {
+ return '<div class="movieOrder" data-movie-draft><div class="orderTop"><strong>'+esc(movieNight.venue)+'</strong><b>待你确认</b></div>'+
+  '<p>《'+esc(movieNight.film)+'》 · 周六 '+cinemaTime(show.start)+'</p><p>'+esc(show.seats)+' · '+movieNight.people+' 张连座</p>'+
+  '<p class="moviePrice">'+show.price+' 元 × '+movieNight.people+' 张 <strong>共 '+show.price*movieNight.people+' 元</strong></p></div>';
+}
+
+function movieDelivery(show) {
+ const links=movieDownloads(show).map(([label,ext,type,contents])=>
+  '<a class="evFile" href="data:'+type+';charset=utf-8,'+encodeURIComponent(contents)+'" download="周六看电影-'+label+'.'+ext+'">'+
+  '<strong>'+label+'</strong><span>'+ext.toUpperCase()+'</span><small>下载 ↓</small></a>').join('');
+ return '<div class="movieDelivery" data-movie-receipt tabindex="-1"><div class="movieStub"><small>影院回执 · 模拟出票</small>'+
+  '<strong>订单号 '+movieReceiptId(show)+'</strong><span>周六 '+cinemaTime(show.start)+' · '+esc(show.seats)+' · 2 张</span></div>'+
+  '<p><b>消息回执 · 已发给小林（模拟）</b><br>'+esc(movieMeeting(show))+'</p><div class="evFiles">'+links+'</div>'+
+  '<details class="movieTransfer"><summary>换成订餐，怎样知道桌子订好了？</summary>'+
+  '<p>助手可以先写好订桌要求。等餐厅返回预约号、用餐时间和人数，你才有能核对的订座凭据。</p></details>'+
+  '<button type="button" class="caseRelated" data-replay-movie>重新演示确认</button></div>';
+}
+
+function caseArtifact(id,item,plan=moviePlan()) {
+ const a=item.artifact;
  let content;
- switch (id) {
+ switch(id){
  case 'writing':
-  content = '<p class="evDraft"><span>'+esc(a.lead)+'</span><ins>'+esc(a.continuation)+'</ins></p>';
+  content='<p class="evDraft"><span>'+esc(a.lead)+'</span><ins>'+esc(a.continuation)+'</ins></p>';
   break;
  case 'fewshot':
-  content = '<table class="evExamples"><thead><tr><th scope="col">排期表</th><th scope="col">群预告</th></tr></thead><tbody>'+
+  content='<table class="evExamples"><thead><tr><th>想做什么</th><th>怎么邀请</th></tr></thead><tbody>'+
    a.examples.map(([scene,line])=>'<tr><td>'+esc(scene)+'</td><td>'+esc(line)+'</td></tr>').join('')+
-   '<tr class="evNewLine"><td><small>本次新稿</small>'+esc(a.input)+'</td><td>'+esc(a.answer)+'</td></tr></tbody></table>';
+   '<tr class="evNewLine"><td><small>这次要写的</small>'+esc(a.input)+'</td><td>'+esc(a.answer)+'</td></tr></tbody></table>';
   break;
  case 'chat':
-  content = '<div class="evRevision"><p><span>原稿</span><del>'+esc(a.before)+'</del></p><p><span>改稿</span><ins>'+esc(a.after)+'</ins></p></div>';
+  content='<div class="evRevision"><p><span>第一版</span><del>'+esc(a.before)+'</del></p><p><span>改口气后</span><ins>'+esc(a.after)+'</ins></p></div>';
   break;
  case 'vision':
-  content = comparedMaterials()+'<p class="evSelect"><b>核对结果</b><span>'+esc(a.difference)+'</span></p>';
+  content=cinemaListing(false)+'<p class="evSelect"><b>读图结果</b><span>18:30 场每张 35 元，19:00 场每张 40 元。截图里只写了时间和票价。</span></p>';
   break;
  case 'call':
  case 'mcp':
  case 'skill':
-  content = '<dl class="evRecord">'+a.fields.map(([key,value])=>
+  content='<dl class="evRecord">'+a.fields.map(([key,value])=>
    '<div><dt>'+esc(key)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>';
   break;
  case 'tool':
-  content = '<p class="lookupRequest">工作台执行查表工具，筛选 <strong>'+esc(a.event)+' · '+esc(a.status)+'</strong></p>'+
-   '<table class="evTable" data-case-schedule><caption>'+esc(a.table)+'</caption><thead><tr><th>活动</th><th>开播时间</th><th>状态</th></tr></thead>'+
-   '<tbody><tr><td>'+esc(a.event)+'</td><td>'+esc(a.start)+'</td><td>'+esc(a.status)+'</td></tr></tbody></table>';
+  content=cinemaListing(true);
   break;
  case 'reason':
-  content = '<ol class="workTimes">'+a.tasks.map(([task,start,end,offset,minutes])=>
-   '<li><strong>'+esc(task)+'</strong><span>'+start+'–'+end+'</span><span class="workTrack" aria-hidden="true"><i style="left:'+offset/30*100+'%;width:'+minutes/30*100+'%"></i></span></li>'
-  ).join('')+'</ol>';
+  content='<dl class="evRecord" data-movie-calculation><div><dt>到影院</dt><dd>'+cinemaTime(plan.departure)+' 出门，加 20 分钟路程，'+cinemaTime(plan.arrival)+' 到。</dd></div>'+
+   '<div><dt>最早可看</dt><dd>还想提前 10 分钟到，所以开场要在 '+cinemaTime(plan.earliest)+' 或之后。</dd></div>'+
+   '<div><dt>挑场次</dt><dd>'+esc(departureOutcome(plan))+'</dd></div></dl>';
   break;
- case 'coding':
-  content = '<table class="evTable" data-template-test><thead><tr><th>生成的材料</th><th>修复前</th><th>修复后</th></tr></thead><tbody>'+
-   a.rows.map(([name,before,after])=>'<tr><th scope="row">'+esc(name)+'</th><td>'+esc(before)+'</td><td>'+esc(after)+'</td></tr>').join('')+'</tbody></table>';
-  break;
+ case 'booking':
  case 'openclaw':
-  content = '<ol class="evGroupChat"><li><b>助手查到的排期</b><p>通勤杯直播 · 周六 20:00 · 已确认</p></li>'+
-   '<li><b>给编导看的通知草稿</b><p>'+esc(a.notice)+'</p></li>'+
-   '<li><b>随通知附上的换稿清单</b><ul class="changeList">'+a.changes.map(([owner,place])=>'<li>'+esc(owner)+'换'+esc(place)+'</li>').join('')+'</ul></li>'+
-   '<li data-case-approval><b>等编导确认</b><p><button type="button" data-approve-notice>'+esc(a.approval)+'</button></p></li></ol>';
+  if(!plan.show){
+   content='<div class="moviePause" data-movie-paused><strong>先停下来，两场都不合适</strong><p>'+cinemaTime(plan.arrival)+
+    ' 才能到，最早可看 '+cinemaTime(plan.earliest)+' 开场的电影。助手没有选座、订票或通知小林。</p>'+
+    '<button type="button" class="caseRelated" data-change-departure>换个出门时间 ↑</button></div>';
+  }else if(id==='booking'){
+   content=orderDraft(plan.show)+'<p class="evSelect"><b>当前结果</b><span>页面填好了，你还要核对并决定要不要订。</span></p>';
+  }else if(movieChoice.confirmed){
+   content=movieDelivery(plan.show);
+  }else{
+   content=orderDraft(plan.show)+'<div class="movieApproval" data-movie-approval><p>你点头后，助手会模拟订这两张票，并把集合消息发给小林。</p>'+
+    '<button type="button" data-confirm-movie>确认模拟订票并通知小林</button></div>';
+  }
   break;
  }
  return '<figure class="evEvidence" data-case-artifact><figcaption>'+esc(item.caption)+'</figcaption>'+content+'</figure>';
@@ -2693,26 +2751,28 @@ function inlineNavigation(id) {
 }
 
 function caseNavigation(id) {
- const steps=['writing','fewshot','chat','vision'], position=steps.indexOf(id);
+ const steps=['writing','fewshot','chat'],position=steps.indexOf(id);
  function link(target,label,side) {
   return '<button type="button" data-case-nav="'+target+'" class="evReadLink '+side+'"><small>'+label+'</small><strong>'+esc(evolutionSteps[target].action)+'</strong></button>';
  }
  return '<nav class="evCaseNav" aria-label="按时间阅读案例">'+
   (position>0?link(steps[position-1],'← 上一个案例','evPrev'):'')+
-  '<span class="evPageCount">'+(position+1)+' / 3</span>'+
-  link(steps[position+1],id==='chat'?'接着核对海报 →':'下一个案例 →','evNext')+'</nav>';
+  '<span class="evPageCount">'+(position+1)+' / 2</span>'+
+  link(steps[position+1],id==='fewshot'?'接着看对话邀请 →':'下一个案例 →','evNext')+'</nav>';
 }
 
 function currentEvolutionStep(){
  const match=/^#intro\/0\/evolution\/([a-z]+)$/.exec(location.hash);
- return match && Object.hasOwn(evolutionSteps,match[1]) ? match[1] : null;
+ if(!match)return null;
+ const id=match[1]==='coding'?'booking':match[1];
+ return Object.hasOwn(evolutionSteps,id)?id:null;
 }
 
 function evolutionReturnHash(){
  return location.hash===evolutionOverviewHash || history.state?.evolutionReturn===evolutionOverviewHash ? evolutionOverviewHash : '#intro/0';
 }
 
-function setInlineCase(button, expanded) {
+function setInlineCase(button,expanded) {
  const panel=document.getElementById(button.getAttribute('aria-controls'));
  button.setAttribute('aria-expanded',String(expanded));
  panel.hidden=!expanded;
@@ -2727,34 +2787,33 @@ function collapseEvolutionCase(button) {
  button.scrollIntoView({block:'nearest'});
 }
 
-function openEvolutionDetail(id, opener, restore=false) {
+function openEvolutionDetail(id,opener,restore=false) {
  const item=evolutionSteps[id];
  if(!item||!opener)return;
  const previous=document.querySelector('.openingDemo [data-evolution-step][aria-expanded="true"]');
  if(previous && previous!==opener)setInlineCase(previous,false);
  if(modal.open)modal.close();
  const hash='#intro/0/evolution/'+id;
+ const fold=opener.closest('details');
+ if(fold)fold.open=true;
+ if(location.hash==='#intro/0/evolution/coding' && id==='booking')history.replaceState(history.state,'',hash);
  if(opener.hasAttribute('aria-controls')){
-  if(!restore && location.hash!==hash){
-   history.pushState({evolutionReturn:evolutionReturnHash()},'',hash);
-  }
+  if(!restore && location.hash!==hash)history.pushState({evolutionReturn:evolutionReturnHash()},'',hash);
   const panel=setInlineCase(opener,true);
   let more='';
-  if(id==='vision')more='<button type="button" class="caseRelated" data-case-nav="call">接着看助手怎样查正式排期 →</button>';
+  if(id==='vision')more='<button type="button" class="caseRelated" data-case-nav="call">看助手怎么查影院余座 →</button>';
   if(id==='openclaw')more='<a class="caseRelated" href="#intro/0/openclaw" data-evolution-claw>看 OpenClaw 架构图 →</a>';
   panel.innerHTML='<article class="evInlineReader" data-evolution-detail="'+id+'" tabindex="-1">'+
-   '<p class="evByline">'+esc(item.name)+' · '+esc(item.speaker)+'的提问 · 课堂模拟</p><h3 class="evSpokenRequest" data-case-request><q>'+esc(item.request)+'</q></h3>'+
-   caseArtifact(id,item)+(item.body?'<p class="evOutcome">'+esc(item.body)+'</p>':'')+more+caseHistory(item)+
-   inlineNavigation(id)+'</article>';
+   '<p class="evByline">'+esc(item.name)+' · 你对助手说 · 课堂模拟</p><h3 class="evSpokenRequest" data-case-request><q>'+esc(item.request)+'</q></h3>'+
+   caseArtifact(id,item)+'<p class="evOutcome">'+esc(item.body)+'</p>'+more+caseHistory(item)+inlineNavigation(id)+'</article>';
   panel.firstElementChild.focus({preventScroll:true});
   panel.scrollIntoView({block:'start'});
   return;
  }
- opener.closest('[data-early-writing]').open=true;
  opener.focus({preventScroll:true});
  if(location.hash!==hash)history.replaceState({evolutionReturn:evolutionReturnHash()},'',hash);
  show(esc(item.name)+' <span class="evHeaderDate">'+item.date.slice(0,7)+'</span>',
-  '<article class="evReader" data-evolution-detail="'+id+'"><p class="evByline">通勤杯直播预告 · 课堂模拟</p>'+
+  '<article class="evReader" data-evolution-detail="'+id+'"><p class="evByline">约朋友看电影 · 课堂模拟</p>'+
   '<h3 id="evCaseTitle" tabindex="-1">'+esc(item.question)+'</h3>'+
   '<blockquote class="evBrief" data-case-request><cite>'+esc(item.speaker)+'</cite><q>'+esc(item.request)+'</q></blockquote>'+
   caseArtifact(id,item)+'<p class="evOutcome">'+esc(item.body)+'</p>'+caseHistory(item)+caseNavigation(id)+'</article>');
@@ -2762,37 +2821,77 @@ function openEvolutionDetail(id, opener, restore=false) {
  modal.querySelector('#evCaseTitle').focus({preventScroll:true});
 }
 
-function deliverNotice(button) {
- const a=evolutionSteps.openclaw.artifact;
- const csv=[['负责人','要换的材料','修改内容'],...a.changes].map(row=>row.join(',')).join('\r\n')+'\r\n';
- const contents={txt:a.notice+'\n',csv};
- const links=a.files.map(([ext,label])=>{
-  const type=ext==='csv'?'text/csv':'text/plain';
-  const href='data:'+type+';charset=utf-8,'+encodeURIComponent((ext==='csv'?'\uFEFF':'')+contents[ext]);
-  return '<a class="evFile" href="'+href+'" download="通勤杯直播-'+label+'.'+ext+'"><strong>'+label+'</strong><span>'+ext.toUpperCase()+'</span><small>下载 ↓</small></a>';
- }).join('');
- const receipt=button.closest('[data-case-approval]');
- receipt.innerHTML='<b>编导已确认 · 项目群已收到（课堂模拟）</b><p>开播时间为周六晚8点。项目组收到以下两份文件。</p><div class="evFiles">'+links+'</div>';
- receipt.tabIndex=-1;
- receipt.focus({preventScroll:true});
+function refreshMoviePlan(map) {
+ const plan=moviePlan();
+ $('printArea').replaceChildren();
+ for(const button of map.querySelectorAll('[data-movie-departure]')){
+  button.setAttribute('aria-pressed',String(Number(button.dataset.movieDeparture)===plan.departure));
+ }
+ map.querySelector('[data-movie-outcome]').textContent=departureOutcome(plan);
+ for(const year of evolutionYears){
+  map.querySelector('[data-evolution-preview="'+year.id+'"]').innerHTML=yearResult(year,plan);
+ }
+ const detail=map.querySelector('[data-evolution-detail]');
+ if(detail){
+  const id=detail.dataset.evolutionDetail;
+  detail.querySelector('[data-case-artifact]').outerHTML=caseArtifact(id,evolutionSteps[id],plan);
+ }
 }
 
 document.addEventListener('click',event=>{
  const target=event.target;
- const approve=target.closest('[data-approve-notice]');
- if(approve)return deliverNotice(approve);
+ const map=target.closest('.openingDemo [data-evolution-map]');
+ const departure=target.closest('[data-movie-departure]');
+ if(map && departure){
+  const time=Number(departure.dataset.movieDeparture);
+  if(time!==movieChoice.departure && movieNight.departures.includes(time)){
+   movieChoice.departure=time;
+   movieChoice.confirmed=false;
+   refreshMoviePlan(map);
+  }
+  return;
+ }
+ if(map && target.closest('[data-change-departure]')){
+  const selected=map.querySelector('[data-movie-departure][aria-pressed="true"]');
+  selected.focus({preventScroll:true});
+  selected.scrollIntoView({block:'center'});
+  return;
+ }
+ if(map && target.closest('[data-confirm-movie]')){
+  if(moviePlan().show && !movieChoice.confirmed){
+   movieChoice.confirmed=true;
+   refreshMoviePlan(map);
+   map.querySelector('[data-movie-receipt]').focus();
+  }
+  return;
+ }
+ if(map && target.closest('[data-replay-movie]')){
+  movieChoice.confirmed=false;
+  refreshMoviePlan(map);
+  map.querySelector('[data-confirm-movie]').focus();
+  return;
+ }
  const collapse=target.closest('[data-case-collapse]');
  if(collapse)return collapseEvolutionCase(collapse.closest('[data-evolution-card]').querySelector('[data-evolution-step]'));
  const caseLink=target.closest('[data-case-nav]');
- if(caseLink){
-  return openEvolutionDetail(caseLink.dataset.caseNav,document.querySelector('.openingDemo [data-evolution-step="'+caseLink.dataset.caseNav+'"]'));
- }
+ if(caseLink)return openEvolutionDetail(caseLink.dataset.caseNav,document.querySelector('.openingDemo [data-evolution-step="'+caseLink.dataset.caseNav+'"]'));
  const entry=target.closest('.openingDemo [data-evolution-step]');
  if(entry){
   if(entry.getAttribute('aria-expanded')==='true')return collapseEvolutionCase(entry);
   return openEvolutionDetail(entry.dataset.evolutionStep,entry);
  }
 });
+
+// Folding the optional vocabulary also closes its case and keeps the share link in sync.
+document.addEventListener('toggle',event=>{
+ const fold=event.target;
+ if(!fold.matches?.('.openingDemo [data-movie-glossary]') || fold.open)return;
+ const active=fold.querySelector('[data-evolution-step][aria-expanded="true"]');
+ if(active){
+  setInlineCase(active,false);
+  if(currentEvolutionStep()===active.dataset.evolutionStep)history.pushState(null,'',evolutionReturnHash());
+ }
+},true);
 
 // The opening cases have no media dependencies. They can be read while the rest of the file streams in.
 const openingLead=document.querySelector('#initialOpening .evoIntro').outerHTML;
@@ -3638,7 +3737,7 @@ function viewButtons(n) {
  return '<nav class="componentViews" aria-label="组件拆解视图">'+componentViews.map(i=>btn(plateNames[i],'intro:'+i,sel(i===n),'aria-pressed="'+(i===n)+'"')).join('')+'</nav>';
 }
 const coaching=[
- ['哪几年开始有人把整件事交给助手？','按 2023 到 2026 年读四个案例。请大家比较“到底哪天播”和“请把改期材料发群”各要交付什么。','打开四项分工。谁提出查表请求，谁读到了周六 20:00？换一个工作台怎么接入？下次改期怎样沿用核稿方法？','回到 2026 年，请一位同事当编导确认发群。打开换稿清单，看设计、剪辑和投放各要换什么，然后进入第一部分。'],
+ ['从约人看电影到拿到票，中间多了哪些本事？','先看 2022 年的邀请草稿。请一位同事把出门时间从 17:50 改成 18:10，看推荐场次和两张票的总价如何变化。','再试 18:40。两场都无法提前到，助手会停在哪里？换回早一些的时间，比较订单草稿与影院返回的订单号。','请一位同事确认模拟订票，读出小林收到的集合时间。换成预约球场，大家会向助手要什么凭据？接着进入第一部分。'],
  ['谁提议，谁执行，谁拍板？','编导要做一条 15 秒通勤杯广告。沿全景图找出模型的搜索请求，再点工具的回执，看装包镜头有几秒。','原计划要 8 秒，工具只查到 6 秒。这两秒交给谁定？','打开两轮执行演示，等编导确认 B 稿，核对字幕从第 9 秒进入第三镜。剪辑拿到分镜和字幕后，转到第二部分，看同一单用到哪些星邦能力。'],
  ['同一条通勤杯广告，在星邦去哪办？','回到刚才的装包镜头。依次问同事：挑片的方法放哪里？350 mL 出自哪份规格？有素材编号后，谁能取原片？','如果编导另行批准付费补图，到哪里查工具记录，到哪里查模型用量？','打开对应系统看任务与返回物，再选一条接入路径。请大家用自己的项目说出要带哪份材料、取哪个文件、等谁确认。'],
  ['拿同一句挑片需求问三次','先看 Skill 写了什么方法，再问“017 号镜头够剪 8 秒吗？”点 MCP，看媒体服务怎样把实测时长交回工作台。最后拆开插件，比较安装内容。','模型说镜头有 6 秒，这个数字是谁读出来的？','媒体服务运行探测程序。让大家指出哪一步只拿到了工具说明，哪一步才拿到 6 秒的回执。'],
@@ -5624,6 +5723,8 @@ window.addEventListener('popstate',()=>{
  readHash();draw(false);openArchPermalink();
  if(leaving && !modal.open && ['', '#intro/0',evolutionOverviewHash].includes(location.hash)){
   const back=document.querySelector('.openingDemo [data-evolution-step="'+leaving+'"]');
+  const glossary=back?.closest('[data-movie-glossary]');
+  if(glossary)glossary.open=true;
   back?.focus({preventScroll:true});
   back?.scrollIntoView({block:'nearest'});
  }

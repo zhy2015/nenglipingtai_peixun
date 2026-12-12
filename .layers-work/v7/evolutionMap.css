@@ -10,9 +10,17 @@
 }
 .evMeta time,.yearMark time { font-variant-numeric: tabular-nums; }
 .evMap .storyHeading { margin: .55rem 0 .14rem; font-size: clamp(1.2rem,1.65vw,1.65rem); line-height: 1.3; scroll-margin-top: 4rem; }
-.yearTakeaway { margin: 0 0 .65rem; font-size: max(.98rem,14px); line-height: 1.5; }
+.yearTakeaway { margin: .45rem 0 .15rem; font-size: max(.98rem,14px); line-height: 1.5; }
 .yearTakeaway strong { color: #205e49; }
+.movieSetup { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.1rem; margin: .45rem 0 .65rem; padding: .45rem .8rem; border: 1px solid #c9d6cc; border-radius: .45rem; background: #f4f7f1; }
+.movieSetup > div:first-child { display: grid; line-height: 1.4; }
+.movieSetup > div:first-child span { font-size: max(.9rem,13px); color: var(--quiet); }
+.departureChoices { display: flex; gap: .28rem; }
+.departureChoices button { min-width: 4.25rem; min-height: 44px; padding: .3rem .6rem; border: 1px solid #9bb2a3; color: #204933; background: white; font-weight: 650; font-variant-numeric: tabular-nums; }
+.departureChoices button[aria-pressed="true"] { background: #245b46; border-color: #245b46; color: white; }
+.movieSetup output { font-weight: 620; color: #264934; }
 .storyGrid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; padding: 0; margin: 0; }
+.yearLine { grid-template-columns: repeat(5,minmax(0,1fr)); }
 .storyCard { display: contents; }
 .storyGrid .storyFront {
   position: relative; grid-column: var(--story-col); grid-row: 1; min-width: 0;
@@ -21,17 +29,20 @@
 }
 .storyGrid .storyFront:hover,.storyGrid .storyFront[aria-expanded="true"] { background: #f0f5ee; border-color: #a1bba9; }
 .storyFront:focus-visible { outline: 2px solid #14654e; outline-offset: -2px; }
-.yearLine .storyFront { grid-template-rows: auto auto 1fr auto; padding: .15rem .72rem .44rem; }
+.yearLine .storyFront { grid-template-rows: auto auto 1fr; padding: .15rem .52rem .35rem; }
 .yearMark { display: flex; gap: .48rem; align-items: center; font-size: clamp(1.25rem,1.55vw,1.5rem); font-weight: 740; color: #245d49; line-height: 1.2; }
 .yearMark::after { content: ''; flex: 1; border-top: 2px solid #adbfb0; }
 .yearTitle { font-size: clamp(1.06rem,1.3vw,1.32rem); line-height: 1.35; }
-.yearContext { color: var(--quiet); font-weight: 450; font-size: max(.9rem,13px); line-height: 1.48; }
 .yearExample { margin-top: .2rem; padding: .36rem 1.45rem .36rem .55rem; border-left: 3px solid #8eaf98; border-radius: .12rem; background: #edf4ed; font-size: max(.91rem,13px); line-height: 1.45; font-weight: 475; }
 .yearExample b { display: block; font-weight: 690; }
-.yearLine .storyCard:nth-child(n+3) .yearExample { background: #f8f1e7; border-left-color: #b18a5c; }
+.yearExample > span { display: block; color: var(--quiet); margin-top: .12rem; }
+.yearLine .storyCard:nth-child(n+4) .yearExample { background: #f8f1e7; border-left-color: #b18a5c; }
 .storyChevron { position: absolute; right: 1.24rem; bottom: 1.05rem; height: .48rem; width: .48rem; border: solid #416553; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
 [aria-expanded="true"] .storyChevron { transform: rotate(225deg); }
-.evMap .conceptHeading { font-size: 1.12rem; margin: .5rem 0 .24rem; line-height: 1.4; }
+.movieGlossary { border-block: 1px solid var(--rule); }
+.movieGlossary > summary,.movieTransfer > summary { width: fit-content; align-content: center; min-height: 44px; cursor: pointer; font-weight: 650; }
+.movieGlossary:not([open]) > .termGrid { display: none; }
+.movieGlossary[open] .termGrid { margin-bottom: .55rem; }
 .termGrid { gap: 0 .45rem; }
 .termGrid .storyFront { align-content: start; padding: .43rem 1.45rem .44rem .62rem; border-color: var(--rule); }
 .termTitle { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .5rem; line-height: 1.4; }
@@ -54,16 +65,20 @@
 .evRecord > div + div { border-top: 1px solid var(--rule); }
 .evRecord dt { font-weight: 650; color: #345c47; }
 .evRecord dd { margin: 0; }
-.compareMaterials { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
-.livePoster,.liveMessage { display: flex; flex-direction: column; justify-content: center; gap: .25rem; padding: .6rem; text-align: left; border-radius: .25rem; }
-.livePoster { background: #164b40; color: #fff; border-left: .36rem solid #ecb06a; }
-.livePoster small,.liveMessage small { font-size: max(.8rem,12px); line-height: 1.3; }
-.livePoster small { color: #e0efde; }
-.livePoster strong { font-size: 1.3rem; line-height: 1.3; }
-.livePoster b { font: 580 .98rem/1.3 ui-monospace,monospace; }
-.liveMessage { background: #eef3eb; color: #304c39; }
-.liveMessage > span { font-size: max(.95rem,14px); }
-.earlyStrip { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: center; border-block: 1px solid var(--rule); background: #f7f9f5; }
+.cinemaListing caption { background: #204d40; color: #fff; }
+.cinemaListing caption small { display: block; font-size: .87rem; font-weight: 500; color: #e8f1e8; }
+.movieOrder,.movieStub { margin: .8rem; padding: .65rem .9rem; background: #faf4e8; border-left: .3rem solid #ad8454; }
+.orderTop,.moviePrice { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.orderTop b { color: #76532e; font-size: .91rem; }
+.movieOrder p,.movieDelivery p,.movieApproval p,.moviePause p { margin: .3rem 0; }
+.moviePrice { border-top: 1px dashed #bda784; padding-top: .4rem; font-variant-numeric: tabular-nums; }
+.movieStub { display: grid; gap: .15rem; margin: 0; color: #213f31; }
+.movieStub strong { font-size: 1.18rem; }
+.movieDelivery,.movieApproval,.moviePause { padding: .6rem .8rem; }
+.movieApproval [data-confirm-movie] { min-height: 44px; margin: .3rem 0; padding: .35rem .75rem; color: white; background: #245b46; border: 1px solid #245b46; }
+.movieDelivery p { margin: .65rem 0; }
+.movieTransfer { margin-top: .5rem; }
+.earlyStrip { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; border-block: 1px solid var(--rule); background: #f7f9f5; }
 .earlyHistory:not([open]) > .earlyStrip { display: none; }
 .earlyStrip button { display: grid; grid-template-columns: auto 1fr; gap: .1rem .5rem; align-items: baseline; align-content: center; min-height: 44px; border: 0; border-radius: 0; padding: .3rem .65rem; text-align: left; background: transparent; color: var(--ink); }
 .earlyStrip button:hover { background: #edf2eb; }
@@ -85,20 +100,20 @@
 @media screen and (max-width: 760px) {
   .evMap .storyHeading { font-size: 1.32rem; margin-top: .75rem; }
   .yearTakeaway { font-size: 1rem; margin: .4rem 0 .7rem; }
+  .movieSetup { display: grid; padding: .58rem .65rem; gap: .38rem; }
+  .movieSetup output { font-size: .98rem; }
   .storyGrid,.storyCard { display: block; }
   .yearLine .storyFront { width: 100%; grid-template-columns: 3.8rem 1fr; grid-template-rows: auto; gap: .16rem .65rem; padding: .48rem .25rem .55rem; }
-  .yearMark { grid-column: 1; grid-row: 1/4; position: relative; align-self: stretch; display: block; font-size: 1.28rem; }
+  .yearMark { grid-column: 1; grid-row: 1/3; position: relative; align-self: stretch; display: block; font-size: 1.28rem; }
   .yearMark::after { position: absolute; top: 1.75rem; bottom: -.55rem; left: .3rem; border: 0; border-left: 2px solid #bacdbc; }
   .yearLine .storyCard:last-child .yearMark::after { bottom: .2rem; }
-  .yearTitle,.yearContext,.yearExample { grid-column: 2; }
+  .yearTitle,.yearExample { grid-column: 2; }
   .yearTitle { font-size: 1.12rem; }
-  .yearContext,.yearExample { font-size: .96rem; }
-  .yearExample b { display: inline; margin-right: .4rem; }
+  .yearExample { font-size: .96rem; }
   .yearLine .storyChevron { right: .85rem; bottom: 1.28rem; }
   .termGrid .storyCard + .storyCard { margin-top: .35rem; }
   .termGrid .storyFront { width: 100%; padding: .5rem 1.7rem .5rem .7rem; }
   .termResult { font-size: .95rem; }
-  .evMap .conceptHeading { margin: 1rem 0 .45rem; }
   .inlineStoryBody { margin: .2rem 0 .6rem; }
   .evInlineReader { padding: .83rem .65rem; }
   .evRecord > div { display: block; padding: .5rem .65rem; }
