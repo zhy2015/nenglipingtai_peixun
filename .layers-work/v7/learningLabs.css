@@ -1,0 +1,81 @@
+/* Slide, compare and try again. Keep the example and its controls together. */
+.gradeLab,.wordLab,.animalLab {
+ display:grid; gap:.55rem; min-width:0;
+}
+.gradeLab { font-variant-numeric:tabular-nums }
+.gradeSum {
+ display:grid; grid-template-columns:1fr auto 1fr auto .9fr; gap:.25rem;
+ align-items:center; text-align:center; line-height:1.42;
+ padding:.36rem 0; background:#0b322d; border-radius:.45rem;
+}
+.gradeSum>div { display:grid; justify-content:center }
+.gradeSum>div>span:first-child,.gradeSum small { font-size:.93rem; color:#d3eae2 }
+.gradeSum small { display:block }
+.gradeSum [data-course] b { color:#90e2cb }
+.gradeSum [data-exam] b,.gradeSum [data-total] { color:var(--sand) }
+.gradeSum [data-total] { font-size:1.55rem }
+.gradeSlide {
+ display:grid; grid-template-columns:1fr 1fr;
+ font-size:.92rem; line-height:1.22; color:#e3f2eb; cursor:pointer;
+}
+.gradeSlide span+span { text-align:right; color:var(--sand) }
+.gradeSlide input {
+ grid-column:1 / -1; width:100%; margin:0; height:2rem; padding:0; cursor:pointer;
+ appearance:none; -webkit-appearance:none; border:0;
+ background:linear-gradient(to right,var(--sand) var(--exam),#719488 var(--exam)) center / 100% .35rem no-repeat;
+}
+.gradeSlide input::-webkit-slider-thumb {
+ appearance:none; -webkit-appearance:none; width:1.25rem; height:1.25rem;
+ background:var(--sand); border:2px solid white; border-radius:50%;
+}
+.gradeSlide input::-moz-range-thumb {
+ width:1rem; height:1rem; background:var(--sand); border:2px solid white; border-radius:50%;
+}
+.gradeSlide input:focus-visible { outline:2px solid white; outline-offset:1px }
+.eraLab .gradeLab button:disabled { opacity:1; background:transparent; color:#bfd8d0; border-color:#789990; cursor:default }
+.animalPair {
+ width:100%; max-width:29rem; margin:0 auto;
+ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem;
+}
+.animalPair figure { margin:0; position:relative }
+.animalPair svg { display:block; width:100%; aspect-ratio:1.6; overflow:hidden; border-radius:.45rem }
+.animalPair figcaption {
+ position:absolute; bottom:.32rem; left:.32rem;
+ padding:.08rem .52rem; background:#072621e8; color:white;
+ font-size:.98rem; font-weight:650; border-radius:.3rem;
+}
+.animalLab .trialButtons { justify-content:center }
+.wordLab { gap:1rem }
+.wordLab .sentence {
+ font-size:1.36rem; line-height:1.68; padding:.58rem .84rem;
+ background:#0b322d; border-radius:.4rem; text-wrap:pretty;
+}
+.wordLab .sentence span {
+ display:inline-block; padding:0 .24em; margin-left:.18em;
+ background:#d4efde; border-radius:.18em; color:#133e36; font-weight:680;
+}
+.wordLab .sentence i { color:var(--sand) }
+.wordNext { display:flex; gap:.72rem; align-items:center }
+.wordNext button {
+ min-height:44px; flex:none; font-size:1rem; font-weight:650; padding:.5rem .74rem;
+ background:var(--sand); color:var(--deep); border:0; border-radius:.4rem;
+}
+.ruleOptions button { padding-inline:.58rem }
+@media screen and (min-width:761px) and (max-width:1110px),screen and (max-width:530px) {
+ .ruleOptions:not([hidden]) { display:grid; grid-template-columns:1fr 1fr }
+ .wordLab .sentence { font-size:1.15rem }
+}
+@media screen and (max-width:760px) {
+ .gradeSlide input { height:44px }
+ .gradeSum { font-size:.96rem }
+ .gradeSum [data-total] { font-size:1.26rem }
+ .animalPair { gap:.42rem }
+ .animalPair figcaption { font-size:.9rem; line-height:1.4 }
+}
+@media screen and (max-width:365px) {
+ .gradeLab,.animalLab,.wordLab { gap:.65rem }
+ .gradeLab .trialButtons button,.wordLab .trialButtons button,.animalLab .trialButtons button { padding-inline:.4rem; font-size:.9rem }
+ .gradeSum { gap:.08rem; font-size:.9rem }
+ .gradeSum>div>span:first-child,.gradeSum small { font-size:.85rem }
+ .wordNext { flex-direction:column; align-items:flex-start }
+}

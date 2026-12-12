@@ -4,6 +4,9 @@ const historyRefs={
  dartmouth:['达特茅斯学院 · 1956 年夏季研究项目','https://home.dartmouth.edu/about/artificial-intelligence-ai-coined-dartmouth'],
  eliza:['ELIZA 原论文 · 1966','https://courses.cs.umbc.edu/331/papers/eliza.january1966.html'],
  backprop:['《自然》· 反向传播论文','https://www.nature.com/articles/323533a0'],
+ weights:['权重怎么算','https://developers.google.com/machine-learning/crash-course/linear-regression?hl=zh-cn'],
+ tabby:['橘猫 · Roc0ast3r','https://commons.wikimedia.org/wiki/File:Red_tabby_staring_at_camera_%282023-08-27%29.jpg'],
+ shiba:['柴犬 · Picography','https://commons.wikimedia.org/wiki/File:Picography-curious-dog-animal-pet-house-home-sm-1.jpg'],
  alexnet:['AlexNet 论文 · 2012','https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html'],
  layers:['网络各层的可视化研究','https://arxiv.org/abs/1311.2901'],
  attention:['Transformer 原论文 · 2017','https://arxiv.org/abs/1706.03762'],
@@ -13,57 +16,57 @@ const aiMilestones=[
  {
   id:'rules', year:'1956–1966', label:'手写规则', tag:'达特茅斯会议与 ELIZA',
   question:'会接话，就听懂了吗？',
-  story:'你说“我想看喜剧”，它就把“看喜剧”填进一句反问。换成“来部好笑的吧”，意思差不多，它还能接上吗？',
-  principle:'1956 年，达特茅斯会议讨论机器能否表现出智能。1966 年发表的 ELIZA 论文介绍了怎样用关键词和规则接话。',
-  limit:'这个小程序只认“我想”开头的句子。换个说法试试。',
+  story:'“我想看喜剧”和“我想你误会了”，开头一样。“我想”在这两句话里，是同一个意思吗？',
+  principle:'1956 年，达特茅斯会议讨论了机器能不能表现出智能。1966 年，ELIZA 的作者发表论文，介绍程序如何抓住关键词、套用规则来接话。',
+  limit:'这里的小程序只看“我想”两个字。试试让它闹个笑话。',
   refs:['dartmouth','eliza']
  },
  {
-  id:'learn', year:'1986', label:'从错误中学', tag:'训练神经网络',
-  question:'机器答错了，怎么学会改？',
-  story:'模型猜小林只会给这部电影打 1 分，他却打了 5 分。猜低了 4 分。点一下，把差距缩小一半。',
-  principle:'真实模型里有许多可以调整的数字，叫权重。1986 年的论文展示了怎样从答案往回算，看每个权重改一点会怎样影响误差。这叫反向传播。',
-  limit:'练过的题猜准了，还得换部电影再试。',
-  refs:['backprop']
+  id:'learn', year:'1986', label:'从错误中学', tag:'权重与学习',
+  question:'总评是 72 分，期末占几成？',
+  story:'老师没公布算分办法。小林平时 100 分，期末 60 分。这两项各占几成，就是它们的权重。先猜各占一半，算出 80 分，猜高了 8 分。',
+  principle:'这个小模型就是一个算式。期末分数低，让它多占一点，总评就会降。1986 年的论文介绍了反向传播，能从预测误差往回算，找到调整权重的方向。',
+  limit:'权重是乘在输入上的数。在其他模型里，它可以为负，也不必凑成 100%。',
+  refs:['backprop','weights']
  },
  {
   id:'vision', year:'2012', label:'分层识图', tag:'深度学习与 AlexNet',
-  question:'一堆像素里，怎么认出一张票？',
-  story:'先看几段线，再把它们拼起来。看见两侧的缺口和中间的虚线时，你能猜出这是什么吗？',
-  principle:'2012 年，AlexNet 在图片分类比赛中大幅降低了错误率。它用多层网络学着认图，前几层能找出边缘，后面几层再把线索组合起来。',
-  limit:'看出像电影票，还得验票才知道能不能入场。',
-  refs:['alexnet','layers']
+  question:'只看尖耳朵，能分清猫和狗吗？',
+  story:'橘猫和柴犬都有尖耳朵。先猜一猜，再看它们的鼻子和嘴。哪条线索让你更有把握了？',
+  principle:'2012 年，AlexNet 赢得图像分类比赛。训练时，它用大量标好类别的图片来调整权重。前几层学着找边缘，后几层把线索组合成复杂的形状，最后判断类别。',
+  limit:'我们遮住照片让你猜。模型看到的是整张图，判断时会组合许多线索。',
+  refs:['alexnet','layers','tabby','shiba']
  },
  {
   id:'language', year:'2017–2019', label:'预测下文', tag:'Transformer 与 GPT-2',
   question:'同样是“买两张”，后面接什么？',
-  story:'“买两张”只说了数量。要猜是哪种票，“影院”这个词就很有用。模型也会给前文的线索分轻重，这叫注意力。',
-  principle:'2017 年，研究者提出了用到注意力的 Transformer 结构。2019 年公布的 GPT-2 用它来续写，每次预测一小段文字，再接着往下写。',
-  limit:'能把句子接得很顺，也可能写错事实。',
+  story:'只说“买两张”，你能猜出买什么吗？加上“影院”或“火车站”，你会换答案吗？',
+  principle:'猜票种时，“影院”比“两张”更有用。2017 年提出的 Transformer 用注意力机制，让模型在不同位置用上不同的线索。2019 年公布的 GPT-2 就用它来续写。',
+  limit:'写出一段，就把它也算进前文，再猜下一段。',
   refs:['attention','writing']
  },
  {
   id:'chat', year:'2022', label:'按要求对话', tag:'ChatGPT 与人类反馈',
-  question:'怎样让回答更符合你的要求？',
-  story:'你只想先看一眼草稿，它却说“已经通知小林了”。写得再客气，这条回答也没按你的要求做。',
-  principle:'2022 年，ChatGPT 开放试用。训练时，人们写示范，还会比较几种回答。系统从这些选择中学着给回答打分，再用评分改进模型。',
-  limit:'你追问时，它能参照前面的对话改稿，无须重新训练。',
+  question:'两条回答，你更满意哪一条？',
+  story:'你想先看一眼邀请消息，满意了再自己发。两位助手各给了一个回答，你会选哪个？',
+  principle:'2022 年，ChatGPT 开放试用。训练时，人们也会这样比较回答。系统从许多次选择中学会给回答打分，再用评分改进模型。',
+  limit:'一次选择只是一条反馈。这里点选不会训练真实模型。',
   refs:['feedback']
  },
  {
   id:'reason', year:'2023–2024', label:'看图与推理', tag:'GPT-4 与 o1-preview',
   question:'读出场次，就知道能赶上哪场吗？',
-  story:'18:30 到影院，能看 18:30 那场吗？要答对，除了读出图上的场次，还得记住你要提前 10 分钟到。',
-  principle:'2023 年，GPT-4 展示了结合图片和文字回答问题的能力，这叫多模态。2024 年，o1-preview 展示了怎样花更多时间推理，逐项核对条件。',
-  limit:'图上有票价。想知道有没有连座，还得查余座。',
+  story:'小林发来一张影院截图。你要挑一场赶得上的，还想知道有没有连座。哪些能直接读出来，哪些要算，哪些得另外查？',
+  principle:'2023 年，GPT-4 展示了把图和文字放在一起处理的能力，叫多模态。2024 年，o1-preview 展示了怎样花更多时间，分步骤想问题。',
+  limit:'能读到开场时间，能算出到达时间。还有什么信息要查？',
   refs:['vision','reason']
  },
  {
   id:'agent', year:'2025–2026', label:'自主办事', tag:'ChatGPT agent 与 OpenClaw',
-  question:'会推荐电影，怎样才能把票买好？',
-  story:'你定时间和预算。助手查票、算总价，条件有冲突就停下来问你。这种能用工具分步办事的助手叫 Agent。',
-  principle:'2025 年，ChatGPT agent 展示了操作网页完成任务的能力。2026 年定名的 OpenClaw 让人们能从聊天软件给助手派活。',
-  limit:'助手可以提建议。加预算和下单，得由你拍板。',
+  question:'预算只差 5 元，助手能做主吗？',
+  story:'你交代时间和预算，让助手挑两张连座票。它得先查场次和余座，再算总价。要是便宜的场次赶不上，赶得上的又超预算呢？',
+  principle:'能用工具一步步办事的助手叫 Agent。2025 年，ChatGPT agent 展示了怎样操作网页。2026 年定名的 OpenClaw 可以从聊天软件接任务。',
+  limit:'你让助手查票，等于同意它多花 5 元吗？',
   refs:['agent','openclaw','loop']
  },
  localLessons[0]
@@ -104,7 +107,7 @@ function historyPanel(index){
    <article class="eraReading">
     <div class="eraByline">${item.year||'动手试一试'}　${item.tag}</div>
     <h2 tabindex="-1" id="eraQuestion">${item.question}</h2>
-    <p>${item.story}</p><p>${item.principle}</p>
+    <p class="eraStory">${item.story}</p><p class="eraPrinciple">${item.principle}</p>
     <p class="eraLimit">${item.limit}</p>
     ${part<0?'':localNav(item)}
    </article>
@@ -134,7 +137,9 @@ function showOpeningEntry(){
  const marker=Math.min(index,aiMilestones.length-1);
  host.querySelectorAll('.eraStrip button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===marker)));
  panel.innerHTML=historyPanel(index);
- if(panel.dataset.eraId==='language')predictWords(panel,false);
+ if(panel.dataset.eraId==='learn')updateGrade(panel,'reset');
+ if(panel.dataset.eraId==='vision')updateAnimal(panel,'ear');
+ if(panel.dataset.eraId==='language')updateWords(panel);
 }
 function turnEra(item,focusPanel){
  const hash='#intro/0/history/'+item.id;

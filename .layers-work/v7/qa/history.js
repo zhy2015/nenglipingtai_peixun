@@ -33,17 +33,36 @@ function verifyHistory(home){
     }
     if(id==='rules'){
       trigger('miss');check(panel.innerText.includes('请再说一遍'),'Rule misses a synonym');
+      trigger('meaning');check(panel.innerText.includes('我觉得'),'Same words can have a different meaning');
       trigger('match');check(panel.innerText.includes('你为什么想看喜剧'),'Rule matches again');
     }
     if(id==='learn'){
-      trigger('train');check(panel.querySelector('.rating').dataset.score==='3','Model corrects the error');
-      trigger('reset');check(panel.querySelector('.rating').dataset.score==='1','Training reset');
+      const total=()=>panel.querySelector('[data-total]').textContent;
+      const weight=panel.querySelector('.gradeSlide input');
+      check(total()==='80 分' && weight.value==='50','Equal grade weights');
+      trigger('train');check(total()==='76 分' && weight.value==='60','First adjustment');
+      trigger('train');check(total()==='72 分' && weight.value==='70','Second adjustment');
+      trigger('swap');check(total()==='88 分' && weight.value==='70','Same weights for a new pupil');
+      check(panel.querySelector('#eraQuestion').textContent.includes('小夏') && panel.querySelector('.eraStory').textContent.includes('88 分'),'Swapping pupils replaces the problem too');
+      trigger('reset');check(total()==='80 分' && panel.querySelector('#eraQuestion').textContent.includes('72 分'),'Reset both example and weights');
+      weight.value='100';weight.dispatchEvent(new Event('input',{bubbles:true}));
+      check(total()==='60 分','The exam alone determines the total at 100 percent');
+      trigger('train');check(total()==='64 分' && weight.value==='90','Correct an underestimate');
     }
     if(id==='vision'){
-      trigger('shape');trigger('ticket');check(panel.querySelector('[data-level="3"]'),'Layered image');
+      const pair=panel.querySelector('.animalLab');
+      check(pair.dataset.view==='ear' && pair.querySelectorAll('image[href^="data:image/jpeg;base64,"]').length===2,'Two offline photos');
+      trigger('nose');check(pair.dataset.view==='nose','Second clue');
+      trigger('guessB');check(pair.dataset.view==='whole' && pair.innerText.includes('猜对了'),'Reveal the faces');
+      trigger('edges');check(pair.querySelectorAll('image[filter]').length===2,'Edge illustration');
+      trigger('whole');trigger('again');trigger('guessA');
+      check(pair.innerText.includes('猜对了') && pair.querySelector('figcaption').textContent==='A · 橘猫','Retry with swapped pictures');
     }
     if(id==='language'){
-      trigger('station');check(panel.querySelector('.tokenBars div:last-child b').innerText==='85%','Predictions follow the prompt');
+      const sentence=()=>panel.querySelector('.sentence').textContent;
+      trigger('station');check(sentence().endsWith('火车…'),'First phrase follows the place');
+      trigger('continue');check(sentence().endsWith('火车票。'),'Previous phrase becomes context');
+      trigger('cinema');check(sentence().endsWith('电影票。'),'A new location changes the ending');
     }
     if(id==='chat'){
       trigger('sent');trigger('draft');check(panel.innerText.includes('草稿'),'Separate proposing and sending');

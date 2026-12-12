@@ -66,6 +66,8 @@ async function inspectHistory(page,home,activate){
   assert.deepEqual(await strip.locator('.eraYear').allTextContents(),['1956–1966','1986','2012','2017–2019','2022','2023–2024','2025–2026','2026.12']);
   await choose('miss');
   assert.match(await stage.innerText(),/请再说一遍/);
+  await choose('meaning');
+  assert.match(await stage.innerText(),/我觉得/);
   await activate(stage.locator('.ruleOptions [data-custom-rule]'));
   await stage.locator('.customRule input').fill('我想学街舞');
   await activate(stage.locator('.customRule [type="submit"]'));
@@ -79,18 +81,39 @@ async function inspectHistory(page,home,activate){
     assert(await stage.locator('.eraSources a').first().isVisible());
     assert(await home.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'history overflow '+id);
     if(id==='learn'){
-      for(const score of ['3','4','4.5','4.75']){
-        await choose('train');
-        assert.equal(await stage.locator('.rating').getAttribute('data-score'),score);
-      }
+      const slider=stage.locator('.gradeSlide input');
+      const grade=async (share,score)=>{
+        assert.equal(await slider.inputValue(),String(share));
+        assert.equal(await stage.locator('[data-total]').innerText(),score+' 分');
+      };
+      await grade(50,80);
+      await slider.press('ArrowRight');await grade(60,76);
+      await choose('reset');await grade(50,80);
+      await choose('train');await grade(60,76);
+      await choose('train');await grade(70,72);
       assert(await stage.locator('[data-trial="train"]').isDisabled());
-      await choose('reset');
+      await choose('swap');await grade(70,88);
+      assert.match(await stage.locator('.eraStory').innerText(),/小夏.*88 分/);
+      await slider.press('End');await grade(100,100);
+      await choose('train');await grade(90,96);
+      await choose('reset');await grade(50,80);
     }else if(id==='vision'){
-      await choose('shape');await choose('ticket');
-      assert(await stage.locator('.ticketLayer').isVisible());
+      const pair=stage.locator('.animalLab');
+      assert.equal(await pair.locator('svg image[href^="data:image/jpeg;base64,"]').count(),2);
+      assert.equal(await pair.getAttribute('data-view'),'ear');
+      await choose('nose');
+      assert.equal(await pair.getAttribute('data-view'),'nose');
+      await choose('guessA');
+      assert.match(await pair.innerText(),/B 是猫/);
+      await choose('edges');assert.equal(await pair.locator('image[filter]').count(),2);
+      await choose('whole');await choose('again');await choose('guessA');
+      assert.match(await pair.innerText(),/猜对了！A 是猫/);
     }else if(id==='language'){
-      await choose('station');
-      assert.equal(await stage.locator('.tokenBars b').last().innerText(),'85%');
+      const sentence=stage.locator('.sentence');
+      await choose('station');assert.match(await sentence.textContent(),/火车…$/);
+      await choose('continue');assert.match(await sentence.textContent(),/火车票。$/);
+      await choose('cinema');assert.match(await sentence.textContent(),/电影票。$/);
+      await choose('continue');assert.doesNotMatch(await sentence.textContent(),/电影票/);
       await page.reload({waitUntil:'load'});
       assert.equal(await stage.getAttribute('data-era-id'),id);
       await page.goBack();assert.equal(await stage.getAttribute('data-era-id'),'vision');

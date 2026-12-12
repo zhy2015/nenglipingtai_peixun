@@ -29,38 +29,15 @@ function eraExperiment(id){
     <div><span>你说</span><b data-question>我想看喜剧。</b></div>
     <div><span>程序</span><strong role="status">你为什么想看喜剧？</strong></div>
    </div><div class="terminalBase" aria-hidden="true"><i></i><i></i><i></i></div></div>
-   <div class="trialButtons ruleOptions">${labButton('match','我想看喜剧',true)}${labButton('miss','来部好笑的吧')}<button type="button" data-custom-rule>自己写</button></div>
+   <div class="trialButtons ruleOptions">${labButton('match','我想看喜剧',true)}${labButton('miss','来部好笑的吧')}${labButton('meaning','我想你误会了')}<button type="button" data-custom-rule>自己写</button></div>
    <form class="customRule" hidden autocomplete="off">
     <input type="text" aria-label="试一句自己的话" placeholder="写一句话，如我想去爬山" maxlength="18" required pattern=".*\\S.*">
     <button type="submit">试试</button><button type="button" data-custom-rule>返回</button>
    </form>
    <div class="labReply" data-match>匹配到“我想”，把“看喜剧”填进问句。</div>`;
- case 'learn':
-  return caption('试着预测小林给一部喜剧打几分')+`
-   <div class="rating" data-score="1">
-    <div><span>模型预测</span><i><em style="width:20%"></em></i><b>1 分</b></div>
-    <div><span>实际评分</span><i><em style="width:100%"></em></i><b>5 分</b></div>
-   </div>
-   <div class="trialButtons">${labButton('train','按误差调整一次')}${labButton('reset','重来')}</div>
-   <div class="labReply" role="status">先猜一猜，1 分往 5 分走一半，会到几分？这里只练一个数字。</div>`;
- case 'vision':
-  return caption('层层组合，看看画面里有什么')+`
-   <div class="featureDiagram" data-level="1">
-   <svg role="img" aria-label="从边缘到形状，再组合成电影票的简化示意图" viewBox="0 0 330 83" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-    <g transform="translate(11 16)"><path d="M0 5h21M0 20v21M51 5h19M69 31v12M42 46H18M51 25v8M51 13v4M32 15l6 6M14 31l6-5M58 44h8"/><path d="M69 16q-9 5 0 10M1 14q8 6 0 11"/></g>
-    <path d="M96 40h13l-5-5m5 5-5 5"/>
-    <g class="shapeLayer" transform="translate(129 16)"><path d="M1 5h41M50 5h22v11q-10 5 0 10v20H45M31 46H1V26q10-4 0-10Z" stroke-dasharray="28 6"/><path d="M50 6v40" stroke-dasharray="3 5"/><path d="M22 16l14 8-14 8Z"/></g>
-    <path class="shapeLayer" d="M217 40h13l-5-5m5 5-5 5"/>
-    <g class="ticketLayer" transform="translate(247 16)"><path d="M1 5H72v11a6 6 0 0 0 0 12v18H1V28a6 6 0 0 0 0-12Z" fill="#fed68e"/><path d="M50 6v40" stroke-dasharray="3 5"/><path d="M22 16l14 8-14 8Z" fill="currentColor"/><path d="M57 17h8m-8 6h8m-8 6h6"/></g>
-   </svg></div>
-   <div class="trialButtons">${labButton('edge','1　边缘',true)}${labButton('shape','2　形状')}${labButton('ticket','3　整体')}</div>
-   <div class="labReply" role="status">横线、竖线、弧线……单看这些局部线索，你能猜到是什么吗？</div>`;
- case 'language':
-  return caption('只改前半句，比较接下来的文字')+`
-   <div class="trialButtons">${labButton('cinema','去影院',true)}${labButton('station','去火车站')}</div>
-   <div class="sentence">我们要去<b>影院</b>，先买两张<span>……</span></div>
-   <div class="tokenBars" role="status"></div>
-   <div class="labReply">百分比是为了演示而设的。试着换个地点，看哪个词更可能接在后面。</div>`;
+ case 'learn':return gradeLab();
+ case 'vision':return caption('一只猫，一只狗。哪张是猫？')+animalLab();
+ case 'language':return caption('换一个地点，下一段会怎么写？')+wordLab();
  case 'chat':
   return caption('帮 AI 挑出更合要求的回答')+`
    <div class="labPrompt">“约小林周六看电影。只写邀请，先别发。”</div>
@@ -79,14 +56,6 @@ function eraExperiment(id){
     <div class="trialButtons">${labButton('lookup','让助手查票价和余座 →')}</div>
    </div>${reply}`;
  }
-}
-
-function predictWords(host,station){
- host.querySelector('.sentence b').textContent=station?'火车站':'影院';
- host.querySelector('.tokenBars').innerHTML=['电影票','火车票'].map((word,i)=>{
-  const n=(station?i===1:i===0)?85:15;
-  return `<div><span>${word}</span><i><em style="width:${n}%"></em></i><b>${n}%</b></div>`;
- }).join('');
 }
 
 function ticketChallenge(host,action){
@@ -119,7 +88,7 @@ function runRule(host,sentence){
  const part=/^我想(.+)/u.exec(phrase)?.[1]?.trim();
  host.querySelector('[data-question]').textContent=sentence;
  host.querySelector('.ruleScreen strong').textContent=part?'你为什么想'+part+'？':'请再说一遍。';
- host.querySelector('.labReply').textContent=part?'匹配到“我想”，把“'+part+'”填进问句。':'找不到“我想”开头的完整句子，规则接不上了。';
+ host.querySelector('.labReply').textContent=phrase==='我想你误会了'?'这里的“我想”是“我觉得”。程序却把它当成了“我想要”。':part?'匹配到“我想”，把“'+part+'”填进问句。':'找不到“我想”开头的完整句子，规则接不上了。';
 }
 document.addEventListener('submit',event=>{
  const form=event.target;
@@ -132,38 +101,17 @@ function tryExperiment(button){
  const host=button.closest('[data-lab]'),action=button.dataset.trial;
  const reply=host.querySelector('.labReply');
  if(host.dataset.lab==='agent')return ticketChallenge(host,action);
- if(host.dataset.lab!=='learn'){
-  host.querySelectorAll('[data-trial]').forEach(b=>b.setAttribute('aria-pressed',String(button===b)));
- }
+ if(host.dataset.lab==='learn')return updateGrade(host,action);
+ if(host.dataset.lab==='vision')return updateAnimal(host,action);
+ if(host.dataset.lab==='language')return updateWords(host,action);
+ host.querySelectorAll('[data-trial]').forEach(b=>b.setAttribute('aria-pressed',String(button===b)));
  switch(host.dataset.lab){
- case 'rules':{
-  runRule(host,button.textContent+'。');
-  break;
- }
- case 'learn':{
-  const bar=host.querySelector('.rating');
-  const score=action==='reset'?1:(Number(bar.dataset.score)+5)/2;
-  bar.dataset.score=score;
-  bar.querySelector('em').style.width=score*20+'%';
-  bar.querySelector('b').textContent=score+' 分';
-  reply.textContent=`与实际评分相差 ${5-score} 分。`+(score>=4.75?'换一部喜剧，小林也会打高分吗？还得用更多样本验证。':'再把差距缩小一半，观察预测值。');
-  const update=host.querySelector('[data-trial="train"]');
-  update.disabled=score>=4.75;
-  if(update.disabled)host.querySelector('[data-trial="reset"]').focus({preventScroll:true});
-  break;
- }
- case 'vision':{
-  const level=['edge','shape','ticket'].indexOf(action)+1;
-  host.querySelector('[data-level]').dataset.level=level;
-  reply.textContent=['单看边缘，你能猜到是什么吗？','线段组成三角形、虚线和缺口。它们常在哪里一起出现？','组合起来像一张电影票。这是分层识别的示意图，网络实际学到的特征更复杂。'][level-1];
-  break;
- }
- case 'language':return predictWords(host,action==='station');
+ case 'rules':return runRule(host,button.textContent+'。');
  case 'chat':
-  reply.textContent=action==='draft'?'这句给了你草稿，保留了由你发送的决定。训练时会收集许多这样的比较。':'要求是“先别发”。它还声称做了没有证据的事。再选一次。';
+  reply.textContent=action==='draft'?'它写了邀请草稿，等你决定发不发。训练时，人们也会选出更符合要求的回答。':'你说了“先别发”。它却说已经发了，还没给你看草稿。再选一次。';
   break;
  case 'reason':
-  reply.textContent=({early:'18:30 刚到，少了提前进场的 10 分钟。',late:'18:30 到，开场要在 18:40 或之后。19:00 场符合要求。',seats:'截图只写了时间和单价。下一步要请售票系统查询余座。'})[action];
+  reply.textContent=({early:'18:10 出门，20 分钟后刚好 18:30。电影已经开场，没留出提前到的 10 分钟。',late:'18:10 出门，18:30 到。再留 10 分钟，最早能看 18:40 开场的电影。19:00 场符合要求。',seats:'截图只写了时间和单价。下一步要请售票系统查询余座。'})[action];
   break;
  }
 }
