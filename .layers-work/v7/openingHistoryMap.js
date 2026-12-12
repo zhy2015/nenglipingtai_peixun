@@ -48,7 +48,7 @@ function historyDrawing(narrow,selected){
    '<text class="ht-name" x="115" y="'+(y+23)+'">'+esc(item.name)+'</text>'+
    '<text class="ht-action" x="115" y="'+(y+(pivot?55:48))+'">'+esc(item.action)+'</text>'+
    '<text class="ht-date" x="327" y="'+(y+(pivot?14:21))+'" text-anchor="end">'+esc(pivot?dates[0]:dates[0]+' '+item.dateTag)+'</text>'+
-   (pivot?'<text class="ht-date" x="327" y="'+(y+30)+'" text-anchor="end">'+esc(dates[1])+'</text>':''):
+   (pivot?'<text class="ht-date" x="327" y="'+(y+35)+'" text-anchor="end">'+esc(dates[1])+'</text>':''):
    '<g text-anchor="middle"><text class="ht-name" x="'+center+'" y="132">'+esc(item.name)+'</text>'+
    '<text class="ht-action" x="'+center+'" y="160">'+esc(item.action)+'</text>'+
    '<text class="ht-date" x="'+center+'" y="202">'+esc(dates[0])+'</text>'+

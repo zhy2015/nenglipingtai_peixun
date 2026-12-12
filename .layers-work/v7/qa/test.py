@@ -32,7 +32,7 @@ def layout(dimensions):
     data, = browser(width, height, 'all.js')
     errors = [issue for issue in data['bad']
               if width > 430 or issue[1] > width + 2 or issue[3]]
-    if errors or data['total'] != 168:
+    if errors or data['total'] != 192:
         raise AssertionError((width, height, data['total'], errors))
     (REPORTS / f'check{width}.json').write_text(json.dumps(data, ensure_ascii=False))
     return f'{width}×{height}: {data["total"]} layouts'

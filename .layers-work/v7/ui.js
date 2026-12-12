@@ -1,4 +1,4 @@
-const key='xb-training-202612-v6',route=()=>S.mode==='intro'?plateRoutes[S.plate]:inBook()?book[S.section].join('/')+(S.section===0?'/'+S.cycle:''):S.mode==='map'?'layers':S.mode==='guide'?guidePath(guide[S.t]):S.mode==='cat'?'platform/'+S.cat:'read/'+[S.i,S.j,S.k].join('.');
+const key='xb-training-202612-v6',route=()=>S.mode==='practice'?practiceRoute():S.mode==='intro'?plateRoutes[S.plate]:inBook()?book[S.section].join('/')+(S.section===0?'/'+S.cycle:''):S.mode==='map'?'layers':S.mode==='guide'?guidePath(guide[S.t]):S.mode==='cat'?'platform/'+S.cat:'read/'+[S.i,S.j,S.k].join('.');
 const idx=name=>guide.findIndex(g=>g.id===name);
 try{let a=JSON.parse(localStorage.getItem(key));if(a)Object.assign(S,a)}catch{}
 const remember=()=>{try{localStorage.setItem(key,JSON.stringify(S))}catch{}};
@@ -7,6 +7,7 @@ function openBook(op,n){S.mode='book';S.section=Math.max(0,book.findIndex(x=>x[0
 function bookPage(t=S.section){let [op,n]=book[t];return ({system:()=>structure(n,S.cycle),sys:()=>systemDetail(n),path:()=>routes(n),tt:()=>ttPage(n),future:future4})[op]()}
 function readHash(){
  let h=location.hash.slice(1).split('/'),n=h.slice(1).map(Number);
+ if(h[0]==='intro' && practiceParts[n[0]] && h[2]==='practice')return startPractice(n[0],n[2]-1);
  if(currentArchPanel()){atPlate(1);return}
  if(h[0]==='intro')atPlate(Math.max(0,plateRoutes.indexOf(h.join('/'))));else if(h[0]==='layers')S.mode='map';else if(book.some(([k,v])=>k===h[0]&&v===n[0])){openBook(h[0],n[0]);S.cycle=cycles[n[1]]?n[1]:0}
  else if(h[0]==='talk'&&idx(h[1])>=0){S.mode='guide';S.t=idx(h[1]);setGuideState(h[1],n[1])}
@@ -24,32 +25,34 @@ function live(ext){download(new Blob([ext==='csv'?csv():srt()],{type:ext==='csv'
 function draw(sync=true,scroll=true){
  let m=S.mode,talk=m==='guide',deepMode=m==='deep';
  const opening=m==='intro'&&S.plate===0;
- const part=m==='intro'?(componentViews.includes(S.plate)?1:S.plate):inBook()?(S.section===0?1:2):0;
+ const practice=m==='practice';
+ const part=practice?S.plate:m==='intro'?(componentViews.includes(S.plate)?1:S.plate):inBook()?(S.section===0?1:2):0;
  document.body.classList.toggle('onOpening',opening);
  const brand=btn('星邦　<span>AI 工作台</span>','intro:0','brand');
  $('nav').innerHTML=opening
   ?brand+'<nav class="openingUtilities" aria-label="课程工具">'+btn('课程目录','index')+btn('资料与导出','more')+'</nav>'
   :brand+'<nav class="courseNav" aria-label="课程主线">'+courseParts.map(p=>
-   btn((p.plate===1?'第一部分':'第二部分')+' · '+p.nav,'intro:'+p.plate,sel(part===p.plate),'aria-pressed="'+(part===p.plate)+'"')
+   btn((p.plate===1?'第一部分':'第二部分')+' · '+p.nav,(practice?'practice:':'intro:')+p.plate,sel(part===p.plate),'aria-pressed="'+(part===p.plate)+'"')
   ).join('')+'</nav><div class="right courseUtilities">'+btn('课程目录','index')+btn('全屏','full')+btn('资料与导出','more')+'</div>';
  const firstPage=$('initialOpening');
  if(opening && firstPage && openingLesson.step==='poster'){
   firstPage.removeAttribute('id');
   firstPage.hidden=false;
   firstPage.querySelector('.posterLayout').insertAdjacentHTML('beforeend',openingResources());
- }else $('app').innerHTML=m==='intro'?platePage(S.plate):inBook()?bookPage():m==='map'?mapPage():talk?currentLecture():deepMode?'<div class="readHost">'+rail4()+deep()+'</div>':catalog();
- $('foot').innerHTML=m==='intro'?plateFoot(S.plate):m==='map'?btn('上一步','intro:2')+'<span class="grow extra">按 1–9 查阅分层　·　0 回能力总览　·　F 全屏</span>'+btn('查看任务 872','detail:1.1.1')+btn('讲解目录','index')+btn('下一步　→','next','primary'):
+ }else $('app').innerHTML=practice?practicePage():m==='intro'?platePage(S.plate):inBook()?bookPage():m==='map'?mapPage():talk?currentLecture():deepMode?'<div class="readHost">'+rail4()+deep()+'</div>':catalog();
+ $('foot').innerHTML=practice?practiceFoot():m==='intro'?plateFoot(S.plate):m==='map'?btn('上一步','intro:2')+'<span class="grow extra">按 1–9 查阅分层　·　0 回能力总览　·　F 全屏</span>'+btn('查看任务 872','detail:1.1.1')+btn('讲解目录','index')+btn('下一步　→','next','primary'):
  inBook()?btn(S.section===0?'回 Agent 全景':'回星邦底座','intro:'+part)+btn('架构目录','atlasIndex')+'<span class="grow extra">左右键翻页　·　案例和费用均为示例</span>'+btn('上一步','prev')+btn(S.section===book.length-1?'平台实看 →':S.section===book.length-2?'后续建设 →':'下一步　→','next','primary'):
  talk?btn('目录','index')+btn('主讲提示','speaker','extra')+'<span class="grow extra">← → 或翻页笔逐步推进　·　案例选择自动保留</span>'+btn('回到总图','intro:'+S.plate,'extra')+btn('上一步','prev')+btn(guideAdvanceLabel(),'next','primary'):
  deepMode?btn('回到总图','intro:'+S.plate)+'<span class="grow extra">← → 换主题　·　↑ ↓ 换例子</span>'+btn('上一主题','prev')+btn('下一主题','next')+btn('进入现场讲解','related','primary extra'):
  btn('回到总图','intro:'+S.plate)+'<span class="grow extra">平台入口仅在点击时联网　·　以实际账号权限为准</span>'+btn('资料与出处','sources')+btn('上一页','prev')+(S.cat<catalogs.length-1?btn('下一页','next','primary'):btn('讨论与分工','handoff','primary'));
  for(const el of document.querySelectorAll('#nav button,#app button'))if(el.classList.contains('sel')||el.parentElement.querySelector(':scope > button.sel'))el.setAttribute('aria-pressed',el.classList.contains('sel')?'true':'false');
  if(sync&&location.hash!=='#'+route())try{history.pushState(null,'','#'+route())}catch{}
- remember();if(scroll)window.scrollTo(0,0)
+ remember();if(scroll)window.scrollTo(0,0);
+ if(practice && scroll)$('app').querySelector('h1').focus({preventScroll:true});
 }
 function sources(){
  show('资料与出处',block('核对口径','先看员工能用工作台办哪些事，再看背后的组件。官方资料用于核对具体产品和协议。星邦部分依据《一页纸》和《导览手册》及《星邦 AI 能力基座与 Agent 架构详解》。本课把通用架构拆为九项职责，另列贯穿各层的管理。为与示例文件一致，商品统一为橙色 350 mL 通勤杯。案例、界面示意、选片结果、价格和投放数据均为教学构造。图片是预制分镜，不代表某一款模型的实测输出。')+
- [['通用架构与星邦','shared intro agent lg skill mcp'],['Harness、上下文和评估','harness state context window evals'],['可选实例 · 模型接口与文件生成','modelInputs toolCalls svgGraphics programFiles'],['腾讯 WorkBuddy 和 SkillHub','wb wbpic expert conn auto lib qq meet'],['豆包工作与 AI 同事','db plug col dev task'],['阿里云、火山与模型评测','ali copy bai amcp hot media ats aa'],['星邦内部资料与入口','manual jd sb kb xb gw']].map(([s,a])=>'<div class="block"><h3>'+s+'</h3>'+refs(a.split(' '))+'</div>').join('')+small('本版更新于 2026 年 12 月 11 日。核心讲解、互动、下载可离线使用。原厂界面与文档链接需要联网，个别页面需要登录。'))
+ [['通用架构与星邦','shared intro agent lg skill mcp'],['Harness、上下文和评估','harness state context window evals'],['可选实例 · 模型接口与文件生成','modelInputs toolCalls svgGraphics programFiles'],['腾讯 WorkBuddy 和 SkillHub','wb wbpic expert conn auto lib qq meet'],['豆包工作与 AI 同事','db plug col dev task'],['阿里云、火山与模型评测','ali copy bai amcp hot media ats aa'],['星邦内部资料与入口','manual jd sb kb xb gw']].map(([s,a])=>'<div class="block"><h3>'+s+'</h3>'+refs(a.split(' '))+'</div>').join('')+small('本版更新于 2026 年 12 月 12 日。核心讲解、互动、下载可离线使用。原厂界面与文档链接需要联网，个别页面需要登录。'))
 }
 function small(s){return '<small>'+s+'</small>'}
 function showIndex(){
@@ -67,6 +70,7 @@ function showIndex(){
  ].map(([label,action])=>btn(label,action)).join('');
  const topics=guide.map(g=>btn(esc(g.name),'jump:'+g.id,sel(S.mode==='guide'&&g===guide[S.t]))).join('');
  show('课程目录','<nav class="courseParts" aria-label="两段主讲">'+parts+'</nav>'+
+  wrap(btn('练习一 · 处理少掉的两秒','practice:1')+btn('练习二 · 在星邦办这单','practice:2'))+
   '<details class="courseReferences"><summary>参考图与讲解索引</summary>'+
   '<nav class="courseReferenceLinks" aria-label="参考图与专题">'+references+'</nav>'+
   '<details class="courseTopicIndex"><summary>按讲解点查找（'+guide.length+'）</summary><div class="guideList">'+topics+'</div></details>'+
@@ -75,13 +79,14 @@ function showIndex(){
 function more(){show('讲解与文件',wrap(btn('下载讲解图','artwork','primary')+btn('架构目录','atlasIndex')+btn('讲解目录','index')+btn('演示分工','handoff')+btn('资料与出处','sources'))+block('现场操作','左右键、空格或翻页笔推进讲解。按 0 回能力总览，1–9 查阅分层，F 切换全屏。选片、时间安排和口播保存在当前浏览器可用的本地存储中。')+wrap(btn('全屏','full')+btn(S.mode==='intro'&&S.plate===0?'保存能力全景原图 PNG':'保存当前画面 PNG','png')+btn('打印课堂讲义','print')+btn('重置课堂选择','resetAsk'))+block('两套文件怎么区分','示例 Skill 包包含 Python 3.8+ 程序、模板、六份原版分镜和字幕，镜头时长固定为 3 / 8 / 4 秒。现场交付稿会跟着你选的口播和时间分配变化。')+wrap(btn('下载示例 Skill 包','save:commute-ad.zip','primary')+btn('打开当前交付稿','jump:deliver'))+block('打印说明','课堂讲义采用统一示范答案，选用 017 并调整为 3 / 6 / 6 秒，包含全景、讲解要点和平台对照。临场选择请在交付页单独下载。'))}
 function handoff(){
  show('两段主讲与同事演示',
-  block('上半场 · '+esc(courseParts[0].title),'从直播改期开始。设计发现海报与群消息差一天，运营查到正式排期，编导确认后助手发换稿清单。进入 Agent 全景图，再用 15 秒通勤杯广告看同样的分工，剪辑最后拿到分镜和字幕。')+
+  block('上半场 · '+esc(courseParts[0].title),'先约小林看电影。请大家指出查场次和确认购票各是谁做的。再请大家当编导，处理 15 秒广告里少掉的两秒。回到 Agent 全景图，找出谁提议、谁查证、谁拍板。')+
   block('同事演示 · 18 分钟','打开一条教学任务，展示需求、工具回执、确认稿和下载文件。现场有人问到其他工作台时，可用腾讯的会议授权、阿里的技能导入或火山的字幕工具作对照。')+
   block('中场休息 · 10 分钟','回来后继续用同一条通勤杯广告，找公司里实际可用的资料和能力。')+
-  block('下半场 · '+esc(courseParts[1].title),'主讲沿这单广告讲星邦四套系统。组内同事用 12 分钟展示已授权、脱敏的一份技能、一个商品出处、一条工具回执和一笔模型用量。可从日常使用的工作台进入；需要跨产品对照时再打开豆包工作等平台资料。')+
+  block('下半场 · '+esc(courseParts[1].title),'从剪辑还缺的原片开始，请大家判断该用哪套服务。组内同事用 12 分钟展示已授权、脱敏的一份技能、一个商品出处、一条工具回执和一笔模型用量。最后换成风扇广告，让大家独立说出能写什么、何时要停。')+
   block('讨论 · 带一项明天要做的任务','全课 3 小时，主讲合计 90–120 分钟。扣去两次演示和休息，讨论约 20–50 分钟。各组说清可复用的做法、缺的资料、需要的工具，以及哪一步等人拍板。'));
 }
 function move(n){
+ if(S.mode==='practice')return movePractice(n>0);
  if(S.mode==='intro'){atPlate(courseNeighbor(S.plate,n>0));return}
  if(inBook()){
  if(S.section===0&&S.cycle+n>=0&&S.cycle+n<4){S.cycle+=n;return}
@@ -101,6 +106,8 @@ function move(n){
 }
 function action(a){
  let [op,b,c]=a.split(':'),n=Number(b);
+ if(S.mode==='practice' && op==='answer')return answerPractice(n);
+ if(S.mode==='practice' && op==='next' && !practiceSolved())return msg('请先选一个做法，看看结果。');
  if(op==='motion')return moveLoop(b);
  if(op==='gallery')return showToolExamples(b,Number(c),true);
  if(op==='cut')return cutDownload(b);
@@ -109,6 +116,9 @@ function action(a){
  if(modal.open){releaseTeachingStudio();releaseLoop();clearArchBookmark()}
  if(modal.open)modal.close();
  switch(op){
+ case 'practice':startPractice(n);break;
+ case 'practiceAgain':S.practiceAnswers={};startPractice(1);break;
+ case 'writeBrief':return writePracticeBrief();
  case 'close':return;
  case 'startCourse':atPlate(0);break;
  case 'intro':atPlate(n);break;

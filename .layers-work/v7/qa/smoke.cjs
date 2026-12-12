@@ -325,6 +325,123 @@ async function inspectExecution(page, activate, directory) {
   await page.waitForURL(url => url.hash === '#intro/1');
 }
 
+async function inspectPractice(page, activate, directory) {
+  const main = page.locator('main');
+  const foot = page.locator('footer');
+  const click = (scope, name) => activate(action(scope, name));
+  const at = hash => page.waitForURL(url => url.hash === '#intro/' + hash);
+  const feedback = main.locator('[data-practice-feedback]');
+  const next = action(foot, 'next');
+  const choose = n => click(main, 'answer:' + n);
+  await click(main, 'practice:1');
+  await at('1/practice');
+  assert.match(await main.innerText(), /Agent/);
+  assert.doesNotMatch(await main.innerText(), /SkillBox|AssetHub|xbentry|exec-gateway/);
+  assert.equal(await main.locator('[data-practice-feedback] button').count(), 0);
+  const steps = [
+    ['1/practice', 1, /CLIP-017.*6 秒/],
+    ['1/practice/2', 0, /3、6、6 秒/],
+    ['1/practice/3', 2, /原片待取/],
+    ['2/practice', 2, /xbentry.*下载权限/],
+    ['2/practice/2', 1, /AssetHub.*350/],
+    ['2/practice/3', 0, /SkillBox.*挑片/],
+    ['2/practice/4', 3, /exec-gateway.*用量/],
+    ['2/practice/5', 1, /新款.*付费/]
+  ];
+  for (const [hash, correct, evidence] of steps) {
+    await at(hash);
+    assert(await next.isDisabled(), 'wait for a decision at ' + hash);
+    const buttons = main.locator('button[data-a^="answer:"]');
+    const count = await buttons.count();
+    assert(count >= 3);
+    if (hash === '1/practice') {
+      await page.keyboard.press('ArrowRight');
+      assert.equal(new URL(page.url()).hash, '#intro/1/practice');
+    }
+    for (let i = 0; i < count; i++) {
+      const bounds = await buttons.nth(i).boundingBox();
+      assert(bounds && bounds.height >= 44 && bounds.x >= 0 &&
+        bounds.x + bounds.width <= page.viewportSize().width + 1, 'choice outside viewport at ' + hash);
+      if (i === correct) continue;
+      await choose(i);
+      assert(await next.isDisabled());
+      assert.match(await feedback.innerText(), /再选一次/);
+      assert.equal(await feedback.locator('button').count(), 0);
+    }
+    if (hash === '1/practice/2') assert.equal(await main.locator('.practiceGap').count(), 1);
+    await choose(correct);
+    assert.match(await feedback.innerText(), evidence);
+    assert(await next.isEnabled());
+    assert(await main.evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'overflow at ' + hash);
+    if (hash === '1/practice/2') {
+      assert.deepEqual(await main.locator('.practiceTime span').allTextContents(), ['3 秒', '6 秒', '6 秒']);
+      await page.goBack();
+      await at('1/practice');
+      assert(await next.isEnabled());
+      await page.goForward();
+      await at(hash);
+      assert.match(await feedback.innerText(), evidence);
+    }
+    if (hash === '1/practice/3') {
+      const csv = await downloadBytes(page, action(feedback, 'cut:csv'), activate, '通勤杯-B稿-3-6-6.csv', directory);
+      assert(csv.toString().includes('"2","3","9"'));
+      const srt = await downloadBytes(page, action(feedback, 'cut:srt'), activate, '通勤杯-B稿-3-6-6.srt', directory);
+      assert(srt.toString().includes('00:00:09,000 --> 00:00:15,000'));
+    }
+    if (hash === '2/practice') {
+      await page.reload({waitUntil:'load'});
+      assert.match(await feedback.innerText(), evidence);
+      await click(foot, 'prev');
+      await at('1/practice/3');
+      await activate(next);
+      await at(hash);
+    }
+    if (hash === '2/practice/5') {
+      await click(feedback, 'writeBrief');
+      const dialog = page.locator('dialog[open]');
+      const fields = dialog.locator('.practiceDraft input');
+      const save = dialog.locator('.practiceDraft button');
+      assert.equal(await fields.count(), 4);
+      const values = ['写一条耳机广告', '本款耳机说明书', '两版带出处的文案', '续航没有依据'];
+      for (const [i, value] of values.entries()) {
+        assert(await save.isDisabled());
+        await fields.nth(i).fill(value);
+      }
+      assert(await save.isEnabled());
+      const brief = await downloadBytes(page, save, activate, '我的任务单.txt', directory);
+      assert.equal(brief.toString().trim(), '请帮我写一条耳机广告。请参考本款耳机说明书，最后交给我两版带出处的文案。如果续航没有依据，先停下来问我。');
+      assert(!await page.evaluate(() => JSON.stringify(localStorage).includes('本款耳机说明书')));
+      await click(dialog, 'close');
+    }
+    await activate(next);
+  }
+  await at('0');
+  await click(main, 'practice:2');
+  await at('2/practice');
+  await click(foot, 'intro:2');
+  await at('2');
+  await click(page, 'practice:2');
+  await at('2/practice');
+  await click(foot, 'practiceAgain');
+  await at('1/practice');
+  assert(await next.isDisabled());
+  assert.equal(await feedback.innerText(), '');
+  await click(foot, 'intro:1');
+  await at('1');
+  await click(foot, 'next');
+  await at('2');
+  await click(foot, 'next');
+  await at('0');
+  for (const part of [1, 2]) {
+    await click(page, 'index');
+    await click(page.locator('dialog[open]'), 'practice:' + part);
+    await at(part + '/practice');
+    assert(await next.isDisabled());
+    await click(page.locator('header'), 'intro:0');
+    await at('0');
+  }
+}
+
 async function inspect(browser, url, device, expected, directory) {
   const mobile = device === 'phone';
   const context = await browser.newContext({
@@ -359,6 +476,7 @@ async function inspect(browser, url, device, expected, directory) {
       }
     }
     await inspectOpening(page, home, activate, directory);
+    await inspectPractice(page, activate, directory);
     await clickRoute(home, 'intro:1', '#intro/1');
     await clickRoute(page.locator('main'), 'intro:3', '#intro/1/concepts');
     await clickRoute(footer, 'prev', '#intro/1');
@@ -397,7 +515,7 @@ async function inspect(browser, url, device, expected, directory) {
     const zip = await downloadBytes(page, action(dialog, 'save:commute-ad.zip'), activate, 'commute-ad.zip', directory);
     assert.equal(sha(zip), expected.zip, device + ': downloaded ZIP SHA-256');
     assert.deepEqual(errors, [], device + ': page errors');
-    console.log(device + ': five movie milestones, all three departure choices, approval and no-show branches, ticket TXT/calendar ICS, four concept cases, old and new links, both course sections, B-cut CSV/SRT and ZIP passed');
+    console.log(device + ': five movie milestones, all three departure choices, approval and no-show branches, ticket TXT/calendar ICS, four concept cases, eight practice decisions and retries, custom brief TXT, old and new links, both course sections, B-cut CSV/SRT and ZIP passed');
   } finally {
     await context.close();
   }

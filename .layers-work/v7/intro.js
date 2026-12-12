@@ -2,7 +2,7 @@ const plateNames=['能力总览','架构图','星邦对照','概念图','动作�
 const componentViews=[1,3,4];
 const courseParts=[
  {plate:1,title:'通用 Agent 怎么干活',nav:'通用 Agent'},
- {plate:2,title:'这单在星邦怎么做',nav:'星邦底座'}
+ {plate:2,title:'星邦 AI 底座怎么用',nav:'星邦底座'}
 ];
 // The printable and downloadable collection includes the two optional diagrams.
 const plateOrder=[0,1,3,4,2];
@@ -34,11 +34,11 @@ const openingCapabilities=new Map(capabilityGroups.flatMap(group=>group.items.ma
 const backToCapabilities='<button type="button" class="capBack" data-open-action="overview">← 返回业务例子</button>';
 function openingResources(){
  const sections=posterSections.map(s=>'<button type="button" data-poster-section="'+esc(s.id)+'" aria-haspopup="dialog">'+esc(s.label)+'</button>').join('');
- const chapters=courseParts.map(({plate,title})=>btn(
+ const chapters=courseParts.map(({plate,title})=>'<div class="practiceEntry">'+btn(
   '<span class="posterPartLabel">第'+(plate===1?'一':'二')+'部分</span><strong>'+esc(title)+'</strong>'+
-  '<span class="posterPartNote">'+(plate===1?'换一条 15 秒通勤杯广告，看剪辑怎样收稿。':'去哪查规格、取原片、看模型用量？')+'</span><span class="posterPartArrow" aria-hidden="true">→</span>',
-  'intro:'+plate,'posterPart'
- )).join('');
+  '<span class="posterPartNote">'+(plate===1?'你来当编导，处理缺的 2 秒。':'帮剪辑取原片，再核对商品卖点。')+'</span><span class="posterPartArrow">跟着做 →</span>',
+  'practice:'+plate,'posterPart'
+ )+btn(plate===1?'全景图':'底座图','intro:'+plate,'practiceMap')+'</div>').join('');
  return '<nav class="posterParts" aria-label="两部分课程">'+chapters+'</nav>'+
   '<div class="evoResources"><details class="posterAtlas" data-original-atlas><summary>AI 能力全景原图</summary><figure class="posterBoard"><figcaption><strong>AI 能力全景</strong><span>右侧为 AGI 愿景</span><button type="button" data-poster-section="full" aria-haspopup="dialog">放大原图 ↗</button></figcaption>'+
   '<img class="openingPoster" width="1536" height="1024" src="'+plates[0].img+'" alt="上方从专用 AI 到通用智能的愿景，下方展示从目标到交付的任务流程。"></figure>'+
@@ -215,8 +215,8 @@ function mobilePanorama(p){
   '<div class="archTitle"><h1>'+esc(p.title)+'</h1>'+btn('看横版图','magnify')+'</div>'+
   node('entryOverview','用户入口','“找个装包镜头，付费前问我。”')+
   '<div class="archEdge">↓　编导交任务</div><div class="archCore">'+
-  node('agentOverview','Agent · 通勤广告编导','接任务，依据结果继续、提问或交付。','archLead')+
-  node('harnessOverview','Harness · 运行控制层','组装输入 → 调度执行 → 评估回执。未达标时，带回结果再调模型。','archHarness')+
+  node('agentOverview','Agent · 通勤广告助手','接下目标，用工具办事，根据结果调整做法。','archLead')+
+  node('harnessOverview','Harness · 运行控制层','工作台把任务交给模型，检查权限，再让工具执行。把结果带回来，决定下一步。','archHarness')+
   node('loopDemo','▶　演示两轮执行与审批','先搜到 6 秒镜头，再看编导怎样确认改稿。','archPlay')+
   '<div class="archEdge">↓　本轮输入</div>'+
   node('modelReply','模型 · 推理与规划','理解、推理、写稿，或提出调用请求。','archModel')+
@@ -275,14 +275,17 @@ function platePage(n){
  const p=plates[n],info=p.zones.map(q=>q.t+'。'+q.d).join('。');
  const hits=p.zones.map((q,i)=>btn('','spot:'+i,'hot5','style="left:'+q.x/16+'%;top:'+q.y/8+'%;width:'+q.w/16+'%;height:'+q.h/8+'%" aria-label="'+esc('展开'+q.t)+'" aria-haspopup="dialog" title="'+esc('展开'+q.t)+'"')).join('');
  const mobile=n===2?mobileCompany(p):n===1?mobilePanorama(p):mobileComponentView(n,p);
- return '<section class="frame picture5 '+(n===2?'companyPlate':'panoramaPlate')+'"><div class="plate5">'+viewButtons(n)+'<img src="'+p.img+'" alt="'+esc(p.title+'。'+p.lead+info)+'">'+(printing?'':hits)+'</div>'+(printing?'':'<div class="mobile5">'+mobile+'</div>')+'</section>'
+ return '<section class="frame picture5 '+(n===2?'companyPlate':'panoramaPlate')+'"><div class="plate5">'+viewButtons(n)+'<img src="'+p.img+'" alt="'+esc(p.title+'。'+p.lead+info)+'">'+(printing?'':hits)+'</div>'+(printing?'':'<div class="mobile5">'+practiceEntry(n)+mobile+'</div>')+'</section>'
+}
+function practiceEntry(n){
+ return n===1||n===2 ? btn(n===1?'跟着做 · 当一回编导':'跟着做 · 帮剪辑取片','practice:'+n,'tryPractice') : '';
 }
 function plateFoot(n){
- if(n===0)return btn('主讲提示','coach')+btn('进入第一部分 →','next');
+ if(n===0)return btn('主讲提示','coach')+btn('跟着做 · 进入第一部分 →','practice:1');
  const company=n===2;
  const lessonAction=company?btn('看四种接入方式','path:0'):n===1?btn('8 秒只找到 6 秒 · 看两轮演示','exhibit:loopDemo','','aria-haspopup="dialog"'):'';
  const back=n===1?'← 回开场':'← 回 Agent 全景';
- return '<div class="courseTools">'+btn('主讲提示','coach')+lessonAction+(company?link('manual'):'')+'</div><div class="courseTurn">'+
+ return '<div class="courseTools">'+btn('主讲提示','coach')+practiceEntry(n)+lessonAction+(company?link('manual'):'')+'</div><div class="courseTurn">'+
   btn(back,'prev')+btn(company?'讲完两部分，回开场':'第二部分 · 星邦底座 →','next','primary')+'</div>';
 }
 function spot5(i){

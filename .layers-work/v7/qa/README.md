@@ -30,7 +30,9 @@ Linux 默认运行 Chromium。Ubuntu 或 Debian 上请为投影文字安装可�
 
 已装 Google Chrome 的环境可以跳过下载 Chromium，使用 `QA_CHROME_CHANNEL=chrome sh qa/run.sh --browser chromium`。其他系统 Chromium 安装可用 `QA_CHROMIUM_EXECUTABLE=/usr/bin/chromium` 指定浏览器。两种方式都需要先运行上面的 `npm --prefix qa ci`。
 
-两个引擎执行同一组 JavaScript 断言。七种视口分别检查 168 个布局状态，还检查前后导航、演示操作、打印页、讲解索引、图内文字以及 PNG 和 SVG 导出。默认把 `check<宽度>.json` 放在 `qa/`；可用 `sh qa/run.sh --report-dir /tmp/training-reports` 另存。
+两个引擎执行同一组 JavaScript 断言。七种视口分别检查 192 个布局状态，包含八道练习的初始、重试与答对状态。另检查前后导航、演示操作、打印页、讲解索引、图内文字以及 PNG 和 SVG 导出。默认把 `check<宽度>.json` 放在 `qa/`，可用 `sh qa/run.sh --report-dir /tmp/training-reports` 另存。
+
+如果受管的 Chromium 不允许打开本地文件，可在运行构建前设置 `export QA_LOCAL_HTTP=1`。布局验收会在浏览器内用本次生成的 `site.html` 响应本地 HTTP 请求。断言和交付文件保持一致。
 
 ## 发布后的浏览器检查
 
@@ -40,5 +42,7 @@ Linux 默认运行 Chromium。Ubuntu 或 Debian 上请为投影文字安装可�
 node qa/smoke.cjs
 node qa/smoke.cjs https://test.bondtechdigital.com/
 ```
+
+桌面和手机都从首页进入“跟着做”，每道练习先试完错误选项，再答对。检查配时从缺两秒变成 3、6、6 秒，实读 B 稿文件，跨两部分前后翻页并刷新，最后填写并下载一张新任务单。另查“重练两部分”、课程目录和回开场，确认表单内容没有写入本地存储。
 
 验收脚本分别使用桌面和触屏手机视口，核对 HTTP 响应内容的 SHA-256。开场按 2022 至 2026 年实点五个看电影的案例，再展开函数调用、Tool、MCP、Skill 的查票分工。核对三个出门时间的场次、余座、总价、集合时间和无合适场次时的停步；换场后需要重新确认。实际下载模拟票根 TXT 和集合日历 ICS 并核对内容。另检验早期写稿案例、旧 coding 直达、刷新、前进后退和焦点。本地检查在原图和课程主体传输完成前先改出门时间、确认订票，恢复下载后核对状态。测试还会点开 OpenClaw 架构并返回，展开、放大能力原图。从首页和课程目录进入两个主体，检查前后翻页、补充资料和星邦接入路径。在通用 Agent 全景图打开两轮演示，模拟编导批准 B 稿，实际下载 B 稿分镜 CSV 和字幕 SRT，核对 0–3、3–9、9–15 秒的配时。最后下载示例 Skill ZIP，其内容须与仓库的 `.layers-work/v2/commute-ad.zip` 逐字节相同。失败时会打印原因并返回非零退出码。使用系统 Chrome 时，前述两个浏览器环境变量同样适用。

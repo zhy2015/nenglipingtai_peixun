@@ -11,7 +11,7 @@ amber=('#934504','#fff7e9','#d9a453')
 slate=('#304c68','#f4f7fa','#9bafc1')
 teal=('#07647e','#eff9fc','#74afc2')
 titles=['AI 工作台能替业务做哪些事？','哪些组件支撑了工作台的能力？','这条通勤杯广告，在星邦怎么做？']
-leads=['在豆包工作、WorkBuddy 这类工作台里，你可以这样交代：“为通勤杯写三个开头。等我选好，再做分镜。”','教学示例：为通勤杯做一条 15 秒广告。编导先看三个开头和备选镜头，再决定是否付费做分镜图。','课堂模拟 · 还是这条 15 秒广告。点系统看挑片方法、商品规格和取片权限。如果另批了补图，再查模型用量。']
+leads=['在豆包工作、WorkBuddy 这类工作台里，你可以这样交代：“为通勤杯写三个开头。等我选好，再做分镜。”','教学示例：为通勤杯做一条 15 秒广告。编导先看三个开头和备选镜头，再决定是否付费做分镜图。','课堂模拟 · 星邦 AI 底座让工作台能用团队方法、查项目资料、按权限调工具、核对模型用量。这单缺什么，就查什么。']
 def rect(x,y,W,H,c=w,b='none',r=12,bw=1.6):
  parts.append(f'<rect x="{x}" y="{y}" width="{W}" height="{H}" rx="{r}" fill="{c}" stroke="{b}" stroke-width="{bw}"/>')
 def label(x,y,t,z=23,c=ink,b=500,a='start',limit=1000):
@@ -83,7 +83,7 @@ def company_overview():
  # C. Resources are parallel, not a pipeline.
  mid(1096,292,'按需用',19,muted,600);arrow(1057,308,1135,308)
  mid(1096,399,'返回',19,muted,600);arrow(1135,364,1057,364)
- right='面向业务的三套系统'
+ right='方法、资料与工具'
  pane(1142,125,424,396,green,'layers',right)
  services=[('book','SkillBox  技能库','取团队挑选装包镜头的方法','skill'),('folder','AssetHub  知识库','查本款 350 mL 的规格出处','knowledge'),('tool','xbentry  MCP 能力网关','按项目授权请求取回原片','tool')]
  for i,(ic,h,d,k) in enumerate(services):
@@ -180,9 +180,9 @@ def architecture():
  rect(324,135,471,572,'#f1f6fb','#b0c4d7',20,1.8)
  icon(345,158,'layers',navy,30)
  label(386,183,'Agent',31,navy,735)
- label(491,182,'通勤广告编导',23,navy,600)
+ label(491,182,'通勤广告助手',23,navy,600)
  open_mark(765,170,'#638296')
- component_zone(340,145,440,51,'agent','Agent · 通勤广告编导','围绕一单广告，组织模型、项目资料和工具，依据结果继续或交回给人。',exhibit='agentOverview')
+ component_zone(340,145,440,51,'agent','Agent · 通勤广告助手','围绕一单广告，组织模型、项目资料和工具，依据结果继续或交回给人。',exhibit='agentOverview')
 
  for y,height,ic,title,lines,foot,ex in [
    (236,169,'user','用户入口',['“找个装包镜头，','  付费前先问我。”'],'输入层 · 需求与附件','entryOverview'),
@@ -442,7 +442,7 @@ def component_plate(n,title,lead,draw):
 if __name__=='__main__':
  diagrams=[
   simple(),
-  component_plate(1,'Agent 全景图','通勤杯广告教学示例。编导交任务后，Harness 把什么交给模型？模型提出搜索后，哪个程序去查？点各项看例子。',architecture),
+  component_plate(1,'Agent 全景图','课堂模拟 · Agent 是能接下目标、用工具办事、根据结果调整做法的 AI 助手。模型提议，工具查证，编导拍板。',architecture),
   company_plate(),
   component_plate(3,'Skill、MCP 和插件各管什么？','用通勤杯短片拆开看技能文件、镜头时长查询和选片插件。点开可查看实物或播放教学演示。',concepts),
   component_plate(4,'一句话怎样变成可交付的分镜？','这单需要搜素材，下面展开一次执行循环。简单改稿可直接回复，拆解任务与加载 Skill 都按需进行。',action_flow)]

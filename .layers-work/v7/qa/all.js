@@ -36,6 +36,14 @@ for(const n of [0,1,3,4,2]){
   control('[data-open-action="poster"]');
  }
 }
+for(const part of [1,2]){
+ practiceParts[part].forEach((q,i)=>{
+  const id='practice-'+part+'-'+i;
+  startPractice(part,i);draw(false);test(id);
+  answerPractice(q.answer===0?1:0);test(id+'-retry');
+  answerPractice(q.answer);test(id+'-solved');
+ });
+}
 for(let mode of ['map','guide','deep','cat']){
  S.mode=mode;
  if(mode==='map'){for(let scene of [true,false]){S.scene=scene;draw(false);test('map'+scene)}}

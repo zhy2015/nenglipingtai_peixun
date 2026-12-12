@@ -1,0 +1,174 @@
+/* Keep both the learner's task and the lecturer's diagram one click away. */
+.posterLayout .practiceEntry {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: stretch;
+  border: 1px solid #a7c4b6;
+  border-radius: .48rem;
+  overflow: hidden;
+}
+.posterLayout .practiceEntry button { border: 0; border-radius: 0; min-height: 44px; }
+.posterLayout .practiceEntry .posterPart { background: #f1f8f4; }
+.posterLayout .practiceEntry .posterPartArrow { font-weight: 700; font-size: 1rem; white-space: nowrap; }
+.posterLayout .practiceMap { padding-inline: 1rem; color: #2e584a; border-left: 1px solid #c6dbcf !important; }
+.posterLayout .practiceEntry button:hover { background: #dfefe6; color: #103b30; }
+.tryPractice { background: #eaf4ff; color: #12497e; border-color: #acc8e2; }
+#app .companyPlate .tryPractice { color: #115c4b; background: #edf7f4; border-color: #a7ccc1; }
+
+body:has(#app .practice),body:has(#app .practice) main { background: white; }
+.frame.practice {
+  --lesson: #194f89;
+  --faint: #edf4fb;
+  width: min(100%, 85rem);
+  gap: .8rem;
+  padding: 1.5rem 2rem;
+  min-height: 40rem;
+}
+.frame.practice[data-practice="2"] { --lesson: #0f6857; --faint: #ebf6f0; }
+.practiceTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--lesson);
+  border-bottom: 1px solid #d4dee3;
+  padding-bottom: .65rem;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+.practice h1 { font-size: 2.46rem; line-height: 1.32; outline: none; }
+.practiceLead { font-size: 1.26rem; color: #384e62; }
+.practiceWork {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 2.6rem;
+  margin-top: .7rem;
+  align-items: start;
+}
+.practice figure { margin: 0; }
+.practice figcaption { color: var(--lesson); font-weight: 680; margin-bottom: .75rem; }
+.practiceFilm { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .35rem; }
+.practiceFilm > div { position: relative; }
+.frame.practice .practiceFilm .photo { width: 100%; height: 13.4rem; }
+.practiceFilm .photo .shot { border-radius: .36rem; }
+.practiceFilm > div > span:last-child {
+  position: absolute;
+  inset: auto 0 0;
+  text-align: center;
+  color: white;
+  font-weight: 640;
+  background: linear-gradient(transparent, #071e32e8);
+  padding: 1.8rem 0 .54rem;
+  border-radius: 0 0 .36rem .36rem;
+}
+.practiceTime { display: flex; gap: 3px; margin-top: .55rem; }
+.practiceTime span { background: var(--faint); color: var(--lesson); padding: .36rem 0; text-align: center; font-weight: 640; }
+.practiceTime .practiceGap { background: #ffe8cf; color: #853400; white-space: nowrap; min-width: 4.2em; }
+.practiceRecord { color: #384d5c; margin-top: .85rem; font-size: 1.17rem; }
+.practiceTask h2 { font-size: 1.45rem; line-height: 1.4; }
+.practicePicks { display: grid; gap: .55rem; margin-top: .78rem; }
+.practicePicks button {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .69rem .85rem;
+  text-align: left;
+  min-height: 48px;
+}
+.practicePicks button > span {
+  display: grid;
+  place-items: center;
+  background: var(--faint);
+  color: var(--lesson);
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+  font-size: 1rem;
+  font-weight: 720;
+}
+.practicePicks b { font-weight: 600; }
+.practicePicks small { display: block; margin-top: .15rem; font-weight: 480; }
+.practicePicks button[aria-pressed="true"] { border-color: var(--lesson); color: var(--lesson); background: var(--faint); }
+.practicePicks button[aria-pressed="true"] > span { background: var(--lesson); color: white; }
+.practiceSystems { grid-template-columns: 1fr 1fr; }
+.practiceSystems button { min-height: 5.2rem; }
+[data-practice-feedback]:not(:empty) {
+  margin-top: .85rem;
+  padding: .7rem .9rem;
+  color: #61401b;
+  background: #fff5e7;
+  border-left: .22rem solid #c9822b;
+  scroll-margin-bottom: 1rem;
+}
+[data-practice-feedback][data-solved="true"] { color: #124d40; background: #eaf6f0; border-color: #198068; }
+[data-practice-feedback] strong { display: block; margin-bottom: .22rem; font-size: 1.17rem; }
+[data-practice-feedback] p { line-height: 1.48; }
+[data-practice-feedback] .wrap { margin-top: .5rem; gap: .4rem; }
+[data-practice-feedback] button { min-height: 44px; padding: .35rem .65rem; }
+.practiceBrief { margin: 0; }
+.practiceBrief > div { padding: 1rem; border-top: 1px solid #c6dcd3; background: #f4f9f6; }
+.practiceBrief dt { font-size: 1rem; color: #456259; }
+.practiceBrief dd { font-size: 1.34rem; margin: .25rem 0 0; font-weight: 600; }
+.practiceDraft { display: grid; gap: .82rem; }
+.practiceDraft label { display: grid; gap: .18rem; font-weight: 640; }
+.practiceDraft input {
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  font-size: max(16px,1rem);
+  font-weight: 400;
+  color: #152f40;
+  min-height: 44px;
+  padding: .42rem .6rem;
+  border: 1px solid #95abab;
+  border-radius: .32rem;
+}
+.practiceDraft button { justify-self: start; min-height: 44px; }
+.practicePrompt { background: #ebf6f0; color: #124d40; padding: .65rem .85rem; overflow-wrap: anywhere; }
+#foot:has(.practiceNav) { justify-content: space-between; }
+.practiceNav { display: flex; gap: .6rem; }
+.practiceNav button { min-height: 44px; }
+@media (min-width:761px) and (max-width:1080px) {
+  .frame.practice { min-height: 0; padding: 1rem 1.3rem; }
+  .practiceWork { gap: 1.5rem; }
+  .practicePicks button { gap: .55rem; padding-inline: .5rem; }
+  .practiceSystems button { flex-direction: column; align-items: start; }
+  .practiceSystems button > span { display: none; }
+  .posterLayout .practiceEntry .posterPart { grid-template-areas: "label title arrow" "note note note"; gap: .15rem .45rem; }
+  .posterLayout .practiceMap, .courseTools button, .courseTurn button { padding-inline: .55rem; }
+}
+@media (max-width:760px) {
+  .posterLayout .practiceEntry .posterPart { grid-template-areas: "label title arrow" "note note note"; gap: .15rem .45rem; }
+  .posterLayout .practiceEntry .posterPartArrow { font-size: .88rem; }
+  .posterLayout .practiceEntry .posterPart strong { font-size: 1.03rem; }
+  .posterLayout .practiceMap { padding-inline: .45rem; font-size: .9rem; }
+  .courseTools .tryPractice { display: none; }
+  #app .tryPractice { width: 100%; margin-top: .35rem; min-height: 44px; }
+  .frame.practice { padding: .8rem 1rem 1rem; gap: .58rem; min-height: 0; }
+  .practiceTop { font-size: .92rem; padding-bottom: .5rem; }
+  .practice h1 { font-size: 1.58rem; text-wrap: balance; }
+  .practiceLead, .practiceRecord { font-size: 1rem; }
+  .practiceRecord { margin-top: .55rem; }
+  .practiceWork { grid-template-columns: minmax(0,1fr); gap: .95rem; margin-top: 0; }
+  .practiceWork figcaption { font-size: .94rem; margin-bottom: .38rem; }
+  .frame.practice .practiceFilm .photo { height: clamp(6.5rem, 29vw, 10rem); }
+  .practiceFilm > div > span:last-child { font-size: .88rem; padding-bottom: .25rem; }
+  .practiceTime { margin-top: .3rem; font-size: .97rem; }
+  .practiceTime span { padding-block: .16rem; }
+  .practiceTask h2 { font-size: 1.19rem; }
+  .practicePicks { gap: .42rem; margin-top: .6rem; }
+  .practicePicks button { font-size: 1rem; padding: .51rem .68rem; gap: .55rem; }
+  .practiceSystems button { min-height: 4.35rem; gap: .42rem; padding: .46rem; }
+  .practiceSystems small { font-size: .9rem; }
+  .practiceSystems button > span { font-size: .86rem; width: 1.45rem; height: 1.45rem; }
+  .practiceBrief > div { display: grid; grid-template-columns: 6.6rem 1fr; gap: .65rem; padding: .68rem; align-items: baseline; }
+  .practiceBrief dt { font-size: .95rem; }
+  .practiceBrief dd { margin: 0; font-size: 1.04rem; }
+  .practiceDraft { gap: .62rem; }
+  [data-practice-feedback]:not(:empty) { font-size: 1rem; line-height: 1.45; padding: .63rem; }
+  [data-practice-feedback] button { font-size: .9rem; padding: .38rem; }
+  #foot:has(.practiceNav) { position: static; display: flex; flex-direction: column-reverse; align-items: stretch; padding: .6rem 1rem; }
+  .practiceNav { justify-content: space-between; }
+  .practiceNav button { font-size: .96rem; padding: .45rem .62rem; }
+  .practiceNav:first-child button { background: transparent; border-color: transparent; }
+}
