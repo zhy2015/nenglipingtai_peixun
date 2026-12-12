@@ -2,7 +2,7 @@
 // Times are elapsed minutes from the start of the session.
 const lessonPlan=[
  {id:'history',minutes:20,role:'主讲',title:'AI 怎么学会认图和接话？',
-  cue:'试一句“我想你误会了”。调成绩占比时，先猜总评会升还是降。再认猫狗、换地点续写，看看哪条线索让答案变了。',
+  cue:'开场 1 分钟，请四个岗位各带走一个问题。试一句“我想你误会了”，再猜成绩占比怎么影响总评。再认猫狗、换地点续写，看看哪条线索让答案变了。',
   link:'从第一站开始',path:'intro/0/history/rules'},
  {id:'movie',minutes:15,role:'主讲',title:'两张电影票，谁能加预算？',
   cue:'先挑邀请草稿，再看影院截图。点「AI 实测」读回放，核对它有没有凭空保证连座。两张票超了 5 元，等谁同意才能下单？',
@@ -21,12 +21,12 @@ const lessonPlan=[
  {id:'evidence',minutes:12,role:'同事演示',title:'在星邦查一遍，给大家看依据',
   cue:'组内同事用已授权、脱敏的材料，展示一次取片回执、一条商品规格、一份挑片方法和一笔模型用量。请大家指出哪个卖点可以写。',
   link:'看星邦底座',path:'intro/2'},
- {id:'fan',minutes:20,role:'主讲',title:'换成风扇广告，自己给 AI 布置任务',
-  cue:'先独立判断旧款的“续航 8 小时”能否沿用。答完打开「我的任务单」，用明天的工作写清目标、依据、交付物和要先请示的情况。',
-  link:'换一单试试',path:'intro/2/practice/5'},
+ {id:'fan',minutes:20,role:'主讲',title:'验收通勤杯广告，再给风扇广告布置任务',
+  cue:'先用 4 分钟验收 AI 交稿，4 分钟轮流当编导、设计、剪辑和投放。再用 12 分钟判断风扇卖点，写明天的任务单。',
+  link:'先验收交稿',path:'intro/2/review'},
  {id:'discuss',minutes:30,role:'分组讨论',title:'交换任务单，找出还缺的一条信息',
-  cue:'两人互读任务单，指出一处缺少的依据和一个要停下来问的决定。各组分享一处改写，最后集中答疑。',
-  link:'打开任务单',action:'writeBrief'}
+  cue:'两人互读任务单，找一条缺失依据和一个审批点。分享改写并答疑，最后 3 分钟带走 AI 任务五问卡。',
+  link:'进入同桌互评',path:'intro/2/discuss'}
 ];
 const segments=Object.fromEntries(lessonPlan.map((item,i)=>{
  const start=lessonPlan.slice(0,i).reduce((t,row)=>t+row.minutes,0);
@@ -64,7 +64,17 @@ function agendaButton(){
  return btn('演示分工','handoff','agendaButton','aria-haspopup="dialog"');
 }
 // Remember which demo the presenter entered, without changing regular diagram navigation.
-let presenting=null;
+let presenting=null, mapReturn=null;
+// A diagram can be opened on its own, from a question, or as part of a timed demo.
+// Keep the route in the history entry, never in the saved learner answers.
+function lessonContext(){
+ return {presenting,mapReturn};
+}
+function practiceReturnLabel(){
+ if(!mapReturn)return '';
+ if(mapReturn.endsWith('/why'))return '回到建设选择';
+ return '回到练习第 '+(mapReturn.match(/practice\/(\d+)$/)?.[1]||1)+' 题';
+}
 function openSegment(id){
  const item=segments[id];
  if(item?.action)return action(item.action);
@@ -80,19 +90,24 @@ function bringLesson(hash,state=null){
  if(!modal.open)heading?.focus({preventScroll:true});
 }
 // Some embedded readers keep hash changes but do not expose history.state.
-let classBookmark='#intro/0';
+let classBookmark={classRoute:'#intro/0'};
 function exploreCourse(){
  if(studyPath(location.hash)&&document.querySelector('.aiHistory:not([hidden])'))return;
- if(!studyPath(location.hash))classBookmark=location.hash||'#intro/0';
- bringLesson(studyHash,{classRoute:history.state?.classRoute||classBookmark});
+ if(!studyPath(location.hash))classBookmark={
+  classRoute:location.hash||'#intro/0',
+  classState:{...lessonContext(),cinema:history.state?.cinema,eraOrigin:history.state?.eraOrigin}
+ };
+ bringLesson(studyHash,history.state?.classRoute?history.state:classBookmark);
 }
 function resumeClass(){
  if(!studyPath(location.hash)&&document.querySelector('.aiHistory:not([hidden])'))return;
- const before=history.state?.classRoute||classBookmark;
- bringLesson(before?.startsWith('#intro/')&&!studyPath(before)&&before!==agendaHash?before:'#intro/0');
+ const {classRoute:before,classState}=history.state?.classRoute?history.state:classBookmark;
+ if(before?.startsWith('#intro/')&&!studyPath(before)&&before!==agendaHash)return bringLesson(before,classState);
+ bringLesson('#intro/0');
 }
 function currentSegment(){
  if(presenting)return presenting;
+ if(S.mode==='workshop')return ['discuss','summary'].includes(S.workshop)?'discuss':'fan';
  if(S.mode==='foundation')return 'company';
  if(S.mode==='practice')return S.plate===1?'ad':S.exercise===4?'fan':'company';
  if(S.mode!=='intro')return '';
@@ -115,6 +130,7 @@ function handoff(){
   <div class="planTotals">${Object.entries(totals).map(([who,time])=>`<span>${who} <b>${time}</b> 分钟</span>`).join('')}</div>
   <p class="planHint">时间从开讲算起。点各段的按钮，可以直接进入对应练习或演示。</p>
   <ol>${rows}</ol>
+  <div class="planExtra"><p><b>练习直达</b></p><div>${btn('风扇广告','workshop:practice/5')}${btn('我的任务单','writeBrief')}${btn('AI 任务五问','workshop:summary')}</div></div>
   <div class="planExtra"><p><b>选讲</b>　有时间再对照其他 AI 回答，或拆开看一次工具调用。模型排行、四个实验和详细架构留到课后。</p><div>${btn('郊游带什么 · Skill 和 MCP','exhibit:skillStructure')}${btn('课后探索 →','explore')}</div></div>
  </div>`);
 }
@@ -122,12 +138,11 @@ function segmentCue(id){
  const cues={
   cut:'打开两轮执行，等编导确认 B 稿。一起核对第 9 秒的换镜点，再休息 10 分钟。',
   evidence:'请同事展示脱敏的取片回执、商品规格、挑片方法和模型用量。',
-  discuss:'互换任务单，找出一条还缺的依据和一个要先问人的决定。'
  };
  const item=segments[id];
  return `<aside class="segmentCue">
   <b>接下来 · ${item.range} 分钟　${item.role}</b>
   <p>${cues[id]}</p>
-  ${id==='discuss'?'':btn(item.link+' →','lesson:'+id)+btn('自学跳过演示','lesson:'+(id==='cut'?'company':'fan'))}
+  ${btn(item.link+' →','lesson:'+id)+btn('自学跳过演示','lesson:'+(id==='cut'?'company':'fan'))}
  </aside>`;
 }

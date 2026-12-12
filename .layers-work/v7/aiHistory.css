@@ -182,3 +182,23 @@
  .ruleOptions button { font-size:.9rem; padding:.4rem .44rem }
  .customRule button { padding:.35rem .52rem; font-size:.95rem }
 }
+
+.jobOpener:not([hidden]) {
+ display:grid; grid-template-columns:1.16fr repeat(4,1fr); align-items:center;
+ background:#f3f7f3; border-left:3px solid #c48135; margin:.25rem 0 .45rem;
+ padding:.38rem 0; font-size:1rem; line-height:1.42;
+}
+.jobOpener div { display:grid; padding:0 .88rem; }
+.jobOpener div+div {border-left:1px solid #bfd2c9}
+.jobOpener div:first-child b {color:#8c5010}
+@media(min-width:761px) and (max-width:1080px) {
+ .jobOpener div {padding:0 .5rem}
+ .jobOpener:not([hidden]) {margin-block:.1rem;padding-block:.27rem}
+ .jobOpener:not([hidden]) {font-size:.96rem}
+}
+@media(max-width:760px) {
+ .jobOpener:not([hidden]) {grid-template-columns:1fr 1fr;padding:.6rem .55rem;gap:.55rem .25rem;font-size:.94rem;margin:0 0 .65rem}
+ .jobOpener div {padding:0}
+ .jobOpener div+div {border:0}
+ .jobOpener div:first-child {display:flex;flex-wrap:wrap;gap:.12rem .55rem;grid-column:1/-1;padding-bottom:.4rem;border-bottom:1px solid #c6d9cf}
+}

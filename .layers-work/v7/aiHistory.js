@@ -94,9 +94,20 @@ function eraStrip(print=false){
   return print?`<div>${face}</div>`:`<button type="button" data-era="${item.id}" aria-controls="historyStage">${face}</button>`;
  }).join('');
 }
+const openingQuestions=[
+ ['编导','创意能变成分镜吗？'],
+ ['设计','产品画错怎么查？'],
+ ['剪辑','找到镜头就能剪吗？'],
+ ['投放','点击率高就加钱吗？']
+];
+function openingQuestionsRow(){
+ return '<aside class="jobOpener" aria-label="开场一分钟">'+
+  '<div><b>开场 1 分钟</b><span>今天带走一张 AI 任务单</span></div>'+
+  openingQuestions.map(([role,ask])=>'<div><b>'+role+'</b><span>'+ask+'</span></div>').join('')+'</aside>';
+}
 function historyOverview(){
  return `<section class="aiHistory" aria-label="AI 发展历程与原理">
-   <div class="liveIntro">${historyLead}
+   <div class="liveIntro">${historyLead}${openingQuestionsRow()}
     <nav class="eraStrip" aria-label="现场主线的七个问题">${eraStrip()}</nav>
    </div>
    <div class="studyIntro" hidden>
@@ -151,6 +162,7 @@ function showOpeningEntry(){
  const panel=host.querySelector('#historyStage');
  if(panel.dataset.eraId===item.id)return;
  panel.dataset.eraId=item.id;
+ host.querySelector('.jobOpener').hidden=item.id!=='rules';
  if(!study){
   const intro=index<4;
   host.querySelector('.liveIntro .historyLead p').textContent=`现场主线　/　${segments[intro?'history':'movie'].range} 分钟　·　${intro?'人工智能发展史':'订票与 AI 实测'}`;
@@ -165,7 +177,7 @@ function showOpeningEntry(){
 function turnEra(item,focusPanel){
  const hash='#intro/0/history/'+item.id;
  const study=localLessons.includes(item);
- if(location.hash!==hash)history.pushState(study?{classRoute:history.state?.classRoute}:null,'',hash);
+ if(location.hash!==hash)history.pushState(study?history.state:null,'',hash);
  showOpeningEntry();
  const strip=document.querySelector(study?'.localNav':'.eraStrip');
  const target=focusPanel?$('eraQuestion'):strip.querySelector('[aria-pressed="true"]');
@@ -182,5 +194,5 @@ function stepHistory(forward,fromStrip=false){
  const list=localLessons.includes(current)?localLessons:aiMilestones;
  const next=list[list.indexOf(current)+(forward?1:-1)];
  if(next)turnEra(next,!fromStrip);
- else if(forward&&!fromStrip&&list===aiMilestones)$('historyStage').querySelector('.toPractice')?.click();
+ else if(forward&&list===aiMilestones)$('historyStage').querySelector('.toPractice')?.click();
 }

@@ -20,7 +20,7 @@ function readFirstRoute(){
 window.addEventListener('popstate',readFirstRoute,{signal:earlyEvents.signal});
 function closeFirstDialog(){
  if(currentEvolutionStep()===modal.querySelector('[data-evolution-detail]')?.dataset.evolutionDetail){
-  history.replaceState(null,'',evolutionReturnHash());
+  history.replaceState(cinemaState(),'',evolutionReturnHash());
  }
  modal.removeAttribute('aria-labelledby');
 }

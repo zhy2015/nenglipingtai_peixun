@@ -8,7 +8,7 @@ function enterCinema(departure,budget=80){
  const active=host.querySelector('[data-evolution-step][aria-expanded="true"]');
  if(active)setInlineCase(active,false);
  refreshMoviePlan(host.querySelector('[data-evolution-map]'));
- history.pushState({eraOrigin:historyPages[eraIndex()].id},'',departure==null?evolutionOverviewHash:evolutionOverviewHash+'/openclaw');
+ history.pushState({...cinemaState(),eraOrigin:historyPages[eraIndex()].id},'',departure==null?evolutionOverviewHash:evolutionOverviewHash+'/openclaw');
  showOpeningEntry();
  if(departure!=null)return openEvolutionDetail('openclaw',host.querySelector('[data-evolution-step="openclaw"]'),true);
  host.querySelector('h1').focus({preventScroll:true});

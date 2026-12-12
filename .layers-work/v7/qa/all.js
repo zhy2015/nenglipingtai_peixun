@@ -46,6 +46,18 @@ for(const part of [1,2]){
   answerPractice(q.answer);test(id+'-solved');
  });
 }
+S.mode='workshop';S.plate=2;S.workshop='review';draw(false);test('review');
+discussDecision('verdict','0');test('review-vote');
+discussDecision('reveal','all');test('review-records');
+S.workshop='roles';
+jobCases.forEach((job,i)=>{
+ changeJob(i);test('role-'+i);
+ discussDecision('decide',1-job.answer);test('role-'+i+'-retry');
+ discussDecision('decide',job.answer);test('role-'+i+'-solved');
+});
+S.workshop='brief';draw(false);test('brief-empty');
+$('app').querySelector('[data-brief-sample]').click();test('brief-example');
+for(const id of ['discuss','summary']){S.workshop=id;draw(false);test(id)}
 for(let mode of ['map','guide','deep','cat']){
  S.mode=mode;
  if(mode==='map'){for(let scene of [true,false]){S.scene=scene;draw(false);test('map'+scene)}}

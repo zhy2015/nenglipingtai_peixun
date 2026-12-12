@@ -73,6 +73,12 @@ document.addEventListener('input',event=>{
  if(event.target.matches('.gradeLab input'))updateGrade(event.target.closest('.eraLab'),'drag');
 });
 
+// After dragging with a pointer, the next presenter arrow should move to the next topic.
+// A keyboard user who tabs to the slider can still fine-tune it with the arrow keys.
+document.addEventListener('pointerup',event=>{
+ if(event.target.matches('.gradeLab input[type="range"]'))$('eraQuestion')?.focus({preventScroll:true});
+});
+
 // The source photos are embedded in the course. Each window shows a real region
 // of the same photo. The edge option is an illustrative image filter only.
 const animalWindows={

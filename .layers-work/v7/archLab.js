@@ -10,12 +10,12 @@ function clearArchBookmark(){
  if(location.hash===agendaHash)history.replaceState(null,'','#intro/0');
  if(currentArchPanel())history.replaceState(history.state,'','#intro/1');
  const step=currentEvolutionStep();
- if(step && modal.querySelector('[data-evolution-detail="'+step+'"]'))history.replaceState(null,'',evolutionReturnHash());
+ if(step && modal.querySelector('[data-evolution-detail="'+step+'"]'))history.replaceState(cinemaState(),'',evolutionReturnHash());
  if(history.state?.fromEvolutionCase && document.querySelector('.openingDemo [data-evolution-claw]')){
-  history.pushState({evolutionReturn:evolutionReturnHash()},'','#intro/0/evolution/openclaw');
+  history.pushState({...cinemaState(),evolutionReturn:evolutionReturnHash()},'','#intro/0/evolution/openclaw');
  }else if(['#intro/0/openclaw','#intro/0/timeline'].includes(location.hash)){
   const target=history.state?.openingReturn;
-  history.replaceState({classRoute:history.state?.classRoute},'',target?.startsWith('#intro/0/')?target:studyHash);
+  history.replaceState({classRoute:history.state?.classRoute,classState:history.state?.classState},'',target?.startsWith('#intro/0/')?target:studyHash);
  }
 }
 

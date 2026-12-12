@@ -18,7 +18,7 @@ function viewButtons(n) {
  return '<nav class="componentViews" aria-label="组件拆解视图">'+componentViews.map(i=>btn(plateNames[i],'intro:'+i,sel(i===n),'aria-pressed="'+(i===n)+'"')).join('')+'</nav>';
 }
 const coaching=[
- ['从会接话到能办事，机器多学会了什么？','让大家试试“我想你误会了”。程序把“我想”当成了什么意思？接着猜小林的总评。期末多占一成，总评会升还是降？调到 72 分，换个同学验证。认猫狗时先只看耳朵，猜完再说哪条线索最有用。','在影院和火车站之间切换。能猜到“电影票”就知道有没有连座吗？让大家先判断截图能证明什么，再请工具查票。','两张票预算 75 元，早场又赶不上。让学员改一个条件，再核对订单号和消息回执。接着请大家当编导。买票超出 5 元要问你，广告少了 2 秒又该问谁？模型对比和四个实验留给课后。'],
+ ['从会接话到能办事，机器多学会了什么？','用 1 分钟让编导、设计、剪辑、投放各挑一个问题。今天每个人会带走一张能用的任务单。再让大家试试“我想你误会了”。程序把“我想”当成了什么意思？接着猜小林的总评。期末多占一成，总评会升还是降？调到 72 分，换个同学验证。认猫狗时先只看耳朵，猜完再说哪条线索最有用。','在影院和火车站之间切换。能猜到“电影票”就知道有没有连座吗？让大家先判断截图能证明什么，再请工具查票。','两张票预算 75 元，早场又赶不上。让学员改一个条件，再核对订单号和消息回执。接着请大家当编导。买票超出 5 元要问你，广告少了 2 秒又该问谁？模型对比和四个实验留给课后。'],
  ['谁提议，谁执行，谁拍板？','编导要做一条 15 秒通勤杯广告。沿全景图找出模型的搜索请求，再点工具的回执，看装包镜头有几秒。','原计划要 8 秒，工具只查到 6 秒。这两秒交给谁定？','打开两轮执行演示，等编导确认 B 稿，核对字幕从第 9 秒进入第三镜。剪辑拿到分镜和字幕后，转到第二部分，看同一单用到哪些星邦能力。'],
  ['星邦为什么把精力放在底座上？','我们曾考虑为特殊流程自研助手。现在通用 Agent 已经够用，厂商还在持续升级。星邦把精力放在 Skill、MCP 工具接入和知识库上。用这条广告问大家，挑片标准谁来定？原片从哪里取？350 毫升出自哪份规格？','如果编导另行批准付费补图，到哪里查工具记录，到哪里查模型用量？','打开对应系统看任务与返回物，再选一条接入路径。请大家用自己的项目说出要带哪份材料、取哪个文件、等谁确认。'],
  ['先带大家郊游，再回到广告','请大家照清单选伞或帽子。切到“没给预报”，问怎么查。点 MCP，换城市再查一次。回到广告，点进阶看工作台如何查 017 号镜头。','模型说镜头有 6 秒，这个数字是谁读出来的？','媒体服务运行探测程序。让大家指出哪一步只拿到了工具说明，哪一步才拿到 6 秒的回执。'],
@@ -298,17 +298,19 @@ function platePage(n){
  return '<section class="frame picture5 '+(n===2?'companyPlate':'panoramaPlate')+'"><div class="plate5">'+viewButtons(n)+'<img src="'+p.img+'" alt="'+esc(p.title+'。'+p.lead+info)+'">'+(printing?'':hits)+'</div>'+(printing?'':'<div class="mobile5">'+practiceEntry(n)+mobile+'</div>')+'</section>'
 }
 function practiceEntry(n){
+ if(mapReturn)return btn('← '+practiceReturnLabel(),'resumePractice','tryPractice');
  if(n===2)return btn('为什么不自研 Agent？','lesson:company','tryPractice')+btn('练习取片','practice:2','tryPractice');
  return n===1?btn('跟着做 · 当一回编导','practice:1','tryPractice'):'';
 }
 function plateFoot(n){
  if(n===0)return btn('主讲提示','coach')+btn('跟着做 · 进入第一部分 →','practice:1','classForward');
  const company=n===2;
+ if(mapReturn)return '<div class="courseTools">'+btn('主讲提示','coach')+(company?btn('看四种接入方式','path:0'):btn('看两轮演示','exhibit:loopDemo'))+'</div><div class="courseTurn">'+btn('← '+practiceReturnLabel(),'resumePractice','primary')+'</div>';
  if(presenting){
   const demo=segments[presenting];
   return '<div class="courseTools">'+agendaButton()+'<strong class="demoClock">'+demo.range+' 分钟 · 同事演示</strong></div>'+
    '<div class="courseTurn">'+btn(company?'← 回补图费用':'← 回交接单','prev')+
-   btn(company?'换一单 · 风扇广告 →':'休息 10 分钟后 · 为什么建底座 →','next','primary')+'</div>';
+   btn(company?'先验收，再做风扇广告 →':'休息 10 分钟后 · 为什么建底座 →','next','primary')+'</div>';
  }
  const lessonAction=company?btn('看四种接入方式','path:0'):n===1?btn('8 秒只找到 6 秒 · 看两轮演示','exhibit:loopDemo','','aria-haspopup="dialog"'):'';
  const back=n===1?'← 回开场':'← 回 Agent 全景';

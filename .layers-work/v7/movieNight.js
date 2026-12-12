@@ -8,6 +8,16 @@ const movieNight = {
  ]
 };
 const movieChoice = {departure:movieNight.departures[1], budget:80, confirmed:false};
+// Keep only the two classroom conditions with this visit. Never replay an approval.
+function cinemaState(){
+ const {departure,budget}=movieChoice;
+ return {cinema:{departure,budget},eraOrigin:history.state?.eraOrigin};
+}
+function restoreCinema(conditions){
+ if(!conditions||!movieNight.departures.includes(conditions.departure)||![75,80].includes(conditions.budget))return;
+ Object.assign(movieChoice,{departure:conditions.departure,budget:conditions.budget,confirmed:false});
+}
+restoreCinema(history.state?.cinema);
 
 function cinemaTime(minutes) {
  return String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');

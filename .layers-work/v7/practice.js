@@ -47,7 +47,7 @@ const companyPractice = [
   ask:'怎样知道这次能不能取到原片？', answer:2,
   actions:['再看一遍挑片步骤','找到分镜表里的编号','用项目账号申请下载','查模型还剩多少额度'],
   provider:'素材服务',receipt:'017 下载申请 · 预览已开通，原片待授权',
-  hint:'取文件要调用素材工具，还得检查项目权限。',
+  hints:['清单能帮你挑片。剪辑现在要的是能下载的原片。','编号就像取件码，能找到 017。账号能否下载，还要看项目授权。',null,'模型额度管花费。取回已有原片要查下载权限。'],
   result:'工具可以调用，原片还要等授权',
   feedback:'xbentry 核对调用工具的权限，素材服务核对原片下载权限。这里只能预览，告诉剪辑“原片待授权”，请项目负责人协调开通。'
  },
@@ -59,7 +59,7 @@ const companyPractice = [
   ask:'交稿前，你让助手拿什么回来？', answer:1,
   actions:['卖点文案的写作方法','B 款规格表原文','旧款广告的高清原片','上次写稿的模型账单'],
   receipt:'B 款规格表 · 容量 350 毫升，未列保温时长',
-  hint:'这里要核对商品事实，得找当前型号的资料。',
+  hints:['写法能帮你组织语言，不能证明保温时长。',null,'旧片拍的是 A 款。画面再清楚，也不能证明 B 款能保温 12 小时。','账单能查写稿花了多少钱。要核实数字，得看这款杯子的资料。'],
   result:'保留容量，保温时长待核',
   feedback:'AssetHub 查到的 B 款规格表只支持 350 毫升。删去“保温 12 小时”，等客户补齐依据后再写。'
  },
@@ -71,7 +71,7 @@ const companyPractice = [
   ask:'下个项目该给新剪辑留什么？', answer:0,
   actions:['团队审核过的挑片清单','本款杯子的规格表','上次的下载权限记录','这条广告的模型用量'],
   receipt:'挑片清单 · 对场景 → 看完整动作 → 核画幅和时长',
-  hint:'下次要复用的是挑片步骤和判断标准。',
+  hints:[null,'规格表能核对商品信息。新人还需要知道怎么判断画面是否合格。','上次的记录说明谁能下载。新人要学的是怎样挑片。','模型用量能用来对账。换人挑片时，最需要留下判断标准。'],
   result:'把挑片经验变成可复用的步骤',
   feedback:'SkillBox 保存团队审核过的挑片方法（Skill）。剪辑照着步骤挑，时长仍由工具查，原片仍需单独授权。'
  },
@@ -83,7 +83,7 @@ const companyPractice = [
   ask:'财务要对账，你让设计交哪份记录？', answer:3,
   actions:['海报制作步骤','海报的尺寸要求','谁点了生成按钮','该次请求的模型账单'],
   receipt:'补图请求 018 · 示例图像模型，1 张，0.20 元',
-  hint:'谁发起了补图和模型花了多少钱，分开查。',
+  hints:['制作步骤只告诉你怎么做。财务还要核对这一次的用量和金额。','同样的尺寸也可能用不同模型。要查这次实际付了多少钱。','知道谁点了生成，还缺模型名称、用量和费用。',null],
   result:'一次补图可以留下两处记录',
   feedback:'在 exec-gateway 查模型用量和费用。用同一个请求编号在 xbentry 查谁调了工具。这里有两条记录，只计一次补图费。'
  },
@@ -101,8 +101,6 @@ const companyPractice = [
  }
 ];
 const practiceParts = {1:agentPractice, 2:companyPractice};
-const serviceHints = ['SkillBox 提供做事的方法。','AssetHub 提供有出处的项目资料。','xbentry 管工具权限和调用记录。','exec-gateway 记录公司模型网关的用量和费用。'];
-
 function practiceRoute() {
  return 'intro/'+S.plate+'/practice'+(S.exercise ? '/'+(S.exercise+1) : '');
 }
@@ -118,7 +116,7 @@ function movePractice(forward) {
  const last=practiceParts[S.plate].length-1;
  if(forward && S.exercise===last){
   if(S.plate===1)startFoundation();
-  else atPlate(0);
+  else {S.mode='workshop';S.workshop='brief'}
  }else if(!forward && S.exercise===0){
   if(S.plate===2)startFoundation();
   else atPlate(0);
@@ -150,14 +148,14 @@ function practiceFigure(q) {
 function practiceFeedback(q, choice) {
  if(choice==null)return '';
  if(choice!==q.answer){
-  const hint=q.hints?q.hints[choice]:serviceHints[choice]+q.hint;
+  const hint=q.hints[choice];
   return '<strong>再选一次</strong><p>'+esc(hint)+'</p>';
  }
  let extra='';
  if(q===agentPractice[2])extra=wrap(btn('下载分镜表 CSV','cut:csv')+btn('下载字幕 SRT','cut:srt'));
  const demo=practiceDemo();
  if(demo)extra+=segmentCue(demo);
- if(q.writeBrief)extra=wrap(btn('换成我的任务，写一张任务单','writeBrief'))+segmentCue('discuss');
+ if(q.writeBrief)extra='<p>接下来，写一张自己的任务单，和同桌交换检查。</p>';
  return '<strong>'+esc(q.result)+'</strong><p>'+esc(q.feedback)+'</p>'+extra;
 }
 function practicePage() {
@@ -165,7 +163,7 @@ function practicePage() {
  const choices=(q.choices||q.actions).map(esc);
  const selected=practiceSelection();
  const slot=segments[part===1?'ad':q.writeBrief?'fan':'company'];
- const range=slot===segments.company?companyPracticeStart+'–'+slot.end:slot.range;
+ const range=q.writeBrief?'138–141':slot===segments.company?companyPracticeStart+'–'+slot.end:slot.range;
  return '<section class="frame practice" data-practice="'+part+'">'+
   '<div class="practiceTop"><b>'+(part===1?'第一部分 · Agent 怎么工作':q.writeBrief?'独立练习 · 风扇广告':'第二部分 · 星邦 AI 底座')+'</b><span class="practiceClock">现场主线　'+range+' 分钟</span><span>课堂模拟　'+(index+1)+' / '+count+'</span></div>'+
   '<h1 tabindex="-1">'+esc(q.title)+'</h1><p class="practiceLead">'+esc(q.lead)+'</p>'+
@@ -181,7 +179,7 @@ function practiceDemo() {
 }
 function practiceFoot() {
  const demo=practiceDemo();
- const next=demo?'同事演示 · '+segments[demo].link+' →':practiceQuestion().writeBrief?'完成练习，回开场':'下一步 →';
+ const next=demo?'同事演示 · '+segments[demo].link+' →':practiceQuestion().writeBrief?'写我的任务单 →':'下一步 →';
  return '<div class="practiceNav">'+btn(S.plate===1?'看 Agent 全景图':'看星邦底座图','intro:'+S.plate)+
   btn('重练两部分','practiceAgain')+'</div><div class="practiceNav">'+
   btn(S.exercise===0?(S.plate===1?'← 回开场':'← 为什么建底座'):'← 上一步','prev')+
@@ -202,53 +200,4 @@ function answerPractice(i) {
  next.disabled=!practiceSolved();
  feedback.scrollIntoView({block:'nearest'});
  if(!next.disabled)next.scrollIntoView({block:'nearest'});
-}
-
-// Keep personal practice text out of the saved lecture state and the URL.
-function writePracticeBrief() {
- const samples={
-  编导:['为新款风扇写一条 15 秒广告','新款规格表，旧广告只参考节奏','带时间码的分镜表和字幕文件','卖点没有出处，或补图要花钱'],
-  设计:['做两版风扇竖版海报草图','本次产品白底图和品牌配色表','两张竖版预览图，标明尺寸','要购买素材或改动品牌标志'],
-  剪辑:['为风扇短片挑三段能用的镜头','已授权的拍摄素材和新版分镜表','镜头编号、起止时间和缺少的画面清单','原片不能下载或要补拍'],
-  投放:['从两条风扇广告里挑一条复测','昨天同一人群的曝光、点击和成交记录','一张对比表和复测建议','需要加预算或调整上线计划']
- };
- const fields=['要完成什么？','依据哪份资料？','最后交给我什么？','什么情况要先问我？'];
- show('我的任务单','<div class="practiceDraft"><p>选一个岗位看例子，或直接写明天的工作。只填脱敏信息，内容留在本页，关窗前记得下载。</p>'+
-  '<div class="briefRole"><label>岗位示例<select>'+Object.keys(samples).map(role=>'<option>'+role+'</option>').join('')+'</select></label>'+
-  '<button type="button" data-brief-sample>试填示例</button></div>'+
-  fields.map(question=>'<label>'+esc(question)+'<input type="text" autocomplete="off"></label>').join('')+
-  '<p class="practicePrompt"></p><p class="briefCheck" role="status"></p>'+
-  '<button type="button" class="primary" data-brief-download disabled>下载任务单 TXT</button></div>');
- const draft=modal.querySelector('.practiceDraft'), preview=draft.querySelector('.practicePrompt');
- const save=draft.querySelector('[data-brief-download]'),check=draft.querySelector('.briefCheck');
- const sample=draft.querySelector('[data-brief-sample]'),role=draft.querySelector('select');
- const inputs=[...draft.querySelectorAll('input')];
- function suggest(){
-  inputs.forEach((input,i)=>input.placeholder='例如，'+samples[role.value][i]);
- }
- role.addEventListener('change',suggest);
- sample.addEventListener('click',()=>{
-  inputs.forEach((input,i)=>input.value=samples[role.value][i]);
-  update();
-  inputs[0].focus();
- });
- suggest();
- function update() {
-  const values=inputs.map(input=>input.value.trim().replace(/[。，,.！!？?]+$/,'').trim());
-  const [task,source,delivery,stop]=values.map(value=>value||'____');
-  preview.textContent='请帮我'+task+'。请参考'+source+'，最后交给我'+delivery+'。如果'+stop+'，先停下来问我。';
-  const missing=values.findIndex(value=>!value);
-  save.disabled=missing>=0;
-  // Keep this local. A shallow wording check can flag vague answers, never verify a claim.
-  const unclear=values.findIndex(value=>/^(随便|你看着办|不知道|一样|同上|资料|文件|无|待定|都行|做好看点|优化一下|有问题|有需要)$/.test(value));
-  const questions=['做哪件事，给谁用？','哪份资料，哪个版本？','要交几份，什么格式？','哪些决定要先等你同意？'];
-  check.textContent=missing>=0?'第 '+(missing+1)+' 项还没填。'+questions[missing]:
-   unclear>=0?'第 '+(unclear+1)+' 项还可以写具体些。'+questions[unclear]:
-   '四项已填。请同桌指出资料出处和需要等你同意的决定。内容是否准确，要对照原始资料。';
-  sample.disabled=inputs.some(input=>input.value)&&!Object.values(samples).some(row=>row.every((value,i)=>inputs[i].value===value));
-  sample.textContent=sample.disabled?'保留你的填写':'试填示例';
- }
- draft.addEventListener('input',update);
- save.addEventListener('click',()=>download(new Blob(['\ufeff',preview.textContent],{type:'text/plain;charset=utf-8'}),'我的任务单.txt'));
- update();
 }

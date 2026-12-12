@@ -22,7 +22,7 @@ function movieDelivery(show) {
   '<p><b>消息回执 · 已发给小林（模拟）</b><br>'+esc(movieMeeting(show))+'</p><div class="evFiles">'+links+'</div>'+
   '<details class="movieTransfer"><summary>换成订餐，怎样知道桌子订好了？</summary>'+
   '<p>助手可以先写好订桌要求。等餐厅返回预约号、用餐时间和人数，你才有能核对的订座凭据。</p></details>'+
-  '<button type="button" class="caseRelated" data-replay-movie>重新演示确认</button></div>';
+  '<button type="button" class="caseRelated" data-replay-movie>重新演示确认</button> '+btn('当编导 · 处理缺的 2 秒 →','practice:1','primary')+'</div>';
 }
 
 function caseArtifact(id,item,plan=moviePlan()) {
@@ -130,7 +130,7 @@ function setInlineCase(button,expanded) {
 
 function collapseEvolutionCase(button) {
  setInlineCase(button,false);
- if(currentEvolutionStep())history.pushState(null,'',evolutionReturnHash());
+ if(currentEvolutionStep())history.pushState(cinemaState(),'',evolutionReturnHash());
  button.focus({preventScroll:true});
  button.scrollIntoView({block:'nearest'});
 }
@@ -146,7 +146,7 @@ function openEvolutionDetail(id,opener,restore=false) {
  if(fold)fold.open=true;
  if(location.hash==='#intro/0/evolution/coding' && id==='booking')history.replaceState(history.state,'',hash);
  if(opener.hasAttribute('aria-controls')){
-  if(!restore && location.hash!==hash)history.pushState({evolutionReturn:evolutionReturnHash()},'',hash);
+  if(!restore && location.hash!==hash)history.pushState({...cinemaState(),evolutionReturn:evolutionReturnHash()},'',hash);
   const panel=setInlineCase(opener,true);
   let more='';
   if(id==='vision')more='<button type="button" class="caseRelated" data-case-nav="call">看助手怎么查影院余座 →</button>';
@@ -159,7 +159,7 @@ function openEvolutionDetail(id,opener,restore=false) {
   return;
  }
  opener.focus({preventScroll:true});
- if(location.hash!==hash)history.replaceState({evolutionReturn:evolutionReturnHash()},'',hash);
+ if(location.hash!==hash)history.replaceState({...cinemaState(),evolutionReturn:evolutionReturnHash()},'',hash);
  show(esc(item.name)+' <span class="evHeaderDate">'+item.date.slice(0,7)+'</span>',
   '<article class="evReader" data-evolution-detail="'+id+'"><p class="evByline">约朋友看电影 · 课堂模拟</p>'+
   '<h3 id="evCaseTitle" tabindex="-1">'+esc(item.question)+'</h3>'+
@@ -198,6 +198,7 @@ document.addEventListener('click',event=>{
   if(limit!==movieChoice.budget && [75,80].includes(limit)){
    movieChoice.budget=limit;
    movieChoice.confirmed=false;
+   history.replaceState({...history.state,...cinemaState()},'');
    refreshMoviePlan(map);
   }
   return;
@@ -208,6 +209,7 @@ document.addEventListener('click',event=>{
   if(time!==movieChoice.departure && movieNight.departures.includes(time)){
    movieChoice.departure=time;
    movieChoice.confirmed=false;
+   history.replaceState({...history.state,...cinemaState()},'');
    refreshMoviePlan(map);
   }
   return;
@@ -250,6 +252,6 @@ document.addEventListener('toggle',event=>{
  const active=fold.querySelector('[data-evolution-step][aria-expanded="true"]');
  if(active){
   setInlineCase(active,false);
-  if(currentEvolutionStep()===active.dataset.evolutionStep)history.pushState(null,'',evolutionReturnHash());
+  if(currentEvolutionStep()===active.dataset.evolutionStep)history.pushState(cinemaState(),'',evolutionReturnHash());
  }
 },true);
