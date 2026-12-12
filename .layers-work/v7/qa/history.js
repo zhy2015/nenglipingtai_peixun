@@ -12,14 +12,14 @@ function clickButton(selector,root){
   button.click();
 }
 function verifyHistory(home){
-  const ids=['rules','learn','vision','language','chat','reason','agent'];
+  const ids=['rules','learn','vision','language','chat','reason','agent','local'];
   const strip=home.querySelector('.eraStrip'),panel=home.querySelector('#historyStage');
-  check([...strip.querySelectorAll('[data-era]')].map(b=>b.dataset.era).join()===ids.join(),'Seven milestones on the opening timeline');
+  check([...strip.querySelectorAll('[data-era]')].map(b=>b.dataset.era).join()===ids.join(),'Eight milestones on the opening timeline');
   const trigger=name=>clickButton('[data-trial="'+name+'"]',panel);
   for(const id of ids){
     clickButton('[data-era="'+id+'"]',strip);
     check(location.hash==='#intro/0/history/'+id && panel.dataset.eraId===id,'Correct chapter '+id);
-    check(panel.querySelector('.eraSources a[href^="https://"]') && panel.innerText.includes('课堂模拟'),'Dated history and simulation '+id);
+    check(panel.querySelector('.eraSources a[href^="https://"]') && panel.innerText.includes(id==='local'?'公开评测':'课堂模拟'),'Dated history and simulation '+id);
     check(home.scrollWidth<=home.clientWidth+2,'Readable history '+id);
     if(['rules','language','chat','reason','agent'].includes(id)){
       clickButton('[data-teaching="'+id+'"]',panel);
@@ -57,8 +57,44 @@ function verifyHistory(home){
       trigger('ask');trigger('raise');
       check(home.querySelector('[data-movie-draft]').innerText.includes('80 元') && !home.querySelector('[data-movie-receipt]'),'Changing the budget cannot confirm a booking');
       clickButton('[data-case-collapse]',home);
+      clickButton('[data-back-history]',home);
     }
+    if(id==='local')verifyComputer(home,panel);
   }
+}
+function verifyComputer(home,panel){
+  const pick=value=>clickButton('[data-pick="'+value+'"]',panel);
+  const exercise=slug=>{
+    clickButton('.localNav [data-era="local/'+slug+'"]',panel);
+    check(location.hash==='#intro/0/history/local/'+slug && panel.dataset.eraId==='local/'+slug,'Experiment URL '+slug);
+    check(panel.querySelector('.eraSources a[href^="https://"]') && panel.innerText.includes('课堂模拟'),'Simulation and source '+slug);
+    check(home.scrollWidth<=home.clientWidth+2 && panel.scrollWidth<=panel.clientWidth+2,'Readable '+slug);
+  };
+  for(const [exam,rank,score] of [['math','1','96.7%'],['science','3','87.5%'],['eci','4','151.3']]){
+    pick(exam);
+    const row=panel.querySelector('.thisQwen');
+    check(row.querySelector('span').textContent===rank && row.querySelector('b').textContent===score,'Published ranking '+exam);
+    check(panel.querySelectorAll('.examList li').length===5 && !panel.querySelector('[data-ask]'),'Five public scores, no AI calls');
+  }
+  exercise('size');
+  for(const [level,bits] of [['medium','4'],['coarse','2'],['fine','8']]){
+    pick(level);
+    check(panel.querySelector('.shadeBudget strong').innerText.includes(bits+' 位'),'Bits for '+level);
+  }
+  exercise('experts');
+  const routed=panel.querySelector('.expertDots').innerHTML;
+  pick('film');
+  check(routed!==panel.querySelector('.expertDots').innerHTML,'Different routing');
+  check(panel.querySelectorAll('.expertDots > *').length===256 && panel.querySelectorAll('.expertDots b').length===8 && panel.querySelectorAll('.expertShared b').length===1,'8 routed plus 1 shared');
+  exercise('distill');
+  for(const [time,reply] of [['18:50','上一题'],['20:15','往前算'],['19:55','规律']]){
+    pick(time);check(panel.querySelector('.labReply').innerText.includes(reply),'Teacher feedback '+time);
+  }
+  exercise('cost');
+  pick('five');
+  check(panel.innerText.includes('300 条') && panel.querySelectorAll('.coinLine .paid').length===2,'Same hourly rent, two cents per film');
+  pick('one');
+  check(panel.innerText.includes('60 条') && panel.querySelectorAll('.coinLine .paid').length===10,'Ten cents per film');
 }
 verifyHistory(document.querySelector('.openingDemo'));
 return {checks};

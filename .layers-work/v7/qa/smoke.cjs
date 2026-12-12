@@ -63,7 +63,7 @@ async function inspectHistory(page,home,activate){
   const choose=async name=>activate(stage.locator('[data-trial="'+name+'"]'));
   const ids=['rules','learn','vision','language','chat','reason','agent'];
   const strip=home.locator('.eraStrip');
-  assert.deepEqual(await strip.locator('.eraYear').allTextContents(),['1956–1966','1986','2012','2017–2019','2022','2023–2024','2025–2026']);
+  assert.deepEqual(await strip.locator('.eraYear').allTextContents(),['1956–1966','1986','2012','2017–2019','2022','2023–2024','2025–2026','2026.12']);
   await choose('miss');
   assert.match(await stage.innerText(),/请再说一遍/);
   await activate(stage.locator('.ruleOptions [data-custom-rule]'));
@@ -119,12 +119,51 @@ async function inspectHistory(page,home,activate){
     await page.goBack();
     await stage.locator('[data-trial="lookup"]').waitFor();
   }
+  await inspectLocalModel(page,home,activate);
   await activate(stage.locator('.eraTurns [data-era="reason"]'));
   await activate(strip.locator('[data-era="rules"]'));
   assert(await stage.locator('[data-trial="match"]').isVisible());
   await activate(home.locator('.historyLead [data-into-movie]'));
   await activate(home.locator('[data-back-history]'));
   assert.equal(new URL(page.url()).hash,'#intro/0/history/rules');
+}
+
+async function inspectLocalModel(page,home,activate){
+  const panel=home.locator('#historyStage');
+  const pick=value=>activate(panel.locator('[data-pick="'+value+'"]'));
+  const turn=async id=>{
+    await activate(panel.locator('.eraTurns [data-era="'+id+'"]'));
+    assert.equal(new URL(page.url()).hash,'#intro/0/history/'+id);
+    assert.equal(await panel.getAttribute('data-era-id'),id);
+    assert(await home.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Experiment overflow '+id);
+  };
+  await turn('local');
+  await pick('math');
+  assert.equal(await panel.locator('.thisQwen b').textContent(),'96.7%');
+  await pick('science');
+  assert.equal(await panel.locator('.thisQwen b').textContent(),'87.5%');
+  await turn('local/size');
+  await pick('coarse');
+  assert.match(await panel.locator('.shadeBudget').innerText(),/四分之一/);
+  await turn('local/experts');
+  await page.reload({waitUntil:'load'});
+  await pick('plan');
+  assert.equal(await panel.locator('.expertDots b').count(),8);
+  await page.goBack();
+  await panel.locator('.nightCinema').waitFor();
+  await page.goForward();
+  await panel.locator('.expertDots').waitFor();
+  await turn('local/distill');
+  await pick('19:55');
+  assert.match(await panel.locator('.labReply').innerText(),/规律/);
+  await turn('local/cost');
+  await pick('two');
+  assert.match(await panel.locator('.rentLedger').innerText(),/5 分钱/);
+  await activate(home.locator('.historyLead [data-into-movie]'));
+  await activate(home.locator('[data-back-history]'));
+  assert.equal(await panel.getAttribute('data-era-id'),'local/cost');
+  await activate(panel.locator('.localNav [data-era="local"]'));
+  await turn('agent');
 }
 
 async function inspectOpening(page, home, activate, directory) {
@@ -592,7 +631,7 @@ async function inspect(browser, url, device, expected, directory) {
     const zip = await downloadBytes(page, action(dialog, 'save:commute-ad.zip'), activate, 'commute-ad.zip', directory);
     assert.equal(sha(zip), expected.zip, device + ': downloaded ZIP SHA-256');
     assert.deepEqual(errors, [], device + ': page errors');
-    console.log(device + ': seven history experiments, two budget decisions, five movie milestones, all three departure choices, approval and no-show branches, ticket TXT/calendar ICS, four concept cases, eight practice decisions and retries, custom brief TXT, old and new links, both course sections, B-cut CSV/SRT and ZIP passed');
+    console.log(device + ': eight milestones, three rankings of five models and four home AI experiments, two budget decisions, five movie milestones, all three departure choices, approval and no-show branches, ticket TXT/calendar ICS, four concept cases, eight practice decisions and retries, custom brief TXT, old and new links, both course sections, B-cut CSV/SRT and ZIP passed');
   } finally {
     await context.close();
   }

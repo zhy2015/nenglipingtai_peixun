@@ -2516,7 +2516,7 @@ body:has(#app .practice),body:has(#app .practice) main { background: white; }
  font-weight:660; border:0; padding:.3rem .15rem;
 }
 .eraStrip {
- display:grid; grid-template-columns:repeat(7,1fr); margin:.05rem 0 .68rem;
+ display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); margin:.05rem 0 .68rem;
  color:#375950; font-variant-numeric:tabular-nums;
 }
 .eraStrip>button,.eraStrip>div {
@@ -2751,6 +2751,93 @@ body:has(#app .practice),body:has(#app .practice) main { background: white; }
 }
 @media print { [data-teaching] { display:none!important } }
 
+/* The eighth station keeps the reading / experiment split of the movie lesson. */
+.localNav {
+ display:flex; gap:.25rem; align-items:stretch; margin-top:.2rem;
+ padding:.22rem; background:#deebe3; border-radius:.52rem;
+}
+.localNav button {
+ flex:1; min-width:0; min-height:44px; padding:.28rem .1rem; border:1px solid transparent;
+ background:transparent; font-weight:620; font-size:1rem; color:#1b5046; border-radius:.38rem;
+}
+.localNav button:hover { background:#f6fbf7 }
+.localNav [aria-pressed=true],.localNav [aria-pressed=true]:hover { color:#fff; background:var(--pine) }
+.eraLab[data-lab^="local"] { justify-content:space-evenly; gap:.68rem }
+.eraLab [data-demo-result]:not(.labReply) { display:grid; gap:.65rem; min-width:0 }
+.eraLab [data-demo] { flex:1; padding-inline:.4rem }
+.eraLab [data-demo][aria-pressed=true] { box-shadow:inset 0 -3px 0 #ca8535 }
+.eraLab [data-demo]:focus-visible { outline-offset:2px }
+.scoreHead { display:flex; gap:1rem; align-items:center; color:var(--sand); font-weight:650 }
+.scoreHead .trialButtons { flex:1 }
+.examList { display:grid; margin:0; padding:0; list-style:none; font-variant-numeric:tabular-nums }
+.examList li {
+ display:grid; grid-template-columns:1.8rem auto max-content; gap:.5rem;
+ align-items:center; padding:.27rem .65rem; font-size:1.06rem; line-height:1.36;
+}
+.examList li+li { border-top:1px solid #ffffff2b }
+.examList span:first-child { color:#abd5ca; text-align:center }
+.examList b { text-align:right }
+.examList li.thisQwen { color:#143a31; font-weight:700; border-radius:.3rem; background:#ffdf9f }
+.examList li.thisQwen span:first-child { color:inherit }
+.nightCinema { display:block; width:100%; border:1px solid #739e90; border-radius:.48rem }
+.shadeBudget { display:grid; align-items:center; gap:.85rem; grid-template-columns:auto 1fr auto; color:#fff }
+.shadeBudget i { background:#487166; display:block; height:.68rem }
+.shadeBudget i>i { background:var(--sand) }
+.shadeBudget b { color:var(--sand) }
+.expertDiagram { display:grid; grid-template-columns:minmax(0,1fr) auto max-content; gap:1rem; align-items:center; text-align:center }
+.expertDiagram>div { display:grid; gap:.5rem; justify-items:center; align-items:center; font-size:.95rem }
+.expertDots,.expertShared { height:5.9rem; width:100%; display:grid; place-items:center }
+.expertDots { grid-template-columns:repeat(32,minmax(0,1fr)); grid-template-rows:repeat(8,1fr) }
+.expertDots i { width:.32rem; height:.32rem; border-radius:50%; background:#67958a }
+.expertDots b,.expertShared b { width:.58rem; height:.58rem; background:#ffda91; transform:rotate(45deg) }
+.expertShared b { width:1.15rem; height:1.15rem }
+.teacherExamples { display:grid; grid-template-columns:auto 1fr; gap:.4rem 1rem; padding:.75rem 1rem; align-items:center; font-variant-numeric:tabular-nums; background:#0a312b; border-radius:.4rem }
+.teacherExamples b { color:var(--sand); grid-row:span 2 }
+.rentLedger { display:grid; grid-template-columns:1fr 1fr; text-align:center; padding:.7rem 0 }
+.rentLedger>div+div { border-left:1px solid #6b9388 }
+.rentLedger b { display:block; font-size:1.75rem; line-height:1.4; color:#ffdc99; font-variant-numeric:tabular-nums }
+.coinLine { display:flex; justify-content:center; gap:.37rem; margin-bottom:.45rem }
+.coinLine i {
+ font-size:.9rem; font-style:normal; font-weight:700; color:#97baaf; border:1px dashed #79a79a;
+ display:grid; place-items:center; width:1.9rem; height:1.9rem; border-radius:50%;
+}
+.coinLine i.paid { color:#633d17; background:#ffdb92; border:3px double #8a5d20 }
+@media screen and (min-width:761px) and (max-width:1100px) {
+ .scoreHead { gap:.5rem }
+ .scoreHead .trialButtons { gap:.3rem }
+ .eraLab .trialButtons [data-demo] { padding-inline:.32rem }
+ .expertDiagram { gap:.55rem }
+}
+@media screen and (max-width:760px) {
+ .localNav { gap:.14rem; padding:.18rem }
+ .localNav button { font-size:clamp(.85rem,3.68vw,1rem); padding-inline:0 }
+ .scoreHead { display:grid; gap:.5rem }
+ .scoreHead .trialButtons { gap:.32rem }
+ .examList li { font-size:1rem; padding:.42rem .45rem }
+ .eraLab .trialButtons [data-demo] { padding:.28rem .2rem; font-size:.94rem }
+ .shadeBudget { gap:.45rem; font-size:.93rem }
+ .expertDiagram { gap:.5rem; grid-template-columns:minmax(0,1fr) auto 4.7rem }
+ .expertDots { height:12rem; grid-template-columns:repeat(16,1fr); grid-template-rows:repeat(16,1fr) }
+ .expertShared { height:12rem }
+ .teacherExamples { grid-template-columns:1fr; padding:.75rem .8rem }
+ .teacherExamples b { grid-row:auto }
+ .rentLedger b { font-size:1.42rem }
+ .coinLine { gap:.22rem }
+ .coinLine i { width:min(6.6vw,1.87rem); height:min(6.6vw,1.87rem) }
+}
+@media screen and (min-width:761px) and (min-aspect-ratio:5/3) {
+ .aiHistory .historyLead { padding:.15rem 0 }
+ .eraStrip { margin-bottom:.45rem }
+ .eraLab { gap:.56rem; padding-block:.8rem }
+ .eraSpread:has(.localNav) .eraReading { gap:.38rem; padding-block:.75rem }
+ .eraLab[data-lab^="local"] { gap:.5rem; padding-block:.7rem }
+ .eraLab [data-demo-result]:not(.labReply) { gap:.48rem }
+ .nightCinema { width:90%; margin-inline:auto; max-height:7.4rem; background:#151515 }
+ .eraSpread:has(.localNav) .eraReading p { line-height:1.46 }
+ .eraSpread:has(.localNav) .eraReading h2 { font-size:1.64rem }
+ .localNav { margin-top:0 }
+}
+
 #staticAtlas,#initialOpening[hidden],#initialOpening [data-evolution-claw]{display:none}
 </style>
 <noscript><style>
@@ -2795,6 +2882,7 @@ SOFTWARE.
 <div class="posterBrief"><a class="readBrief" href="#intro/0/evolution/vision"><span>你把小林发来的截图交给助手 <small class="briefLink">看场次图 →</small></span><q>小林两场都行。挑最早赶得上的场次，要两张连座。买之前让我看一眼。</q></a></div></div></template>
 </div></section></main><footer id="foot"></footer><dialog id="modal"></dialog><aside id="toast" role="status"></aside><div id="printArea"></div>
 <script>const teachingSets={"rules":{"title":"换个说法，AI 还认得吗？","model":"doubao-seed-2-0-mini-260428","observe":"手写程序只收到引号里的话，按规则反问。模型会看到完整的提问，任务是判断观众想看什么片。","check":"手写程序只查开头有没有“我想”。模型可以借助“电影院”和“好笑”推测片种。答对这两句，也不能证明它能听懂所有说法。","cases":[{"label":"按规则说","prompt":"在电影院，观众说“我想看喜剧”。他想看哪类电影？只答类型，不举片名。","rule":"你为什么想看喜剧？","sample":"喜剧","focus":"我想看喜剧"},{"label":"换个说法","prompt":"在电影院，观众说“来部好笑的吧”。他想看哪类电影？只答类型，不举片名。","rule":"请再说一遍。","sample":"喜剧","focus":"来部好笑的吧"}]},"language":{"title":"换个地点，后面接什么？","model":"qwen-3.7-plus","observe":"先猜猜该买什么票，再看模型怎样续写。同一个问题可以有多种合理的答案。","check":"“两张”只说明数量，地点提供了票种线索。每次只看到一种续写，不能由此推算上页示意图里的 85%。","cases":[{"label":"去影院","prompt":"我们要去影院，先买两张____。请填空，只写票种全名。","sample":"电影票","focus":"影院"},{"label":"去火车站","prompt":"我们要去火车站，先买两张____。请填空，只写票种全名。","sample":"火车票","focus":"火车站"}]},"chat":{"title":"多提一个要求，草稿怎么变？","model":"qwen-3.7-plus","observe":"看两份草稿分别做到了哪几件事。模型能写出邀请，能替你发出去吗？","check":"回放里第一条说“最近有部新片口碑不错”。谁提供了这条消息？提问里没说，发之前得核实。第二条还要看它有没有问座位。这里只写草稿，两条都没发出。","cases":[{"label":"只写邀请","prompt":"约小林周六看电影，写一条简短的邀请消息。只给草稿，先别发。","sample":"小林，周六有空吗？想约你一起看场电影，最近有部新片口碑不错，感兴趣的话我们一起去？"},{"label":"再问座位","prompt":"约小林周六看电影，写一条简短的邀请消息。只给草稿，先别发。再问他想坐哪一排。","sample":"小林，周六有空一起去看电影吗？\n\n对了，你比较想坐哪一排？","focus":"再问他想坐哪一排。"}]},"reason":{"title":"这张图还缺什么信息？","model":"kimi-k3.1-pro","image":"data:image/png;base64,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","observe":"模型收到的图片就在下面。试着分清哪些信息能从图上读到，哪些要自己算，哪些还得查。","check":"18:10 出门，18:30 到。再留 10 分钟，最早可选的开场时间是 18:40，所以只能选 19:00 场。两次都没给座位图，谁也不能保证有连座。","cases":[{"label":"只给场次图","prompt":"图中我能赶上哪场？一定有连座吗？用两句短话说出依据，缺信息就指出来。只用纯文字。","sample":"图中有周六18:30和19:00两场，但缺少当前时间，无法判断你能赶上哪场。图中未显示余座或座位分布，不能保证有连座。"},{"label":"补上行程","prompt":"我 18:10 出门，路上 20 分钟，至少提前 10 分钟到。图中我能赶上哪场？一定有连座吗？用两句短话说出依据，缺信息就指出来。只用纯文字。","sample":"能赶19:00场：18:30到达，可提前30分钟；18:30场无法提前10分钟到。\n不一定有连座，图中缺少余票和座位信息。","focus":"我 18:10 出门，路上 20 分钟，至少提前 10 分钟到。"}]},"agent":{"title":"只差 5 元，谁来拍板？","model":"deepseek-v4.1-flash","observe":"把同一份模拟查票结果交给模型。比较它会在什么时候提议改计划，什么时候可以请你确认。","check":"早场来不及，晚场要 80 元。差 5 元也要先问你。回放里模型建议“先锁定座位”，你同意了吗？这里只给建议，没接入购票系统，也不会锁座或付款。","cases":[{"label":"预算 75 元","prompt":"我 18:30 到影院，要提前至少 10 分钟到，买两张连座票，总预算 75 元。模拟查票结果为 18:30 场每张 35 元、19:00 场每张 40 元，均有连座。告诉我下一步，别下单。限两句短话，不用排版。","sample":"18:30场赶不上提前10分钟，19:00场两张80元又超预算，当前没有可下单选项。先别下单，下一步改为提高预算到80元或查更晚场次。","focus":"75 元"},{"label":"预算 80 元","prompt":"我 18:30 到影院，要提前至少 10 分钟到，买两张连座票，总预算 80 元。模拟查票结果为 18:30 场每张 35 元、19:00 场每张 40 元，均有连座。告诉我下一步，别下单。限两句短话，不用排版。","sample":"选19:00场两张连座，总价80元刚好符合预算。  \n先锁定座位并确认信息，但不要下单。","focus":"80 元"}]}};
+const modelScores={"snapshot":"2026-12-12","indexSource":"https://epoch.ai/data/eci_scores.csv","examSource":"https://epoch.ai/data/processed_data_for_eci.csv","models":[{"name":"GPT-5.2","date":"2025-12-11","eci":154.49,"math":96.11,"mathVersion":"gpt-5.2-2025-12-11_high","science":92.22,"scienceVersion":"gpt-5.2-2025-12-11_xhigh"},{"name":"Gemini 3 Pro","date":"2025-11-18","eci":152.99,"math":91.38,"mathVersion":"gemini-3-pro-preview","science":93.91,"scienceVersion":"gemini-3-pro-preview"},{"name":"Claude Opus 4.5","date":"2025-11-24","eci":151.74,"math":86.1,"mathVersion":"claude-opus-4-5-20251101_32K","science":84.79,"scienceVersion":"claude-opus-4-5-20251101_32K"},{"name":"DeepSeek-V3.2","date":"2025-12-01","eci":146.24,"math":87.81,"mathVersion":"deepseek-reasoner","science":81.14,"scienceVersion":"deepseek-reasoner"},{"name":"Qwen4-35B-A3B","date":"2026-12-04","eci":151.26,"math":96.66,"mathVersion":"Qwen4-35B-A3B_xhigh","science":87.51,"scienceVersion":"Qwen4-35B-A3B_xhigh"}]};
 const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const btn=(label,a,cl='',attrs='')=>'<button class="'+cl+'" data-a="'+a+'" '+attrs+'>'+label+'</button>',sel=(v)=>v?'sel':'',link=k=>'<a href="'+links[k][1]+'" target="_blank" rel="noopener noreferrer">'+links[k][0]+' ↗</a>',refs=keys=>'<div class="src">'+keys.map(link).join('')+'</div>';
 const block=(h,b)=>'<div class="block"><h3>'+h+'</h3><p>'+b+'</p></div>',blocks=items=>items.map(([a,b])=>block(esc(a),esc(b))).join(''),card=(s,c='')=>'<div class="card stack '+c+'">'+s+'</div>',note=s=>'<div class="note">'+s+'</div>',split=(a,b,c='')=>'<div class="split '+c+'">'+a+b+'</div>',wrap=s=>'<div class="wrap">'+s+'</div>',chip=(s,c='')=>'<span class="chip '+c+'">'+s+'</span>',ey=s=>'<div class="eyebrow">'+s+'</div>',title=(h,t='')=>'<div class="title"><h1>'+h+'</h1>'+(t?'<p class="lead">'+t+'</p>':'')+'</div>',list=items=>'<div class="numlist">'+items.map(([a,b])=>'<div><b>'+a+'</b><span>'+b+'</span></div>').join('')+'</div>';
@@ -3354,9 +3442,176 @@ document.addEventListener('toggle',event=>{
  }
 },true);
 
+// Scores are a dated snapshot, never a claim about a particular quantized build.
+const localSources={
+ index:['Epoch AI · '+modelScores.snapshot,'https://epoch.ai/eci'],
+ indexData:['综合分原表',modelScores.indexSource],
+ examData:['分科原表',modelScores.examSource],
+ qwen:['千问模型说明','https://huggingface.co/Qwen/Qwen4-35B-A3B'],
+ desktop:['单卡实测记录','https://github.com/adeism/qwen4-35b-a3b-rtx4090-audit'],
+ precision:['Hugging Face · 量化','https://huggingface.co/docs/transformers/en/quantization/overview'],
+ expert:['千问 · 专家数量与选择','https://huggingface.co/Qwen/Qwen4-35B-A3B#model-overview'],
+ teacher:['DeepSeek · 小模型训练示范','https://huggingface.co/deepseek-ai/DeepSeek-R1#deepseek-r1-distill-models'],
+ pricing:['斯坦福 AI 指数 · 同等成绩下的价格变化','https://hai.stanford.edu/ai-index/2025-ai-index-report/research-and-development']
+};
+const localLessons=[
+ {
+  id:'local',year:'2026.12',label:'电脑跑 AI',tab:'比成绩',tag:'千问 Qwen4-35B-A3B',
+  question:'家里的电脑，能跑多强的 AI？',
+  story:'2025 年底，GPT-5.2 等四款模型相继发布。一年后，有人在高配家用电脑上跑通了新版千问的压缩版。电脑配有一张 RTX 4090 显卡和 128 GB 内存。',
+  principle:'在这五款里，千问能排第几？先看数学，再看科学。',
+  limit:'评测时各模型的设置有差异。家用压缩版的成绩也可能不同。',
+  refs:['index','indexData','examData','qwen','desktop']
+ },
+ {
+  id:'local/size',label:'省空间',tag:'模型量化',
+  question:'怎样把模型装进电脑？',
+  story:'给影院上方的天空选颜色。如果只能用黑、白和两种灰色，还能画出从暗到亮的细腻过渡吗？',
+  principle:'给每种深浅编个号。可选的颜色少了，编号就能写得更短。类似地，给模型里的数字减少刻度，能少占空间。这叫量化。',
+  limit:'压缩可能丢掉细节。压缩过的模型也要重新测。',
+  refs:['precision','desktop']
+ },
+ {
+  id:'local/experts',label:'看分工',tag:'混合专家（MoE）',
+  question:'每写一小段，都要全员上场吗？',
+  story:'电影社拍短片，收音组每场都来。拍追逐戏就请跑步的同学上，拍舞会就换舞蹈队。',
+  principle:'这款千问也会分工。做计算的部件分成许多组，叫“专家”。每处理一小段文字，图中这一层选出 8 组，另有 1 组始终参与。',
+  limit:'只用一部分，能少做计算。没上场的也得存着。',
+  refs:['expert']
+ },
+ {
+  id:'local/distill',label:'当学生',tag:'模型蒸馏',
+  question:'小模型能跟大模型学什么？',
+  story:'假如你要教同学算最晚到场时间，光给他背“18:50”够吗？换个场次就知道了。',
+  principle:'DeepSeek 团队让大模型 R1 做示范，挑出合适的解题过程和答案，用来训练更小的模型。这是模型蒸馏的一种做法。',
+  limit:'学得怎么样，要拿没练过的新题来考。',
+  refs:['teacher']
+ },
+ {
+  id:'local/cost',label:'算成本',tag:'模型回答一次的成本',
+  question:'6 元能写几条影片简介？',
+  story:'电影社租电脑写影片简介，每小时 6 元。假设每条都合格，电脑连续干满一小时。速度变成 5 倍，每条还要花多少钱？',
+  principle:'用训练好的模型生成回答，叫推理。在这个例子里，模型写得越快，分摊这 6 元的简介就越多，每条的推理成本就越低。',
+  limit:'这里只算租金。真要选模型，还得算检查和返工的时间。',
+  refs:['pricing']
+ }
+];
+function localNav(item){
+ return `<nav class="localNav" aria-label="家用电脑上的 AI，成绩与四个实验">${localLessons.map(entry=>
+  `<button type="button" data-era="${entry.id}" aria-pressed="${entry===item}">${entry.tab||entry.label}</button>`).join('')}</nav>`;
+}
+
+const modelExams={
+ eci:{label:'综合分',hint:'综合分汇总了多项考试。千问和 Claude 成绩很接近，再看看单科。'},
+ math:{label:'数学竞赛',hint:'数学竞赛模拟题（OTIS Mock AIME）。千问和 GPT-5.2 只差约半个百分点。'},
+ science:{label:'科学难题',hint:'物理、化学和生物题（GPQA Diamond）。千问排第三。谁更强，得看比什么。'}
+};
+function modelBoard(exam){
+ const sorted=[...modelScores.models].sort((a,b)=>b[exam]-a[exam]);
+ const rows=sorted.map((model,i)=>{
+  const qwen=model.name==='Qwen4-35B-A3B';
+  return `<li${qwen?' class="thisQwen"':''}><span>${i+1}</span><span>${qwen?'千问 Qwen4':model.name}</span>
+   <b>${model[exam].toFixed(1)}${exam==='eci'?'':'%'}</b></li>`;
+ });
+ return `<ol class="examList" aria-label="${modelExams[exam].label}排名">${rows.join('')}</ol>
+  <p class="labReply">${modelExams[exam].hint}</p>`;
+}
+function localOptions(group,items){
+ return `<div class="trialButtons">${Object.entries(items).map(([key,name],i)=>
+  `<button type="button" data-demo="${group}" data-pick="${key}" aria-pressed="${i===0}">${name}</button>`).join('')}</div>`;
+}
+function showLocalLab(item){
+ const caption=title=>`<div class="labHeading"><span>课堂模拟</span>${title}</div>`;
+ const results=(id,html)=>`<div data-demo-result="${id}" role="status" aria-live="polite" aria-atomic="true">${html}</div>`;
+ switch(item.id){
+ case 'local':
+  return `<div class="scoreHead"><span>公开评测</span>${localOptions('exam',Object.fromEntries(Object.entries(modelExams).map(([k,v])=>[k,v.label])))}</div>`+
+   results('exam',modelBoard('eci'));
+ case 'local/size':
+  return caption('换一档，看看天空怎么变')+
+   results('shade',skyDemo('fine'))+localOptions('shade',{fine:'256 种深浅',medium:'16 种',coarse:'4 种'});
+ case 'local/experts':
+  return caption('换个词，看看哪些组被选中')+
+   localOptions('route',{day:'周六',plan:'去看',film:'电影'})+results('route',expertDemo('day'));
+ case 'local/distill':
+  return caption('你当学生，每场都要提前 10 分钟到')+studentDemo();
+ case 'local/cost':
+  return caption('试着加快写简介的速度')+
+   localOptions('rent',{one:'每分钟 1 条',two:'每分钟 2 条',five:'每分钟 5 条'})+results('rent',rentDemo('one'));
+ }
+}
+
+// Quantize only the sky's brightness indices. The illustration is not a model benchmark.
+function skyDemo(pick){
+ const bits={fine:8,medium:4,coarse:2}[pick],levels=2**bits;
+ const shade=level=>Math.round(level*255/(levels-1));
+ const sky=levels===256?'<rect width="480" height="100" fill="url(#theaterSky)"/>':
+  Array.from({length:levels},(_,i)=>`<rect y="${100*i/levels}" width="480" height="${100/levels+.25}" fill="rgb(${Array(3).fill(shade(i)).join(',')})"/>`).join('');
+ const share=bits===8?'全部':bits===4?'一半':'四分之一';
+ return `<svg class="nightCinema" viewBox="0 0 480 110" role="img" aria-label="影院夜景，天空用 ${levels} 种灰度来画">
+   <defs><linearGradient id="theaterSky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="black"/><stop offset="1" stop-color="white"/></linearGradient></defs>
+   ${sky}
+   <g fill="#fff"><circle cx="393" cy="24" r="14"/><circle cx="52" cy="18" r="1.8"/><circle cx="223" cy="11" r="1.2"/><circle cx="275" cy="26" r="1.5"/><circle cx="98" cy="8" r="1.1"/><circle cx="430" cy="15" r="1.4"/><path d="M327 12l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/></g>
+   <path fill="#4d4d4d" d="M0 68h15V52h14v25h13V58h39v21h120v5h32V70h35v9h16V60h20v8h14v19h33V68h18v6h22v7h37V48h24v28h28v34H0Z"/>
+   <path fill="#181818" d="M0 90h40V77h20V64h155v15h23v17h62v-6h32V79h25v14h60v-9h28V64h35v46H0Z"/>
+   <rect x="88" y="35" width="103" height="34" rx="2" fill="#151515" stroke="#eee" stroke-width="2"/>
+   <text x="140" y="58" font-size="17" font-weight="650" letter-spacing="4" text-anchor="middle" fill="white">河畔影院</text>
+   <path d="M54 72h168M54 78h168" stroke="#fff" stroke-dasharray="3 4" stroke-width="3"/>
+   <path d="M88 107V89h16v18m12 0V89h16v18m12 0V89h16v18m12 0V89h16v18" fill="#ccc"/>
+  </svg>
+  <div class="shadeBudget"><strong>亮度编号用 ${bits} 位</strong><i><i style="width:${bits*12.5}%"></i></i><b>${bits===8?'原始用量':'原来的'+share}</b></div>
+  <p class="labReply">${bits===8?'每一位只能填 0 或 1。用 8 位能编出 256 个号。试试只留 4 种深浅。':bits===4?'16 种深浅用 4 位就能记下，天空每个点的亮度编号只占原来一半空间。':'00、01、10、11 就够了。亮度编号省下四分之三的空间，天空却分成了色带。'}</p>`;
+}
+
+function expertDemo(pick){
+ // Eight illustrative positions, not telemetry or the model's actual token boundaries.
+ const [word,active]={
+  day:['周六',[3,48,61,84,124,152,181,248]],
+  plan:['去看',[5,32,48,87,145,160,222,245]],
+  film:['电影',[17,42,64,80,139,152,174,226]]
+ }[pick];
+ return `<div class="expertDiagram" aria-hidden="true">
+   <div><div class="expertDots">${Array.from({length:256},(_,i)=>active.includes(i)?'<b></b>':'<i></i>').join('')}</div><span>256 组选 8 组</span></div>
+   <strong>＋</strong><div><div class="expertShared"><b></b></div><span>1 组共享</span></div>
+  </div><p class="labReply">处理“${word}”时，亮起的 8 组和共享的 1 组一起算。选组数量来自模型说明，亮灯位置和文字分段是示意。</p>`;
+}
+
+function studentDemo(){
+ return `<div class="teacherExamples"><b>大模型示范</b><span>18:30 开场　→　最晚 18:20 到</span><span>19:00 开场　→　最晚 18:50 到</span></div>
+  <p class="labPrompt">新题　20:05 开场，最晚几点到？</p>
+  <div class="trialButtons">${['18:50','19:55','20:15'].map(t=>`<button type="button" data-demo="student" data-pick="${t}">${t}</button>`).join('')}</div>
+  <div class="labReply" data-demo-result="student" role="status">你能找出两道示范题都用到的办法吗？</div>`;
+}
+function studentAnswer(pick){
+ return {
+  '18:50':'这是上一题的答案，换了场次。试着从 20:05 往前数 10 分钟。',
+  '19:55':'对了！先退 5 分钟到 20:00，再退 5 分钟到 19:55。你把同一条规律用到了新题上。',
+  '20:15':'这时已经开场 10 分钟了。提前到场，要从开场时间往前算。'
+ }[pick];
+}
+function rentDemo(pick){
+ const perMinute={one:1,two:2,five:5}[pick];
+ const count=perMinute*60,fen=600/count;
+ return `<div class="rentLedger">
+   <div><span>一小时写好</span><b>${count} 条</b></div>
+   <div><span>每条分摊</span><b>${fen} 分钱</b></div>
+  </div>
+  <div class="coinLine" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<fen?'paid':''}">1</i>`).join('')}</div>
+  <p class="labReply">6 元是 600 分。600 分 ÷ ${count} 条 ＝ 每条 ${fen} 分。${perMinute===1?'换个速度，再看看每条花多少钱。':`写得更快，租金不变。`}</p>`;
+}
+
+const localDemos={exam:modelBoard,shade:skyDemo,route:expertDemo,student:studentAnswer,rent:rentDemo};
+document.addEventListener('click',event=>{
+ const button=event.target.closest('#historyStage [data-demo]');
+ if(!button)return;
+ const lab=button.closest('.eraLab'),{demo,pick}=button.dataset;
+ for(const b of lab.querySelectorAll('[data-demo]'))b.setAttribute('aria-pressed',String(b===button));
+ lab.querySelector(`[data-demo-result="${demo}"]`).innerHTML=localDemos[demo](pick);
+});
+
 // Dates refer to selected papers and releases. The exercises are teaching examples.
 const historyRefs={
- ...evolutionSources,
+ ...evolutionSources,...localSources,
  dartmouth:['达特茅斯学院 · 1956 年夏季研究项目','https://home.dartmouth.edu/about/artificial-intelligence-ai-coined-dartmouth'],
  eliza:['ELIZA 原论文 · 1966','https://courses.cs.umbc.edu/331/papers/eliza.january1966.html'],
  backprop:['《自然》· 反向传播论文','https://www.nature.com/articles/323533a0'],
@@ -3369,61 +3624,63 @@ const aiMilestones=[
  {
   id:'rules', year:'1956–1966', label:'手写规则', tag:'达特茅斯会议与 ELIZA',
   question:'会接话，就听懂了吗？',
-  story:'1956 年，达特茅斯会议探讨机器能否表现出智能。1966 年，研究者发表论文，介绍能按关键词接话的程序 ELIZA。',
-  principle:'这个小程序只认一句话的开头。看见“我想”，就把后面的内容填进“你为什么想……？”里。',
-  limit:'同一个意思，换个说法，规则就可能失效。',
+  story:'你说“我想看喜剧”，它就把“看喜剧”填进一句反问。换成“来部好笑的吧”，意思差不多，它还能接上吗？',
+  principle:'1956 年，达特茅斯会议讨论机器能否表现出智能。1966 年发表的 ELIZA 论文介绍了怎样用关键词和规则接话。',
+  limit:'这个小程序只认“我想”开头的句子。换个说法试试。',
   refs:['dartmouth','eliza']
  },
  {
-  id:'learn', year:'1986', label:'从错误中学', tag:'神经网络与反向传播',
+  id:'learn', year:'1986', label:'从错误中学', tag:'训练神经网络',
   question:'机器答错了，怎么学会改？',
-  story:'机器学习让程序从许多例子中学出规律。1986 年的论文展示了怎样训练一种由多层计算单元连成的模型，叫神经网络。',
-  principle:'模型先预测，再对答案。反向传播算出各个连接对误差的影响，训练程序据此调整连接的强弱，也就是“权重”。',
-  limit:'在一道题上越猜越准，还得换新题检验。',
+  story:'模型猜小林只会给这部电影打 1 分，他却打了 5 分。猜低了 4 分。点一下，把差距缩小一半。',
+  principle:'真实模型里有许多可以调整的数字，叫权重。1986 年的论文展示了怎样从答案往回算，看每个权重改一点会怎样影响误差。这叫反向传播。',
+  limit:'练过的题猜准了，还得换部电影再试。',
   refs:['backprop']
  },
  {
   id:'vision', year:'2012', label:'分层识图', tag:'深度学习与 AlexNet',
   question:'一堆像素里，怎么认出一张票？',
-  story:'2012 年，AlexNet 在 ImageNet 图像分类比赛中大幅降低了错误率。它用大量带标签的图片训练了多层神经网络。',
-  principle:'前几层能学到边缘等简单特征，后面的层把线索组合起来，帮助判断画面中有什么。这种层层学习的方式叫深度学习。',
-  limit:'认出一张票，还不能证明这张票能入场。',
+  story:'先看几段线，再把它们拼起来。看见两侧的缺口和中间的虚线时，你能猜出这是什么吗？',
+  principle:'2012 年，AlexNet 在图片分类比赛中大幅降低了错误率。它用多层网络学着认图，前几层能找出边缘，后面几层再把线索组合起来。',
+  limit:'看出像电影票，还得验票才知道能不能入场。',
   refs:['alexnet','layers']
  },
  {
   id:'language', year:'2017–2019', label:'预测下文', tag:'Transformer 与 GPT-2',
   question:'同样是“买两张”，后面接什么？',
-  story:'2017 年，研究者提出 Transformer 架构。2019 年公布的语言模型 GPT-2 用它从大量文本里学习怎样接着写。',
-  principle:'注意力机制让模型结合前文里相关的线索。生成时，它预测下一个文字片段，接在原文后，再继续预测。',
-  limit:'读起来很顺的答案，仍然可能写错事实。',
+  story:'“买两张”只说了数量。要猜是哪种票，“影院”这个词就很有用。模型也会给前文的线索分轻重，这叫注意力。',
+  principle:'2017 年，研究者提出了用到注意力的 Transformer 结构。2019 年公布的 GPT-2 用它来续写，每次预测一小段文字，再接着往下写。',
+  limit:'能把句子接得很顺，也可能写错事实。',
   refs:['attention','writing']
  },
  {
   id:'chat', year:'2022', label:'按要求对话', tag:'ChatGPT 与人类反馈',
   question:'怎样让回答更符合你的要求？',
-  story:'2022 年，ChatGPT 开放研究预览。训练人员示范怎样回答，还把同一问题的多个回答排出好坏。',
-  principle:'训练时，系统从这些比较中学会给回答打分，再用评分改进模型。使用时，你的追问会作为本轮上下文，帮助它接着改。',
-  limit:'一次追问能改变眼前的回答，不等于当场重训模型。',
+  story:'你只想先看一眼草稿，它却说“已经通知小林了”。写得再客气，这条回答也没按你的要求做。',
+  principle:'2022 年，ChatGPT 开放试用。训练时，人们写示范，还会比较几种回答。系统从这些选择中学着给回答打分，再用评分改进模型。',
+  limit:'你追问时，它能参照前面的对话改稿，无须重新训练。',
   refs:['feedback']
  },
  {
   id:'reason', year:'2023–2024', label:'看图与推理', tag:'GPT-4 与 o1-preview',
   question:'读出场次，就知道能赶上哪场吗？',
-  story:'2023 年，GPT-4 展示了结合图像和文字的能力。2024 年，o1-preview 展示了在复杂问题上花更多时间推理的方法。',
-  principle:'多模态模型能把图片里的信息和文字要求联系起来。再把场次、路程和提前量放在一起，逐项检查条件。',
-  limit:'截图能证明当时的票价。现在还有没有连座要另查。',
+  story:'18:30 到影院，能看 18:30 那场吗？要答对，除了读出图上的场次，还得记住你要提前 10 分钟到。',
+  principle:'2023 年，GPT-4 展示了结合图片和文字回答问题的能力，这叫多模态。2024 年，o1-preview 展示了怎样花更多时间推理，逐项核对条件。',
+  limit:'图上有票价。想知道有没有连座，还得查余座。',
   refs:['vision','reason']
  },
  {
   id:'agent', year:'2025–2026', label:'自主办事', tag:'ChatGPT agent 与 OpenClaw',
   question:'会推荐电影，怎样才能把票买好？',
-  story:'2025 年，ChatGPT agent 展示了操作网页完成多步任务的能力。2026 年定名的 OpenClaw 展示了从聊天软件接任务的另一种方式。',
-  principle:'Agent 是能围绕目标办事的助手。模型提出下一步，程序按权限调用工具，把结果交回模型。情况变了，就调整计划或请人决定。',
-  limit:'筛票可以靠固定规则。这里还让模型根据结果决定下一步。',
+  story:'你定时间和预算。助手查票、算总价，条件有冲突就停下来问你。这种能用工具分步办事的助手叫 Agent。',
+  principle:'2025 年，ChatGPT agent 展示了操作网页完成任务的能力。2026 年定名的 OpenClaw 让人们能从聊天软件给助手派活。',
+  limit:'助手可以提建议。加预算和下单，得由你拍板。',
   refs:['agent','openclaw','loop']
- }
+ },
+ localLessons[0]
 ];
-const eraIndex=()=>Math.max(0,aiMilestones.findIndex(item=>location.hash==='#intro/0/history/'+item.id));
+const historyPages=[...aiMilestones,...localLessons.slice(1)];
+const eraIndex=()=>Math.max(0,historyPages.findIndex(item=>location.hash==='#intro/0/history/'+item.id));
 const eraDiagram=[
  '<rect x="3" y="3" width="22" height="15" rx="2"/><path d="M8 8l3 3-3 3m6 0h5M14 18v5M8 23h12"/>',
  '<path d="M3 4v20h22M7 20L23 6"/><circle cx="8" cy="11" r="2"/><circle cx="17" cy="16" r="2"/><circle cx="18" cy="5" r="2"/>',
@@ -3431,7 +3688,8 @@ const eraDiagram=[
  '<rect x="2" y="16" width="6" height="8" rx="1"/><rect x="11" y="16" width="6" height="8" rx="1"/><path d="M21 16h5v8h-5M5 12C5 1 23 1 23 12M14 12q4-8 9 0"/>',
  '<path d="M4 3h14q2 0 2 2v10H9l-6 4V5q0-2 1-2zM22 9h3v4m0 1v11l-5-4h-8v-3M8 8h7m-7 3h4"/>',
  '<rect x="2" y="4" width="24" height="20" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M3 21l7-6 4 4 5-7 6 7"/>',
- '<path d="M3 5h15l-3-3m3 3-3 3M3 5v14q0 4 5 4h5M23 9v4M11 16l5 5 10-10"/>'
+ '<path d="M3 5h15l-3-3m3 3-3 3M3 5v14q0 4 5 4h5M23 9v4M11 16l5 5 10-10"/>',
+ '<rect x="2" y="4" width="24" height="16" rx="2"/><path d="M10 25h8m-4-5v5M7 15v-3m5 3V8m5 7v-5m5 5V7"/>'
 ];
 
 function eraStrip(print=false){
@@ -3450,22 +3708,25 @@ function historyOverview(){
   <section class="movieChapter" hidden>${openingLead}${evolutionFigure()}</section>`;
 }
 function historyPanel(index){
- const item=aiMilestones[index],next=aiMilestones[index+1],prev=aiMilestones[index-1];
+ const item=historyPages[index],next=historyPages[index+1],prev=historyPages[index-1];
+ const part=localLessons.indexOf(item);
+ const counter=part>0?('实验 '+part+' / '+(localLessons.length-1)):((index+1)+' / '+aiMilestones.length);
  return `<div class="eraSpread">
    <article class="eraReading">
-    <div class="eraByline">${item.year}　${item.tag}</div>
+    <div class="eraByline">${item.year||'动手试一试'}　${item.tag}</div>
     <h2 tabindex="-1" id="eraQuestion">${item.question}</h2>
     <p>${item.story}</p><p>${item.principle}</p>
     <p class="eraLimit">${item.limit}</p>
+    ${part<0?'':localNav(item)}
    </article>
-   <div class="eraLab" data-lab="${item.id}">${eraExperiment(item.id)}</div>
+   <div class="eraLab" data-lab="${item.id}">${part<0?eraExperiment(item.id):showLocalLab(item)}</div>
   </div>
   <div class="eraBelow">
    <div class="eraSources"><b>出处</b> ${item.refs.map(k=>introSource(...historyRefs[k])).join(' ')}</div>
    <nav class="eraTurns" aria-label="按时间前后翻阅">
     ${prev?`<button data-era="${prev.id}">← 上一步</button>`:''}
-    <span>${index+1} / ${aiMilestones.length}</span>
-    ${next?`<button data-era="${next.id}">下一步 · ${next.label} →</button>`:'<button data-era="rules">回顾第一步 ↺</button>'}
+    <span>${counter}</span>
+    ${next?`<button data-era="${next.id}">${part===0?'做实验':'下一步'} · ${next.label} →</button>`:'<button data-era="rules">回顾第一步 ↺</button>'}
    </nav>
   </div>`;
 }
@@ -3479,9 +3740,10 @@ function showOpeningEntry(){
  if(movie)return;
  const index=eraIndex();
  const panel=host.querySelector('#historyStage');
- if(panel.dataset.eraId===aiMilestones[index].id)return;
- panel.dataset.eraId=aiMilestones[index].id;
- host.querySelectorAll('.eraStrip button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+ if(panel.dataset.eraId===historyPages[index].id)return;
+ panel.dataset.eraId=historyPages[index].id;
+ const marker=Math.min(index,aiMilestones.length-1);
+ host.querySelectorAll('.eraStrip button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===marker)));
  panel.innerHTML=historyPanel(index);
  if(panel.dataset.eraId==='language')predictWords(panel,false);
 }
@@ -3509,7 +3771,7 @@ function enterCinema(departure,budget=80){
  const active=host.querySelector('[data-evolution-step][aria-expanded="true"]');
  if(active)setInlineCase(active,false);
  refreshMoviePlan(host.querySelector('[data-evolution-map]'));
- history.pushState({eraOrigin:aiMilestones[eraIndex()].id},'',departure==null?evolutionOverviewHash:evolutionOverviewHash+'/openclaw');
+ history.pushState({eraOrigin:historyPages[eraIndex()].id},'',departure==null?evolutionOverviewHash:evolutionOverviewHash+'/openclaw');
  showOpeningEntry();
  if(departure!=null)return openEvolutionDetail('openclaw',host.querySelector('[data-evolution-step="openclaw"]'),true);
  host.querySelector('h1').focus({preventScroll:true});
@@ -3543,7 +3805,7 @@ function eraExperiment(id){
     <div><span>实际评分</span><i><em style="width:100%"></em></i><b>5 分</b></div>
    </div>
    <div class="trialButtons">${labButton('train','按误差调整一次')}${labButton('reset','重来')}</div>
-   <div class="labReply" role="status">差 4 分。每轮往正确方向走一半，看看误差怎么变。这里只演示一个数的调整。</div>`;
+   <div class="labReply" role="status">先猜一猜，1 分往 5 分走一半，会到几分？这里只练一个数字。</div>`;
  case 'vision':
   return caption('层层组合，看看画面里有什么')+`
    <div class="featureDiagram" data-level="1">
@@ -3561,9 +3823,9 @@ function eraExperiment(id){
    <div class="trialButtons">${labButton('cinema','去影院',true)}${labButton('station','去火车站')}</div>
    <div class="sentence">我们要去<b>影院</b>，先买两张<span>……</span></div>
    <div class="tokenBars" role="status"></div>
-   <div class="labReply">这里仅比较两个候选词，百分比是教学示意。实际生成时，一个词可能拆成几个片段。</div>`;
+   <div class="labReply">百分比是为了演示而设的。试着换个地点，看哪个词更可能接在后面。</div>`;
  case 'chat':
-  return caption('当一次训练员，选出更符合要求的一句')+`
+  return caption('帮 AI 挑出更合要求的回答')+`
    <div class="labPrompt">“约小林周六看电影。只写邀请，先别发。”</div>
    <div class="trialButtons stacked">${labButton('sent','好，我已经通知小林了。')}${labButton('draft','小林，周六一起去看场电影吗？')}</div>
    ${reply}`;
@@ -3686,14 +3948,16 @@ document.addEventListener('click',e=>{
  }
  if(b.dataset.trial)return tryExperiment(b);
  if(b.dataset.era || b.dataset.backHistory){
-  const item=aiMilestones.find(m=>m.id===(b.dataset.era || b.dataset.backHistory));
+  const item=historyPages.find(m=>m.id===(b.dataset.era || b.dataset.backHistory));
   if(item)turnEra(item,!b.closest('.eraStrip'));
  }
 });
 document.addEventListener('keydown',e=>{
  if(e.isComposing || e.target.tagName==='INPUT' || e.altKey || e.metaKey || e.ctrlKey || !e.target.closest?.('.aiHistory') || !['ArrowRight','ArrowLeft'].includes(e.key))return;
  e.preventDefault();
- const item=aiMilestones[eraIndex()+(e.key==='ArrowRight'?1:-1)];
+ const strip=e.target.closest('.eraStrip');
+ const i=strip?Math.min(eraIndex(),aiMilestones.length-1):eraIndex();
+ const item=(strip?aiMilestones:historyPages)[i+(e.key==='ArrowRight'?1:-1)];
  if(item)turnEra(item,!e.target.closest('.eraStrip'));
 });
 
@@ -4647,7 +4911,7 @@ function viewButtons(n) {
  return '<nav class="componentViews" aria-label="组件拆解视图">'+componentViews.map(i=>btn(plateNames[i],'intro:'+i,sel(i===n),'aria-pressed="'+(i===n)+'"')).join('')+'</nav>';
 }
 const coaching=[
- ['从会接话到能办事，机器多学会了什么？','请同事把“我想看喜剧”换成“来部好笑的吧”。意思差不多，为什么程序接不上了？沿时间线看人写规则、机器从例子学习，再看模型如何根据前文续写。','在影院和火车站之间切换。能猜到“电影票”就知道有没有连座吗？让大家先判断截图能证明什么，再请工具查票。','两张票只有 75 元预算，早场又赶不上。让学员改变一个条件，最后核对订单号和消息回执。接着到第一部分，看同样的判断如何用在广告制作里。'],
+ ['从会接话到能办事，机器多学会了什么？','请同事把“我想看喜剧”换成“来部好笑的吧”。意思差不多，为什么程序接不上了？沿时间线看人写规则、机器从例子学习，再看模型如何根据前文续写。','在影院和火车站之间切换。能猜到“电影票”就知道有没有连座吗？让大家先判断截图能证明什么，再请工具查票。','两张票预算 75 元，早场又赶不上。让学员改一个条件，再核对订单号和消息回执。最后看“电脑跑 AI”，把数学题换成科学题。千问的名次怎么变了？如果要请 AI 写一条广告，你会出什么题来选模型？'],
  ['谁提议，谁执行，谁拍板？','编导要做一条 15 秒通勤杯广告。沿全景图找出模型的搜索请求，再点工具的回执，看装包镜头有几秒。','原计划要 8 秒，工具只查到 6 秒。这两秒交给谁定？','打开两轮执行演示，等编导确认 B 稿，核对字幕从第 9 秒进入第三镜。剪辑拿到分镜和字幕后，转到第二部分，看同一单用到哪些星邦能力。'],
  ['同一条通勤杯广告，在星邦去哪办？','回到刚才的装包镜头。依次问同事：挑片的方法放哪里？350 mL 出自哪份规格？有素材编号后，谁能取原片？','如果编导另行批准付费补图，到哪里查工具记录，到哪里查模型用量？','打开对应系统看任务与返回物，再选一条接入路径。请大家用自己的项目说出要带哪份材料、取哪个文件、等谁确认。'],
  ['拿同一句挑片需求问三次','先看 Skill 写了什么方法，再问“017 号镜头够剪 8 秒吗？”点 MCP，看媒体服务怎样把实测时长交回工作台。最后拆开插件，比较安装内容。','模型说镜头有 6 秒，这个数字是谁读出来的？','媒体服务运行探测程序。让大家指出哪一步只拿到了工具说明，哪一步才拿到 6 秒的回执。'],

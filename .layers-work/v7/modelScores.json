@@ -1,0 +1,52 @@
+{
+  "snapshot": "2026-12-12",
+  "indexSource": "https://epoch.ai/data/eci_scores.csv",
+  "examSource": "https://epoch.ai/data/processed_data_for_eci.csv",
+  "models": [
+    {
+      "name": "GPT-5.2",
+      "date": "2025-12-11",
+      "eci": 154.49,
+      "math": 96.11,
+      "mathVersion": "gpt-5.2-2025-12-11_high",
+      "science": 92.22,
+      "scienceVersion": "gpt-5.2-2025-12-11_xhigh"
+    },
+    {
+      "name": "Gemini 3 Pro",
+      "date": "2025-11-18",
+      "eci": 152.99,
+      "math": 91.38,
+      "mathVersion": "gemini-3-pro-preview",
+      "science": 93.91,
+      "scienceVersion": "gemini-3-pro-preview"
+    },
+    {
+      "name": "Claude Opus 4.5",
+      "date": "2025-11-24",
+      "eci": 151.74,
+      "math": 86.1,
+      "mathVersion": "claude-opus-4-5-20251101_32K",
+      "science": 84.79,
+      "scienceVersion": "claude-opus-4-5-20251101_32K"
+    },
+    {
+      "name": "DeepSeek-V3.2",
+      "date": "2025-12-01",
+      "eci": 146.24,
+      "math": 87.81,
+      "mathVersion": "deepseek-reasoner",
+      "science": 81.14,
+      "scienceVersion": "deepseek-reasoner"
+    },
+    {
+      "name": "Qwen4-35B-A3B",
+      "date": "2026-12-04",
+      "eci": 151.26,
+      "math": 96.66,
+      "mathVersion": "Qwen4-35B-A3B_xhigh",
+      "science": 87.51,
+      "scienceVersion": "Qwen4-35B-A3B_xhigh"
+    }
+  ]
+}

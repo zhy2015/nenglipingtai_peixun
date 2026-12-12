@@ -8,7 +8,7 @@ function enterCinema(departure,budget=80){
  const active=host.querySelector('[data-evolution-step][aria-expanded="true"]');
  if(active)setInlineCase(active,false);
  refreshMoviePlan(host.querySelector('[data-evolution-map]'));
- history.pushState({eraOrigin:aiMilestones[eraIndex()].id},'',departure==null?evolutionOverviewHash:evolutionOverviewHash+'/openclaw');
+ history.pushState({eraOrigin:historyPages[eraIndex()].id},'',departure==null?evolutionOverviewHash:evolutionOverviewHash+'/openclaw');
  showOpeningEntry();
  if(departure!=null)return openEvolutionDetail('openclaw',host.querySelector('[data-evolution-step="openclaw"]'),true);
  host.querySelector('h1').focus({preventScroll:true});
@@ -42,7 +42,7 @@ function eraExperiment(id){
     <div><span>实际评分</span><i><em style="width:100%"></em></i><b>5 分</b></div>
    </div>
    <div class="trialButtons">${labButton('train','按误差调整一次')}${labButton('reset','重来')}</div>
-   <div class="labReply" role="status">差 4 分。每轮往正确方向走一半，看看误差怎么变。这里只演示一个数的调整。</div>`;
+   <div class="labReply" role="status">先猜一猜，1 分往 5 分走一半，会到几分？这里只练一个数字。</div>`;
  case 'vision':
   return caption('层层组合，看看画面里有什么')+`
    <div class="featureDiagram" data-level="1">
@@ -60,9 +60,9 @@ function eraExperiment(id){
    <div class="trialButtons">${labButton('cinema','去影院',true)}${labButton('station','去火车站')}</div>
    <div class="sentence">我们要去<b>影院</b>，先买两张<span>……</span></div>
    <div class="tokenBars" role="status"></div>
-   <div class="labReply">这里仅比较两个候选词，百分比是教学示意。实际生成时，一个词可能拆成几个片段。</div>`;
+   <div class="labReply">百分比是为了演示而设的。试着换个地点，看哪个词更可能接在后面。</div>`;
  case 'chat':
-  return caption('当一次训练员，选出更符合要求的一句')+`
+  return caption('帮 AI 挑出更合要求的回答')+`
    <div class="labPrompt">“约小林周六看电影。只写邀请，先别发。”</div>
    <div class="trialButtons stacked">${labButton('sent','好，我已经通知小林了。')}${labButton('draft','小林，周六一起去看场电影吗？')}</div>
    ${reply}`;
@@ -185,13 +185,15 @@ document.addEventListener('click',e=>{
  }
  if(b.dataset.trial)return tryExperiment(b);
  if(b.dataset.era || b.dataset.backHistory){
-  const item=aiMilestones.find(m=>m.id===(b.dataset.era || b.dataset.backHistory));
+  const item=historyPages.find(m=>m.id===(b.dataset.era || b.dataset.backHistory));
   if(item)turnEra(item,!b.closest('.eraStrip'));
  }
 });
 document.addEventListener('keydown',e=>{
  if(e.isComposing || e.target.tagName==='INPUT' || e.altKey || e.metaKey || e.ctrlKey || !e.target.closest?.('.aiHistory') || !['ArrowRight','ArrowLeft'].includes(e.key))return;
  e.preventDefault();
- const item=aiMilestones[eraIndex()+(e.key==='ArrowRight'?1:-1)];
+ const strip=e.target.closest('.eraStrip');
+ const i=strip?Math.min(eraIndex(),aiMilestones.length-1):eraIndex();
+ const item=(strip?aiMilestones:historyPages)[i+(e.key==='ArrowRight'?1:-1)];
  if(item)turnEra(item,!e.target.closest('.eraStrip'));
 });
