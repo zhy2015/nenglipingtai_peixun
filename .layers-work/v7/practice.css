@@ -109,7 +109,13 @@ body:has(#app .practice),body:has(#app .practice) main { background: white; }
 .practiceBrief > div { padding: 1rem; border-top: 1px solid #c6dcd3; background: #f4f9f6; }
 .practiceBrief dt { font-size: 1rem; color: #456259; }
 .practiceBrief dd { font-size: 1.34rem; margin: .25rem 0 0; font-weight: 600; }
-.practiceDraft { display: grid; gap: .82rem; }
+.practiceReceipt { margin-top:.7rem; padding:.74rem 1rem; display:grid; gap:.15rem; background:#e6f1ed; border-left:3px solid #20614e; color:#174c3f }
+.practiceReceipt span { font-weight:580; font-size:1.12rem }
+.practiceDraft { display: grid; gap: .68rem; grid-template-columns:minmax(0,1fr) }
+.practiceDraft .briefRole,.practiceDraft .briefRole label { display:flex; align-items:center; gap:.7rem; flex-wrap:wrap }
+.briefRole select { background:white; min-height:44px; padding:0 .65rem; font:inherit; font-size:max(16px,1rem); color:#193b36; border:1px solid #95abab; border-radius:.4rem }
+.practiceDraft .briefRole button { padding-inline:.74rem; font-size:1rem; color:#155141 }
+.practiceDraft .briefCheck { color:#4a5d6c; font-size:1rem }
 .practiceDraft label { display: grid; gap: .18rem; font-weight: 640; }
 .practiceDraft input {
   min-width: 0;

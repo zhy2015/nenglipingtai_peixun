@@ -29,6 +29,22 @@ function outingLandscape(weather){
   ${rain?'<g stroke="#f8fdff" stroke-width="2.7" stroke-linecap="round">'+Array.from({length:32},(_,i)=>`<path d="M${(i*59)%380} ${60+(i*29)%106}l-4 10"/>`).join('')+'</g>':''}
  </svg>`;
 }
+// The transfer check uses the film the class has already seen.
+const clipRoles=[
+ {name:'Skill',question:'团队希望 AI 每次都先看动作，再核对时长。可以把这套做法写成什么？',reason:'Skill 能保存反复使用的做法，和班长的郊游清单一样。'},
+ {name:'MCP',question:'工作台和素材服务按同一种协议发请求、收结果。本例用的协议叫什么？',reason:'MCP 约定两边怎样收发消息。用它可以接天气服务，也可以接素材服务。'},
+ {name:'素材工具',question:'工作台显示“017 号镜头长 6 秒”。这个数字是谁读文件量出来的？',reason:'素材工具读取文件，量出时长。和天气服务提供预报是同一个道理。'}
+];
+function clipRoleCheck(){
+ return `<details class="outingCheck">
+   <summary>换成剪辑，你能分清这三件事吗？</summary>
+   ${clipRoles.map(({question},i)=>`<div class="outingQuestion" data-role-check="${i}">
+    <p id="clip-check-${i}">${i+1}. ${question}</p>
+    <div role="group" aria-labelledby="clip-check-${i}">${clipRoles.map(({name},j)=>`<button type="button" data-role-answer="${j}" aria-pressed="false">${name}</button>`).join('')}</div>
+    <p role="status"></p>
+   </div>`).join('')}
+  </details>`;
+}
 function showOuting(initial){
  const picker=(key,labels)=>labels.map((label,i)=>`<button type="button" data-${key}="${i}">${label}</button>`).join('');
  const choices=['带雨伞','带帽子','先查天气'].map((label,i)=>{
@@ -67,12 +83,12 @@ function showOuting(initial){
    </div>
   </div>
   <div class="outingBridge">
-   <p><b>换回广告</b>　<span></span></p>
+   ${clipRoleCheck()}
    <button type="button" data-swap></button>
   </div>
   <div class="outingNotes">
    <span>天气为虚构数据，查询不联网</span>
-   <div>${introSource('Agent Skills 官方说明','https://agentskills.io/home')} ${introSource('MCP 官方示例','https://modelcontextprotocol.io/docs/learn/server-concepts')}</div>
+   <div>${introSource('Agent Skills 官方说明','https://agentskills.io/home')} ${introSource('MCP 官方天气示例','https://modelcontextprotocol.io/docs/develop/build-server')}</div>
   </div>
  </section>`);
  const lab=modal.querySelector('.outingLab'),find=s=>lab.querySelector(s);
@@ -94,7 +110,10 @@ function showOuting(initial){
   response.dataset.retry=String(answer!==null&&answer!==given);
   const reasons=['预报有雨，按清单提醒大家带伞。','预报是晴天，按同一份清单提醒大家带帽子。','没有天气信息，先查预报，再决定带什么。'];
   const hints=['预报说有小雨，清单上雨天对应哪一件？','已经知道是晴天了，再看一眼晴天那条。','没给预报，既可能晴也可能下雨。先弄清哪件事？'];
-  response.textContent=answer===null?(fromService?(given===2?'刚才没查到预报，能直接判断晴雨吗？':'刚查到的预报已填好。试着按原来的清单选一次。'):'先选一次，再换个天气试试同一份清单。'):answer===given?'选对了。'+reasons[given]:hints[given];
+  const prompt=fromService
+   ? (given===2?'刚才没查到预报，能直接判断晴雨吗？':'刚查到的预报已填好。试着按原来的清单选一次。')
+   : '先选一次，再换个天气试试同一份清单。';
+  response.textContent=answer===null?prompt:answer===given?'选对了。'+reasons[given]:hints[given];
   find('[data-request]').textContent='问　'+place.city+' · 明天';
   find('[data-reply]').textContent=!queried?'等待查询':city===2?'未收到回复':'回　'+place.reply;
   find('.outingRoute').dataset.sent=String(queried&&city!==2);
@@ -102,29 +121,42 @@ function showOuting(initial){
   find('[data-result]').textContent=!queried?'先查一次。再换个城市，看预报会不会跟着变。':
    city===2?'没有收到预报。不能当成晴天，得重试或问班长要预报。':
    '“'+place.reply+'”来自天气服务。MCP 约定消息怎么传，Skill 说明拿到预报后怎么选。试试苏州。';
-  find('.outingBridge span').textContent=skill?'把“先看动作，再核对时长”写成 Skill，下一条广告还能用。':'工作台也能按 MCP 问素材工具。017 号镜头有 6 秒，这个数是工具量的。';
   find('[data-swap]').textContent=skill?'没预报？看 MCP 怎么查 →':queried&&city!==2?'用这份预报试试 Skill →':'看 Skill 怎么选 →';
  }
+ find('.outingCheck').addEventListener('toggle',event=>{
+  if(event.target.open)find('.outingQuestion').scrollIntoView({block:'center'});
+ });
  lab.addEventListener('click',event=>{
   const button=event.target.closest('button');
   if(!button)return;
   const d=button.dataset;
   if(d.a)return;
+  if('roleAnswer' in d){
+   const row=button.closest('[data-role-check]'),status=row.querySelector('[role=status]');
+   const chosen=Number(d.roleAnswer),expected=Number(row.dataset.roleCheck);
+   row.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   status.dataset.correct=String(chosen===expected);
+   status.textContent=(chosen===expected?'选对了。':'再想想。')+clipRoles[chosen].reason;
+   status.scrollIntoView({block:'nearest'});
+   return;
+  }
   if(d.outing||'swap' in d){
    const next=d.outing||(view==='skill'?'mcp':'skill');
    if(next===view)return;
    view=next;
    bookmarkArchPanel(view==='skill'?'skillStructure':'mcpTool');
-   if(view==='skill' && queried){
-    given=city;answer=null;fromService=true;
+   if(view==='skill'){
+    // Carry only the current city's reply. No request means the forecast is unknown.
+    given=queried?city:2;
+    answer=null;
+    fromService=queried;
    }
-   if(view==='mcp' && given===2){queried=false}
    paint();
    if('swap' in d)find('[data-outing="'+view+'"]').focus({preventScroll:true});
    modal.scrollTop=0;
    return;
   }
-  if('forecast' in d){given=Number(d.forecast);answer=null;fromService=false}
+  if('forecast' in d){given=Number(d.forecast);answer=null;fromService=false;queried=false}
   if('pack' in d)answer=Number(d.pack);
   if('city' in d){city=Number(d.city);queried=false}
   if('query' in d)queried=true;

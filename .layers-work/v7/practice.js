@@ -41,20 +41,24 @@ const agentPractice = [
 const companyPractice = [
  {
   title:'剪辑只有预览，去哪儿取原片？',
-  lead:'你仍在工作台交代任务。星邦 AI 底座把团队做法、项目资料、业务工具和模型接进来。需要哪项服务，就按项目权限调用哪一项。',
+  lead:'离交片还有半小时。剪辑点开 017，能播放，下载键却是灰的。你让助手先办哪件事？',
   scene:'剪辑交接单 · 15 秒通勤杯广告',
-  brief:[['已交付','B 稿分镜表、字幕'],['地铁装包镜头','CLIP-017 · 6 秒，只能预览'],['还缺什么','原片，需用公司接入的取片工具申请']],
-  ask:'要让助手申请取片，需要哪项服务？', answer:2,
+  brief:[['已交付','B 稿分镜表、字幕'],['地铁装包镜头','CLIP-017 · 6 秒，只能预览'],['剪辑留言','我能看到动作，但还没有能导入剪辑软件的原片。']],
+  ask:'怎样知道这次能不能取到原片？', answer:2,
+  actions:['再看一遍挑片步骤','找到分镜表里的编号','用项目账号申请下载','查模型还剩多少额度'],
+  provider:'素材服务',receipt:'017 下载申请 · 预览已开通，原片待授权',
   hint:'取文件要调用素材工具，还得检查项目权限。',
   result:'工具可以调用，原片还要等授权',
-  feedback:'xbentry 核对工具权限，再由素材服务核对下载权限。这里只拿到预览，交接单要写“原片待授权”，请项目负责人协调开通。'
+  feedback:'xbentry 核对调用工具的权限，素材服务核对原片下载权限。这里只能预览，告诉剪辑“原片待授权”，请项目负责人协调开通。'
  },
  {
   title:'旧广告写了“保温 12 小时”，新稿能用吗？',
   lead:'投放同事想沿用上次的卖点。旧广告用的是 A 款，这次拍的是 B 款。需要给编导一份能核对的依据。',
   scene:'口播待核 · B 款橙色通勤杯',
   brief:[['旧广告 · A 款','保温 12 小时'],['待审口播 · B 款','“350 毫升，保温 12 小时。”'],['编导要求','两个数字都要标出本款资料的出处']],
-  ask:'去哪儿找 B 款的规格原文？', answer:1,
+  ask:'交稿前，你让助手拿什么回来？', answer:1,
+  actions:['卖点文案的写作方法','B 款规格表原文','旧款广告的高清原片','上次写稿的模型账单'],
+  receipt:'B 款规格表 · 容量 350 毫升，未列保温时长',
   hint:'这里要核对商品事实，得找当前型号的资料。',
   result:'保留容量，保温时长待核',
   feedback:'AssetHub 查到的 B 款规格表只支持 350 毫升。删去“保温 12 小时”，等客户补齐依据后再写。'
@@ -64,7 +68,9 @@ const companyPractice = [
   lead:'团队发现，光搜“杯子”会找到很多拿杯的镜头。想把这次选中装包动作的方法留给下个项目。',
   scene:'剪辑经验 · 可复用的挑片标准',
   brief:[['第一步 · 看场景','是否在地铁上？'],['第二步 · 看动作','能否看见杯子完整放入侧袋？'],['第三步 · 核对交付要求','竖屏吗？有几秒能用？']],
-  ask:'去哪儿找团队审核过的这套做法？', answer:0,
+  ask:'下个项目该给新剪辑留什么？', answer:0,
+  actions:['团队审核过的挑片清单','本款杯子的规格表','上次的下载权限记录','这条广告的模型用量'],
+  receipt:'挑片清单 · 对场景 → 看完整动作 → 核画幅和时长',
   hint:'下次要复用的是挑片步骤和判断标准。',
   result:'把挑片经验变成可复用的步骤',
   feedback:'SkillBox 保存团队审核过的挑片方法（Skill）。剪辑照着步骤挑，时长仍由工具查，原片仍需单独授权。'
@@ -74,10 +80,12 @@ const companyPractice = [
   lead:'前面的 B 稿没花钱补图。另做一张海报时，编导批准生成一张图。假设这次工具和模型都走了公司的网关。',
   scene:'海报补图 · 费用核对单',
   brief:[['审批单','同意生成一张海报底图'],['工具记录','设计同事已发起补图请求'],['财务待核','实际用了哪个模型？用量和费用各是多少？']],
-  ask:'去哪儿核对这次模型的用量和费用？', answer:3,
+  ask:'财务要对账，你让设计交哪份记录？', answer:3,
+  actions:['海报制作步骤','海报的尺寸要求','谁点了生成按钮','该次请求的模型账单'],
+  receipt:'补图请求 018 · 示例图像模型，1 张，0.20 元',
   hint:'谁发起了补图和模型花了多少钱，分开查。',
   result:'一次补图可以留下两处记录',
-  feedback:'在 exec-gateway 查模型用量和费用，在 xbentry 查谁调了工具。按请求编号核对结算，两处都有记录也可能只收了一笔钱。'
+  feedback:'在 exec-gateway 查模型用量和费用。用同一个请求编号在 xbentry 查谁调了工具。这里有两条记录，只计一次补图费。'
  },
  {
   title:'换成风扇广告，你会怎样交代助手？',
@@ -93,7 +101,6 @@ const companyPractice = [
  }
 ];
 const practiceParts = {1:agentPractice, 2:companyPractice};
-const serviceUses = ['团队做法','项目资料','工具权限与调用','模型用量与费用'];
 const serviceHints = ['SkillBox 提供做事的方法。','AssetHub 提供有出处的项目资料。','xbentry 管工具权限和调用记录。','exec-gateway 记录公司模型网关的用量和费用。'];
 
 function practiceRoute() {
@@ -135,7 +142,9 @@ function practiceEvidence(q) {
   '<p class="practiceRecord">'+esc(q.approvedRecord && !gap?q.approvedRecord:q.record)+'</p>';
 }
 function practiceFigure(q) {
- return '<figcaption>'+esc(q.scene)+'</figcaption>'+practiceEvidence(q);
+ const receipt=q.receipt && practiceSolved() ?
+  '<div class="practiceReceipt"><b>模拟记录 · '+esc(q.provider||domains[q.answer][4])+'</b><span>'+esc(q.receipt)+'</span></div>':'';
+ return '<figcaption>'+esc(q.scene)+'</figcaption>'+practiceEvidence(q)+receipt;
 }
 
 function practiceFeedback(q, choice) {
@@ -153,7 +162,7 @@ function practiceFeedback(q, choice) {
 }
 function practicePage() {
  const q=practiceQuestion(), part=S.plate, index=S.exercise, count=practiceParts[part].length;
- const choices=q.choices ? q.choices.map(esc) : serviceUses.map((use,i)=>esc(use)+'<small>'+esc(domains[i][4])+'</small>');
+ const choices=(q.choices||q.actions).map(esc);
  const selected=practiceSelection();
  const slot=segments[part===1?'ad':q.writeBrief?'fan':'company'];
  return '<section class="frame practice" data-practice="'+part+'">'+
@@ -184,7 +193,7 @@ function answerPractice(i) {
  S.practiceAnswers[practiceRoute()]=i;
  remember();
  controls.forEach((button,n)=>button.setAttribute('aria-pressed',String(n===i)));
- if(q.approvedRecord)$('app').querySelector('.practice figure').innerHTML=practiceFigure(q);
+ if(q.approvedRecord||q.receipt)$('app').querySelector('.practice figure').innerHTML=practiceFigure(q);
  const feedback=$('app').querySelector('[data-practice-feedback]');
  feedback.dataset.solved=String(practiceSolved());
  feedback.innerHTML=practiceFeedback(q,i);
@@ -196,21 +205,47 @@ function answerPractice(i) {
 
 // Keep personal practice text out of the saved lecture state and the URL.
 function writePracticeBrief() {
- const fields=[
-  ['要完成什么？','为新款风扇写一条 15 秒广告'],
-  ['依据哪份资料？','新款规格表，旧广告只参考节奏'],
-  ['最后交给我什么？','带时间码的分镜表和字幕文件'],
-  ['什么情况要先问我？','卖点没有出处，或补图要花钱']
- ];
- show('我的任务单','<div class="practiceDraft"><p>换成你明天要做的一件事。用脱敏内容练习，填完四项后可以下载。内容只在本页处理。</p>'+
-  fields.map(([question,example])=>'<label>'+esc(question)+'<input type="text" autocomplete="off" placeholder="例如，'+esc(example)+'"></label>').join('')+
-  '<p class="practicePrompt"></p><button type="button" class="primary" disabled>下载任务单 TXT</button></div>');
- const draft=modal.querySelector('.practiceDraft'), preview=draft.querySelector('.practicePrompt'), save=draft.querySelector('button');
+ const samples={
+  编导:['为新款风扇写一条 15 秒广告','新款规格表，旧广告只参考节奏','带时间码的分镜表和字幕文件','卖点没有出处，或补图要花钱'],
+  设计:['做两版风扇竖版海报草图','本次产品白底图和品牌配色表','两张竖版预览图，标明尺寸','要购买素材或改动品牌标志'],
+  剪辑:['为风扇短片挑三段能用的镜头','已授权的拍摄素材和新版分镜表','镜头编号、起止时间和缺少的画面清单','原片不能下载或要补拍'],
+  投放:['从两条风扇广告里挑一条复测','昨天同一人群的曝光、点击和成交记录','一张对比表和复测建议','需要加预算或调整上线计划']
+ };
+ const fields=['要完成什么？','依据哪份资料？','最后交给我什么？','什么情况要先问我？'];
+ show('我的任务单','<div class="practiceDraft"><p>选一个岗位看例子，或直接写明天的工作。只填脱敏信息，内容留在本页，关窗前记得下载。</p>'+
+  '<div class="briefRole"><label>岗位示例<select>'+Object.keys(samples).map(role=>'<option>'+role+'</option>').join('')+'</select></label>'+
+  '<button type="button" data-brief-sample>试填示例</button></div>'+
+  fields.map(question=>'<label>'+esc(question)+'<input type="text" autocomplete="off"></label>').join('')+
+  '<p class="practicePrompt"></p><p class="briefCheck" role="status"></p>'+
+  '<button type="button" class="primary" data-brief-download disabled>下载任务单 TXT</button></div>');
+ const draft=modal.querySelector('.practiceDraft'), preview=draft.querySelector('.practicePrompt');
+ const save=draft.querySelector('[data-brief-download]'),check=draft.querySelector('.briefCheck');
+ const sample=draft.querySelector('[data-brief-sample]'),role=draft.querySelector('select');
+ const inputs=[...draft.querySelectorAll('input')];
+ function suggest(){
+  inputs.forEach((input,i)=>input.placeholder='例如，'+samples[role.value][i]);
+ }
+ role.addEventListener('change',suggest);
+ sample.addEventListener('click',()=>{
+  inputs.forEach((input,i)=>input.value=samples[role.value][i]);
+  update();
+  inputs[0].focus();
+ });
+ suggest();
  function update() {
-  const values=Array.from(draft.querySelectorAll('input'),input=>input.value.trim().replace(/[。，,.！!？?]+$/,''));
+  const values=inputs.map(input=>input.value.trim().replace(/[。，,.！!？?]+$/,'').trim());
   const [task,source,delivery,stop]=values.map(value=>value||'____');
   preview.textContent='请帮我'+task+'。请参考'+source+'，最后交给我'+delivery+'。如果'+stop+'，先停下来问我。';
-  save.disabled=values.some(value=>!value);
+  const missing=values.findIndex(value=>!value);
+  save.disabled=missing>=0;
+  // Keep this local. A shallow wording check can flag vague answers, never verify a claim.
+  const unclear=values.findIndex(value=>/^(随便|你看着办|不知道|一样|同上|资料|文件|无|待定|都行|做好看点|优化一下|有问题|有需要)$/.test(value));
+  const questions=['做哪件事，给谁用？','哪份资料，哪个版本？','要交几份，什么格式？','哪些决定要先等你同意？'];
+  check.textContent=missing>=0?'第 '+(missing+1)+' 项还没填。'+questions[missing]:
+   unclear>=0?'第 '+(unclear+1)+' 项还可以写具体些。'+questions[unclear]:
+   '四项已填。请同桌指出资料出处和需要等你同意的决定。内容是否准确，要对照原始资料。';
+  sample.disabled=inputs.some(input=>input.value)&&!Object.values(samples).some(row=>row.every((value,i)=>inputs[i].value===value));
+  sample.textContent=sample.disabled?'保留你的填写':'试填示例';
  }
  draft.addEventListener('input',update);
  save.addEventListener('click',()=>download(new Blob(['\ufeff',preview.textContent],{type:'text/plain;charset=utf-8'}),'我的任务单.txt'));

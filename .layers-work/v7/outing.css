@@ -47,9 +47,15 @@ dialog:has(.outingLab)>.topline button{flex:none;background:transparent;color:#f
 .outingRoute i:after{top:auto;right:auto;left:0;bottom:-.38em;transform:rotate(225deg);border-color:#99afa8}
 .outingRoute[data-sent=true] i,.outingRoute[data-sent=true] i:after{border-color:var(--out)}
 .outingLab .outingQuery:hover{background:#0c483a;color:white}
-.outingBridge{display:flex;align-items:center;flex-wrap:wrap;gap:.35em .6em;border-top:1px solid var(--line);padding:.95rem 1.65rem .5rem}
-.outingBridge p{font-size:1em;flex:1 0 100%;margin-bottom:.15rem}
-.outingBridge b{color:var(--out)}
+.outingBridge{display:flex;align-items:center;flex-wrap:wrap;gap:.35em .6em;border-top:1px solid var(--line);padding:.38rem 1.65rem .48rem}
+.outingCheck{flex:1 0 100%;min-width:0}
+.outingCheck summary{font-size:1em;color:var(--out);min-height:44px;padding-block:.45em}
+.outingQuestion{padding:.6em 0;border-top:1px solid var(--line)}
+.outingQuestion>div{display:flex;gap:.45em;margin-top:.42em;flex-wrap:wrap}
+.outingQuestion button[aria-pressed=true]{background:var(--out);color:#fff}
+.outingQuestion:has([data-correct=false]) button[aria-pressed=true]{background:#ffe7c9;color:#7e390c}
+.outingQuestion [role=status]:not(:empty){color:var(--out);font-size:1em;margin-top:.45em}
+.outingQuestion [role=status][data-correct=false]{color:#8b440d}
 .outingBridge button{font-size:.93em;border:0;padding-inline:.5em;color:var(--out);background:#e9f3ee}
 .outingBridge button[data-swap]{color:white;background:var(--out);padding-inline:.85em}
 .outingBridge button[data-swap]:hover{background:#0c483a}

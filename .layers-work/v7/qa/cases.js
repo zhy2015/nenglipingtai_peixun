@@ -263,6 +263,14 @@ function verifyOpening() {
       check(item && [item.request,item.resultTitle,...item.results,item.condition].every(text=>example.innerText.includes(text)),'Incomplete business example for '+id);
       check(!examples.has(example.innerText),'Duplicate example for '+id);
       examples.add(example.innerText);
+      const {answer,why}=item.challenge;
+      const response=example.querySelector('.caseDecision [role=status]');
+      check(response && !response.innerText && example.querySelectorAll('[data-case-choice]').length===2,'A fresh decision for '+id);
+      clickButton('[data-case-choice="'+(1-answer)+'"]',example);
+      check(response.dataset.pass==='false' && response.innerText.includes(why),'Explain the wrong answer in '+id);
+      clickButton('[data-case-choice="'+answer+'"]',example);
+      check(response.dataset.pass==='true' && response.innerText.includes(why),'Explain the correct answer in '+id);
+      check(example.scrollWidth<=example.clientWidth+2,'Example width '+id);
       clickButton('[data-open-action="overview"]',example);
       check(document.activeElement?.dataset.capability===id,'Return focus missing for '+id);
     }

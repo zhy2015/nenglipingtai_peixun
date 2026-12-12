@@ -455,6 +455,16 @@ async function inspectOpening(page, home, activate, directory) {
   await activate(home.locator('[data-open-action="catalog"]'));
   const overview = page.locator('.openingDemo[data-open-step="overview"]');
   assert.equal(await overview.locator('[data-capability]').count(), 12);
+  const example=page.locator('.openingDemo[data-open-step="example"]');
+  for(const [caseName,answer] of [['analyze',1],['code',0],['monitor',1],['handoff',0]]){
+    await activate(overview.locator('[data-capability="'+caseName+'"]'));
+    await activate(example.locator('[data-case-choice="'+(1-answer)+'"]'));
+    const feedback=example.locator('.caseDecision [role=status]');
+    assert.match(await feedback.innerText(),/再想想/);
+    await activate(example.locator('[data-case-choice="'+answer+'"]'));
+    assert.match(await feedback.innerText(),/选对了/);
+    await activate(example.locator('[data-open-action="overview"]'));
+  }
   await activate(overview.locator('[data-open-action="poster"]'));
   await home.waitFor();
   assert(await home.locator('.studyIntro').isVisible());
@@ -503,6 +513,9 @@ async function inspectOuting(page, activate, mobile) {
   for(const [i,value] of ['小雨','晴天','没有收到预报'].entries()){
     await click('[data-city="'+i+'"]');
     assert.equal(await report(),'还没查');
+    await click('[data-swap]');
+    assert.equal(await report(),'没给预报','Do not reuse an earlier forecast for the new city');
+    await click('[data-swap]');
     await click('[data-query]');
     assert.equal(await report(),value);
     await click('[data-swap]');
@@ -512,6 +525,16 @@ async function inspectOuting(page, activate, mobile) {
     assert.match(await dialog.locator('[data-reminder]').innerText(),/选对了/);
     await click('[data-outing="mcp"]');
   }
+  await click('.outingCheck summary');
+  for(const i of [0,1,2]){
+    const row=dialog.locator('[data-role-check="'+i+'"]');
+    const result=row.locator('[role=status]');
+    await activate(row.locator('[data-role-answer="'+((i+1)%3)+'"]'));
+    assert.match(await result.innerText(),/再想想/);
+    await activate(row.locator('[data-role-answer="'+i+'"]'));
+    assert.match(await result.innerText(),/选对了/);
+  }
+  await click('.outingCheck summary');
   await activate(action(dialog,'exhibit:mcpExamples'));
   await at('/mcp/clip');
   await dialog.locator('.mcp-trace').waitFor();
@@ -597,6 +620,10 @@ async function inspectPractice(page, activate, directory) {
     const buttons = main.locator('button[data-a^="answer:"]');
     const count = await buttons.count();
     assert(count >= 3);
+    if(hash.startsWith('2/') && count===4) {
+      assert.doesNotMatch((await buttons.allInnerTexts()).join(''),/SkillBox|AssetHub|xbentry|exec-gateway/);
+      assert.equal(await main.locator('.practiceReceipt').count(),0);
+    }
     if (hash === '1/practice') {
       await page.keyboard.press('ArrowRight');
       assert.equal(new URL(page.url()).hash, '#intro/1/practice');
@@ -614,6 +641,7 @@ async function inspectPractice(page, activate, directory) {
     if (hash === '1/practice/2') assert.equal(await main.locator('.practiceGap').count(), 1);
     await choose(correct);
     assert.match(await feedback.innerText(), evidence);
+    if(hash.startsWith('2/') && count===4)assert.match(await main.locator('.practiceReceipt').innerText(),/模拟记录/);
     assert(await next.isEnabled());
     assert(await main.evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'overflow at ' + hash);
     if (hash === '1/practice/2') {
@@ -646,14 +674,30 @@ async function inspectPractice(page, activate, directory) {
       await click(feedback, 'writeBrief');
       const dialog = page.locator('dialog[open]');
       const fields = dialog.locator('.practiceDraft input');
-      const save = dialog.locator('.practiceDraft button');
+      const save = dialog.locator('[data-brief-download]');
       assert.equal(await fields.count(), 4);
+      const sample=dialog.locator('[data-brief-sample]');
+      const role=dialog.locator('.briefRole select');
+      for(const name of ['设计','剪辑','投放','编导']){
+        await role.selectOption({label:name});
+        await activate(sample);
+        assert.match(await fields.first().inputValue(),/风扇/);
+        assert(await save.isEnabled());
+      }
+      for(const input of await fields.all())await input.clear();
+      await fields.first().fill('写一条耳机广告');
+      await role.selectOption({label:'设计'});
+      assert(await sample.isDisabled());
+      assert.equal(await fields.first().inputValue(),'写一条耳机广告');
       const values = ['写一条耳机广告', '本款耳机说明书', '两版带出处的文案', '续航没有依据'];
       for (const [i, value] of values.entries()) {
         assert(await save.isDisabled());
         await fields.nth(i).fill(value);
       }
       assert(await save.isEnabled());
+      await fields.nth(1).fill('资料');
+      assert.match(await dialog.locator('.briefCheck').innerText(),/哪个版本/);
+      await fields.nth(1).fill(values[1]);
       const brief = await downloadBytes(page, save, activate, '我的任务单.txt', directory);
       assert.equal(brief.toString().trim(), '请帮我写一条耳机广告。请参考本款耳机说明书，最后交给我两版带出处的文案。如果续航没有依据，先停下来问我。');
       assert(!await page.evaluate(() => JSON.stringify(localStorage).includes('本款耳机说明书')));
@@ -785,7 +829,7 @@ async function inspect(browser, url, device, expected, directory) {
     const zip = await downloadBytes(page, action(dialog, 'save:commute-ad.zip'), activate, 'commute-ad.zip', directory);
     assert.equal(sha(zip), expected.zip, device + ': downloaded ZIP SHA-256');
     assert.deepEqual(errors, [], device + ': page errors');
-    console.log(device + ': 180-minute plan, two presenter handoffs, weather Skill and MCP with three outcomes, seven live milestones, self-study and return, three rankings of five models and four home AI experiments, two budget decisions, five movie milestones, all three departure choices, approval and no-show branches, ticket TXT/calendar ICS, four concept cases, eight practice decisions and retries, custom brief TXT, old and new links, both course sections, B-cut CSV/SRT and ZIP passed');
+    console.log(device + ': 180-minute plan, two presenter handoffs, weather Skill and MCP with three outcomes, three clip roles, interactive business cases, seven live milestones, self-study and return, three rankings of five models and four home AI experiments, two budget decisions, five movie milestones, all three departure choices, approval and no-show branches, ticket TXT/calendar ICS, four concept cases, eight practice decisions and retries, custom brief TXT, old and new links, both course sections, B-cut CSV/SRT and ZIP passed');
   } finally {
     await context.close();
   }

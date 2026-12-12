@@ -286,9 +286,20 @@
 .capExample {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
-  gap: clamp(2.1rem, 5vw, 5.25rem);
+  grid-template-rows:auto 1fr;
+  gap:1.15rem clamp(2.1rem, 5vw, 5.25rem);
   align-items: start;
 }
+.capExample .capResponse { grid-row:1/3; grid-column:2 }
+.caseDecision { border-top:1px solid #c3d2cd; padding-top:.8rem; color:var(--opening-ink) }
+.caseDecision h2 { color:#235e50; font-size:1rem; margin:0 0 .35rem }
+.caseDecision p { margin:0; font-size:1.1rem; line-height:1.5 }
+.caseDecision div { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.65rem }
+.caseDecision button { color:#164a40; font-size:1.04rem; border:1px solid #85aba0; min-height:44px; padding:.38rem .7rem }
+.caseDecision button[aria-pressed=true] { color:white; background:#205e4f }
+.caseDecision:has([data-pass=false]) button[aria-pressed=true] { background:#fff3df; color:#844312; border-color:#b26010 }
+.caseDecision [role=status]:not(:empty) { padding:.5rem .7rem; margin-top:.65rem; font-size:1rem; background:#fff3df; color:#844312; border-left:3px solid #b26010 }
+.caseDecision [data-pass=true]:not(:empty) { color:#114a3e; background:#ecf6f0; border-color:#367966 }
 .capRequestText h2,.capCaption {
   color: #496071;
   font-size: 1rem;
@@ -342,7 +353,11 @@
   .caseTrail { gap: .22rem .7rem; }
   .caseTrail .openingSteps { padding-left: .7rem; }
   .openingDemo .capBack { font-size: .97rem; min-height: 42px; }
-  .capExample { grid-template-columns: 1fr; gap: .95rem; }
+  .capExample { grid-template-columns: 1fr; gap: .95rem; grid-template-rows:auto }
+  .capExample .capResponse { grid-column:auto; grid-row:auto }
+  .caseDecision div { gap:.4rem }
+  .caseDecision button { padding-inline:.45rem; font-size:1rem }
+  .caseDecision p { font-size:1.04rem }
   .capRequestText { padding-top: .65rem; }
   .capRequestText blockquote { font-size: 1.25rem; margin-top: .36rem; }
   .capResponse { padding: .76rem 1rem .85rem; }

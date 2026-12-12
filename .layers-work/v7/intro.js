@@ -77,16 +77,34 @@ function capabilityOverview(){
  ).join('');
  return '<button type="button" class="capBack" data-open-action="poster">← 返回开场图</button>'+
   '<div class="capHead"><h1 class="openingTitle" tabindex="-1">12 个业务例子</h1>'+
-  '<p>AI 能帮你读懂资料、做出作品，也能在授权后操作工具。点一项，看它能交付什么。</p></div>'+
+  '<p>选一项看交付示例，再试一个新条件。你会让助手继续做，还是先停下来问清楚？</p></div>'+
   '<div class="capMap">'+groups+'</div>';
+}
+function caseDecision({challenge}){
+ const options=challenge.choices.map((label,i)=>
+  '<button type="button" data-case-choice="'+i+'" aria-pressed="false">'+esc(label)+'</button>'
+ ).join('');
+ return '<section class="caseDecision"><h2>换个条件，你来定</h2>'+
+  '<p id="caseQuestion">'+esc(challenge.question)+'</p>'+
+  '<div role="group" aria-labelledby="caseQuestion">'+options+'</div><p role="status"></p></section>';
+}
+function answerCase(button){
+ const section=button.closest('.caseDecision');
+ const test=openingCapabilities.get(openingLesson.capability).challenge;
+ const result=section.querySelector('[role=status]');
+ section.querySelectorAll('button').forEach(option=>option.setAttribute('aria-pressed',String(option===button)));
+ const pass=Number(button.dataset.caseChoice)===test.answer;
+ result.dataset.pass=String(pass);
+ result.textContent=(pass?'选对了。':'再想想。')+test.why;
+ result.scrollIntoView({block:'nearest'});
 }
 function openingExample(item){
  const sample=item.id==='media'?'<video class="capSample" controls playsinline preload="metadata" aria-label="橙色通勤杯商品卡，3 秒无声教学样片" src="data:video/mp4;base64,'+files['橙色通勤杯-3秒.mp4']+'"></video>':'';
  const exercise=item.id==='write'?'<button type="button" class="openingPrimary" data-open-action="brief">试一次选稿与交付 →</button>':'';
  return backToCapabilities+'<div class="capHead"><h1 class="openingTitle" tabindex="-1">'+esc(item.label)+'</h1></div>'+
   '<div class="capExample"><section class="capRequestText"><h2>你可以这样问</h2><blockquote>'+esc(item.request)+'</blockquote></section>'+
-  '<section class="capResponse"><p class="capCaption">示例结果</p><h2>'+esc(item.resultTitle)+'</h2>'+
-  '<ul>'+item.results.map(line=>'<li>'+esc(line)+'</li>').join('')+'</ul>'+sample+'</section></div>'+
+  '<section class="capResponse"><p class="capCaption">课堂模拟 · 示例结果</p><h2>'+esc(item.resultTitle)+'</h2>'+
+  '<ul>'+item.results.map(line=>'<li>'+esc(line)+'</li>').join('')+'</ul>'+sample+'</section>'+caseDecision(item)+'</div>'+
   '<p class="capCondition">'+esc(item.condition)+'</p>'+exercise;
 }
 const openingStages = [['brief','交需求'],['choose','选开头'],['deliver','收文件']];
@@ -160,6 +178,7 @@ document.addEventListener('click',event=>{
  }
  const button=event.target.closest('.openingDemo button');
  if(!button)return;
+ if(button.hasAttribute('data-case-choice'))return answerCase(button);
  if(button.hasAttribute('data-open-claw-map')){
   return openClawFromPoster(button);
  }
