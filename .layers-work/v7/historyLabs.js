@@ -20,7 +20,7 @@ function labButton(id,copy,on=false){
  return `<button type="button" data-trial="${id}"${on?' aria-pressed="true"':''}>${copy}</button>`;
 }
 function eraExperiment(id){
- const caption=text=>`<div class="labHeading"><span>课堂模拟</span>${text}</div>`;
+ const caption=text=>`<div class="labHeading"><span>课堂模拟</span>${text}${teachingButton(id)}</div>`;
  const reply='<div class="labReply" role="status" aria-live="polite"></div>';
  switch(id){
  case 'rules':

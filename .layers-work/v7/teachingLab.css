@@ -1,0 +1,65 @@
+.labHeading [data-teaching] {
+ display:inline-flex; align-items:center; gap:.42rem; margin-left:auto; flex:none;
+ min-height:44px; padding:.35rem .8rem; background:#103e38; color:#ffdfa7;
+ border:1px solid #edc88c; border-radius:.4rem; font-size:1rem; font-weight:650;
+}
+#modal:has(.aiCompare) {
+ width:min(94vw,61rem); max-height:92vh; max-height:92dvh; padding:0;
+ border:1px solid #c3d2ca; color:#153f38; overscroll-behavior:contain;
+}
+#modal:has(.aiCompare) > .topline {
+ display:flex; flex-flow:row nowrap; align-items:center; justify-content:space-between; top:0; gap:.6rem;
+ padding:.65rem 1.45rem; color:white; background:#103e38;
+}
+#aiCompareTitle { font-size:1.46rem; font-weight:660; line-height:1.4; color:white }
+#modal:has(.aiCompare) > .topline button {
+ flex:none; padding:.35rem .5rem; min-height:44px; color:white; background:transparent; border:none;
+}
+.aiCompare { padding:1rem 1.45rem 1.2rem; font-size:1.07rem; line-height:1.55; overflow-wrap:anywhere }
+.aiMeta,.aiFine { font-size:.94rem; color:#466159 }
+.aiMeta { display:flex; flex-wrap:wrap; gap:0 1rem; margin-top:.3rem }
+.aiTranscript { display:none }
+.aiSlip { display:block; width:min(100%,40rem); margin:1rem auto 0; height:auto }
+.aiPairs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; margin:1rem 0 }
+.aiPair { display:flex; flex-direction:column; gap:.65rem; min-width:0 }
+.aiPair h3 { display:flex; align-items:center; gap:.52rem; font-size:1.13rem }
+.aiPair h3 span {
+ display:inline-grid; place-items:center; width:1.75em; height:1.75em; background:#e1eee5; color:#13463d;
+ border-radius:50%; font-size:.9em;
+}
+.aiPrompt { flex:0 0 auto; color:#263d35 }
+.aiPrompt mark { color:#143931; background:#ffe1a8; font-weight:650; padding:.04rem .12rem }
+.aiRule { color:#3d5850; font-size:.98rem; padding-top:.55rem; border-top:1px solid #bfcec6 }
+.aiRule b { margin-right:.75rem }
+.aiAnswer { flex:1 0 auto; background:#eaf3ee; padding:.8rem 1rem; border-radius:.5rem }
+.aiAnswer b { display:block; font-size:.91rem; color:#366355; margin-bottom:.2rem }
+.aiAnswer p { font-size:1.08rem; white-space:pre-line }
+.aiActions { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap }
+.aiActions button { font-size:1rem; border:1px solid #296457; border-radius:.4rem; min-height:44px }
+.aiActions [data-ask] { background:#154f45; color:white }
+.aiActions button:hover:not(:disabled) { color:#123f35; background:#ffdfa7 }
+.aiActions button:disabled { opacity:.65; cursor:wait }
+.aiNotice { color:#8e4516; font-size:.94rem }
+.aiNotice:empty { display:none }
+.aiCheck { padding:.8rem 1rem; background:#fff5dd; border-left:3px solid #c78234 }
+.aiCheck strong { display:block; margin-bottom:.2rem }
+.aiFine { margin-top:.75rem }
+.aiFine a { color:#174c41; font-weight:600 }
+@supports (grid-template-rows:subgrid) {
+ @media screen and (min-width:761px) {
+  .aiPair { display:grid; grid-row:span 5; grid-template-rows:subgrid; align-content:start }
+  .aiPair:has(.aiRule) { grid-row:span 6 }
+ }
+}
+@media screen and (max-width:760px) {
+ .labHeading [data-teaching] { padding:.28rem .52rem; font-size:.91rem }
+ #modal:has(.aiCompare) > .topline { padding:.55rem .95rem }
+ #aiCompareTitle { font-size:1.1rem }
+ .aiCompare { font-size:1rem; padding:.85rem .95rem }
+ .aiPairs { grid-template-columns:1fr; gap:1rem }
+ #aiCompareTitle { text-wrap:balance }
+ .aiPair { gap:.5rem }
+ .aiPair+.aiPair { border-top:1px solid #c5d4ca; padding-top:.95rem }
+ .aiTranscript { display:block; margin-top:.35rem; font-size:.94rem; color:#475b52 }
+}
+@media print { [data-teaching] { display:none!important } }

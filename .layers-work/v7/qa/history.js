@@ -21,6 +21,16 @@ function verifyHistory(home){
     check(location.hash==='#intro/0/history/'+id && panel.dataset.eraId===id,'Correct chapter '+id);
     check(panel.querySelector('.eraSources a[href^="https://"]') && panel.innerText.includes('课堂模拟'),'Dated history and simulation '+id);
     check(home.scrollWidth<=home.clientWidth+2,'Readable history '+id);
+    if(['rules','language','chat','reason','agent'].includes(id)){
+      clickButton('[data-teaching="'+id+'"]',panel);
+      const reader=document.querySelector('#modal[open]');
+      check(reader && reader.querySelectorAll('.aiAnswer').length===2,'Two recorded answers for '+id);
+      check(reader.innerText.includes('实测回放') && reader.innerText.includes('一起核对'),'Human checks for '+id);
+      check(reader.scrollWidth<=reader.clientWidth+2,'No horizontal scrolling in '+id);
+      if(id==='reason')check(reader.querySelector('.aiSlip').src.startsWith('data:image/png;base64,'),'Actual cinema screenshot');
+      clickButton('[data-a="close"]',reader);
+      check(!reader.open && panel.dataset.eraId===id,'Back to same exercise '+id);
+    }
     if(id==='rules'){
       trigger('miss');check(panel.innerText.includes('请再说一遍'),'Rule misses a synonym');
       trigger('match');check(panel.innerText.includes('你为什么想看喜剧'),'Rule matches again');

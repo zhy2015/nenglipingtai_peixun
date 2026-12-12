@@ -1,0 +1,30 @@
+[Unit]
+Description=AI course fixed teaching exercises
+After=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=training-ai
+StateDirectoryMode=0700
+LoadCredential=gateway:/etc/training-ai/gateway
+ExecStart=/usr/bin/python3 -IB /opt/training-ai/current/relay.py
+UMask=0077
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+LimitCORE=0
+MemoryMax=128M
+TasksMax=48
+
+[Install]
+WantedBy=multi-user.target
