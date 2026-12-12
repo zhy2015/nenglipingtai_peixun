@@ -1,4 +1,4 @@
-const key='xb-training-202612-v6',route=()=>S.mode==='practice'?practiceRoute():S.mode==='intro'?plateRoutes[S.plate]:inBook()?book[S.section].join('/')+(S.section===0?'/'+S.cycle:''):S.mode==='map'?'layers':S.mode==='guide'?guidePath(guide[S.t]):S.mode==='cat'?'platform/'+S.cat:'read/'+[S.i,S.j,S.k].join('.');
+const key='xb-training-202612-v6',route=()=>S.mode==='foundation'?segments.company.path:S.mode==='practice'?practiceRoute():S.mode==='intro'?plateRoutes[S.plate]:inBook()?book[S.section].join('/')+(S.section===0?'/'+S.cycle:''):S.mode==='map'?'layers':S.mode==='guide'?guidePath(guide[S.t]):S.mode==='cat'?'platform/'+S.cat:'read/'+[S.i,S.j,S.k].join('.');
 const idx=name=>guide.findIndex(g=>g.id===name);
 try{let a=JSON.parse(localStorage.getItem(key));if(a)Object.assign(S,a)}catch{}
 const remember=()=>{try{localStorage.setItem(key,JSON.stringify(S))}catch{}};
@@ -8,6 +8,7 @@ function bookPage(t=S.section){let [op,n]=book[t];return ({system:()=>structure(
 function readHash(state=history.state){
  presenting=state?.presenting||null;
  let h=location.hash.slice(1).split('/'),n=h.slice(1).map(Number);
+ if(location.hash==='#'+segments.company.path)return startFoundation();
  if(h[0]==='intro' && practiceParts[n[0]] && h[2]==='practice')return startPractice(n[0],n[2]-1);
  if(currentArchPanel()){atPlate(1);return}
  if(h[0]==='intro')atPlate(Math.max(0,plateRoutes.indexOf(h.join('/'))));else if(h[0]==='layers')S.mode='map';else if(book.some(([k,v])=>k===h[0]&&v===n[0])){openBook(h[0],n[0]);S.cycle=cycles[n[1]]?n[1]:0}
@@ -27,22 +28,23 @@ function draw(sync=true,scroll=true){
  if(sync)presenting=null;
  let m=S.mode,talk=m==='guide',deepMode=m==='deep';
  const opening=m==='intro'&&S.plate===0;
- const practice=m==='practice';
+ const foundation=m==='foundation',practice=m==='practice'||foundation;
+ const partLink=page=>practice?(page===1?'practice:1':'lesson:company'):'intro:'+page;
  const part=practice?S.plate:m==='intro'?(componentViews.includes(S.plate)?1:S.plate):inBook()?(S.section===0?1:2):0;
  document.body.classList.toggle('onOpening',opening);
  const brand=btn('星邦　<span>AI 工作台</span>','intro:0','brand');
  $('nav').innerHTML=opening
   ?brand+trackSwitch()+'<nav class="openingUtilities" aria-label="课程工具">'+agendaButton()+btn('课程目录','index')+btn('资料与导出','more')+'</nav>'
   :brand+'<nav class="courseNav" aria-label="课程主线">'+courseParts.map(p=>
-   btn((p.plate===1?'第一部分':'第二部分')+' · '+p.nav,(practice?'practice:':'intro:')+p.plate,sel(part===p.plate),'aria-pressed="'+(part===p.plate)+'"')
+   btn((p.plate===1?'第一部分':'第二部分')+' · '+p.nav,partLink(p.plate),sel(part===p.plate),'aria-pressed="'+(part===p.plate)+'"')
   ).join('')+'</nav><div class="right courseUtilities">'+agendaButton()+btn('课程目录','index')+btn('全屏','full')+btn('资料与导出','more')+'</div>';
  const firstPage=$('initialOpening');
  if(opening && firstPage && openingLesson.step==='poster'){
   firstPage.removeAttribute('id');
   firstPage.hidden=false;
   firstPage.querySelector('.posterLayout').insertAdjacentHTML('beforeend',openingResources());
- }else $('app').innerHTML=practice?practicePage():m==='intro'?platePage(S.plate):inBook()?bookPage():m==='map'?mapPage():talk?currentLecture():deepMode?'<div class="readHost">'+rail4()+deep()+'</div>':catalog();
- $('foot').innerHTML=practice?practiceFoot():m==='intro'?plateFoot(S.plate):m==='map'?btn('上一步','intro:2')+'<span class="grow extra">按 1–9 查阅分层　·　0 回能力总览　·　F 全屏</span>'+btn('查看任务 872','detail:1.1.1')+btn('讲解目录','index')+btn('下一步　→','next','primary'):
+ }else $('app').innerHTML=foundation?foundationPage():practice?practicePage():m==='intro'?platePage(S.plate):inBook()?bookPage():m==='map'?mapPage():talk?currentLecture():deepMode?'<div class="readHost">'+rail4()+deep()+'</div>':catalog();
+ $('foot').innerHTML=foundation?foundationFoot():practice?practiceFoot():m==='intro'?plateFoot(S.plate):m==='map'?btn('上一步','intro:2')+'<span class="grow extra">按 1–9 查阅分层　·　0 回能力总览　·　F 全屏</span>'+btn('查看任务 872','detail:1.1.1')+btn('讲解目录','index')+btn('下一步　→','next','primary'):
  inBook()?btn(S.section===0?'回 Agent 全景':'回星邦底座','intro:'+part)+btn('架构目录','atlasIndex')+'<span class="grow extra">左右键翻页　·　案例和费用均为示例</span>'+btn('上一步','prev')+btn(S.section===book.length-1?'平台实看 →':S.section===book.length-2?'后续建设 →':'下一步　→','next','primary'):
  talk?btn('目录','index')+btn('主讲提示','speaker','extra')+'<span class="grow extra">← → 或翻页笔逐步推进　·　案例选择自动保留</span>'+btn('回到总图','intro:'+S.plate,'extra')+btn('上一步','prev')+btn(guideAdvanceLabel(),'next','primary'):
  deepMode?btn('回到总图','intro:'+S.plate)+'<span class="grow extra">← → 换主题　·　↑ ↓ 换例子</span>'+btn('上一主题','prev')+btn('下一主题','next')+btn('进入现场讲解','related','primary extra'):
@@ -61,7 +63,7 @@ function small(s){return '<small>'+s+'</small>'}
 function showIndex(){
  const descriptions={
   1:'编导交代一条 15 秒通勤杯广告，跟着装包镜头看模型提议、工具查证、编导定稿。',
-  2:'接着查同一款杯子的团队写法、商品规格、素材权限和出图用量。'
+  2:'看星邦怎样把团队方法、项目资料和工具接到通用助手上，核对模型用量。'
  };
  const parts=courseParts.map(part=>btn(
   '<small>'+['第一部分','第二部分'][part.plate-1]+'</small><strong>'+esc(part.title)+'</strong><span>'+descriptions[part.plate]+'</span>',
@@ -73,7 +75,7 @@ function showIndex(){
  ].map(([label,action])=>btn(label,action)).join('');
  const topics=guide.map(g=>btn(esc(g.name),'jump:'+g.id,sel(S.mode==='guide'&&g===guide[S.t]))).join('');
  show('课程目录','<nav class="menuTracks" aria-label="课堂与自学">'+btn('<b>现场主线</b><span>七个问题，从认图到订票</span>','lesson:history')+btn('<b>课后探索</b><span>模型对比、四个实验、图解与案例</span>','explore')+agendaButton()+'</nav><nav class="courseParts" aria-label="两段主讲">'+parts+'</nav>'+
-  wrap(btn('练习一 · 处理少掉的两秒','practice:1')+btn('练习二 · 在星邦办这单','practice:2')+btn('选讲 · 郊游看懂 Skill 和 MCP','exhibit:skillStructure'))+
+  wrap(btn('练习一 · 处理少掉的两秒','practice:1')+btn('星邦为什么不自研 Agent？','lesson:company')+btn('练习二 · 在星邦办这单','practice:2')+btn('选讲 · 郊游看懂 Skill 和 MCP','exhibit:skillStructure'))+
   '<details class="courseReferences"><summary>选讲与课后查阅 · 参考图和讲解索引</summary>'+
   '<nav class="courseReferenceLinks" aria-label="参考图与专题">'+references+'</nav>'+
   '<details class="courseTopicIndex"><summary>按讲解点查找（'+guide.length+'）</summary><div class="guideList">'+topics+'</div></details>'+
@@ -81,7 +83,8 @@ function showIndex(){
 }
 function more(){show('讲解与文件',wrap(btn('下载讲解图','artwork','primary')+btn('架构目录','atlasIndex')+btn('讲解目录','index')+btn('演示分工','handoff')+btn('资料与出处','sources'))+block('现场操作','首页用左右键或翻页笔沿当前路线前进。点「演示分工」按时间跳到一段，点「课后探索」查阅扩展内容。按 0 回能力总览，1–9 查阅分层，F 切换全屏。选片、时间安排和口播保存在当前浏览器可用的本地存储中。')+wrap(btn('全屏','full')+btn(S.mode==='intro'&&S.plate===0?'保存能力全景原图 PNG':'保存当前画面 PNG','png')+btn('打印课堂讲义','print')+btn('重置课堂选择','resetAsk'))+block('课堂交付 · 编导确认的 B 稿','装包镜头只有 6 秒，工位镜头加到 6 秒。第 9 秒切到工位。分镜和字幕已定，原片待授权。')+wrap(btn('打开 B 稿 · 3 / 6 / 6 秒','exhibit:handover','primary'))+block('课后试写 · 另存一份','示例 Skill 包保留原计划的六组分镜和字幕。独立草稿按你在试写区选的口播和配时生成。')+wrap(btn('下载示例 Skill 包 · 3 / 8 / 4 秒','save:commute-ad.zip')+btn('打开我的试写草稿','jump:deliver'))+block('打印说明','课堂讲义采用统一示范答案，选用 017 并调整为 3 / 6 / 6 秒，包含全景、讲解要点和平台对照。临场选择请在交付页单独下载。'))}
 function move(n){
- if(presenting==='cut')return n>0?startPractice(2):startPractice(1,2);
+ if(presenting==='cut')return n>0?startFoundation():startPractice(1,agentPractice.length-1);
+ if(S.mode==='foundation')return n>0?startPractice(2):startPractice(1,agentPractice.length-1);
  if(presenting==='evidence')return startPractice(2,n>0?4:3);
  if(S.mode==='practice')return movePractice(n>0);
  if(S.mode==='intro'){atPlate(courseNeighbor(S.plate,n>0));return}
@@ -126,7 +129,8 @@ function action(a){
   return bringLesson('#intro/0/timeline');
  case 'spot':return spot5(n);
  case 'exhibit':return showExhibit(b);
- case 'coach':return teach5();
+ case 'foundationCase':return switchFoundation(b);
+ case 'coach':return S.mode==='foundation'?foundationCoach():teach5();
  case 'artwork':return artwork5();
  case 'magnify':return show(plateNames[S.plate],'<div class="zoom5"><img src="'+plates[S.plate].img+'" alt="'+esc(plates[S.plate].title)+'"></div>');
  case 'mode':S.mode=b;break;
@@ -256,7 +260,11 @@ window.printFrames=function(){
  const old=S;let a=[];printing=true;try{
  S=initial();
  a.push(forPrint('<section class="frame evoPrint"><h1>'+openingHeading+'</h1><div class="eraStrip">'+eraStrip(true)+'</div>'+evolutionFigure()+'</section>'));
- for(const n of plateOrder)a.push(forPrint(platePage(n)));a.push(forPrint(mapPage()));
+ for(const n of plateOrder){
+  if(n===2)a.push(forPrint(foundationPage()));
+  a.push(forPrint(platePage(n)));
+ }
+ a.push(forPrint(mapPage()));
  for(S.cycle=0;S.cycle<4;S.cycle++)a.push(forPrint(structure(false,S.cycle)));
  S.cycle=0;
  S=initial();

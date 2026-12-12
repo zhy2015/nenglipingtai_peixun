@@ -98,7 +98,7 @@ const meaning4=[
 ];
 [meaning4[3],meaning4[4]]=[meaning4[4],meaning4[3]];
 function explain4(){const g=group4(),[a,b,c]=meaning4[g];show(layers[g][0],'<p class="big">'+a+'</p>'+block('放到日常工作里',b)+note(c)+refs(layers[g][7].split(' ')))}
-function future4(){return '<section class="frame sys">'+ey('星邦底座　 /　 后续建设建议')+title('换一款工作台，哪些东西值得继续留在公司？','岗位可以换工具。团队已经验证过的方法、客户资料、获准使用的业务能力和模型接入方式，都值得持续维护。')+
+function future4(){return '<section class="frame sys">'+ey('星邦底座　 /　 后续建设建议')+title('换一款工作台，哪些东西值得继续留在公司？','现有通用 Agent 已能满足星邦当前需求。优先建好 Skill、MCP 工具接入和知识库，换工作台时再核对兼容性与权限。')+
  '<div class="reviewTable">'+[
  ['已有基础或建设方向','应该留下什么','下次要能回答什么'],
  ['现有四套共享系统','SkillBox 管方法，AssetHub 管资料，xbentry 管工具，exec-gateway 管模型。','换工作台时，哪些能直接用？哪些要重新安装、接入或授权？'],

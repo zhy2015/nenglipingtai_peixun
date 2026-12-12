@@ -36,6 +36,8 @@ for(const n of [0,1,3,4,2]){
   control('[data-open-action="poster"]');
  }
 }
+startFoundation();draw(false);test('foundation-connected');
+switchFoundation('alone');test('foundation-alone');
 for(const part of [1,2]){
  practiceParts[part].forEach((q,i)=>{
   const id='practice-'+part+'-'+i;

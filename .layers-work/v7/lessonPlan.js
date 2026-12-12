@@ -14,10 +14,10 @@ const lessonPlan=[
   cue:'演示同事走完两轮，停在确认处等大家表态。下载分镜表和字幕，核对第 9 秒是否一起换镜。结尾留个问题，剪辑拿到原片了吗？',
   link:'看两轮执行',path:'intro/1/loop'},
  {id:'break',minutes:10,role:'休息',title:'中场休息',
-  cue:'回来后接着同一条广告，从剪辑手里的预览开始。'},
- {id:'company',minutes:30,role:'主讲',title:'只有预览，去哪里取原片？',
-  cue:'离交片还剩半小时，剪辑能看却不能下载。请大家先选下一步，再看模拟记录。把取片、卖点、挑片和补图的依据放回底座图。',
-  link:'接着取原片',path:'intro/2/practice'},
+  cue:'回来后先问一句，既然能用通用助手，星邦还要自己建什么？'},
+ {id:'company',minutes:30,openingMinutes:3,role:'主讲',title:'通用 Agent 已经够用，星邦还要建什么？',
+  cue:'前 3 分钟讲当初为什么想自研、现在为什么用通用助手。切换“只给需求”和“接入星邦底座”，看 Skill、MCP 和知识库各补了什么。接着帮剪辑取原片、查规格、挑片、核对补图费用。',
+  link:'讲建设选择',path:'intro/2/why'},
  {id:'evidence',minutes:12,role:'同事演示',title:'在星邦查一遍，给大家看依据',
   cue:'组内同事用已授权、脱敏的材料，展示一次取片回执、一条商品规格、一份挑片方法和一笔模型用量。请大家指出哪个卖点可以写。',
   link:'看星邦底座',path:'intro/2'},
@@ -32,6 +32,7 @@ const segments=Object.fromEntries(lessonPlan.map((item,i)=>{
  const start=lessonPlan.slice(0,i).reduce((t,row)=>t+row.minutes,0);
  return [item.id,{...item,start,end:start+item.minutes,range:String(start).padStart(2,'0')+'–'+(start+item.minutes)}];
 }));
+const companyPracticeStart=segments.company.start+segments.company.openingMinutes;
 const studyHash='#intro/0/explore',agendaHash='#intro/0/agenda';
 const studyPath=hash=>hash===studyHash || /^#intro\/0\/history\/local(?:\/|$)/.test(hash);
 function studyTopic(){
@@ -92,6 +93,7 @@ function resumeClass(){
 }
 function currentSegment(){
  if(presenting)return presenting;
+ if(S.mode==='foundation')return 'company';
  if(S.mode==='practice')return S.plate===1?'ad':S.exercise===4?'fan':'company';
  if(S.mode!=='intro')return '';
  if(S.plate===2)return 'company';

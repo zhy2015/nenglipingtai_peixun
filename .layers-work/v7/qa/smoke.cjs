@@ -78,7 +78,35 @@ async function inspectLessonPlan(page,home,activate){
   await agenda();await jump('cut');await at('1/loop');
   await activate(action(dialog,'close'));await at('1');
   assert.match(await footer.innerText(),/休息 10 分钟/);
-  await activate(action(footer,'next'));await at('2/practice');
+  await activate(action(footer,'next'));await at('2/why');
+  const foundation=page.locator('main .foundation');
+  assert.match(await foundation.innerText(),/88–91 分钟/);
+  assert.match(await foundation.innerText(),/星邦为什么不自研/);
+  assert.match(await foundation.innerText(),/GitHub.*框架/);
+  assert.deepEqual(await foundation.locator('.foundationMethod b').allTextContents(),['Skill','MCP','知识库']);
+  const replies=foundation.locator('.foundationFigure li p');
+  const connected=await replies.allInnerTexts();
+  assert.match(connected[0],/团队清单/);
+  assert.match(connected[1],/6 秒.*预览/);
+  assert.match(connected[2],/350 毫升/);
+  await activate(action(foundation,'foundationCase:alone'));
+  const alone=await replies.allInnerTexts();
+  assert.equal(alone.length,3);
+  assert(alone.every((line,i)=>line!==connected[i]));
+  assert.doesNotMatch(alone.join(''),/350 毫升|6 秒/);
+  await activate(action(foundation,'foundationCase:connected'));
+  assert.deepEqual(await replies.allInnerTexts(),connected);
+  assert(await foundation.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Company reasoning fits the screen');
+  await activate(action(footer,'coach'));
+  assert.match(await dialog.innerText(),/剪辑软件/);
+  await activate(action(dialog,'close'));
+  await agenda();
+  assert.equal(await dialog.locator('[aria-current="step"]').getAttribute('data-period'),'company');
+  await jump('company');await at('2/why');
+  await page.keyboard.press('PageDown');await at('2/practice');
+  assert.match(await page.locator('main').innerText(),/91–118 分钟/);
+  await page.goBack();await at('2/why');
+  await page.goForward();await at('2/practice');
   await agenda();await jump('evidence');await at('2');
   assert.match(await footer.innerText(),/风扇广告/);
   await activate(action(footer,'next'));await at('2/practice/5');
@@ -665,10 +693,15 @@ async function inspectPractice(page, activate, directory) {
     if (hash === '2/practice') {
       await page.reload({waitUntil:'load'});
       assert.match(await feedback.innerText(), evidence);
-      await click(foot, 'prev');
+      await click(foot,'prev');
+      await at('2/why');
+      await page.keyboard.press('PageUp');
       await at('1/practice/3');
       await click(feedback,'lesson:company');
+      await at('2/why');
+      await activate(next);
       await at(hash);
+      assert.match(await feedback.innerText(), evidence);
     }
     if (hash === '2/practice/5') {
       await click(feedback, 'writeBrief');
@@ -718,9 +751,15 @@ async function inspectPractice(page, activate, directory) {
       }
     }
     await activate(next);
+    if(hash==='1/practice/3'){
+      await at('2/why');
+      await activate(next);
+    }
   }
   await at('0');
-  await click(main, 'practice:2');
+  await click(main,'lesson:company');
+  await at('2/why');
+  await activate(next);
   await at('2/practice');
   await click(foot, 'intro:2');
   await at('2');
@@ -797,6 +836,10 @@ async function inspect(browser, url, device, expected, directory) {
     await clickRoute(footer, 'prev', '#intro/1');
     await clickRoute(footer, 'prev', '#intro/0');
     await clickRoute(home, 'intro:2', '#intro/2');
+    await clickRoute(mobile?page.locator('main'):footer,'lesson:company','#intro/2/why');
+    await page.reload({waitUntil:'load'});
+    await page.locator('main .foundation').waitFor();
+    await clickRoute(footer,'intro:2','#intro/2');
     for (const [index, name] of ['SkillBox','AssetHub','xbentry','exec-gateway'].entries()) {
       const system = mobile ? page.locator('.companyQuestion').nth(index)
         : page.locator('.hot5[aria-label^="展开' + name + '"]');
@@ -829,7 +872,7 @@ async function inspect(browser, url, device, expected, directory) {
     const zip = await downloadBytes(page, action(dialog, 'save:commute-ad.zip'), activate, 'commute-ad.zip', directory);
     assert.equal(sha(zip), expected.zip, device + ': downloaded ZIP SHA-256');
     assert.deepEqual(errors, [], device + ': page errors');
-    console.log(device + ': 180-minute plan, two presenter handoffs, weather Skill and MCP with three outcomes, three clip roles, interactive business cases, seven live milestones, self-study and return, three rankings of five models and four home AI experiments, two budget decisions, five movie milestones, all three departure choices, approval and no-show branches, ticket TXT/calendar ICS, four concept cases, eight practice decisions and retries, custom brief TXT, old and new links, both course sections, B-cut CSV/SRT and ZIP passed');
+    console.log(device + ': 180-minute plan, company rationale and three comparisons, two presenter handoffs, weather Skill and MCP with three outcomes, three clip roles, interactive business cases, seven live milestones, self-study and return, three rankings of five models and four home AI experiments, two budget decisions, five movie milestones, all three departure choices, approval and no-show branches, ticket TXT/calendar ICS, four concept cases, eight practice decisions and retries, custom brief TXT, old and new links, both course sections, B-cut CSV/SRT and ZIP passed');
   } finally {
     await context.close();
   }

@@ -32,7 +32,7 @@ def layout(dimensions):
     data, = browser(width, height, 'all.js')
     errors = [issue for issue in data['bad']
               if width > 430 or issue[1] > width + 2 or issue[3]]
-    if errors or data['total'] != 192:
+    if errors or data['total'] != 194:
         raise AssertionError((width, height, data['total'], errors))
     (REPORTS / f'check{width}.json').write_text(json.dumps(data, ensure_ascii=False))
     return f'{width}×{height}: {data["total"]} layouts'
@@ -44,7 +44,7 @@ def run():
             print(result)
 
     flow, = browser(1366, 768, 'behavior.js')
-    assert len(flow['seen']) == 37 and flow['printed'] == 67
+    assert len(flow['seen']) == 37 and flow['printed'] == 68
     print(f'{len(flow["seen"])} lecture states, {flow["printed"]} print pages')
 
     for width, height in [(1366, 768), (390, 844), (360, 760)]:

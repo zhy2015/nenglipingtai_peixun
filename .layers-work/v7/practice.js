@@ -117,10 +117,10 @@ function practiceSolved() {return practiceSelection()===practiceQuestion().answe
 function movePractice(forward) {
  const last=practiceParts[S.plate].length-1;
  if(forward && S.exercise===last){
-  if(S.plate===1)startPractice(2);
+  if(S.plate===1)startFoundation();
   else atPlate(0);
  }else if(!forward && S.exercise===0){
-  if(S.plate===2)startPractice(1,agentPractice.length-1);
+  if(S.plate===2)startFoundation();
   else atPlate(0);
  }else S.exercise+=forward?1:-1;
 }
@@ -165,8 +165,9 @@ function practicePage() {
  const choices=(q.choices||q.actions).map(esc);
  const selected=practiceSelection();
  const slot=segments[part===1?'ad':q.writeBrief?'fan':'company'];
+ const range=slot===segments.company?companyPracticeStart+'–'+slot.end:slot.range;
  return '<section class="frame practice" data-practice="'+part+'">'+
-  '<div class="practiceTop"><b>'+(part===1?'第一部分 · Agent 怎么工作':q.writeBrief?'独立练习 · 风扇广告':'第二部分 · 星邦 AI 底座')+'</b><span class="practiceClock">现场主线　'+slot.range+' 分钟</span><span>课堂模拟　'+(index+1)+' / '+count+'</span></div>'+
+  '<div class="practiceTop"><b>'+(part===1?'第一部分 · Agent 怎么工作':q.writeBrief?'独立练习 · 风扇广告':'第二部分 · 星邦 AI 底座')+'</b><span class="practiceClock">现场主线　'+range+' 分钟</span><span>课堂模拟　'+(index+1)+' / '+count+'</span></div>'+
   '<h1 tabindex="-1">'+esc(q.title)+'</h1><p class="practiceLead">'+esc(q.lead)+'</p>'+
   '<div class="practiceWork"><figure>'+practiceFigure(q)+'</figure>'+
   '<div class="practiceTask"><h2 id="practiceAsk">'+esc(q.ask)+'</h2>'+
@@ -183,7 +184,7 @@ function practiceFoot() {
  const next=demo?'同事演示 · '+segments[demo].link+' →':practiceQuestion().writeBrief?'完成练习，回开场':'下一步 →';
  return '<div class="practiceNav">'+btn(S.plate===1?'看 Agent 全景图':'看星邦底座图','intro:'+S.plate)+
   btn('重练两部分','practiceAgain')+'</div><div class="practiceNav">'+
-  btn(S.exercise===0?(S.plate===1?'← 回开场':'← 回交接单'):'← 上一步','prev')+
+  btn(S.exercise===0?(S.plate===1?'← 回开场':'← 为什么建底座'):'← 上一步','prev')+
   btn(next,'next','primary',practiceSolved()?'':'disabled')+'</div>';
 }
 function answerPractice(i) {

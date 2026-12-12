@@ -1,0 +1,98 @@
+/* One teaching slide. The questions stay in place when the assistant gets access. */
+.frame.practice.foundation{
+ --lesson:#115d50;--rule:#ceded9;--acc:var(--lesson);
+ gap:.78rem;justify-content:center;max-width:100%;padding-block:1.05rem;
+}
+.foundationSteps,.foundationFigure ul{list-style:none;padding:0;margin:0}
+.foundationSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2.8rem;margin:.28rem 0 .38rem}
+.foundationSteps li{position:relative;min-width:0}
+.foundationSteps h2{display:flex;align-items:center;gap:.5em;font-size:1.32rem;letter-spacing:-.025em}
+.foundationSteps h2 span{font-size:1.02rem;background:#eaf4f0;color:#105e50;line-height:1.65;padding:0 .52em;border-radius:.25rem;white-space:nowrap}
+.foundationSteps li:first-child h2 span{background:#eef1f5;color:#48596c}
+.foundationSteps p{margin:.5em 0 0;color:#32495d;font-size:1.11rem;line-height:1.57}
+.foundationSteps li+li:before{
+ content:'';position:absolute;width:.72rem;height:.72rem;left:-1.98rem;top:.47rem;
+ border-right:2px solid #61988d;border-top:2px solid #61988d;transform:rotate(45deg)
+}
+.foundation .foundationFigure{margin:0}
+.foundation .foundationFigure figcaption{
+ display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.84rem 1.12rem;
+ margin:0;color:white;background:#163f3b;border-radius:.52rem .52rem 0 0;
+}
+.foundationFigure h2{font-size:1.46rem;line-height:1.32;color:white}
+.foundationFigure figcaption p{font-weight:460;font-size:1rem;color:#d3ede3;margin:.2rem 0 0}
+.foundationSwitch{display:flex;gap:.2rem;border-radius:.48rem;background:#0b2f2d;border:1px solid #598079;padding:.2rem}
+.foundationSwitch button{border:0;background:transparent;color:#e0f1e9;font-weight:600;min-height:44px;border-radius:.32rem;font-size:1.03rem}
+.foundationSwitch button[aria-pressed=true]{background:#f3fbf5;color:#125240}
+.foundationSwitch button[aria-pressed=false]:hover{background:#2d5f54;color:white}
+.foundationSwitch button:focus-visible{outline-offset:-3px}
+.foundationFigure ul{border:1px solid #c8dbd4;border-top:none;border-radius:0 0 .52rem .52rem}
+.foundationFigure li{display:grid;grid-template-columns:22% 25% 1fr;align-items:stretch}
+.foundationFigure li+li{border-top:1px solid #ccded6}
+.foundationMethod,.foundationQuestion{display:flex;align-items:center;gap:.9rem;padding:.62rem 1rem}
+.foundationMethod{color:#145c4d;background:#eff7f3}
+.foundationMethod svg{width:2.16rem;flex:none;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.foundationMethod b,.foundationMethod span{display:block}
+.foundationMethod b{font-size:1.27rem}
+.foundationMethod span{font-size:1rem}
+.foundationQuestion{display:grid;gap:.15rem;align-content:center;position:relative}
+.foundationQuestion span{font-weight:510;font-size:1rem;color:#4b6472}
+.foundationQuestion b{font-weight:660;font-size:1.16rem}
+.foundationQuestion:after{content:'→';position:absolute;right:.7rem;color:#518978;font-size:1.5rem}
+.foundationFigure li p{display:flex;align-items:center;line-height:1.53;font-size:1.12rem;padding:.65rem 1.1rem;color:#1d3c34}
+.foundationFigure[data-access=alone] li p{color:#784316;background:#fff8ea}
+.foundationTakeaway{font-size:1.08rem;line-height:1.52;color:#2e4455}
+.foundationTakeaway b{color:var(--lesson)}
+.foundationSources{display:flex;gap:.37rem 2rem;flex-wrap:wrap;color:#4a5c6c;font-size:1rem;line-height:1.6}
+.foundationSources a{display:inline-block;margin-right:.42em;color:#145c51}
+@media screen and (min-width:761px) and (max-width:1100px) {
+ .frame.practice.foundation{padding:.86rem 1.28rem;gap:.7rem}
+ .foundationSteps{column-gap:1.85rem}
+ .foundationSteps li+li:before{left:-1.33rem}
+ .foundationSteps h2{font-size:1.18rem;gap:.4em}
+ .foundationSteps p,.foundationFigure li p{font-size:1.06rem}
+ .foundationMethod,.foundationQuestion{padding:.55rem .64rem;gap:.5rem}
+ .foundationFigure li{grid-template-columns:21% 26% 1fr}
+ .foundationQuestion b{font-size:1.07rem}
+ .foundationQuestion:after{right:.21rem}
+ .foundationFigure li p{padding:.48rem .65rem}
+ .foundationMethod svg{width:1.8rem}
+}
+@media screen and (max-width:950px) {
+ .foundationSteps h2{flex-wrap:wrap}
+ .foundationMethod svg,.foundationQuestion:after{display:none}
+}
+@media screen and (max-width:760px) {
+ .frame.practice.foundation{padding:.75rem 1rem 1rem;gap:.76rem}
+ .foundation .practiceTop{font-size:.86rem;gap:.25rem;flex-wrap:wrap}
+ .foundation h1{font-size:clamp(1.35rem,5.2vw,1.62rem);text-wrap:pretty}
+ .foundationSteps{display:grid;grid-template-columns:1fr;gap:.95rem;margin:0 .2rem}
+ .foundationSteps li{padding-left:1.35rem}
+ .foundationSteps li:before,.foundationSteps li+li:before{
+  content:'';display:block;position:absolute;top:.48rem;left:.08rem;width:.56rem;height:.56rem;
+  background:var(--lesson);border:0;border-radius:50%;transform:none
+ }
+ .foundationSteps li:not(:last-child):after{content:'';position:absolute;top:1.14rem;left:.33rem;bottom:-1.12rem;border-left:1px solid #83aa9c}
+ .foundationSteps h2{font-size:1.1rem;gap:.38rem}
+ .foundationSteps h2 span{font-size:.93rem}
+ .foundationSteps p{font-size:1rem;margin:.28rem 0 0}
+ .foundation .foundationFigure figcaption{display:grid;padding:.85rem;gap:.55rem}
+ .foundationFigure h2{font-size:1.24rem}
+ .foundationFigure figcaption p{font-size:.94rem;line-height:1.45}
+ .foundationSwitch button{flex:1;min-width:0;font-size:.96rem;padding:.3rem}
+ .foundationFigure li{grid-template-columns:1fr;gap:.22rem}
+ .foundationMethod{padding:.48rem .8rem;gap:.6rem}
+ .foundationMethod div{display:flex;align-items:baseline;gap:.66em}
+ .foundationMethod svg{display:block;width:1.52rem}
+ .foundationMethod b{font-size:1.12rem}
+ .foundationMethod span,.foundationQuestion span{font-size:.95rem}
+ .foundationQuestion{display:flex;align-items:baseline;padding:.35rem .8rem 0;gap:.58rem}
+ .foundationQuestion b{font-size:1.04rem}
+ .foundationFigure li p{padding:.24rem .8rem .73rem;font-size:1.02rem}
+ .foundationTakeaway{font-size:1rem}
+ .foundationSources{display:grid;border-top:1px solid #ccded6;padding-top:.64rem;font-size:.93rem}
+ .foundationSources a{line-height:2.2}
+}
+@media print{
+ #printArea .foundationFigure figcaption{background:#163f3b!important;print-color-adjust:exact}
+}

@@ -29,7 +29,9 @@ for(let i=0;i<5;i++){ok(S.mode==='cat'&&S.cat===i,'platform');if(i<4)key('PageDo
 for(let i=0;i<expected.length+book.length+7;i++)key('PageUp');ok(inBook()&&S.cycle===0&&S.section===0,'reverse');
 action('mode:map');click('scene');click('detail:4.0.2');action('jump:method');ok(guide[S.t].id==='method','plugin');action('mode:map');click('detail:2.2.0');ok(S.j===2,'versions');action('mode:map');click('scene');click('detail:1.3.0');ok(S.j===3,'framework');
 action('detail:4.0.2');ok(S.clip===1,'preserve');click('variant:3');click('variant:2');ok(S.clip===1&&S.plan===1,'keep');
-let stash=JSON.stringify(S),pages=printFrames();ok(JSON.stringify(S)===stash&&pages.length===67,'print');
+let stash=JSON.stringify(S),pages=printFrames();ok(JSON.stringify(S)===stash&&pages.length===68,'print');
+const foundationPrint=pages.findIndex(html=>html.includes('foundationFigure'));
+ok(foundationPrint>0&&pages[foundationPrint+1].includes('companyPlate')&&pages[foundationPrint].includes('017 长 6 秒')&&!pages[foundationPrint].includes('foundationSwitch'),'Print rationale with the example before the diagram');
 let filesOut=[];download=(b,n)=>filesOut.push([b.size,n]);
 action('live:srt');action('live:csv');action('save:commute-ad.zip');ok(filesOut[2][0]===11703,'pack');action('more');ok(modal.open,'modal');modal.close();
 for(let width of [1,2,3,4,5,6,7,8,9]){key(String(width));ok(group4()===width-1,'key');}
