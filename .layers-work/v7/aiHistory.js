@@ -25,7 +25,7 @@ const aiMilestones=[
   id:'learn', year:'1986', label:'从错误中学', tag:'权重与学习',
   question:'总评是 72 分，期末占几成？',
   story:'老师没公布算分办法。小林平时 100 分，期末 60 分。这两项各占几成，就是它们的权重。先猜各占一半，算出 80 分，猜高了 8 分。',
-  principle:'这个小模型就是一个算式。期末分数低，让它多占一点，总评就会降。1986 年的论文介绍了反向传播，能从预测误差往回算，找到调整权重的方向。',
+  principle:'这个小模型就是一个算式。期末分数低，让它多占一点，总评就会降。实际训练时，可以从预测误差往回算，找出该往哪儿调。1986 年的论文讲了这种办法，叫反向传播。',
   limit:'权重是乘在输入上的数。在其他模型里，它可以为负，也不必凑成 100%。',
   refs:['backprop','weights']
  },
@@ -100,10 +100,20 @@ const openingQuestions=[
  ['剪辑','找到镜头就能剪吗？'],
  ['投放','点击率高就加钱吗？']
 ];
+const nextQuestion=[
+ '说法那么多，能让机器从错题里自己找规律吗？',
+ '成绩有分数可比，换成一张照片，机器该学着看什么？',
+ '认猫要看几条线索，读懂一句话要看哪些词？',
+ '会接下半句，就能按你说的“先别发”办吗？',
+ '助手能写邀请了。小林发来一张截图，它能看懂吗？',
+ '能算出赶不赶得上，余座要去哪里查？',
+ '加 5 元要你点头。换成广告少了 2 秒，谁来拍板？'
+];
 function openingQuestionsRow(){
  return '<aside class="jobOpener" aria-label="开场一分钟">'+
   '<div><b>开场 1 分钟</b><span>今天带走一张 AI 任务单</span></div>'+
-  openingQuestions.map(([role,ask])=>'<div><b>'+role+'</b><span>'+ask+'</span></div>').join('')+'</aside>';
+  openingQuestions.map(([role,ask])=>'<div><b>'+role+'</b><span>'+ask+'</span></div>').join('')+
+  '<section class="briefCompare"><p><b>随口说</b>帮我做个吸引人的风扇广告。</p><p><b>学完会这样说</b>写 15 秒风扇广告，节奏仿旧稿，卖点看新规格。花钱先问我，交分镜和字幕。</p></section></aside>';
 }
 function historyOverview(){
  return `<section class="aiHistory" aria-label="AI 发展历程与原理">
@@ -126,7 +136,7 @@ function historyPanel(index){
  const position=list.indexOf(item),next=list[position+1],prev=list[position-1];
  const category=['learn','vision','reason','agent'].includes(item.id)?'互动':'必讲';
  const turn=next?`<button data-era="${next.id}">下一步 · ${next.label} →</button>`:
-  study?'<button data-era="local">再比一次 ↺</button>':btn('当编导 · 处理缺的 2 秒 →','practice:1','toPractice');
+  study?'<button data-era="local">再比一次 ↺</button>':btn('从订票到广告 · 谁拍板 →','lesson:ad','toPractice');
  return `<div class="eraSpread">
    <article class="eraReading">
     <div class="eraByline">${study?'':'<span>'+category+'</span>'}${item.year||'实验 0'+part}　${item.tag}</div>
@@ -136,6 +146,7 @@ function historyPanel(index){
    </article>
    <div class="eraLab" data-lab="${item.id}">${study?showLocalLab(item):eraExperiment(item.id)}</div>
   </div>
+  ${study?'':'<p class="nextQuestion phoneQuestion">'+nextQuestion[position]+'</p>'}
   <div class="eraBelow">
    <div class="eraSources"><b>出处</b> ${item.refs.map(k=>introSource(...historyRefs[k])).join(' ')}</div>
    <nav class="eraTurns" aria-label="${study?'自选实验':'现场讲课'}翻页">

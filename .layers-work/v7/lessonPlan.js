@@ -2,25 +2,25 @@
 // Times are elapsed minutes from the start of the session.
 const lessonPlan=[
  {id:'history',minutes:20,role:'主讲',title:'AI 怎么学会认图和接话？',
-  cue:'开场 1 分钟，请四个岗位各带走一个问题。试一句“我想你误会了”，再猜成绩占比怎么影响总评。再认猫狗、换地点续写，看看哪条线索让答案变了。',
+  cue:'先对照两种风扇广告需求，四个岗位各带一个问题听课。试一句“我想你误会了”，再猜成绩占比怎么影响总评。再认猫狗、换地点续写，看看哪条线索让答案变了。',
   link:'从第一站开始',path:'intro/0/history/rules'},
  {id:'movie',minutes:15,role:'主讲',title:'两张电影票，谁能加预算？',
   cue:'先挑邀请草稿，再看影院截图。点「AI 实测」读回放，核对它有没有凭空保证连座。两张票超了 5 元，等谁同意才能下单？',
   link:'进入订票情境',path:'intro/0/history/chat'},
  {id:'ad',minutes:25,role:'主讲',title:'通勤杯广告，少掉两秒怎么办？',
-  cue:'请大家当编导。计划要 8 秒，工具只查到 6 秒。回到全景图找出谁提议、谁查证、谁拍板。分不清 Skill 和 MCP 时，点「郊游带什么」。',
-  link:'当一回编导',path:'intro/1/practice'},
+  cue:'前 3 分钟用订票讲清模型、工具和人。再当编导，计划要 8 秒，工具只查到 6 秒。回到全景图找出谁提议、谁查证、谁拍板。分不清 Skill 和 MCP 时，点「郊游带什么」。',
+  link:'谁来拍板',path:'intro/1/team'},
  {id:'cut',minutes:18,role:'同事演示',title:'把编导确认的 B 稿交给剪辑',
   cue:'演示同事走完两轮，停在确认处等大家表态。下载分镜表和字幕，核对第 9 秒是否一起换镜。结尾留个问题，剪辑拿到原片了吗？',
   link:'看两轮执行',path:'intro/1/loop'},
  {id:'break',minutes:10,role:'休息',title:'中场休息',
-  cue:'回来后先问一句，既然能用通用助手，星邦还要自己建什么？'},
+  cue:'带着交接单回来。剪辑能看到 017，为什么还缺原片？',link:'看交接进度',path:'intro/1/pause'},
  {id:'company',minutes:30,openingMinutes:3,role:'主讲',title:'通用 Agent 已经够用，星邦还要建什么？',
   cue:'前 3 分钟讲当初为什么想自研、现在为什么用通用助手。切换“只给需求”和“接入星邦底座”，看 Skill、MCP 和知识库各补了什么。接着帮剪辑取原片、查规格、挑片、核对补图费用。',
   link:'讲建设选择',path:'intro/2/why'},
- {id:'evidence',minutes:12,role:'同事演示',title:'在星邦查一遍，给大家看依据',
-  cue:'组内同事用已授权、脱敏的材料，展示一次取片回执、一条商品规格、一份挑片方法和一笔模型用量。请大家指出哪个卖点可以写。',
-  link:'看星邦底座',path:'intro/2'},
+ {id:'evidence',minutes:12,role:'同事演示',title:'从打开工作台到检查交付',
+  cue:'用项目批准的工作台和脱敏材料，2 分钟选账号、3 分钟交任务、3 分钟查依据、2 分钟处理权限、2 分钟核对文件和费用。未接入时用课内模拟。',
+  link:'跟做一单',path:'intro/2/demo'},
  {id:'fan',minutes:20,role:'主讲',title:'验收通勤杯广告，再给风扇广告布置任务',
   cue:'先用 4 分钟验收 AI 交稿，4 分钟轮流当编导、设计、剪辑和投放。再用 12 分钟判断风扇卖点，写明天的任务单。',
   link:'先验收交稿',path:'intro/2/review'},
@@ -55,8 +55,12 @@ function setTrack(study){
  if(coach)coach.textContent=study?'自学提示':'主讲提示';
  const step=$('foot').querySelector('.classForward');
  if(step){
-  step.dataset.a=study?'resumeClass':'practice:1';
-  step.textContent=study?'← 回到现场主线':'跟着做 · 进入第一部分 →';
+  const movie=currentEvolutionStep()||location.hash===evolutionOverviewHash||history.state?.fromEvolutionCase;
+  step.hidden=!study&&!movie;
+  step.dataset.a=study?'resumeClass':'lesson:ad';
+  step.textContent=study?'← 回到现场主线':'从订票到广告 · 谁拍板 →';
+  const prompt=$('foot').querySelector('.nextQuestion');
+  if(prompt)prompt.textContent=study||movie?'':nextQuestion[eraIndex()]||'';
  }
  document.querySelectorAll('[data-track-option]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.trackOption==='study')===study)));
 }
@@ -72,13 +76,16 @@ function lessonContext(){
 }
 function practiceReturnLabel(){
  if(!mapReturn)return '';
+ if(mapReturn.endsWith('/team'))return '回到角色分工';
+ if(mapReturn.endsWith('/practice/5'))return '回到风扇挑战';
+ if(mapReturn.startsWith('#intro/2/demo'))return '回到现场操作';
  if(mapReturn.endsWith('/why'))return '回到建设选择';
  return '回到练习第 '+(mapReturn.match(/practice\/(\d+)$/)?.[1]||1)+' 题';
 }
 function openSegment(id){
  const item=segments[id];
  if(item?.action)return action(item.action);
- if(item?.path)bringLesson('#'+item.path,id==='cut'||id==='evidence'?{presenting:id}:null);
+ if(item?.path)bringLesson('#'+item.path,id==='cut'?{presenting:id}:null);
 }
 function bringLesson(hash,state=null){
  if(location.hash!==hash)history.pushState(state,'',hash);
@@ -106,7 +113,9 @@ function resumeClass(){
  bringLesson('#intro/0');
 }
 function currentSegment(){
+ if(S.mode==='bridge')return S.bridge==='team'?'ad':'break';
  if(presenting)return presenting;
+ if(S.mode==='workshop'&&S.workshop==='demo'||mapReturn?.startsWith('#intro/2/demo'))return 'evidence';
  if(S.mode==='workshop')return ['discuss','summary'].includes(S.workshop)?'discuss':'fan';
  if(S.mode==='foundation')return 'company';
  if(S.mode==='practice')return S.plate===1?'ad':S.exercise===4?'fan':'company';
@@ -136,8 +145,8 @@ function handoff(){
 }
 function segmentCue(id){
  const cues={
-  cut:'打开两轮执行，等编导确认 B 稿。一起核对第 9 秒的换镜点，再休息 10 分钟。',
-  evidence:'请同事展示脱敏的取片回执、商品规格、挑片方法和模型用量。',
+  cut:'回到确认 B 稿之前，看助手怎么查到这 6 秒。两轮演示后核对第 9 秒的换镜点，再休息 10 分钟。',
+  evidence:'从工作台发起任务，核对规格和回执。请用已授权的脱敏材料，或跟做课内样例。',
  };
  const item=segments[id];
  return `<aside class="segmentCue">

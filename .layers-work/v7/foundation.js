@@ -46,7 +46,7 @@ function foundationPage(){
  </div>`;
  const refs=foundationRefs.map(([label,url])=>introSource(label,url));
  return `<section class="frame practice foundation" data-practice="2">
-  <div class="practiceTop"><b>第二部分 · 星邦 AI 底座</b><span>主讲　${segments.company.start}–${companyPracticeStart} 分钟</span></div>
+  <div class="practiceTop"><b>第二部分 · 星邦 AI 底座</b>${printing?'':cupTrack(2)}<span>主讲　${segments.company.start}–${companyPracticeStart} 分钟</span></div>
   <h1 tabindex="-1">星邦为什么不自研一套 Agent？</h1>
   <ol class="foundationSteps">${timeline}</ol>
   <figure class="foundationFigure" data-access="connected">
@@ -70,7 +70,7 @@ function switchFoundation(access){
 }
 function foundationFoot(){
  return '<div class="practiceNav">'+btn('主讲提示','coach')+btn('看星邦底座图','intro:2')+'</div>'+
-  '<div class="practiceNav">'+btn('← 回交接单','prev')+btn('帮剪辑取原片 →','next','primary')+'</div>';
+  '<div class="practiceNav">'+btn('← 中场回顾','prev')+btn('帮剪辑取原片 →','next','primary')+'</div>';
 }
 function foundationCoach(){
  show('为什么把力气花在底座上？',

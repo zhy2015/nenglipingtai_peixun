@@ -1,4 +1,4 @@
-const key='xb-training-202612-v6',route=()=>S.mode==='workshop'?(S.workshop==='roles'?jobRoute(decisions.job).slice(1):'intro/2/'+S.workshop):S.mode==='foundation'?segments.company.path:S.mode==='practice'?practiceRoute():S.mode==='intro'?plateRoutes[S.plate]:inBook()?book[S.section].join('/')+(S.section===0?'/'+S.cycle:''):S.mode==='map'?'layers':S.mode==='guide'?guidePath(guide[S.t]):S.mode==='cat'?'platform/'+S.cat:'read/'+[S.i,S.j,S.k].join('.');
+const key='xb-training-202612-v6',route=()=>S.mode==='bridge'?'intro/1/'+S.bridge:S.mode==='workshop'&&S.workshop==='demo'?fieldRoute(S.demo):S.mode==='workshop'?(S.workshop==='roles'?jobRoute(decisions.job).slice(1):'intro/2/'+S.workshop):S.mode==='foundation'?segments.company.path:S.mode==='practice'?practiceRoute():S.mode==='intro'?plateRoutes[S.plate]:inBook()?book[S.section].join('/')+(S.section===0?'/'+S.cycle:''):S.mode==='map'?'layers':S.mode==='guide'?guidePath(guide[S.t]):S.mode==='cat'?'platform/'+S.cat:'read/'+[S.i,S.j,S.k].join('.');
 const idx=name=>guide.findIndex(g=>g.id===name);
 try{let a=JSON.parse(localStorage.getItem(key));if(a)Object.assign(S,a)}catch{}
 const remember=()=>{try{localStorage.setItem(key,JSON.stringify(S))}catch{}};
@@ -10,14 +10,21 @@ function readHash(state=history.state){
  mapReturn=state?.mapReturn||null;
  if(state?.cinema&&!$('initialOpening'))restoreCinema(state.cinema);
  let h=location.hash.slice(1).split('/'),n=h.slice(1).map(Number);
- if(h[0]==='intro'&&h[1]==='2'&&workshopOrder.includes(h[2])){
+ if(h[0]==='intro'&&h[1]==='1'&&['team','pause'].includes(h[2])){
+  S.mode='bridge';S.bridge=h[2];S.plate=1;return;
+ }
+ if(h[0]==='intro'&&h[1]==='2'&&(h[2]==='demo'||workshopOrder.includes(h[2]))){
   S.mode='workshop';S.workshop=h[2];S.plate=2;
+  if(S.workshop==='demo')S.demo=fieldSteps[n[2]-1]?n[2]-1:0;
   if(S.workshop==='roles')decisions.job=Math.max(0,jobCases.findIndex(job=>job.slug===h[3]));
   return;
  }
  if(location.hash==='#'+segments.company.path)return startFoundation();
  if(h[0]==='intro' && practiceParts[n[0]] && h[2]==='practice')return startPractice(n[0],n[2]-1);
- if(currentArchPanel()){atPlate(1);return}
+ if(currentArchPanel()){
+  if(currentArchPanel()==='loopDemo'&&!mapReturn&&!state)presenting='cut';
+  atPlate(1);return
+ }
  if(h[0]==='intro')atPlate(Math.max(0,plateRoutes.indexOf(h.join('/'))));else if(h[0]==='layers')S.mode='map';else if(book.some(([k,v])=>k===h[0]&&v===n[0])){openBook(h[0],n[0]);S.cycle=cycles[n[1]]?n[1]:0}
  else if(h[0]==='talk'&&idx(h[1])>=0){S.mode='guide';S.t=idx(h[1]);setGuideState(h[1],n[1])}
  else if(h[0]==='platform'&&catalogs[n[0]]){S.mode='cat';S.cat=n[0]}
@@ -32,13 +39,13 @@ function download(blob,name){let a=document.createElement('a');a.href=URL.create
 function save(n){let raw=Uint8Array.from(atob(files[n]),c=>c.charCodeAt(0));download(new Blob([raw],{type:n.endsWith('.zip')?'application/zip':n.endsWith('.csv')?'text/csv;charset=utf-8':'application/x-subrip'}),n)}
 function live(ext){download(new Blob([ext==='csv'?csv():srt()],{type:ext==='csv'?'text/csv;charset=utf-8':'application/x-subrip'}),'通勤广告-开头'+(S.open+1)+'-收尾'+(S.end+1)+'-'+time().slice(1).map((n,i)=>n-time()[i]).join('-')+'.'+ext)}
 function draw(sync=true,scroll=true){
- if(sync && (['practice','foundation','workshop'].includes(S.mode) || S.mode==='intro'&&S.plate===0)){
+ if(sync && (['practice','foundation','workshop','bridge'].includes(S.mode) || S.mode==='intro'&&S.plate===0)){
   presenting=null;
   mapReturn=null;
  }
  let m=S.mode,talk=m==='guide',deepMode=m==='deep';
  const opening=m==='intro'&&S.plate===0;
- const workshop=m==='workshop',foundation=m==='foundation',practice=m==='practice'||foundation||workshop;
+ const bridge=m==='bridge',workshop=m==='workshop',foundation=m==='foundation',practice=m==='practice'||foundation||workshop||bridge;
  const partLink=page=>practice?(page===1?'practice:1':'lesson:company'):'intro:'+page;
  const part=practice?S.plate:m==='intro'?(componentViews.includes(S.plate)?1:S.plate):inBook()?(S.section===0?1:2):0;
  document.body.classList.toggle('onOpening',opening);
@@ -53,11 +60,12 @@ function draw(sync=true,scroll=true){
   firstPage.removeAttribute('id');
   firstPage.hidden=false;
   firstPage.querySelector('.posterLayout').insertAdjacentHTML('beforeend',openingResources());
- }else $('app').innerHTML=workshop?workshopPage():foundation?foundationPage():practice?practicePage():m==='intro'?platePage(S.plate):inBook()?bookPage():m==='map'?mapPage():talk?currentLecture():deepMode?'<div class="readHost">'+rail4()+deep()+'</div>':catalog();
+ }else $('app').innerHTML=bridge?(S.bridge==='pause'?pausePage():teamPage()):workshop?workshopPage():foundation?foundationPage():practice?practicePage():m==='intro'?platePage(S.plate):inBook()?bookPage():m==='map'?mapPage():talk?currentLecture():deepMode?'<div class="readHost">'+rail4()+deep()+'</div>':catalog();
+ if(workshop&&S.workshop==='demo')fieldResult();
  if(workshop&&S.workshop==='brief')wireBrief();
  if(workshop&&S.workshop==='review')showClaims();
  if(workshop&&S.workshop==='roles')showDecision();
- $('foot').innerHTML=workshop?workshopFoot():foundation?foundationFoot():practice?practiceFoot():m==='intro'?plateFoot(S.plate):m==='map'?btn('上一步','intro:2')+'<span class="grow extra">按 1–9 查阅分层　·　0 回能力总览　·　F 全屏</span>'+btn('查看任务 872','detail:1.1.1')+btn('讲解目录','index')+btn('下一步　→','next','primary'):
+ $('foot').innerHTML=bridge?classLinkFoot():workshop?workshopFoot():foundation?foundationFoot():practice?practiceFoot():m==='intro'?plateFoot(S.plate):m==='map'?btn('上一步','intro:2')+'<span class="grow extra">按 1–9 查阅分层　·　0 回能力总览　·　F 全屏</span>'+btn('查看任务 872','detail:1.1.1')+btn('讲解目录','index')+btn('下一步　→','next','primary'):
  inBook()?btn(S.section===0?'回 Agent 全景':'回星邦底座','intro:'+part)+btn('架构目录','atlasIndex')+'<span class="grow extra">左右键翻页　·　案例和费用均为示例</span>'+btn('上一步','prev')+btn(S.section===book.length-1?'平台实看 →':S.section===book.length-2?'后续建设 →':'下一步　→','next','primary'):
  talk?btn('目录','index')+btn('主讲提示','speaker','extra')+'<span class="grow extra">← → 或翻页笔逐步推进　·　案例选择自动保留</span>'+btn('回到总图','intro:'+S.plate,'extra')+btn('上一步','prev')+btn(guideAdvanceLabel(),'next','primary'):
  deepMode?btn('回到总图','intro:'+S.plate)+'<span class="grow extra">← → 换主题　·　↑ ↓ 换例子</span>'+btn('上一主题','prev')+btn('下一主题','next')+btn('进入现场讲解','related','primary extra'):
@@ -88,8 +96,8 @@ function showIndex(){
  ].map(([label,action])=>btn(label,action)).join('');
  const topics=guide.map(g=>btn(esc(g.name),'jump:'+g.id,sel(S.mode==='guide'&&g===guide[S.t]))).join('');
  show('课程目录','<nav class="menuTracks" aria-label="课堂与自学">'+btn('<b>现场主线</b><span>七个问题，从认图到订票</span>','lesson:history')+btn('<b>课后探索</b><span>模型对比、四个实验、图解与案例</span>','explore')+agendaButton()+'</nav><nav class="courseParts" aria-label="两段主讲">'+parts+'</nav>'+
-  wrap(btn('练习一 · 处理少掉的两秒','practice:1')+btn('星邦为什么不自研 Agent？','lesson:company')+btn('练习二 · 在星邦办这单','practice:2')+btn('选讲 · 郊游看懂 Skill 和 MCP','exhibit:skillStructure'))+
-  wrap(btn('验收 AI 交稿','workshop:review')+btn('四个岗位怎么选','workshop:roles')+btn('我的任务单','writeBrief')+btn('同桌互评','lesson:discuss')+btn('AI 任务五问','workshop:summary'))+
+  wrap(btn('订票与广告 · 谁来拍板','lesson:ad')+btn('练习一 · 处理少掉的两秒','practice:1')+btn('星邦为什么不自研 Agent？','lesson:company')+btn('练习二 · 在星邦办这单','practice:2')+btn('选讲 · 郊游看懂 Skill 和 MCP','exhibit:skillStructure'))+
+  wrap(btn('工作台实操','lesson:evidence')+btn('验收 AI 交稿','workshop:review')+btn('四个岗位怎么选','workshop:roles')+btn('我的任务单','writeBrief')+btn('同桌互评','lesson:discuss')+btn('AI 任务五问','workshop:summary'))+
   '<details class="courseReferences"><summary>选讲与课后查阅 · 参考图和讲解索引</summary>'+
   '<nav class="courseReferenceLinks" aria-label="参考图与专题">'+references+'</nav>'+
   '<details class="courseTopicIndex"><summary>按讲解点查找（'+guide.length+'）</summary><div class="guideList">'+topics+'</div></details>'+
@@ -97,8 +105,8 @@ function showIndex(){
 }
 function more(){show('讲解与文件',wrap(btn('下载讲解图','artwork','primary')+btn('架构目录','atlasIndex')+btn('讲解目录','index')+btn('演示分工','handoff')+btn('资料与出处','sources'))+block('现场操作','首页用左右键或翻页笔沿当前路线前进。点「演示分工」按时间跳到一段，点「课后探索」查阅扩展内容。按 0 回能力总览，1–9 查阅分层，F 切换全屏。选片、时间安排和口播保存在当前浏览器可用的本地存储中。')+wrap(btn('全屏','full')+btn(S.mode==='intro'&&S.plate===0?'保存能力全景原图 PNG':'保存当前画面 PNG','png')+btn('打印课堂讲义','print')+btn('重置课堂选择','resetAsk'))+block('课堂交付 · 编导确认的 B 稿','装包镜头只有 6 秒，工位镜头加到 6 秒。第 9 秒切到工位。分镜和字幕已定，原片待授权。')+wrap(btn('打开 B 稿 · 3 / 6 / 6 秒','exhibit:handover','primary'))+block('课后试写 · 另存一份','示例 Skill 包保留原计划的六组分镜和字幕。独立草稿按你在试写区选的口播和配时生成。')+wrap(btn('下载示例 Skill 包 · 3 / 8 / 4 秒','save:commute-ad.zip')+btn('打开我的试写草稿','jump:deliver'))+block('打印说明','课堂讲义采用统一示范答案，选用 017 并调整为 3 / 6 / 6 秒，包含全景、讲解要点和平台对照。末尾附四岗练习、验收示例、空白任务单与五问卡。个人填写请在任务单页单独下载。'))}
 function move(n){
- if(S.mode==='intro'&&presenting==='cut')return n>0?startFoundation():startPractice(1,agentPractice.length-1);
- if(S.mode==='foundation')return n>0?startPractice(2):startPractice(1,agentPractice.length-1);
+ if(S.mode==='intro'&&presenting==='cut')return startPractice(1,agentPractice.length-1);
+ if(S.mode==='foundation')return startPractice(2);
  if(S.mode==='intro'&&presenting==='evidence')return startPractice(2,3);
  if(S.mode==='practice')return movePractice(n>0);
  if(S.mode==='intro'){atPlate(courseNeighbor(S.plate,n>0));return}
@@ -121,7 +129,8 @@ function move(n){
 function action(a){
  let [op,b,c]=a.split(':'),n=Number(b);
  const fromDialog=modal.open;
- if(S.mode==='workshop'&&['verdict','reveal','job','decide'].includes(op))return discussDecision(op,b);
+ if(op.startsWith('field'))return fieldAction(op,b);
+ if(S.mode==='workshop'&&['verdict','reveal','job','decide','again','mark','clipPick','checkClip','vote'].includes(op))return discussDecision(op,b);
  if(S.mode==='practice' && op==='answer')return answerPractice(n);
  if(S.mode==='practice' && op==='next' && !practiceSolved())return msg('请先选一个做法，看看结果。');
  if(op==='motion')return moveLoop(b);
@@ -133,14 +142,18 @@ function action(a){
  if(modal.open)modal.close();
  switch(op){
  case 'lesson':return openSegment(b);
+ case 'teamMap':return bringLesson('#intro/1',{mapReturn:'#intro/1/team'});
+ case 'teamCase':case 'teamDetail':return updateTeam(op,b);
  case 'explore':return exploreCourse();
  case 'resumeClass':return resumeClass();
  case 'practice':startPractice(n);break;
  case 'practiceAgain':return show('重练两部分？','<p>清空八道练习的选择和当前任务单，已下载的文件会保留。</p>'+wrap(btn('保留进度','close')+btn('确认重练','restartPractice','primary')));
- case 'restartPractice':personalBrief=freshBrief();decisions=newDecisions();S.practiceAnswers={};startPractice(1);break;
+ case 'restartPractice':personalBrief=freshBrief();decisions=newDecisions();fieldVotes={};teamAd=false;teamFocus=-1;S.practiceAnswers={};startPractice(1);break;
  case 'writeBrief':return bringLesson('#intro/2/brief');
  case 'workshop':return bringLesson('#intro/2/'+b);
  case 'takeaway':return downloadTakeaway();
+ case 'copyBrief':case 'saveBrief':return shareBrief(op==='copyBrief');
+ case 'peerSample':return show('示例 · 哪句话能开工？',peerSample+btn('回到互评','close'));
  case 'clearBrief':personalBrief=freshBrief();draw(false);return;
  case 'close':return;
  case 'startCourse':atPlate(0);break;
@@ -176,13 +189,18 @@ function action(a){
  case 'set':S[b]=Number(c);if(b==='clip')S.assumedClip=false;break;
  case 'live':return live(b);
  case 'prev':
+  if(S.mode==='bridge')return turnLink(false);
+  if(S.mode==='foundation')return openSegment('break');
+  if(S.mode==='practice'&&S.plate===1&&!S.exercise)return openSegment('ad');
   if(S.mode==='workshop')return moveWorkshop(-1);
   if(S.mode==='practice'&&practiceQuestion().writeBrief)return changeJob(jobCases.length-1);
   if(S.mode==='intro'&&mapReturn)return bringLesson(mapReturn);
   move(-1);break;
  case 'next':
+  if(S.mode==='bridge')return turnLink(true);
+  if(S.mode==='intro'&&presenting==='cut'&&!mapReturn)return openSegment('break');
   if(S.mode==='workshop')return moveWorkshop(1);
-  if(S.mode==='intro'&&presenting==='evidence')return bringLesson('#intro/2/review');
+  if(S.mode==='intro'&&presenting==='evidence')return openField(0);
   if(S.mode==='intro'&&mapReturn)return bringLesson(mapReturn);
   if(S.mode==='practice' && practiceDemo())return openSegment(practiceDemo());
   move(1);break;
@@ -193,7 +211,7 @@ function action(a){
  case 'handoff':return handoff();
  case 'speaker':return show(guide[S.t].name,block('可以这样讲',guide[S.t].teacher)+(guide[S.t].src.length?refs(guide[S.t].src):'')+btn('查看分工','handoff'));
  case 'resetAsk':return show('重新开始这一轮演示？','<p>将清除本页保存的选片、口播、投票、任务单和阅读位置。已经下载的文件不受影响。</p>'+wrap(btn('重新开始','reset','primary')+btn('保留选择','close')));
- case 'reset':personalBrief=freshBrief();decisions=newDecisions();restartOpening();S=initial();classBookmark={classRoute:'#intro/0'};break;
+ case 'reset':personalBrief=freshBrief();decisions=newDecisions();fieldVotes={};teamAd=false;teamFocus=-1;restartOpening();S=initial();classBookmark={classRoute:'#intro/0'};break;
  case 'print':prepPrint();return window.print();
  case 'png':return S.mode==='intro'?plateFile('png',S.plate):exportPng();
  case 'full':{let f=document.fullscreenElement||document.webkitFullscreenElement,fn=f?(document.exitFullscreen||document.webkitExitFullscreen):(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);if(!fn)return msg('请使用浏览器菜单进入全屏');try{let p=fn.call(f?document:document.documentElement);if(p?.catch)p.catch(()=>msg('请使用浏览器菜单进入全屏'))}catch{msg('请使用浏览器菜单进入全屏')}return}
@@ -216,7 +234,7 @@ document.addEventListener('keydown',e=>{
  const cinema=document.querySelector('.movieChapter:not([hidden])');
  if(cinema&&['ArrowRight','PageDown',' ','ArrowLeft','PageUp'].includes(k)){
   if(k==='PageUp'||k==='ArrowLeft')cinema.querySelector('[data-back-history]').click();
-  else action('practice:1');
+  else action('lesson:ad');
   e.preventDefault();return;
  }
  if(['ArrowRight','PageDown',' '].includes(k))action('next');

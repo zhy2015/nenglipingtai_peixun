@@ -91,11 +91,13 @@ function verifyHistory(home){
   check(location.hash==='#intro/0/history/agent','Resume the live problem');
   clickButton('#nav [data-a="handoff"]',document);
   const rows=modal.querySelectorAll('.planRow');
-  check(rows.length===9 && modal.querySelectorAll('.planRow button').length===8,'Every teaching slot has a link');
+  check(rows.length===9 && modal.querySelectorAll('.planRow button').length===9,'Every teaching slot has a link');
   check(Array.from(rows,r=>r.querySelector('.planTime b').textContent).join()==='00–20,20–35,35–60,60–78,78–88,88–118,118–130,130–150,150–180','A full 3-hour class');
   check(modal.innerText.includes('110 分钟') && modal.scrollWidth<=modal.clientWidth+2,'Readable live plan');
   clickButton('[data-period="ad"] button',modal);
-  check(location.hash==='#intro/1/practice' && !modal.open,'Start teaching at the ad');
+  check(location.hash==='#intro/1/team' && !modal.open,'Start with the three roles');
+  clickButton('#foot [data-a="next"]',document);
+  check(location.hash==='#intro/1/practice','Continue to the ad');
   clickButton('#nav [data-a="intro:0"]',document);
 }
 function verifyComputer(home,panel){

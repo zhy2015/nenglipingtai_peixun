@@ -46,18 +46,40 @@ for(const part of [1,2]){
   answerPractice(q.answer);test(id+'-solved');
  });
 }
+bringLesson('#intro/1/team');test('team');
+action('teamCase:1');action('teamDetail:2');test('team-ad');
+bringLesson('#intro/1/pause');test('pause');
+for(let i=0;i<fieldSteps.length;i++){
+ openField(i);test('field-'+i);
+ if(fieldChecks[i]){
+  fieldAction('fieldVote',1-fieldChecks[i][0]);test('field-retry-'+i);
+  fieldAction('fieldVote',fieldChecks[i][0]);test('field-ok-'+i);
+ }
+}
 S.mode='workshop';S.plate=2;S.workshop='review';draw(false);test('review');
 discussDecision('verdict','0');test('review-vote');
 discussDecision('reveal','all');test('review-records');
 S.workshop='roles';
 jobCases.forEach((job,i)=>{
  changeJob(i);test('role-'+i);
- discussDecision('decide',1-job.answer);test('role-'+i+'-retry');
- discussDecision('decide',job.answer);test('role-'+i+'-solved');
+ if(i===1){
+  markCup(2);test('role-1-retry');markCup(0);markCup(1);
+ }else if(i===2){
+  selectClip('clipPick',0);selectClip('checkClip');test('role-2-retry');
+  for(const k of [0,1,3])selectClip('clipPick',k);
+  selectClip('checkClip');
+ }else{
+  if(i===3){voteAd(0);test('role-vote');voteAd(1)}
+  discussDecision('decide',1-job.answer);test('role-'+i+'-retry');
+  discussDecision('decide',job.answer);
+ }
+ test('role-'+i+'-solved');
 });
 S.workshop='brief';draw(false);test('brief-empty');
 $('app').querySelector('[data-brief-sample]').click();test('brief-example');
 for(const id of ['discuss','summary']){S.workshop=id;draw(false);test(id)}
+personalBrief=freshBrief();
+for(const id of ['discuss','summary']){S.workshop=id;draw(false);test('empty-'+id)}
 for(let mode of ['map','guide','deep','cat']){
  S.mode=mode;
  if(mode==='map'){for(let scene of [true,false]){S.scene=scene;draw(false);test('map'+scene)}}

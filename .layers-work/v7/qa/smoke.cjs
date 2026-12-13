@@ -75,13 +75,23 @@ async function inspectLessonPlan(page,home,activate){
   await page.keyboard.press('PageDown');await at('0/history/reason');
   assert.match(await home.locator('.liveIntro').innerText(),/20–35 分钟/);
   await page.keyboard.press('PageDown');await at('0/history/agent');
-  await activate(home.locator('.toPractice'));await at('1/practice');
+  await activate(home.locator('.toPractice'));await at('1/team');
+  const team=page.locator('main .teamPage');
+  assert.equal(await team.locator('.teamRoles section').count(),3);
+  await activate(action(team,'teamCase:1'));
+  for(let i=0;i<4;i++)await activate(action(team,'teamDetail:'+i));
+  assert.match(await team.innerText(),/等编导/);
+  await activate(action(footer,'teamMap'));await at('1');
+  await activate(action(footer,'resumePractice'));await at('1/team');
+  await activate(action(footer,'next'));await at('1/practice');
   await agenda();await jump('cut');await at('1/loop');
   await activate(action(dialog,'close'));await at('1');
   assert.match(await footer.innerText(),/休息 10 分钟/);
   await activate(action(nav,'index'));await activate(action(dialog,'explore'));await at('0/explore');
   await activate(nav.locator('[data-track-option="live"]'));await at('1');
   assert.match(await footer.innerText(),/休息 10 分钟/);
+  await activate(action(footer,'next'));await at('1/pause');
+  assert.match(await page.locator('.handoverState').innerText(),/等授权/);
   await activate(action(footer,'next'));await at('2/why');
   const foundation=page.locator('main .foundation');
   assert.match(await foundation.innerText(),/88–91 分钟/);
@@ -111,17 +121,24 @@ async function inspectLessonPlan(page,home,activate){
   assert.match(await page.locator('main').innerText(),/91–118 分钟/);
   await page.goBack();await at('2/why');
   await page.goForward();await at('2/practice');
-  await agenda();await jump('evidence');await at('2');
-  assert.match(await footer.innerText(),/风扇广告/);
+  await agenda();await jump('evidence');await at('2/demo');
+  const field=page.locator('main [data-step=demo]');
+  assert.equal(await field.locator('.fieldNav button').count(),5);
+  await activate(action(field,'fieldVote:0'));assert.match(await field.innerText(),/私人账号可能/);
+  await activate(action(field,'fieldVote:1'));assert.match(await field.innerText(),/用项目账号/);
+  await activate(action(footer,'fieldMap'));await at('2');
   const tool=page.viewportSize().width>700?page.locator('.hot5[aria-label^="展开xbentry"]'):page.locator('.companyQuestion').nth(2);
   await activate(tool);await activate(action(dialog,'path:2'));
   await activate(action(footer,'intro:2'));await at('2');
-  assert.match(await footer.innerText(),/118–130/);
+  assert.match(await footer.innerText(),/回到现场操作/);
   await activate(action(nav,'index'));await activate(action(dialog,'explore'));await at('0/explore');
   await activate(home.locator('.localNav button').nth(1));
   await activate(nav.locator('[data-track-option="live"]'));await at('2');
-  assert.match(await footer.innerText(),/118–130/);
+  assert.match(await footer.innerText(),/回到现场操作/);
+  await activate(action(footer,'resumePractice'));await at('2/demo');
+  await activate(action(field,'fieldStep:4'));await at('2/demo/5');
   await activate(action(footer,'next'));await at('2/review');
+  await activate(action(footer,'prev'));await at('2/demo/5');
   await agenda();await jump('discuss');await at('2/discuss');
   assert.equal(await page.locator('.peerRounds li').count(),3);
   await activate(action(footer,'prev'));await at('2/brief');
@@ -211,7 +228,7 @@ async function inspectHistory(page,home,activate){
       assert.match(await home.locator('[data-movie-draft]').innerText(),/17:50 出门.*75 元/);
       await activate(home.locator('[data-confirm-movie]'));
       await page.keyboard.press('PageDown');
-      await page.waitForURL(url=>url.hash==='#intro/1/practice');
+      await page.waitForURL(url=>url.hash==='#intro/1/team');
       await page.goBack();
       assert.match(await home.locator('[data-movie-draft]').innerText(),/17:50 出门.*75 元/);
       assert.equal(await home.locator('[data-movie-receipt]').count(),0);
@@ -729,8 +746,8 @@ async function inspectPractice(page, activate, directory) {
       assert.match(await feedback.innerText(), evidence);
       await click(foot,'prev');
       await at('2/why');
-      await page.keyboard.press('PageUp');
-      await at('1/practice/3');
+      await page.keyboard.press('PageUp');await at('1/pause');
+      await activate(action(foot,'prev'));await at('1/practice/3');
       await click(feedback,'lesson:company');
       await at('2/why');
       await activate(next);
@@ -768,11 +785,15 @@ async function inspectPractice(page, activate, directory) {
       const brief = await downloadBytes(page, save, activate, '我的任务单.txt', directory);
       assert.equal(brief.toString().trim(), '请帮我写一条耳机广告。请参考本款耳机说明书。如果续航没有依据，先停下来问我。请交给我两版带出处的文案。验收时，我会确认卖点逐条对应原文。');
       await fields.last().press('PageDown');await at('2/discuss');
+      assert.equal(await main.locator('.peerDraft').innerText(),brief.toString().trim());
       await click(main,'writeBrief');await at('2/brief');
       assert.deepEqual(await fields.evaluateAll(nodes=>nodes.map(n=>n.value)),values);
       assert(!await page.evaluate(() => [location.href,JSON.stringify(localStorage),JSON.stringify(sessionStorage),JSON.stringify(history.state)].some(v=>v.includes('本款耳机说明书'))));
       await activate(next);await at('2/discuss');
       await activate(next);await at('2/summary');
+      assert.match(await main.locator('.fiveRows').innerText(),/本款耳机说明书/);
+      const savedAgain=await downloadBytes(page,action(main,'saveBrief'),activate,'我的任务单.txt',directory);
+      assert.deepEqual(savedAgain,brief);
       const png=await downloadBytes(page,action(main,'takeaway'),activate,'AI任务五问.png',directory);
       assert.equal(png.toString('hex',0,8),'89504e470d0a1a0a');
       assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1800,1080]);
@@ -791,13 +812,24 @@ async function inspectPractice(page, activate, directory) {
         await at('1');
         assert.match(await foot.innerText(),/休息 10 分钟/);
       }else{
-        await at('2');
-        assert.match(await foot.innerText(),/风扇广告/);
+        await at('2/demo');
+        assert.match(await main.innerText(),/同事演示/);
       }
     }
     await activate(next);
     if(hash==='2/practice/4'){
-      await at('2/review');
+      await at('2/demo/2');
+      for(const [i,name] of ['B 款规格表','A 款旧广告'].entries()){
+        const doc=await downloadBytes(page,action(main,'fieldFile:'+i),activate,name+'.txt',directory);
+        assert.match(doc.toString(),i?/12 小时/:/350 毫升/);
+      }
+      await activate(next);await at('2/demo/3');
+      await click(main,'fieldVote:0');assert.match(await main.innerText(),/客户补证/);
+      await activate(next);await at('2/demo/4');
+      await click(main,'fieldVote:1');assert.match(await main.innerText(),/原片待授权/);
+      await activate(next);await at('2/demo/5');
+      assert.match(await main.innerText(),/0.20 元/);
+      await activate(next);await at('2/review');
       assert.equal(await main.locator('.claimBoard li').count(),0);
       await click(main,'verdict:0');assert.match(await main.innerText(),/先别签收/);
       await click(main,'reveal:1');assert.match(await main.innerText(),/A 款旧广告/);
@@ -810,7 +842,26 @@ async function inspectPractice(page, activate, directory) {
           await page.reload({waitUntil:'load'});
           assert.equal(await main.locator('.cupCompare svg').count(),2);
         }
-        if(i===3)assert.deepEqual(await main.locator('.adNumbers b').allInnerTexts(),['6% · 600 次','4% · 400 次','6 笔','12 笔']);
+        if(i===1){
+          await activate(main.locator('.zone0').first());
+          await activate(main.locator('.zone1').last());
+          assert.match(await main.locator('.spotCount').innerText(),/2 \/ 2/);
+          assert.match(await feedback.innerText(),/星标/);
+          await click(main,'again');assert.match(await main.locator('.spotCount').innerText(),/0 \/ 2/);
+          await activate(next);continue;
+        }
+        if(i===2){
+          await click(main,'clipPick:0');await click(main,'checkClip');assert.match(await feedback.innerText(),/编号/);
+          for(const j of [0,1,3])await click(main,'clipPick:'+j);
+          await click(main,'checkClip');assert.match(await feedback.innerText(),/都能导入/);
+          await activate(next);continue;
+        }
+        if(i===3){
+          const nums=main.locator('.adNumbers b');
+          assert.deepEqual(await nums.allInnerTexts(),['6% · 600 次','4% · 400 次']);
+          await click(main,'vote:0');assert.equal(await nums.count(),4);
+          await click(main,'vote:1');assert.deepEqual((await nums.allInnerTexts()).slice(-4),['6 笔','12 笔','90 元','240 元']);
+        }
         assert.equal(await main.locator('.jobSwitch [aria-pressed=true]').innerText(),['编导','设计','剪辑','投放'][i]);
         await click(main,'decide:'+(1-correct));assert.match(await feedback.innerText(),/再看一次依据/);
         await click(main,'decide:'+correct);assert.match(await feedback.innerText(),/可以这样交接/);
@@ -818,6 +869,7 @@ async function inspectPractice(page, activate, directory) {
       }
     }
     if(hash==='1/practice/3'){
+      await at('1/pause');await activate(next);
       await at('2/why');
       await activate(next);
     }

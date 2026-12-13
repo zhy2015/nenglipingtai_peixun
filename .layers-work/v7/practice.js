@@ -3,7 +3,7 @@
 const agentPractice = [
  {
   title:'装包镜头要 8 秒，手里的片子够长吗？',
-  lead:'订票时，助手先查场次，等你点头再买票。现在你当编导，让 Agent（能按目标办事的 AI 助手）找镜头，花钱前也要问你。',
+  lead:'最终要交一条能投放的 15 秒广告。你当编导，先让 Agent 查镜头、做分镜和字幕。跟订票一样，花钱前要问你。',
   scene:'15 秒通勤杯广告 · 原计划',
   record:'助手里的模型负责理解任务、想办法。它建议去素材库找“在地铁上把杯子放进包里”的画面。',
   ask:'你要看到什么，才能判断够不够长？',
@@ -16,7 +16,7 @@ const agentPractice = [
   title:'第二镜短了 2 秒，谁来定改法？',
   lead:'工作台把“总长 15 秒、装包只有 6 秒、花钱前先问”一起交给模型。这些做判断时能用的信息叫上下文。',
   scene:'素材回执 · CLIP-017 仅可预览',
-  record:'模型建议把缺的 2 秒留给结尾。剪辑确认工位镜头有 6 秒可用。你决定不花钱，也不缩短广告。',
+  record:'把缺的 2 秒留给结尾，这个调整方案叫 B 稿。剪辑确认工位镜头有 6 秒可用。你决定不花钱，也不缩短广告。',
   approvedRecord:'编导已确认 B 稿。结尾从 4 秒加到 6 秒，正好补齐少掉的 2 秒。全片仍是 15 秒。',
   ask:'你是编导，要批准哪一版？',
   choices:['确认 B 稿，结尾从 4 秒加到 6 秒','让助手先付费补画面，事后再报账','只把装包改成 6 秒，其余不动'],
@@ -33,7 +33,7 @@ const agentPractice = [
   choices:['三镜都定了，成片已交付','有素材编号，原片已交付','分镜和字幕已交，原片待取'],
   hints:['分镜写好了，还要取回原片、剪好画面并导出视频。','编号能定位素材。剪辑还没有可以下载的原片。',null],
   answer:2, result:'交分镜表和字幕，标明原片待取',
-  feedback:'模型提议，工具查证，助手根据结果改方案，你来拍板。打开两份文件核对第 9 秒的换镜点。下一步，带着 017 去星邦申请取片。'
+  feedback:'核对两份文件的第 9 秒。017 原片待取，成片还没导出。'
  }
 ];
 
@@ -159,13 +159,13 @@ function practiceFeedback(q, choice) {
  return '<strong>'+esc(q.result)+'</strong><p>'+esc(q.feedback)+'</p>'+extra;
 }
 function practicePage() {
- const q=practiceQuestion(), part=S.plate, index=S.exercise, count=practiceParts[part].length;
+ const q=practiceQuestion(), part=S.plate, index=S.exercise, count=part===1?agentPractice.length:companyPractice.length-1;
  const choices=(q.choices||q.actions).map(esc);
  const selected=practiceSelection();
  const slot=segments[part===1?'ad':q.writeBrief?'fan':'company'];
- const range=q.writeBrief?'138–141':slot===segments.company?companyPracticeStart+'–'+slot.end:slot.range;
+ const range=q.writeBrief?'138–141':slot===segments.company?companyPracticeStart+'–'+slot.end:'38–60';
  return '<section class="frame practice" data-practice="'+part+'">'+
-  '<div class="practiceTop"><b>'+(part===1?'第一部分 · Agent 怎么工作':q.writeBrief?'独立练习 · 风扇广告':'第二部分 · 星邦 AI 底座')+'</b><span class="practiceClock">现场主线　'+range+' 分钟</span><span>课堂模拟　'+(index+1)+' / '+count+'</span></div>'+
+  '<div class="practiceTop"><b>'+(part===1?'第一部分 · Agent 怎么工作':q.writeBrief?'综合挑战 · 风扇广告':'第二部分 · 星邦 AI 底座')+'</b>'+(q.writeBrief?'':cupTrack(cupCheckpoint()))+'<span class="practiceClock">现场主线　'+range+' 分钟</span><span>课堂模拟'+(q.writeBrief?'':'　'+(index+1)+' / '+count)+'</span></div>'+
   '<h1 tabindex="-1">'+esc(q.title)+'</h1><p class="practiceLead">'+esc(q.lead)+'</p>'+
   '<div class="practiceWork"><figure>'+practiceFigure(q)+'</figure>'+
   '<div class="practiceTask"><h2 id="practiceAsk">'+esc(q.ask)+'</h2>'+
@@ -182,7 +182,7 @@ function practiceFoot() {
  const next=demo?'同事演示 · '+segments[demo].link+' →':practiceQuestion().writeBrief?'写我的任务单 →':'下一步 →';
  return '<div class="practiceNav">'+btn(S.plate===1?'看 Agent 全景图':'看星邦底座图','intro:'+S.plate)+
   btn('重练两部分','practiceAgain')+'</div><div class="practiceNav">'+
-  btn(S.exercise===0?(S.plate===1?'← 回开场':'← 为什么建底座'):'← 上一步','prev')+
+  btn(S.exercise===0?(S.plate===1?'← 看分工':'← 为什么建底座'):'← 上一步','prev')+
   btn(next,'next','primary',practiceSolved()?'':'disabled')+'</div>';
 }
 function answerPractice(i) {
@@ -191,6 +191,8 @@ function answerPractice(i) {
  S.practiceAnswers??={};
  S.practiceAnswers[practiceRoute()]=i;
  remember();
+ const track=$('app').querySelector('.cupTrack');
+ if(track)track.outerHTML=cupTrack(cupCheckpoint());
  controls.forEach((button,n)=>button.setAttribute('aria-pressed',String(n===i)));
  if(q.approvedRecord||q.receipt)$('app').querySelector('.practice figure').innerHTML=practiceFigure(q);
  const feedback=$('app').querySelector('[data-practice-feedback]');

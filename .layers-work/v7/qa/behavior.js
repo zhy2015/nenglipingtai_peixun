@@ -6,6 +6,7 @@ for(const id of ['learn','vision','language','chat','reason','agent']){
  key('PageDown');
  ok(location.hash==='#intro/0/history/'+id,'Presenter advances on live track '+id);
 }
+key('PageDown');ok(location.hash==='#intro/1/team','Presenter reaches the role comparison');
 key('PageDown');ok(S.mode==='practice'&&S.plate===1,'Presenter advances to the advertisement');
 action('intro:1');key('PageDown');
 ok(location.hash==='#intro/1/practice','Diagram opened from an exercise must return to it');

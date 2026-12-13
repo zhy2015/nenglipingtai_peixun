@@ -19,8 +19,24 @@ let personalBrief=freshBrief();
 
 function workshopFrame(title,range,heading,content){
  return `<section class="frame practice workshop" data-practice="2" data-step="${S.workshop}">
-  <div class="practiceTop"><b>${title}</b><span>现场主线　${range} 分钟</span></div>
+  <div class="practiceTop"><b>${title}</b>${S.workshop==='demo'?cupTrack(2):''}<span>现场主线　${range} 分钟</span></div>
   <h1 tabindex="-1">${heading}</h1>${content}</section>`;
+}
+// Keep the same text in the preview, peer review, clipboard and TXT file.
+function briefText(){
+ const words=personalBrief.values.map(value=>value.trim().replace(/[。，,.！!？?]+$/,'').trim());
+ const [goal,source,stop,files,quality]=words.map(v=>v||'____');
+ const text='请帮我'+goal+'。请参考'+source+'。如果'+stop+'，先停下来问我。请交给我'+files+'。验收时，我会确认'+quality+'。';
+ return {words,text,ready:words.every(Boolean),started:words.some(Boolean)};
+}
+function hasSample(){
+ return Object.values(briefExamples).some(row=>row.every((v,i)=>personalBrief.values[i]===v));
+}
+function shareBrief(copy){
+ const {text,ready}=briefText();
+ if(!ready)return msg('请先补齐任务单的五项内容');
+ if(copy)return copyTask(text);
+ download(new Blob(['\ufeff',text],{type:'text/plain;charset=utf-8'}),'我的任务单.txt');
 }
 function briefPage(){
  const fields=taskQuestions.map(([key,label],i)=>`<label><span><b>${i+1}</b>${label}</span><input type="text" autocomplete="off" aria-label="${label}" maxlength="160"></label>`).join('');
@@ -29,12 +45,15 @@ function briefPage(){
    <div class="briefRole"><label>岗位示例<select>${Object.keys(briefExamples).map(role=>'<option>'+role+'</option>').join('')}</select></label>
     <button type="button" data-brief-sample>试填示例</button>
     <button type="button" data-brief-clear>清空</button>
-    <span>只填脱敏信息。翻页时保留，刷新或关页会清空。</span>
+    <span>请隐去客户名等敏感信息。翻页保留，刷新或关页清空。</span>
    </div>
    <div class="briefColumns"><div class="briefFields">${fields}</div>
     <section class="briefPreview"><h2>读给同事听</h2>
      <p class="practicePrompt"></p><p class="briefCheck" role="status"></p>
-     <button type="button" class="primary" data-brief-download disabled>下载任务单 TXT</button>
+     <div class="briefButtons">
+      <button type="button" class="primary" data-brief-copy data-a="copyBrief" disabled>复制我的任务</button>
+      <button type="button" data-brief-download data-a="saveBrief" disabled>下载任务单 TXT</button>
+     </div>
     </section>
    </div>
   </div>`);
@@ -46,17 +65,16 @@ function wireBrief(){
  const inputs=[...draft.querySelectorAll('input')],clear=draft.querySelector('[data-brief-clear]');
  function update(){
   const {values,role:job}=personalBrief;
-  const words=values.map(value=>value.trim().replace(/[。，,.！!？?]+$/,'').trim());
-  const [goal,source,stop,files,quality]=words.map(v=>v||'____');
-  preview.textContent='请帮我'+goal+'。请参考'+source+'。如果'+stop+'，先停下来问我。请交给我'+files+'。验收时，我会确认'+quality+'。';
+  const {words,text}=briefText();
+  preview.textContent=text;
   const missing=words.findIndex(v=>!v);
   const unclear=words.findIndex(v=>/^(随便|你看着办|不知道|一样|同上|资料|文件|无|待定|都行|做好看点|优化一下|有问题|有需要|合格|做好)$/.test(v));
   check.textContent=missing>=0?'第 '+(missing+1)+' 项还没填。'+taskQuestions[missing][2]:
    unclear>=0?'第 '+(unclear+1)+' 项还可以写具体些。'+taskQuestions[unclear][2]:
    '五项已填。请同桌找一条缺少的依据、一个需要你批准的决定。资料是否准确，还要核对原文。';
-  save.disabled=missing>=0;
+  save.disabled=draft.querySelector('[data-brief-copy]').disabled=missing>=0;
   clear.disabled=!values.some(Boolean);
-  sample.disabled=values.some(Boolean)&&!Object.values(briefExamples).some(row=>row.every((v,i)=>v===values[i]));
+  sample.disabled=values.some(Boolean)&&!hasSample();
   sample.textContent=sample.disabled?'保留你的填写':'试填示例';
   inputs.forEach((input,i)=>input.placeholder='例如，'+briefExamples[job][i]);
  }
@@ -65,36 +83,45 @@ function wireBrief(){
   inputs.forEach((input,i)=>input.value=personalBrief.values[i]);
   update();
  }
- role.addEventListener('change',()=>{personalBrief.role=role.value;update()});
+ role.addEventListener('change',()=>{
+  if(hasSample())personalBrief.values=[...briefExamples[role.value]];
+  personalBrief.role=role.value;restore();
+ });
  inputs.forEach((input,i)=>input.addEventListener('input',()=>{personalBrief.values[i]=input.value;update()}));
  sample.addEventListener('click',()=>{personalBrief.values=[...briefExamples[role.value]];restore();inputs[0].focus()});
  clear.addEventListener('click',()=>show('清空当前任务单？', '<p>五项填写将被清除，已下载的文件不受影响。</p>'+wrap(btn('保留填写','close')+btn('清空任务单','clearBrief','primary'))));
- save.addEventListener('click',()=>download(new Blob(['\ufeff',preview.textContent],{type:'text/plain;charset=utf-8'}),'我的任务单.txt'));
  restore();
 }
+const peerSample='<p>“照旧广告做张好看的海报，缺图就补。”</p><p class="peerRewrite">“按新款规格表做一张竖版海报，只写三档风速。缺图先列清单，付费前等我同意。交预览图，我会对照原图核对颜色和标志。”</p>';
 function discussionPage(){
+ const {started,ready,text}=briefText();
  return workshopFrame('分组讨论 · 两人一组','150–177','把任务单交给旁边的人，他能直接开工吗？',`
-  <p class="practiceLead">各自打开任务单，交换着读。别急着解释，先听听对方准备怎么做。</p>
+  <p class="practiceLead">把屏幕给同桌看，先别解释。让对方说说准备用哪份资料，哪一步得先问你。</p>
   <div class="peerGrid">
    <ol class="peerRounds">
     <li><b>8 分钟</b><div><h2>互读，找一条缺的依据</h2><p>哪句话需要原始资料？说出要找的文件、型号或日期。</p></div></li>
     <li><b>9 分钟</b><div><h2>换位，找一个要停下的决定</h2><p>如果原片拿不到、补图要付费，谁能拍板？把条件写清楚。</p></div></li>
-    <li><b>10 分钟</b><div><h2>分享改写，集中答疑</h2><p>每组读出修改前后的一句话。说说最后怎么验收。</p></div></li>
+    <li><b>10 分钟</b><div><h2>分享改写，集中答疑</h2><p>先在组内比较改前改后的一句话。请两组分享，留时间答疑。</p></div></li>
    </ol>
-   <aside class="peerExample"><h2>课堂示例 · 哪句话能开工？</h2>
-    <p>“照旧广告做张好看的海报，缺图就补。”</p>
-    <p class="peerRewrite">“请按新款规格表做一张竖版海报，只写三档风速。缺图先列清单，付费前等我同意。交预览图，我会对照原图核对颜色和标志。”</p>
-    ${btn('回去修改我的任务单','writeBrief')}
+   <aside class="peerExample">
+    ${started?'<h2>我的任务单'+(ready?'':' · 待补全')+'</h2><p class="peerDraft">'+esc(text)+'</p>'+btn('对照海报示例','peerSample'):
+       '<h2>课堂示例 · 哪句话能开工？</h2>'+peerSample}
+    ${btn(started?'回去修改我的任务单':'写我的任务单','writeBrief','primary')}
    </aside>
   </div>`);
 }
 function takeawayPage(){
- const rows=taskQuestions.map(([key,label],i)=>`<li><b>0${i+1}　${key}</b><strong>${label}</strong><span>${briefExamples.编导[i]}</span></li>`).join('');
- return workshopFrame('课堂小结 · AI 任务五问','177–180','下一次交给 AI，先问自己这五个问题',`
-  <p class="practiceLead">用一条风扇广告，把今天的判断带回到工作里。</p>
+ const {started,ready}=briefText();
+ const personal=!printing&&started;
+ const rows=taskQuestions.map(([key,label],i)=>`<li><b>0${i+1}　${key}</b><strong>${label}</strong><span>${personal?esc(personalBrief.values[i].trim()||'待补充'):briefExamples.编导[i]}</span></li>`).join('');
+ const task=personal?'我的任务单'+(ready?'':' · 待补全'):'编导示例 · 风扇广告';
+ return workshopFrame('课堂小结 · '+task,'177–180','下一次交给 AI，先问自己这五个问题',`
+  <p class="practiceLead">明天选一件本来就要做的事。在团队批准的工作台粘贴任务，附上获准使用的资料，试完说说哪一步还需要你。</p>
   <ol class="fiveRows">${rows}</ol>
   <div class="keepCard"><strong>AI 说做完了，你要知道拿什么来验收。</strong>
-   ${printing?'':btn('下载五问卡 PNG','takeaway','primary')}</div>`);
+   ${printing?'':'<div class="briefButtons">'+btn(personal?'修改任务':'写我的任务单','writeBrief')+
+    (ready?btn('复制我的任务','copyBrief','primary')+btn('下载我的任务单 TXT','saveBrief'):'')+
+    btn('保存通用五问卡 PNG','takeaway')+'</div>'}</div>`);
 }
 // Use the same five prompts and the public sample in the downloadable, printable card.
 function downloadTakeaway(){
@@ -123,9 +150,10 @@ function downloadTakeaway(){
  canvas.toBlob(blob=>download(blob||rawPng(ctx,1800,1080),'AI任务五问.png'),'image/png');
 }
 function workshopPage(){
- return ({review:reviewPage,roles:jobPage,brief:briefPage,discuss:discussionPage,summary:takeawayPage})[S.workshop]();
+ return ({demo:fieldPage,review:reviewPage,roles:jobPage,brief:briefPage,discuss:discussionPage,summary:takeawayPage})[S.workshop]();
 }
 function workshopFoot(){
+ if(S.workshop==='demo')return fieldFoot();
  const i=workshopOrder.indexOf(S.workshop);
  const role=n=>S.workshop==='roles'&&jobCases[decisions.job+n]?.role;
  const prev=role(-1)||workshopLabels[workshopOrder[i-1]]||'同事演示';
@@ -135,9 +163,14 @@ function workshopFoot(){
   btn(next+' →','next','primary')+'</div>';
 }
 function moveWorkshop(n){
+ if(S.workshop==='demo'){
+  const target=S.demo+n;
+  if(fieldSteps[target])return openField(target);
+  return bringLesson(n>0?'#intro/2/review':'#intro/2/practice/4');
+ }
  if(S.workshop==='roles'&&jobCases[decisions.job+n])return changeJob(decisions.job+n);
  const id=workshopOrder[workshopOrder.indexOf(S.workshop)+n];
- if(!id&&n<0)return openSegment('evidence');
+ if(!id&&n<0)return openField(fieldSteps.length-1);
  if(id==='roles')return changeJob(n>0?0:jobCases.length-1);
  return bringLesson(id?'#intro/2/'+id:'#intro/0');
 }

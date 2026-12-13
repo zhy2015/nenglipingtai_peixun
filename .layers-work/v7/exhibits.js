@@ -40,7 +40,7 @@ function showExhibit(id) {
  case 'decision':
   return show('选稿记录 · 编导确认','<p>教学示范选择 B 稿和素材 017。编导确认结尾镜头可覆盖 6 秒，同意把装包镜头省下的 2 秒留给结尾。</p>'+exhibitText('开头 B   '+openings[approvedCut.open]+'\n镜头     玄关 0–3 秒 / 装包 3–9 秒 / 工位 9–15 秒\n审批     采用现有候选，未批准付费生成')+wrap(btn('看确认后的分镜和字幕','exhibit:handover','primary')+back));
  case 'handover':
-  return show('交给剪辑 · B 稿确认版','<p>核对第二镜在第 9 秒结束，第三句从第 9 秒开始。现在能交分镜表和字幕，017 只有预览，原片还要申请下载。</p>'+exhibitText(srt(approvedCut))+wrap(btn('下载分镜 CSV','cut:csv','primary')+btn('下载字幕 SRT','cut:srt')+btn('练习 · 去星邦取片','practice:2')+back));
+  return show('交给剪辑 · B 稿确认版','<p>核对第二镜在第 9 秒结束，第三句从第 9 秒开始。现在能交分镜表和字幕，017 只有预览，原片还要申请下载。</p>'+exhibitText(srt(approvedCut))+wrap(btn('下载分镜 CSV','cut:csv','primary')+btn('下载字幕 SRT','cut:srt')+(presenting==='cut'?btn('休息 10 分钟 · 看交接进度','lesson:break'):btn('为什么建底座 →','lesson:company'))+back));
  }
 }
 

@@ -22,7 +22,7 @@ function movieDelivery(show) {
   '<p><b>消息回执 · 已发给小林（模拟）</b><br>'+esc(movieMeeting(show))+'</p><div class="evFiles">'+links+'</div>'+
   '<details class="movieTransfer"><summary>换成订餐，怎样知道桌子订好了？</summary>'+
   '<p>助手可以先写好订桌要求。等餐厅返回预约号、用餐时间和人数，你才有能核对的订座凭据。</p></details>'+
-  '<button type="button" class="caseRelated" data-replay-movie>重新演示确认</button> '+btn('当编导 · 处理缺的 2 秒 →','practice:1','primary')+'</div>';
+  '<button type="button" class="caseRelated" data-replay-movie>重新演示确认</button> '+btn('从订票到广告 · 谁拍板 →','lesson:ad','primary')+'</div>';
 }
 
 function caseArtifact(id,item,plan=moviePlan()) {
