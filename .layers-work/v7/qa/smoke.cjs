@@ -19,13 +19,16 @@ async function inspectFirstFrame(browser, html) {
   const media = html.indexOf('<details id="staticAtlas"');
   const script = html.indexOf('<script>const {openingTimeline');
   assert(media > 0 && script > media, 'locate the original image and the rest of the course');
-  let sendPoster, finish;
+  const films = html.indexOf('<script>astraCases.receive(');
+  assert(films > script, 'course navigation must load before optional video data');
+  let sendPoster, sendRuntime, finish;
   const server = http.createServer((request, response) => {
     if(request.url!=='/') { response.writeHead(404).end(); return; }
     response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     response.write(html.subarray(0, media));
     sendPoster = () => response.write(html.subarray(media, script));
-    finish = () => response.end(html.subarray(script));
+    sendRuntime = () => response.write(html.subarray(script, films));
+    finish = () => response.end(html.subarray(films));
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
@@ -47,11 +50,21 @@ async function inspectFirstFrame(browser, html) {
     await page.locator('[data-confirm-movie]').tap();
     const receipt=page.locator('[data-movie-receipt] [download$=".ics"]');
     await receipt.waitFor();
-    finish();
+    sendRuntime();
     await page.locator('[data-track-option="study"]').waitFor();
     assert(!await page.locator('[data-original-atlas]').isVisible());
     assert(await receipt.isVisible() && (await page.locator('[data-movie-receipt]').innerText()).includes('DEMO-1830'), 'finishing the download must preserve the chosen show and approved case');
-    console.log('Slow first visit: read, compare and approve before the media finish; no poster flash or lost approval');
+    await action(page.locator('#nav'), 'sky-post').tap();
+    await page.locator('[data-work="city"]').tap();
+    const cue = page.locator('#postShelf [data-cue="20"]');
+    assert(await cue.isDisabled());
+    assert(await page.locator('.astraScreen [role="status"]').isVisible());
+    finish();
+    await cue.tap();
+    await page.waitForFunction(() => document.querySelector('#postShelf video')?.currentTime > 20);
+    await page.locator('[data-post="close"]').tap();
+    await receipt.waitFor();
+    console.log('Slow first visit: approval retained, course usable before videos, late city video plays on demand');
   } finally {
     await context.close();
     server.closeAllConnections();
@@ -592,6 +605,61 @@ async function inspectSkyPost(page, activate, directory, mobile) {
   console.log((mobile ? 'phone' : 'desktop') + ': Sky Post, original chat, zoom, game HTML, flight, pause and return passed');
 }
 
+async function inspectAstra(page, activate) {
+  const original = page.url();
+  const panel = page.locator('#postShelf');
+  const cue = value => activate(panel.locator('[data-cue="' + value + '"]'));
+  const tab = async name => {
+    const button = panel.locator('[data-work="' + name + '"]');
+    await activate(button);
+    assert.equal(await button.getAttribute('aria-pressed'), 'true');
+    assert.equal(new URL(page.url()).hash, '#intro/0/astra/' + name);
+    const section = panel.locator('.astraPage');
+    assert(await section.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+    return section.locator('a[target="_blank"]').evaluateAll(links => links.map(a => a.href));
+  };
+  const checkPlay = async (start, rate, duration) => {
+    await page.waitForFunction(({start, rate, duration}) => {
+      const video = document.querySelector('#postShelf video');
+      return video && !video.paused && !video.seeking && video.playbackRate === rate &&
+        Math.abs(video.duration - duration) < .3 && video.currentTime > start && video.currentTime < start + 4;
+    }, {start, rate, duration});
+  };
+  await activate(action(page.locator('#nav'), 'sky-post'));
+  assert.deepEqual(await tab('city'), ['https://x.com/xikhar/status/2131710174582960467']);
+  const city = await panel.locator('video').elementHandle();
+  assert(await city.evaluate(v => v.paused));
+  for (const t of [20, 74, 0]) {
+    await cue(t);
+    await checkPlay(t, 1, 84.16);
+  }
+  assert((await tab('aftershock')).includes('https://www.spawn.co/@mattshumer/aftershock'));
+  assert(await city.evaluate(v => v.paused && !v.isConnected && !v.hasAttribute('src')));
+  for (const rate of [.5, 1]) {
+    await cue(rate);
+    await checkPlay(0, rate, 7);
+  }
+  assert((await tab('garden')).includes('https://github.com/zhanglunet/gpt-6-3-playground'));
+  assert.equal(await panel.locator('video').count(), 0);
+  await panel.locator('.astraReveal img').first().evaluate(el => el.decode());
+  const slider = panel.locator('.astraReveal input');
+  for (const value of [0, 100, 50]) {
+    await cue(value);
+    assert.equal(await slider.inputValue(), String(value));
+    assert.equal(await panel.locator('.astraReveal').evaluate(el => el.style.getPropertyValue('--cut')), value + '%');
+  }
+  await slider.press('ArrowRight');
+  assert.equal(await slider.inputValue(), '51');
+  await page.goBack();
+  await panel.locator('[data-example="aftershock"]').waitFor();
+  await page.goForward();
+  await panel.locator('[data-example="garden"]').waitFor();
+  await activate(panel.locator('[data-post="close"]'));
+  await panel.waitFor({state:'hidden'});
+  assert.equal(page.url(), original);
+  console.log('Astra: three camera cues, two playback rates, media teardown, garden comparison, sources and history passed');
+}
+
 async function inspectOuting(page, activate, mobile) {
   const dialog=page.locator('dialog[open]');
   const click=selector=>activate(dialog.locator(selector+':visible'));
@@ -953,13 +1021,25 @@ async function inspect(browser, url, device, expected, directory) {
     viewport: mobile ? { width: 390, height: 844 } : { width: 1366, height: 768 },
     isMobile: mobile, hasTouch: mobile, acceptDownloads: true
   });
+  if (url.startsWith('https:')) context.setDefaultNavigationTimeout(90000);
   try {
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    const response = await page.goto(url, { waitUntil: 'load', timeout: 60000 });
+    // Chrome's default inspector cache evicts the single-file course with both films.
+    // Hash the actual navigation response, without making a second request to the site.
+    const network = await context.newCDPSession(page);
+    const limit = expected.bytes * 3;
+    await network.send('Network.enable', {maxResourceBufferSize: limit, maxTotalBufferSize: limit});
+    let requestId;
+    network.on('Network.responseReceived', event => {
+      if (event.type === 'Document') requestId = event.requestId;
+    });
+    const response = await page.goto(url, { waitUntil: 'load' });
     assert(response && response.ok(), device + ': homepage HTTP status ' + response?.status());
-    assert.equal(sha(await response.body()), expected.html, device + ': homepage SHA-256');
+    const {body, base64Encoded} = await network.send('Network.getResponseBody', {requestId});
+    await network.detach();
+    assert.equal(sha(Buffer.from(body, base64Encoded ? 'base64' : 'utf8')), expected.html, device + ': homepage SHA-256');
     const home = page.locator('.openingDemo[data-open-step="poster"]');
     const activate = locator => mobile ? locator.tap() : locator.click();
     const dialog = page.locator('dialog[open]');
@@ -973,6 +1053,7 @@ async function inspect(browser, url, device, expected, directory) {
     assert.match(task, /人工智能发展史/);
     assert.match(task, /周六看电影/);
     await inspectSkyPost(page, activate, directory, mobile);
+    await inspectAstra(page, activate);
     await inspectLessonPlan(page,home,activate);
     await inspectHistory(page,home,activate);
     await activate(home.locator('.historyLead [data-into-movie]'));
@@ -1048,7 +1129,7 @@ async function main() {
     throw new Error('Usage: node qa/smoke.cjs [http(s)://site/]');
   }
   const html = await fs.readFile(htmlFile);
-  const expected = { html: sha(html), zip: sha(await fs.readFile(zipFile)) };
+  const expected = { html: sha(html), bytes: html.length, zip: sha(await fs.readFile(zipFile)) };
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'training-downloads-'));
   let server, browser;
   try {

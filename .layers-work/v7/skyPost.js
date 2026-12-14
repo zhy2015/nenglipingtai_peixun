@@ -1,7 +1,7 @@
 // An optional side trip. Leave the current lesson, form fields and scroll position in place.
 const skyPost=(()=>{
  const root='#intro/0/sky-post';
- const paths={story:root,chat:root+'/chat',play:root+'/play'};
+ const paths={story:root,chat:root+'/chat',play:root+'/play',...astraCases.paths};
  const symbols={
   pad:'<path d="M8 6h8c3.1 0 4 2.5 4.9 6.1.8 3.5.9 6-1.3 6.4-2.1.4-3.2-2.8-4.8-2.8H9.2c-1.6 0-2.7 3.2-4.8 2.8-2.2-.4-2.1-2.9-1.3-6.4C4 8.5 4.9 6 8 6Z"/><path d="M6.1 11h4m-2-2v4m6.6-1h.2m2.1-2.4h.2"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -14,7 +14,7 @@ const skyPost=(()=>{
  };
  const icon=name=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+symbols[name]+'</svg>';
  const launcher=btn(icon('pad')+'<span>AI 做游戏</span>','sky-post','postLauncher',
-  'aria-haspopup="dialog" aria-label="AI 做游戏 · 风屿邮差" aria-controls="postShelf"');
+  'aria-haspopup="dialog" aria-label="AI 做游戏 · GPT-6.3 Astra 案例" aria-controls="postShelf"');
  const panel=document.createElement('dialog');
  panel.id='postShelf';
  panel.setAttribute('aria-labelledby','postTitle');
@@ -22,8 +22,8 @@ const skyPost=(()=>{
  const back='<button type="button" data-post="back">'+icon('back')+'返回案例</button>';
  const close='<button type="button" data-post="close" aria-label="回到课件"><span>回到课件</span>'+icon('close')+'</button>';
  const saveGame='<button type="button" data-post="download">'+icon('download')+'下载离线版</button>';
- const story='<div class="postBar"><h2 id="postTitle">'+icon('pad')+'AI 做游戏</h2>'+close+'</div>'+
-  '<div class="postStory">'+
+ const heading='<div class="postBar"><h2 id="postTitle">'+icon('pad')+'GPT-6.3 Astra 案例</h2>'+close+'</div>';
+ const story='<div class="postStory">'+
    '<section><div class="postLine"><h3><span>01</span>制作过程</h3><span class="postTime">'+icon('clock')+'用时 26 分 44 秒</span></div>'+
     '<p class="postTools">工具 <b>Codex</b>　模型 <b>GPT-6.3 Astra</b></p>'+
     '<blockquote>“你需要做个体现自己审美和<span>模型能力</span>的游戏吗？<span>让我感受下你的水平。”</span></blockquote>'+
@@ -53,7 +53,7 @@ const skyPost=(()=>{
  function go(view){
   if(!panel.open)origin=location.hash;
   const depth=history.state?.postDepth||0;
-  history.pushState({postDepth:view==='story'?1:depth?depth+1:0,fromStory:panel.open},'',paths[view]);
+  history.pushState({postDepth:panel.open?(depth?depth+1:0):1,fromStory:panel.open},'',paths[view]);
   sync();
  }
  function leave(all){
@@ -68,6 +68,7 @@ const skyPost=(()=>{
  }
  function sync(){
   const view=Object.keys(paths).find(k=>paths[k]===location.hash);
+  if(panel.open)astraCases.stop(panel);
   if(!view){
    if(!panel.open)return false;
    panel.close();
@@ -76,15 +77,21 @@ const skyPost=(()=>{
    return location.hash===origin;
   }
   const previous=panel.open?panel.dataset.view:null;
-  if(previous==='story')readPosition=panel.querySelector('.postStory').scrollTop;
-  panel.dataset.view=view;
-  panel.innerHTML={story,chat,play}[view];
+  if(previous==='story'&&panel.querySelector('.postStory'))readPosition=panel.querySelector('.postStory').scrollTop;
+  const isExample=Object.hasOwn(astraCases.paths,view);
+  panel.dataset.view=isExample?'story':view;
+  panel.innerHTML=view==='play'?play:view==='chat'?chat:
+   heading+astraCases.nav(view)+(isExample?astraCases.page(view):story);
   if(!panel.open)panel.showModal();
-  if(view==='story'){
+  if(isExample){
+   astraCases.mount(panel,view);
+   panel.querySelector('[data-work="'+view+'"]').focus({preventScroll:true});
+  }else if(view==='story'){
    panel.querySelector('.postSample img').src=skyAssets.chat;
    panel.querySelector('[data-post="play"] img').src=skyAssets.cover;
    panel.querySelector('.postStory').scrollTop=readPosition;
-   panel.querySelector('[data-post="'+(previous==='chat'||previous==='play'?previous:'close')+'"]').focus({preventScroll:true});
+   const focus=previous==='story'?'[data-work="story"]':'[data-post="'+(previous||'close')+'"]';
+   panel.querySelector(focus).focus({preventScroll:true});
   }else if(view==='chat'){
    panel.querySelector('.postScroll img').src=skyAssets.chat;
    panel.querySelector('[data-post="back"]').focus();
@@ -117,6 +124,11 @@ const skyPost=(()=>{
  panel.addEventListener('cancel',e=>{e.preventDefault();leave(false)});
  panel.addEventListener('click',e=>{
   if(e.target===panel && e.clientX<panel.getBoundingClientRect().left)return leave(true);
+  const tab=e.target.closest('[data-work]');
+  if(tab){
+   if(tab.getAttribute('aria-pressed')!=='true')go(tab.dataset.work);
+   return;
+  }
   switch(e.target.closest('[data-post]')?.dataset.post){
    case 'close':return leave(true);
    case 'back':return leave(false);

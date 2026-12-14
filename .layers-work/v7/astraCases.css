@@ -1,0 +1,101 @@
+/* One selector for the original game and the three additional examples. */
+#postShelf .astraTabs {
+ flex:none; display:grid; grid-template-columns:1fr 1fr 1.15fr .88fr;
+ padding-inline:calc(var(--pad) - 8px); border-bottom:1px solid var(--post-line);
+}
+#postShelf .astraTabs button {
+ font-size:clamp(13px,3.7vw,1em); font-weight:580; border-radius:0; color:#4e6863; padding:.25em 0;
+}
+#postShelf .astraTabs button[aria-pressed="true"] {
+ font-weight:720; color:#0b5447; box-shadow:inset 0 -3px var(--post-teal);
+}
+#postShelf[data-view=story] .postBar { border:0; padding-bottom:0 }
+@media (min-width:586px) and (max-height:830px) {
+ #postShelf .postStory section:first-child { padding-top:10px }
+ #postShelf .postStory blockquote { padding-block:.52em; margin-block:.6em }
+ #postShelf .postStory section+section { margin-top:10px; padding-top:2px }
+ #postShelf [data-post=play] { margin:.25em 0 .55em }
+ #postShelf [data-post=play] img { max-height:clamp(198px,calc(100dvh - 536px),263px) }
+}
+.astraPage {
+ flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; padding:clamp(16px,3vh,28px) var(--pad) max(24px,env(safe-area-inset-bottom));
+}
+.astraPage .astraCredit {
+ display:flex; justify-content:space-between; line-height:1.4; flex-wrap:wrap; gap:4px;
+ font-size:.92em; font-weight:650; color:var(--post-teal);
+}
+.astraPage h3 { font-size:1.42em; letter-spacing:-.01em; margin:.22em 0 .65em }
+.astraPage time { font-variant-numeric:tabular-nums; font-weight:530 }
+.astraScreen {
+ aspect-ratio:16 / 9; position:relative; border-radius:10px; overflow:hidden; background:#142d36;
+}
+.astraScreen video { display:block; width:100%; height:100%; object-fit:contain }
+.astraScreen [role=status] {
+ position:absolute; inset:0; margin:0; padding:22% 10px 0; color:white; text-align:center;
+ background:#061b27ab; pointer-events:none;
+}
+.astraChoices { display:flex; gap:6px; margin-top:12px }
+#postShelf .astraChoices button {
+ flex:1; padding:.35em .15em; background:#f1f6f3; color:#1e5149; line-height:1.35;
+ border:1px solid #d4e3de; font-size:.95em; flex-wrap:wrap;
+}
+#postShelf .astraChoices button time { color:#38635c; font-size:.88em }
+#postShelf .astraChoices button:hover { border-color:#53978c; background:#e6f2ee }
+#postShelf .astraChoices button[aria-pressed=true] { color:white; background:var(--post-teal); border-color:var(--post-teal) }
+.astraPage>p { margin:1em 0; color:#344e4b; line-height:1.65 }
+.astraPage>.astraTry { padding-left:.8em; color:#103f37; font-weight:580; border-left:3px solid #d18b3c }
+.astraLinks {
+ display:flex; gap:4px 1.15em; flex-wrap:wrap; align-items:center;
+ padding-top:.65em; border-top:1px solid var(--post-line);
+}
+.astraPage a { color:var(--post-teal); font-weight:640; text-decoration:none }
+.astraPage a span { font-size:.95em }
+.astraLinks>a { display:inline-flex; gap:.32em; align-items:center; min-height:44px; font-size:.94em }
+.astraPage a:hover { color:#163b37; background:transparent; text-decoration:underline; text-underline-offset:4px }
+.astraLinks a.astraGo { padding:.5em .94em; border-radius:7px; color:white; background:var(--post-teal) }
+.astraLinks a.astraGo:hover { background:#0b483e; text-decoration:none }
+.astraPage small { font-size:.88em; color:var(--post-muted) }
+.astraPage>small { display:block; margin-top:.85em }
+.astraLinks small { margin-left:auto }
+.astraReveal {
+ --cut:50%; position:relative; aspect-ratio:960/408; border-radius:10px;
+ background:#edece2; overflow:hidden; isolation:isolate;
+}
+.astraReveal>div { position:absolute; inset:0; overflow:hidden }
+.astraReveal>div:nth-child(2) { clip-path:inset(0 0 0 var(--cut)) }
+/* 960 × 960 comparison plate. Each half has a 72 px title above a 408 px still. */
+#postShelf .astraReveal img { position:absolute; top:calc(-100% * 72 / 408); pointer-events:none }
+#postShelf .astraReveal>div:nth-child(2) img { top:auto; bottom:0 }
+.astraSplit {
+ position:absolute; left:var(--cut); top:0; bottom:0; width:3px;
+ transform:translateX(-50%); background:white; box-shadow:0 0 4px #0005;
+}
+.astraSplit i {
+ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+ display:grid; place-items:center; width:40px; height:40px; border-radius:50%;
+ background:white; box-shadow:0 2px 6px #0003; font:700 18px/1 system-ui; white-space:nowrap;
+}
+.astraReveal input {
+ position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0;
+ cursor:ew-resize; touch-action:pan-y;
+}
+.astraReveal:has(input:focus-visible) { outline:3px solid #b9671d; outline-offset:3px }
+@media (min-width:586px) and (max-height:820px) {
+ .astraPage { padding-block:14px 12px }
+ .astraPage h3 { margin:.12em 0 .45em }
+ .astraChoices { margin-top:8px }
+ .astraPage>p { margin:.62em 0; line-height:1.52 }
+ .astraLinks { padding-top:.42em }
+}
+@media (max-width:520px) {
+ #postShelf .astraChoices button { flex-direction:column; gap:.12em; font-size:.92em }
+ .astraPage h3 { font-size:1.28em }
+ .astraLinks { column-gap:.8em }
+ .astraLinks small { margin-left:0 }
+}
+@media (max-width:359px) {
+ #postShelf[data-view=story] .postBar h2 { font-size:.96em }
+ .astraPage h3 { font-size:1.18em }
+ #postShelf .astraTabs { padding-inline:6px }
+ .astraChoices { gap:4px }
+}

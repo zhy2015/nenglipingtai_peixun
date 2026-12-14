@@ -36,7 +36,15 @@ data['skyAssets'] = {
     'cover': 'data:image/jpeg;base64,' + b('sky-post/cover.jpg'),
     'game': P('sky-post/game.html').read_bytes().decode('utf-8'),
 }
-script=('const {openingTimeline,skyAssets,posterSections,capabilityGroups,plates,D,pic,icons,files,specimenFiles,loopDocument}='+s(data)+';\n'
+data['astraStills'] = {
+    'city': 'data:image/jpeg;base64,' + b('astra/city.jpg'),
+    'aftershock': 'data:image/jpeg;base64,' + b('astra/aftershock.jpg'),
+    'garden': 'data:image/webp;base64,' + b('astra/garden.webp'),
+}
+# Put large optional films after the course runtime, so readers can navigate while they arrive.
+films = ['astraCases.receive(' + s(key) + ',' + s(b('astra/' + key + '.mp4')) + ');'
+         for key in ('aftershock', 'city')]
+script=('const {openingTimeline,skyAssets,astraStills,posterSections,capabilityGroups,plates,D,pic,icons,files,specimenFiles,loopDocument}='+s(data)+';\n'
         "plates[0].img=document.getElementById('openingPosterSource').getAttribute('src');\ndocument.getElementById('staticAtlas').remove();\n")
 exercises=json.loads(P('teaching/cases.json').read_text())
 exercises['reason']['image']='data:image/png;base64,'+b('teaching/cinema-slip.png')
@@ -44,7 +52,7 @@ opening_script='const teachingSets='+s(exercises)+';\n'
 opening_script+='const petPhotos='+s({key:'data:image/jpeg;base64,'+b('photos/'+key+'.jpg') for key in ('tabby','shiba')})+';\n'
 opening_script+='const modelScores='+s(json.loads(P('modelScores.json').read_text()))+';\n'
 opening_script+='\n'.join(P(name+'.js').read_text() for name in ['core','movieNight','evolutionCases','evolutionMap','openingEvolution','lessonPlan','localModels','aiHistory','learningLabs','historyLabs','teachingLab','openingFirst'])
-script+='\n'.join(P(p+'.js').read_text() for p in ['sources','media','receipt','lessons','talk','atlas','routes','tt','notes','exhibits','intro','harness6','model6','extensions6','archLab','skillFiles','skillRun','outing','teachingStudio','skillStudio','mcpStudio','mcpTrace','openingClaw','openingConceptMap','openingHistoryMap','openingGuide','foundation','practice','decisions','workshop','fieldDemo','classLinks','skyPost','ui'])
+script+='\n'.join(P(p+'.js').read_text() for p in ['sources','media','receipt','lessons','talk','atlas','routes','tt','notes','exhibits','intro','harness6','model6','extensions6','archLab','skillFiles','skillRun','outing','teachingStudio','skillStudio','mcpStudio','mcpTrace','openingClaw','openingConceptMap','openingHistoryMap','openingGuide','foundation','practice','decisions','workshop','fieldDemo','classLinks','astraCases','skyPost','ui'])
 cover=data['plates'][0]
 no_script=[]
 for section in poster_sections:
@@ -59,5 +67,5 @@ for section in poster_sections:
 shell=P('shell.html').read_text()
 shell=shell.replace('@@poster_alt',escape(cover['lead'])).replace('@@poster_text',''.join(no_script))
 cover_source='data:image/png;base64,'+b('opening-ai-map.png')
-P('site.html').write_text(shell.replace('@@css','\n'.join(P(n+'.css').read_text() for n in ['style','media','receipt','routes','tt','design','intro','opening','harness6','model6','archLab','skillStudio','skillFiles','skillRun','mcpStudio','mcpTrace','openingGuide','openingClawMap','openingHistoryMap','openingEvolution','evolutionMap','practice','aiHistory','teachingLab','localModels','learningLabs','lessonPlan','outing','foundation','workshop','fieldDemo','classLinks','skyPost'])).replace('@@cover',cover_source).replace('@@license',P('LICENSE-icons.txt').read_text().replace('--','- -')).replace('@@opening_js',opening_script).replace('@@js',script))
-P('combined.js').write_text(opening_script+'\n'+script)
+P('site.html').write_text(shell.replace('@@css','\n'.join(P(n+'.css').read_text() for n in ['style','media','receipt','routes','tt','design','intro','opening','harness6','model6','archLab','skillStudio','skillFiles','skillRun','mcpStudio','mcpTrace','openingGuide','openingClawMap','openingHistoryMap','openingEvolution','evolutionMap','practice','aiHistory','teachingLab','localModels','learningLabs','lessonPlan','outing','foundation','workshop','fieldDemo','classLinks','skyPost','astraCases'])).replace('@@cover',cover_source).replace('@@license',P('LICENSE-icons.txt').read_text().replace('--','- -')).replace('@@opening_js',opening_script).replace('@@js',script).replace('@@films','</script>\n<script>'.join(films)))
+P('combined.js').write_text('\n'.join([opening_script,script,*films]))
