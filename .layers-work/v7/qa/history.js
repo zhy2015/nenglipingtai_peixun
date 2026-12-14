@@ -12,8 +12,22 @@ function clickButton(selector,root=modal){
   button.click();
 }
 function verifyHistory(home){
-  const ids=['rules','learn','vision','language','chat','reason','agent'];
   const strip=home.querySelector('.eraStrip'),panel=home.querySelector('#historyStage');
+  const fan=home.querySelector('.fanStage');
+  const flip=action=>clickButton('[data-fan="'+action+'"]',fan);
+  check(fan.dataset.beat==='vote' && !fan.innerText.includes('新款规格表'),'Do not give away the evidence');
+  flip('pass');check(fan.innerText.includes('未标续航')&&fan.innerText.includes('直接用'),'Vote then inspect the new specification');
+  flip('prev');flip('hold');check(fan.innerText.includes('先等等'),'Try the other choice');
+  flip('next');check(fan.innerText.includes('节奏仿旧稿') && fan.innerText.includes('交分镜和字幕'),'Rewrite the brief');
+  flip('next');check(!fan.getClientRects().length,'Leave the vote for the rule experiment');
+  clickButton('[data-rule-prev]',panel);
+  check(fan.dataset.beat==='answer'&&!fan.hidden,'Back to approved copy');
+  flip('next');
+  clickButton('[data-rule-next]',panel);
+  check(panel.querySelector('.ruleScreen').innerText.includes('请再说一遍'),'A single character breaks the rule');
+  clickButton('[data-rule-prev]',panel);
+  check(panel.querySelector('.ruleScreen').innerText.includes('你为什么想看喜剧'),'Replay original reply');
+  const ids=['rules','learn','vision','language','chat','reason','agent'];
   check([...strip.querySelectorAll('[data-era]')].map(b=>b.dataset.era).join()===ids.join(),'Seven milestones on the live timeline');
   const trigger=name=>clickButton('[data-trial="'+name+'"]',panel);
   for(const id of ids){

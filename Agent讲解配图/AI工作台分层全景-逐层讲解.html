@@ -2717,6 +2717,113 @@ body:has(#app .practice),body:has(#app .practice) main { background: white; }
  .jobOpener div:first-child {display:flex;flex-wrap:wrap;gap:.12rem .55rem;grid-column:1/-1;padding-bottom:.4rem;border-bottom:1px solid #c6d9cf}
 }
 
+/* Opening vote. Keep the evidence and the approved wording off screen until their turn. */
+.aiHistory .eraStrip[hidden],.fanStage[hidden],.fanStage button[hidden] { display:none }
+.fanStage { margin-top:.85rem }
+.fanScene {
+ display:grid;grid-template-columns:1.1fr 1fr;border-radius:1rem;
+ background:#103e38;color:#fff;
+}
+.fanShot {
+ display:grid;position:relative;isolation:isolate;align-items:end;justify-items:center;
+ margin:0;overflow:hidden;border-radius:1rem 0 0 1rem;background:#a3daca;
+ min-height:clamp(19rem,47vh,25rem);
+}
+.fanArt { position:absolute;inset:0;width:100%;height:100%;z-index:-1 }
+.fanTake {
+ position:absolute;top:1.15rem;left:1.2rem;color:#123f37;background:#fffbe6eb;
+ padding:.24rem .65rem;border-radius:.28rem;font-size:.95rem;font-weight:650;
+}
+.fanTake span:before { content:"　/　" }
+.fanShot figcaption {
+ margin:0 0 1.5rem;padding:.32rem 1.1rem .45rem;
+ background:#0d302bec;color:#fffdf1;
+ font-size:clamp(1.65rem,2.3vw,2.25rem);font-weight:680;line-height:1.34;
+ border-radius:.36rem;white-space:nowrap;
+}
+.fanShot i { font-style:normal }
+.fanStage[data-beat="answer"] figcaption span:first-child { color:#a3f4d1 }
+.fanStage[data-beat="answer"] figcaption span:last-child {
+ color:#f8dfc8;text-decoration:line-through;text-decoration-color:#fc8766;text-decoration-thickness:.12em;
+}
+.fanDesk { padding:1.55rem 2.1rem 1.4rem;display:flex;flex-direction:column;gap:.9rem }
+.fanKicker { font-size:1rem;letter-spacing:.07em;font-weight:620;color:#ffdd9c }
+.fanCopy { flex:1;display:flex;flex-direction:column;justify-content:center;gap:.85rem }
+.fanCopy h2 { font-size:1.86rem;line-height:1.27;color:#fff;text-wrap:balance }
+.fanCopy p,.fanCopy blockquote,.fanCopy dl { font-size:1.19rem;line-height:1.56;margin:0;text-wrap:pretty }
+.fanCopy p.fanAside { font-size:1.08rem;color:#cce8db }
+.fanCopy dl div { display:grid;grid-template-columns:7.4rem 1fr;gap:.65rem;align-items:center;padding:.5rem 0;border-bottom:1px solid #4a7267 }
+.fanCopy dt { color:#cce8db;font-size:1.05rem }
+.fanCopy dd { margin:0;font-weight:650 }
+.fanCopy blockquote { font-size:1.11rem;border-left:3px solid #ffdd9c;padding-left:.95rem }
+.fanCopy blockquote b { display:block;color:#ffdd9c;margin-bottom:.12rem }
+.fanStage button { min-height:44px }
+.fanVotes,.fanActions,.fanRail,.fanRail ol { display:flex;gap:.85rem;align-items:center }
+.fanDesk button { font-weight:620;font-size:1.12rem;border-radius:.48rem;padding:.54rem 1.05rem }
+.fanVotes button { flex:1;background:#20594d;border-color:#89b5a4;color:white }
+.fanActions { justify-content:space-between;border-top:1px solid #51766e;padding-top:.92rem }
+.fanActions [data-fan="next"] { margin-left:auto;background:#ffdda3;color:#18362f;border-color:#ffdda3 }
+.fanActions [data-fan="prev"] { color:#ceeee1;background:transparent;padding-inline:.25rem;border-color:transparent;font-size:1rem }
+.fanDesk button:hover:not(:disabled) { background:#f3fff9;color:#113d34;border-color:#fff }
+.fanDesk button:focus-visible { outline:3px solid #fff;outline-offset:2px }
+.fanRail { padding:.45rem 0;gap:1.3rem;color:#4f6e62;font-size:1rem }
+.fanRail ol { list-style:none;padding:0;margin:0;gap:1.15rem }
+.fanRail li { display:flex;align-items:center;gap:.4rem }
+.fanRail li:before { content:"";display:block;width:.58rem;height:.58rem;border-radius:50%;border:1px solid #6d978b }
+.fanRail li[aria-current=step] { font-weight:700;color:#0d574a }
+.fanRail li[aria-current=step]:before { background:#b66b1e;border-color:#b66b1e }
+.fanRail button { margin-left:auto;color:var(--pine);background:none;border-color:transparent;padding:.25rem .2rem;font-size:1rem }
+.fanStage[data-beat="answer"] .fanRail { min-height:calc(44px + .9rem) }
+.fanStage .jobOpener:not([hidden]) { margin:0;padding-block:.65rem }
+.fanStage .jobOpener div:first-child b { color:#80501d }
+.aiHistory:has(.fanStage:not([hidden])) .historyLead { margin-top:.5rem }
+.eraLab[data-lab="rules"] .ruleOptions [data-trial="also"] { font-weight:700 }
+@media(min-width:761px){
+ .eraLab[data-lab="rules"] .ruleOptions { display:grid;grid-template-columns:repeat(3,1fr) }
+ .eraLab[data-lab="rules"] .ruleOptions[hidden] { display:none }
+ .eraLab[data-lab="rules"] .ruleOptions button { padding-inline:.35rem }
+ .eraLab[data-lab="rules"] .ruleOptions [data-trial="miss"] { grid-column:span 2 }
+ #historyStage[data-era-id="rules"] .eraSpread { min-height:21.5rem }
+ #historyStage[data-era-id="rules"] .eraReading { gap:1rem }
+}
+@media(min-width:761px) and (max-width:1100px) {
+ .fanDesk { padding:1.2rem 1.35rem }
+ .fanShot { min-height:20rem }
+ .fanTake { top:.7rem;left:.65rem;font-size:.86rem }
+ .fanCopy h2 { font-size:1.62rem }
+ .fanCopy p,.fanCopy blockquote,.fanCopy dl { font-size:1.08rem }
+}
+@media(max-width:760px) {
+ .fanStage { margin-top:.2rem }
+ .fanScene { display:block;border-radius:.75rem }
+ .fanShot { min-height:0;aspect-ratio:1.86;border-radius:.75rem .75rem 0 0 }
+ .fanTake { font-size:clamp(10px,2.95vw,13px);top:.55rem;left:.5rem;padding:.18rem .35rem }
+ .fanTake span { display:block }
+ .fanTake span:before { content:none }
+ .fanShot figcaption { font-size:clamp(1.06rem,4.7vw,1.7rem);margin-bottom:.56rem;padding:.23rem .56rem }
+ .fanDesk { padding:1rem;gap:.6rem }
+ .fanKicker { font-size:.88rem }
+ .fanCopy { gap:.65rem }
+ .fanCopy h2 { font-size:1.35rem }
+ .fanCopy p,.fanCopy blockquote,.fanCopy dl,.fanDesk button { font-size:1rem;line-height:1.5 }
+ .fanCopy p.fanAside,.fanCopy dt { font-size:.95rem }
+ .fanCopy dl div { grid-template-columns:5.5rem 1fr;gap:.3rem }
+ .fanVotes,.fanActions { gap:.3rem }
+ .fanDesk button { padding:.45rem .64rem }
+ .fanActions { padding-top:.58rem }
+ .fanActions [data-fan="prev"] { font-size:.9rem;padding-inline:0 }
+ .fanRail { gap:.35rem;font-size:.85rem;flex-wrap:wrap }
+ .fanRail>span { display:none }
+ .fanRail ol { gap:.55rem }
+ .fanRail li { gap:.24rem }
+ .fanRail li:before { width:.38rem;height:.38rem }
+ .fanRail button { font-size:.86rem;padding-inline:0 }
+ .fanStage .jobOpener:not([hidden]) { padding:.65rem }
+ #historyStage[data-era-id="rules"] .eraTurns { flex-wrap:wrap }
+ #historyStage[data-era-id="rules"] .eraTurns button { padding-inline:.46rem }
+ .eraLab[data-lab="rules"] .ruleOptions button { flex:auto }
+}
+
 .labHeading [data-teaching] {
  display:inline-flex; align-items:center; gap:.42rem; margin-left:auto; flex:none;
  min-height:44px; padding:.35rem .8rem; background:#103e38; color:#ffdfa7;
@@ -4549,8 +4656,8 @@ document.addEventListener('toggle',event=>{
 // Times are elapsed minutes from the start of the session.
 const lessonPlan=[
  {id:'history',minutes:20,role:'主讲',title:'AI 怎么学会认图和接话？',
-  cue:'先对照两种风扇广告需求，四个岗位各带一个问题听课。试一句“我想你误会了”，再猜成绩占比怎么影响总评。再认猫狗、换地点续写，看看哪条线索让答案变了。',
-  link:'从第一站开始',path:'intro/0/history/rules'},
+  cue:'先审风扇字幕，举手后再看资料。只加一个“也”，请大家猜程序怎么接话。再猜成绩占比怎么影响总评。再认猫狗、换地点续写，看看哪条线索让答案变了。',
+  link:'从审广告开始',path:'intro/0'},
  {id:'movie',minutes:15,role:'主讲',title:'两张电影票，谁能加预算？',
   cue:'先挑邀请草稿，再看影院截图。点「AI 实测」读回放，核对它有没有凭空保证连座。两张票超了 5 元，等谁同意才能下单？',
   link:'进入订票情境',path:'intro/0/history/chat'},
@@ -4607,7 +4714,7 @@ function setTrack(study){
   step.dataset.a=study?'resumeClass':'lesson:ad';
   step.textContent=study?'← 回到现场主线':'从订票到广告 · 谁拍板 →';
   const prompt=$('foot').querySelector('.nextQuestion');
-  if(prompt)prompt.textContent=study||movie?'':nextQuestion[eraIndex()]||'';
+  if(prompt)prompt.textContent=study||movie||atFanOpening()?'':nextQuestion[eraIndex()]||'';
  }
  document.querySelectorAll('[data-track-option]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.trackOption==='study')===study)));
 }
@@ -4888,9 +4995,9 @@ const aiMilestones=[
  {
   id:'rules', year:'1956–1966', label:'手写规则', tag:'达特茅斯会议与 ELIZA',
   question:'会接话，就听懂了吗？',
-  story:'“我想看喜剧”和“我想你误会了”，开头一样。“我想”在这两句话里，是同一个意思吗？',
-  principle:'1956 年，达特茅斯会议讨论了机器能不能表现出智能。1966 年，ELIZA 的作者发表论文，介绍程序如何抓住关键词、套用规则来接话。',
-  limit:'这里的小程序只看“我想”两个字。试试让它闹个笑话。',
+  story:'“照旧款来”，人听了都可能会错意。那一个能跟你聊天的程序，听懂了多少？',
+  principle:'你说“我想看喜剧”，它问“你为什么想看喜剧？”现在只加一个“也”。',
+  limit:'“我也想看喜剧。”你猜，它还能接上吗？',
   refs:['dartmouth','eliza']
  },
  {
@@ -4983,13 +5090,130 @@ const nextQuestion=[
 ];
 function openingQuestionsRow(){
  return '<aside class="jobOpener" aria-label="开场一分钟">'+
-  '<div><b>开场 1 分钟</b><span>今天带走一张 AI 任务单</span></div>'+
+  '<div><b>想想你手上的活</b><span>今天带走一张 AI 任务单</span></div>'+
   openingQuestions.map(([role,ask])=>'<div><b>'+role+'</b><span>'+ask+'</span></div>').join('')+
-  '<section class="briefCompare"><p><b>随口说</b>帮我做个吸引人的风扇广告。</p><p><b>学完会这样说</b>写 15 秒风扇广告，节奏仿旧稿，卖点看新规格。花钱先问我，交分镜和字幕。</p></section></aside>';
+  '</aside>';
 }
+// The short opening comes before the seven dated examples. The product and copy are fictional.
+function fanArtwork(){
+ const repeat=(n,shape)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${i*360/n})">${shape}</g>`).join('');
+ return `<svg class="fanArt" viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <defs>
+   <linearGradient id="fanSky" x2=".86" y2="1"><stop stop-color="#8bd2bf"/><stop offset=".68" stop-color="#e5efd0"/><stop offset="1" stop-color="#fbebbb"/></linearGradient>
+   <linearGradient id="fanCase"><stop stop-color="#31857a"/><stop offset=".18" stop-color="#93d6c0"/><stop offset=".43" stop-color="#d7f4d7"/><stop offset=".82" stop-color="#7ec5ad"/><stop offset="1" stop-color="#378f82"/></linearGradient>
+   <linearGradient id="fanRim" x1=".2" y1="0" x2=".65" y2="1"><stop stop-color="#fdffe8"/><stop offset=".6" stop-color="#bee9cc"/><stop offset="1" stop-color="#68bda8"/></linearGradient>
+   <linearGradient id="fanBlade" x2=".7" y2="1"><stop stop-color="#d2f6d3"/><stop offset="1" stop-color="#4ea997"/></linearGradient>
+   <linearGradient id="fanLeaf" x2="1" y2=".5"><stop stop-color="#8fc26b"/><stop offset="1" stop-color="#187561"/></linearGradient>
+   <radialGradient id="fanShadow"><stop stop-color="#204938" stop-opacity=".4"/><stop offset="1" stop-color="#194f44" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#fanSky)" d="M0 0h640v360H0z"/>
+  <circle cx="519" cy="73" r="134" fill="#ffdf8e"/><circle cx="519" cy="73" r="118" fill="#ffe9ab"/>
+  <path fill="#80be99" d="M0 170Q73 130 190 203T434 186Q536 119 640 140V360H0Z"/>
+  <path fill="#489e89" d="M0 187Q62 172 176 228T492 220Q590 170 640 177V360H0Z"/>
+  <path fill="#267a6a" d="M0 245Q242 169 470 258Q564 296 640 228V360H0Z"/>
+  <ellipse cx="317" cy="342" rx="290" ry="85" fill="#f6d59a"/><ellipse cx="355" cy="284" rx="117" ry="14" fill="url(#fanShadow)"/>
+  <g stroke="#fffdeb" fill="none" stroke-width="3" stroke-linecap="round" opacity=".86">
+   <path d="M5 142Q83 87 165 121T306 104M71 152Q129 129 190 149T318 130M132 185Q177 165 239 177"/>
+   <path d="M411 154Q478 130 529 151T660 114M410 173Q464 155 521 172T625 161"/>
+  </g>
+  <g fill="url(#fanLeaf)">
+   <path d="M129 81Q157 94 184 56Q138 52 129 81M442 208Q505 220 524 185Q475 177 442 208M534 111Q553 64 589 75Q582 110 534 111"/>
+  </g>
+  <path d="M131 80L172 61M449 207l63-18M537 109l43-29" fill="none" stroke="#d2e4a5" stroke-width="2"/>
+  <g transform="translate(329 129) rotate(-14)">
+   <rect x="-25" y="53" width="50" height="111" rx="18" fill="#287d71"/>
+   <rect x="-25" y="60" width="47" height="101" rx="17" fill="url(#fanCase)"/>
+   <circle cy="122" r="10" fill="#3a8975"/><circle cy="121" r="9" fill="#fff5c9"/>
+   <path d="M-3 118a4 4 0 1 0 6 0M0 116v4" stroke="#307665" fill="none" stroke-width="1.5"/>
+   <path d="M-5 142h10" stroke="#478e76" stroke-linecap="round" stroke-width="3"/>
+   <circle cx="7" cy="4" r="102" fill="#479484"/>
+   <circle r="103" fill="url(#fanRim)" stroke="#f3ffe5" stroke-width="2"/>
+   <circle r="93" fill="#22665f"/>
+   ${repeat(5,'<path d="M-10 4Q-47-52-13-89Q30-96 52-70Q70-45 9 4Z" fill="url(#fanBlade)"/>')}
+   <g fill="none" stroke="#e3f7d9">${repeat(38,'<path d="M0 -31Q-6 -62 0 -95" stroke-width="3.2"/>')}<circle r="94" stroke-width="5"/><circle r="74" stroke-width="1.5"/></g>
+   <circle r="36" fill="url(#fanRim)"/><circle r="29" fill="#e6a74f"/><circle r="27" cy="-1" fill="#ffdc85"/>
+   <path d="M-13-4H5a4 4 0 1 0-4-4M-14 2H12M-8 8H3a3.5 3.5 0 1 1-3.5 3.5" stroke="#94591e" stroke-width="2.7" fill="none" stroke-linecap="round"/>
+  </g>
+ </svg>`;
+}
+
+const fanBeats=['vote','compare','answer'];
+function atFanOpening(){
+ return eraIndex()===0 && location.hash!=='#intro/0/history/rules';
+}
+function fanOpening(){
+ return `<section class="fanStage" data-beat="vote" aria-label="新款风扇广告审稿">
+  <div class="fanScene">
+   <figure class="fanShot">${fanArtwork()}
+    <span class="fanTake">新款便携风扇<span>15 秒广告</span></span>
+    <figcaption><span>三档风速</span><i>，</i><span>续航 8 小时</span></figcaption>
+   </figure>
+   <div class="fanDesk">
+    <div class="fanKicker">课堂模拟　/　新款风扇审片</div>
+    <div aria-live="polite" aria-atomic="true" class="fanCopy"></div>
+    <nav class="fanActions" aria-label="开场翻页">
+     <button type="button" data-fan="prev">← 上一步</button>
+     <button type="button" data-fan="next"></button>
+    </nav>
+   </div>
+  </div>
+  <div class="fanRail"><span>开场 1 分钟</span><ol>${['审字幕','查资料','改任务'].map(t=>'<li>'+t+'</li>').join('')}</ol>
+   <button type="button" data-era="rules">跳到对话实验 →</button>
+  </div>
+  ${openingQuestionsRow()}
+ </section>`;
+}
+function showFanBeat(stage,beat,choice){
+ const index=fanBeats.indexOf(beat);
+ stage.dataset.beat=beat;
+ if(beat==='vote')delete stage.dataset.pick;
+ if(choice)stage.dataset.pick=choice;
+ const pick=stage.dataset.pick;
+ const copy=stage.querySelector('.fanCopy');
+ const title=stage.closest('.aiHistory').querySelector('.liveIntro h1');
+ title.textContent=['AI 写的这句字幕，能直接用吗？','核对完资料，你会留下哪半句？','“照旧款来”，AI 该学什么？'][index];
+ const vote=pick==='pass'?'你选了“直接用”。':pick==='hold'?'你选了“先等等”。':'';
+ if(beat==='vote'){
+  copy.innerHTML=`<h2>离交片只剩 5 分钟</h2>
+   <p>客户只说了句“照旧款来”，AI 就交了这句字幕。现在轮到你拍板。</p>
+   <div class="fanVotes"><button type="button" data-fan="pass">A　直接用</button><button type="button" data-fan="hold">B　先等等</button></div>
+   <p class="fanAside">如果只能追问一句，你会问什么？</p>`;
+ }else if(beat==='compare'){
+  copy.innerHTML=`<h2>找到了两份产品资料</h2>
+   <dl><div><dt>旧款广告</dt><dd>续航 8 小时</dd></div><div><dt>新款规格表</dt><dd>三档风速，未标续航</dd></div></dl>
+   <p class="fanAside">${vote}“8 小时”这个数字是从哪儿来的？</p>`;
+ }else{
+  copy.innerHTML=`<h2>节奏可以借，卖点要查。</h2>
+   <p>新款的风速有依据。“续航 8 小时”只在旧广告里出现过，先删掉这半句。</p>
+   <blockquote><b>把“照旧款来”说清楚</b>写 15 秒风扇广告。节奏仿旧稿，卖点只用新款规格表。花钱先问我，交分镜和字幕。</blockquote>`;
+ }
+ const next=stage.querySelector('[data-fan="next"]');
+ stage.querySelector('.fanRail button').hidden=beat==='answer';
+ next.textContent=['看两份资料 →','揭晓怎么改 →','试试程序怎么接话 →'][index];
+ stage.querySelector('[data-fan="prev"]').hidden=index===0;
+ stage.querySelectorAll('.fanRail li').forEach((el,i)=>el.setAttribute('aria-current',i===index?'step':'false'));
+}
+function advanceFan(stage,action){
+ const index=fanBeats.indexOf(stage.dataset.beat)+(action==='prev'?-1:1);
+ if(index<0)return;
+ if(index===fanBeats.length)return turnEra(aiMilestones[0],true);
+ showFanBeat(stage,fanBeats[index],['pass','hold'].includes(action)?action:null);
+ if(!stage.contains(document.activeElement)||document.activeElement.hidden)
+  stage.querySelector('[data-fan="next"]').focus({preventScroll:true});
+ if(innerWidth<=760)stage.closest('.aiHistory').scrollIntoView({block:'start'});
+}
+function returnToFan(){
+ history.pushState(null,'','#intro/0');
+ showOpeningEntry();
+ const stage=document.querySelector('#app .fanStage');
+ showFanBeat(stage,'answer');
+ stage.querySelector('[data-fan="next"]').focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+
 function historyOverview(){
  return `<section class="aiHistory" aria-label="AI 发展历程与原理">
-   <div class="liveIntro">${historyLead}${openingQuestionsRow()}
+   <div class="liveIntro">${historyLead}${fanOpening()}
     <nav class="eraStrip" aria-label="现场主线的七个问题">${eraStrip()}</nav>
    </div>
    <div class="studyIntro" hidden>
@@ -5007,7 +5231,7 @@ function historyPanel(index){
  const list=study?localLessons:aiMilestones;
  const position=list.indexOf(item),next=list[position+1],prev=list[position-1];
  const category=['learn','vision','reason','agent'].includes(item.id)?'互动':'必讲';
- const turn=next?`<button data-era="${next.id}">下一步 · ${next.label} →</button>`:
+ const turn=item.id==='rules'?'<button type="button" data-rule-next>加一个“也” →</button>':next?`<button data-era="${next.id}">下一步 · ${next.label} →</button>`:
   study?'<button data-era="local">再比一次 ↺</button>':btn('从订票到广告 · 谁拍板 →','lesson:ad','toPractice');
  return `<div class="eraSpread">
    <article class="eraReading">
@@ -5022,6 +5246,7 @@ function historyPanel(index){
   <div class="eraBelow">
    <div class="eraSources"><b>出处</b> ${item.refs.map(k=>introSource(...historyRefs[k])).join(' ')}</div>
    <nav class="eraTurns" aria-label="${study?'自选实验':'现场讲课'}翻页">
+    ${item.id==='rules'?'<button type="button" data-rule-prev>← 审广告</button>':''}
     ${prev?`<button data-era="${prev.id}">← 上一步</button>`:''}
     <span>${position+1} / ${list.length}</span>${turn}
    </nav>
@@ -5043,15 +5268,26 @@ function showOpeningEntry(){
  host.querySelector('.liveIntro').hidden=study;
  host.querySelector('.studyIntro').hidden=!study;
  const panel=host.querySelector('#historyStage');
- if(panel.dataset.eraId===item.id)return;
- panel.dataset.eraId=item.id;
- host.querySelector('.jobOpener').hidden=item.id!=='rules';
+ const fan=host.querySelector('.fanStage');
+ const opening=atFanOpening();
+ const scene=opening?'fan':item.id;
+ if(panel.dataset.eraId===scene)return;
+ panel.dataset.eraId=scene;
+ fan.hidden=!opening;
+ fan.querySelector('.jobOpener').hidden=!opening;
+ host.querySelector('.eraStrip').hidden=opening;
+ panel.hidden=opening;
  if(!study){
   const intro=index<4;
   host.querySelector('.liveIntro .historyLead p').textContent=`现场主线　/　${segments[intro?'history':'movie'].range} 分钟　·　${intro?'人工智能发展史':'订票与 AI 实测'}`;
   host.querySelector('.liveIntro h1').textContent=intro?openingHeading:'从写邀请到买票，哪步要你点头？';
  }
  host.querySelectorAll('.eraStrip button,.localNav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.era===item.id)));
+ if(opening){
+  panel.replaceChildren();
+  showFanBeat(fan,'vote');
+  return;
+ }
  panel.innerHTML=historyPanel(index);
  if(item.id==='learn')updateGrade(panel,'reset');
  if(item.id==='vision')updateAnimal(panel,'ear');
@@ -5066,7 +5302,8 @@ function turnEra(item,focusPanel){
  const target=focusPanel?$('eraQuestion'):strip.querySelector('[aria-pressed="true"]');
  target.focus({preventScroll:true});
  const panel=$('historyStage');
- if(innerWidth<=760){
+ if(item.id==='rules' && focusPanel && innerWidth>760)window.scrollTo(0,0);
+ else if(innerWidth<=760){
   (focusPanel?panel:strip).scrollIntoView({block:'start'});
  }else if(panel.getBoundingClientRect().bottom>innerHeight || target.getBoundingClientRect().top<0){
   document.querySelector('.aiHistory').scrollIntoView({block:'start'});
@@ -5074,6 +5311,23 @@ function turnEra(item,focusPanel){
 }
 function stepHistory(forward,fromStrip=false){
  const current=historyPages[eraIndex()];
+ if(current.id==='rules'&&!fromStrip){
+  const fan=document.querySelector('#app .fanStage:not([hidden])');
+  if(fan)return advanceFan(fan,forward?'next':'prev');
+  const lab=document.querySelector('#historyStage [data-lab="rules"]');
+  if(lab){
+   if(!lab.querySelector('form').hidden)lab.querySelector('form [data-custom-rule]').click();
+   const selected=lab.querySelector('[aria-pressed=true][data-trial]')?.dataset.trial;
+   const step=selected==='match'?0:selected==='meaning'?2:1;
+   const trial=['match','also','meaning'][step+(forward?1:-1)];
+   if(trial){
+    lab.querySelector('[data-trial="'+trial+'"]').click();
+    if(innerWidth<=760)$('historyStage').scrollIntoView({block:'start'});
+    return;
+   }
+   if(!forward)return returnToFan();
+  }
+ }
  const list=localLessons.includes(current)?localLessons:aiMilestones;
  const next=list[list.indexOf(current)+(forward?1:-1)];
  if(next)turnEra(next,!fromStrip);
@@ -5276,12 +5530,12 @@ function eraExperiment(id){
     <div><span>你说</span><b data-question>我想看喜剧。</b></div>
     <div><span>程序</span><strong role="status">你为什么想看喜剧？</strong></div>
    </div><div class="terminalBase" aria-hidden="true"><i></i><i></i><i></i></div></div>
-   <div class="trialButtons ruleOptions">${labButton('match','我想看喜剧',true)}${labButton('miss','来部好笑的吧')}${labButton('meaning','我想你误会了')}<button type="button" data-custom-rule>自己写</button></div>
+   <div class="trialButtons ruleOptions">${labButton('match','我想看喜剧',true)}${labButton('also','我也想看喜剧')}${labButton('meaning','我想你误会了')}${labButton('miss','来部好笑的吧')}<button type="button" data-custom-rule>自己写</button></div>
    <form class="customRule" hidden autocomplete="off">
     <input type="text" aria-label="试一句自己的话" placeholder="写一句话，如我想去爬山" maxlength="18" required pattern=".*\\S.*">
     <button type="submit">试试</button><button type="button" data-custom-rule>返回</button>
    </form>
-   <div class="labReply" data-match>匹配到“我想”，把“看喜剧”填进问句。</div>`;
+   <div class="labReply" data-match>点一句话试试，也可以自己写。</div>`;
  case 'learn':return gradeLab();
  case 'vision':return caption('一只猫，一只狗。哪张是猫？')+animalLab();
  case 'language':return caption('换一个地点，下一段会怎么写？')+wordLab();
@@ -5335,7 +5589,30 @@ function runRule(host,sentence){
  const part=/^我想(.+)/u.exec(phrase)?.[1]?.trim();
  host.querySelector('[data-question]').textContent=sentence;
  host.querySelector('.ruleScreen strong').textContent=part?'你为什么想'+part+'？':'请再说一遍。';
- host.querySelector('.labReply').textContent=phrase==='我想你误会了'?'这里的“我想”是“我觉得”。程序却把它当成了“我想要”。':part?'匹配到“我想”，把“'+part+'”填进问句。':'找不到“我想”开头的完整句子，规则接不上了。';
+ const reading=host.closest('.eraSpread').querySelector('.eraReading');
+ const initial=aiMilestones[0];
+ let {story,principle,limit}=initial;
+ let reply='点一句话试试，也可以自己写。';
+ if(phrase==='我想你误会了'){
+  story='“我想看喜剧”里的“我想”是“我想要”，这一次是“我觉得”。程序把两句当成了同一个意思。';
+  principle='这个程序只认句首的“我想”，再把后面的话填进“你为什么想＿＿？”里。这就叫手写规则。';
+  limit='试着换一种说法，看看这条规则还管不管用。';
+  reply='1956 年，达特茅斯会议探讨机器智能。1966 年的 ELIZA 论文介绍了用关键词和规则接话的方法。';
+ }else if(phrase==='我也想看喜剧'||phrase==='来部好笑的吧'){
+  story=phrase==='我也想看喜剧'?'只多了一个“也”，咱们都知道要看喜剧，它却接不上了。':'你听得出他想看喜剧。换个说法，程序却接不上了。';
+  principle='再试一句“我想你误会了”。这次开头又是“我想”，它会道歉吗？';
+  limit='猜一猜，谁能一字不差地说出它的回答？';
+  reply='下一句试试“我想你误会了”。';
+ }else if(phrase!=='我想看喜剧'){
+  story='再换一种说法。意思不变，开头换两个字，回答会变吗？';
+  principle='把两次回答放在一起看，你能猜出这条规则吗？';
+  limit='试试“我想你误会了”，看看它怎样接这句话。';
+  reply=part?'程序把“'+part+'”填进问句。':'这条规则只接以“我想”开头的完整句子。';
+ }
+ reading.querySelector('.eraStory').textContent=story;
+ reading.querySelector('.eraPrinciple').textContent=principle;
+ reading.querySelector('.eraLimit').textContent=limit;
+ host.querySelector('.labReply').textContent=reply;
 }
 document.addEventListener('submit',event=>{
  const form=event.target;
@@ -5347,6 +5624,20 @@ document.addEventListener('submit',event=>{
 function tryExperiment(button){
  const host=button.closest('[data-lab]'),action=button.dataset.trial;
  const reply=host.querySelector('.labReply');
+ if(host.dataset.lab==='rules'){
+  const turns=host.closest('#historyStage').querySelector('.eraTurns');
+  turns.querySelector('[data-rule-prev]').textContent=action==='match'?'← 审广告':'← 上一句';
+  const next=turns.querySelector('[data-rule-next],[data-era="learn"]');
+  if(action==='meaning'){
+   next.removeAttribute('data-rule-next');
+   next.dataset.era='learn';
+   next.textContent='下一步 · 从错误中学 →';
+  }else{
+   next.removeAttribute('data-era');
+   next.dataset.ruleNext='';
+   next.textContent=action==='match'?'加一个“也” →':'换个意思 →';
+  }
+ }
  if(host.dataset.lab==='agent')return ticketChallenge(host,action);
  if(host.dataset.lab==='learn')return updateGrade(host,action);
  if(host.dataset.lab==='vision')return updateAnimal(host,action);
@@ -5366,6 +5657,9 @@ function tryExperiment(button){
 document.addEventListener('click',e=>{
  const b=e.target.closest('#app button');
  if(!b)return;
+ if(b.dataset.fan)return advanceFan(b.closest('.fanStage'),b.dataset.fan);
+ if(b.hasAttribute('data-rule-prev'))return stepHistory(false);
+ if(b.hasAttribute('data-rule-next'))return stepHistory(true);
  if(b.hasAttribute('data-into-movie'))return enterCinema();
  if(b.hasAttribute('data-custom-rule')){
   const host=b.closest('.eraLab'),form=host.querySelector('form'),options=host.querySelector('.ruleOptions');
@@ -6346,7 +6640,7 @@ function viewButtons(n) {
  return '<nav class="componentViews" aria-label="组件拆解视图">'+componentViews.map(i=>btn(plateNames[i],'intro:'+i,sel(i===n),'aria-pressed="'+(i===n)+'"')).join('')+'</nav>';
 }
 const coaching=[
- ['从会接话到能办事，机器多学会了什么？','先读两种风扇广告需求，哪份能直接开工？四个岗位各挑一个问题。今天要学会交代任务、划清权限、检查交付。再让大家试试“我想你误会了”。程序把“我想”当成了什么意思？接着猜小林的总评。期末多占一成，总评会升还是降？调到 72 分，换个同学验证。认猫狗时先只看耳朵，猜完再说哪条线索最有用。','在影院和火车站之间切换。能猜到“电影票”就知道有没有连座吗？让大家先判断截图能证明什么，再请工具查票。','两张票预算 75 元，早场又赶不上。让学员改一个条件，再核对订单号和消息回执。接着请大家当编导。买票超出 5 元要问你，广告少了 2 秒又该问谁？模型对比和四个实验留给课后。'],
+ ['从会接话到能办事，机器多学会了什么？','“还有五分钟交片，谁愿意让这句字幕上线？”停三秒。没人接就问“你最想先看哪份资料？”翻页看两份资料，请大家删半句，再翻页看怎么交代任务。接着问“照旧款来，人都可能听岔。程序会接话，就听懂了吗？”先加一个“也”，再试“我想你误会了”。让大家猜完再翻页。接着猜小林的总评。期末多占一成，总评会升还是降？调到 72 分，换个同学验证。认猫狗时先只看耳朵，猜完再说哪条线索最有用。','在影院和火车站之间切换。能猜到“电影票”就知道有没有连座吗？让大家先判断截图能证明什么，再请工具查票。','两张票预算 75 元，早场又赶不上。让学员改一个条件，再核对订单号和消息回执。接着请大家当编导。买票超出 5 元要问你，广告少了 2 秒又该问谁？模型对比和四个实验留给课后。'],
  ['谁提议，谁执行，谁拍板？','编导要做一条 15 秒通勤杯广告。沿全景图找出模型的搜索请求，再点工具的回执，看装包镜头有几秒。','原计划要 8 秒，工具只查到 6 秒。这两秒交给谁定？','打开两轮执行演示，等编导确认 B 稿，核对字幕从第 9 秒进入第三镜。剪辑拿到分镜和字幕后，转到第二部分，看同一单用到哪些星邦能力。'],
  ['星邦为什么把精力放在底座上？','我们曾考虑为特殊流程自研助手。现在通用 Agent 已经够用，厂商还在持续升级。星邦把精力放在 Skill、MCP 工具接入和知识库上。用这条广告问大家，挑片标准谁来定？原片从哪里取？350 毫升出自哪份规格？','如果编导另行批准付费补图，到哪里查工具记录，到哪里查模型用量？','打开对应系统看任务与返回物，再选一条接入路径。请大家用自己的项目说出要带哪份材料、取哪个文件、等谁确认。'],
  ['先带大家郊游，再回到广告','请大家照清单选伞或帽子。切到“没给预报”，问怎么查。点 MCP，换城市再查一次。回到广告，点进阶看工作台如何查 017 号镜头。','模型说镜头有 6 秒，这个数字是谁读出来的？','媒体服务运行探测程序。让大家指出哪一步只拿到了工具说明，哪一步才拿到 6 秒的回执。'],

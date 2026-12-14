@@ -202,3 +202,110 @@
  .jobOpener div+div {border:0}
  .jobOpener div:first-child {display:flex;flex-wrap:wrap;gap:.12rem .55rem;grid-column:1/-1;padding-bottom:.4rem;border-bottom:1px solid #c6d9cf}
 }
+
+/* Opening vote. Keep the evidence and the approved wording off screen until their turn. */
+.aiHistory .eraStrip[hidden],.fanStage[hidden],.fanStage button[hidden] { display:none }
+.fanStage { margin-top:.85rem }
+.fanScene {
+ display:grid;grid-template-columns:1.1fr 1fr;border-radius:1rem;
+ background:#103e38;color:#fff;
+}
+.fanShot {
+ display:grid;position:relative;isolation:isolate;align-items:end;justify-items:center;
+ margin:0;overflow:hidden;border-radius:1rem 0 0 1rem;background:#a3daca;
+ min-height:clamp(19rem,47vh,25rem);
+}
+.fanArt { position:absolute;inset:0;width:100%;height:100%;z-index:-1 }
+.fanTake {
+ position:absolute;top:1.15rem;left:1.2rem;color:#123f37;background:#fffbe6eb;
+ padding:.24rem .65rem;border-radius:.28rem;font-size:.95rem;font-weight:650;
+}
+.fanTake span:before { content:"　/　" }
+.fanShot figcaption {
+ margin:0 0 1.5rem;padding:.32rem 1.1rem .45rem;
+ background:#0d302bec;color:#fffdf1;
+ font-size:clamp(1.65rem,2.3vw,2.25rem);font-weight:680;line-height:1.34;
+ border-radius:.36rem;white-space:nowrap;
+}
+.fanShot i { font-style:normal }
+.fanStage[data-beat="answer"] figcaption span:first-child { color:#a3f4d1 }
+.fanStage[data-beat="answer"] figcaption span:last-child {
+ color:#f8dfc8;text-decoration:line-through;text-decoration-color:#fc8766;text-decoration-thickness:.12em;
+}
+.fanDesk { padding:1.55rem 2.1rem 1.4rem;display:flex;flex-direction:column;gap:.9rem }
+.fanKicker { font-size:1rem;letter-spacing:.07em;font-weight:620;color:#ffdd9c }
+.fanCopy { flex:1;display:flex;flex-direction:column;justify-content:center;gap:.85rem }
+.fanCopy h2 { font-size:1.86rem;line-height:1.27;color:#fff;text-wrap:balance }
+.fanCopy p,.fanCopy blockquote,.fanCopy dl { font-size:1.19rem;line-height:1.56;margin:0;text-wrap:pretty }
+.fanCopy p.fanAside { font-size:1.08rem;color:#cce8db }
+.fanCopy dl div { display:grid;grid-template-columns:7.4rem 1fr;gap:.65rem;align-items:center;padding:.5rem 0;border-bottom:1px solid #4a7267 }
+.fanCopy dt { color:#cce8db;font-size:1.05rem }
+.fanCopy dd { margin:0;font-weight:650 }
+.fanCopy blockquote { font-size:1.11rem;border-left:3px solid #ffdd9c;padding-left:.95rem }
+.fanCopy blockquote b { display:block;color:#ffdd9c;margin-bottom:.12rem }
+.fanStage button { min-height:44px }
+.fanVotes,.fanActions,.fanRail,.fanRail ol { display:flex;gap:.85rem;align-items:center }
+.fanDesk button { font-weight:620;font-size:1.12rem;border-radius:.48rem;padding:.54rem 1.05rem }
+.fanVotes button { flex:1;background:#20594d;border-color:#89b5a4;color:white }
+.fanActions { justify-content:space-between;border-top:1px solid #51766e;padding-top:.92rem }
+.fanActions [data-fan="next"] { margin-left:auto;background:#ffdda3;color:#18362f;border-color:#ffdda3 }
+.fanActions [data-fan="prev"] { color:#ceeee1;background:transparent;padding-inline:.25rem;border-color:transparent;font-size:1rem }
+.fanDesk button:hover:not(:disabled) { background:#f3fff9;color:#113d34;border-color:#fff }
+.fanDesk button:focus-visible { outline:3px solid #fff;outline-offset:2px }
+.fanRail { padding:.45rem 0;gap:1.3rem;color:#4f6e62;font-size:1rem }
+.fanRail ol { list-style:none;padding:0;margin:0;gap:1.15rem }
+.fanRail li { display:flex;align-items:center;gap:.4rem }
+.fanRail li:before { content:"";display:block;width:.58rem;height:.58rem;border-radius:50%;border:1px solid #6d978b }
+.fanRail li[aria-current=step] { font-weight:700;color:#0d574a }
+.fanRail li[aria-current=step]:before { background:#b66b1e;border-color:#b66b1e }
+.fanRail button { margin-left:auto;color:var(--pine);background:none;border-color:transparent;padding:.25rem .2rem;font-size:1rem }
+.fanStage[data-beat="answer"] .fanRail { min-height:calc(44px + .9rem) }
+.fanStage .jobOpener:not([hidden]) { margin:0;padding-block:.65rem }
+.fanStage .jobOpener div:first-child b { color:#80501d }
+.aiHistory:has(.fanStage:not([hidden])) .historyLead { margin-top:.5rem }
+.eraLab[data-lab="rules"] .ruleOptions [data-trial="also"] { font-weight:700 }
+@media(min-width:761px){
+ .eraLab[data-lab="rules"] .ruleOptions { display:grid;grid-template-columns:repeat(3,1fr) }
+ .eraLab[data-lab="rules"] .ruleOptions[hidden] { display:none }
+ .eraLab[data-lab="rules"] .ruleOptions button { padding-inline:.35rem }
+ .eraLab[data-lab="rules"] .ruleOptions [data-trial="miss"] { grid-column:span 2 }
+ #historyStage[data-era-id="rules"] .eraSpread { min-height:21.5rem }
+ #historyStage[data-era-id="rules"] .eraReading { gap:1rem }
+}
+@media(min-width:761px) and (max-width:1100px) {
+ .fanDesk { padding:1.2rem 1.35rem }
+ .fanShot { min-height:20rem }
+ .fanTake { top:.7rem;left:.65rem;font-size:.86rem }
+ .fanCopy h2 { font-size:1.62rem }
+ .fanCopy p,.fanCopy blockquote,.fanCopy dl { font-size:1.08rem }
+}
+@media(max-width:760px) {
+ .fanStage { margin-top:.2rem }
+ .fanScene { display:block;border-radius:.75rem }
+ .fanShot { min-height:0;aspect-ratio:1.86;border-radius:.75rem .75rem 0 0 }
+ .fanTake { font-size:clamp(10px,2.95vw,13px);top:.55rem;left:.5rem;padding:.18rem .35rem }
+ .fanTake span { display:block }
+ .fanTake span:before { content:none }
+ .fanShot figcaption { font-size:clamp(1.06rem,4.7vw,1.7rem);margin-bottom:.56rem;padding:.23rem .56rem }
+ .fanDesk { padding:1rem;gap:.6rem }
+ .fanKicker { font-size:.88rem }
+ .fanCopy { gap:.65rem }
+ .fanCopy h2 { font-size:1.35rem }
+ .fanCopy p,.fanCopy blockquote,.fanCopy dl,.fanDesk button { font-size:1rem;line-height:1.5 }
+ .fanCopy p.fanAside,.fanCopy dt { font-size:.95rem }
+ .fanCopy dl div { grid-template-columns:5.5rem 1fr;gap:.3rem }
+ .fanVotes,.fanActions { gap:.3rem }
+ .fanDesk button { padding:.45rem .64rem }
+ .fanActions { padding-top:.58rem }
+ .fanActions [data-fan="prev"] { font-size:.9rem;padding-inline:0 }
+ .fanRail { gap:.35rem;font-size:.85rem;flex-wrap:wrap }
+ .fanRail>span { display:none }
+ .fanRail ol { gap:.55rem }
+ .fanRail li { gap:.24rem }
+ .fanRail li:before { width:.38rem;height:.38rem }
+ .fanRail button { font-size:.86rem;padding-inline:0 }
+ .fanStage .jobOpener:not([hidden]) { padding:.65rem }
+ #historyStage[data-era-id="rules"] .eraTurns { flex-wrap:wrap }
+ #historyStage[data-era-id="rules"] .eraTurns button { padding-inline:.46rem }
+ .eraLab[data-lab="rules"] .ruleOptions button { flex:auto }
+}

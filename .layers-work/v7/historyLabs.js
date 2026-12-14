@@ -29,12 +29,12 @@ function eraExperiment(id){
     <div><span>你说</span><b data-question>我想看喜剧。</b></div>
     <div><span>程序</span><strong role="status">你为什么想看喜剧？</strong></div>
    </div><div class="terminalBase" aria-hidden="true"><i></i><i></i><i></i></div></div>
-   <div class="trialButtons ruleOptions">${labButton('match','我想看喜剧',true)}${labButton('miss','来部好笑的吧')}${labButton('meaning','我想你误会了')}<button type="button" data-custom-rule>自己写</button></div>
+   <div class="trialButtons ruleOptions">${labButton('match','我想看喜剧',true)}${labButton('also','我也想看喜剧')}${labButton('meaning','我想你误会了')}${labButton('miss','来部好笑的吧')}<button type="button" data-custom-rule>自己写</button></div>
    <form class="customRule" hidden autocomplete="off">
     <input type="text" aria-label="试一句自己的话" placeholder="写一句话，如我想去爬山" maxlength="18" required pattern=".*\\S.*">
     <button type="submit">试试</button><button type="button" data-custom-rule>返回</button>
    </form>
-   <div class="labReply" data-match>匹配到“我想”，把“看喜剧”填进问句。</div>`;
+   <div class="labReply" data-match>点一句话试试，也可以自己写。</div>`;
  case 'learn':return gradeLab();
  case 'vision':return caption('一只猫，一只狗。哪张是猫？')+animalLab();
  case 'language':return caption('换一个地点，下一段会怎么写？')+wordLab();
@@ -88,7 +88,30 @@ function runRule(host,sentence){
  const part=/^我想(.+)/u.exec(phrase)?.[1]?.trim();
  host.querySelector('[data-question]').textContent=sentence;
  host.querySelector('.ruleScreen strong').textContent=part?'你为什么想'+part+'？':'请再说一遍。';
- host.querySelector('.labReply').textContent=phrase==='我想你误会了'?'这里的“我想”是“我觉得”。程序却把它当成了“我想要”。':part?'匹配到“我想”，把“'+part+'”填进问句。':'找不到“我想”开头的完整句子，规则接不上了。';
+ const reading=host.closest('.eraSpread').querySelector('.eraReading');
+ const initial=aiMilestones[0];
+ let {story,principle,limit}=initial;
+ let reply='点一句话试试，也可以自己写。';
+ if(phrase==='我想你误会了'){
+  story='“我想看喜剧”里的“我想”是“我想要”，这一次是“我觉得”。程序把两句当成了同一个意思。';
+  principle='这个程序只认句首的“我想”，再把后面的话填进“你为什么想＿＿？”里。这就叫手写规则。';
+  limit='试着换一种说法，看看这条规则还管不管用。';
+  reply='1956 年，达特茅斯会议探讨机器智能。1966 年的 ELIZA 论文介绍了用关键词和规则接话的方法。';
+ }else if(phrase==='我也想看喜剧'||phrase==='来部好笑的吧'){
+  story=phrase==='我也想看喜剧'?'只多了一个“也”，咱们都知道要看喜剧，它却接不上了。':'你听得出他想看喜剧。换个说法，程序却接不上了。';
+  principle='再试一句“我想你误会了”。这次开头又是“我想”，它会道歉吗？';
+  limit='猜一猜，谁能一字不差地说出它的回答？';
+  reply='下一句试试“我想你误会了”。';
+ }else if(phrase!=='我想看喜剧'){
+  story='再换一种说法。意思不变，开头换两个字，回答会变吗？';
+  principle='把两次回答放在一起看，你能猜出这条规则吗？';
+  limit='试试“我想你误会了”，看看它怎样接这句话。';
+  reply=part?'程序把“'+part+'”填进问句。':'这条规则只接以“我想”开头的完整句子。';
+ }
+ reading.querySelector('.eraStory').textContent=story;
+ reading.querySelector('.eraPrinciple').textContent=principle;
+ reading.querySelector('.eraLimit').textContent=limit;
+ host.querySelector('.labReply').textContent=reply;
 }
 document.addEventListener('submit',event=>{
  const form=event.target;
@@ -100,6 +123,20 @@ document.addEventListener('submit',event=>{
 function tryExperiment(button){
  const host=button.closest('[data-lab]'),action=button.dataset.trial;
  const reply=host.querySelector('.labReply');
+ if(host.dataset.lab==='rules'){
+  const turns=host.closest('#historyStage').querySelector('.eraTurns');
+  turns.querySelector('[data-rule-prev]').textContent=action==='match'?'← 审广告':'← 上一句';
+  const next=turns.querySelector('[data-rule-next],[data-era="learn"]');
+  if(action==='meaning'){
+   next.removeAttribute('data-rule-next');
+   next.dataset.era='learn';
+   next.textContent='下一步 · 从错误中学 →';
+  }else{
+   next.removeAttribute('data-era');
+   next.dataset.ruleNext='';
+   next.textContent=action==='match'?'加一个“也” →':'换个意思 →';
+  }
+ }
  if(host.dataset.lab==='agent')return ticketChallenge(host,action);
  if(host.dataset.lab==='learn')return updateGrade(host,action);
  if(host.dataset.lab==='vision')return updateAnimal(host,action);
@@ -119,6 +156,9 @@ function tryExperiment(button){
 document.addEventListener('click',e=>{
  const b=e.target.closest('#app button');
  if(!b)return;
+ if(b.dataset.fan)return advanceFan(b.closest('.fanStage'),b.dataset.fan);
+ if(b.hasAttribute('data-rule-prev'))return stepHistory(false);
+ if(b.hasAttribute('data-rule-next'))return stepHistory(true);
  if(b.hasAttribute('data-into-movie'))return enterCinema();
  if(b.hasAttribute('data-custom-rule')){
   const host=b.closest('.eraLab'),form=host.querySelector('form'),options=host.querySelector('.ruleOptions');

@@ -2,6 +2,14 @@ let tests=0;const ok=(c,m)=>{if(!c)throw Error(m);tests++};
 const click=a=>{let b=Array.from(document.querySelectorAll('button')).find(x=>x.dataset.a===a&&x.getBoundingClientRect().width>0);ok(b,'missing '+a);b.click()};
 const key=k=>document.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}));
 let seen=[];
+const beat=()=>document.querySelector('.fanStage').dataset.beat;
+ok(beat()==='vote','Start by voting on the caption');
+key('PageDown');ok(beat()==='compare','Show the two sources');
+key('PageUp');ok(beat()==='vote','Return to the question');
+key('PageDown');key('PageDown');ok(beat()==='answer','Reveal revised brief');
+key('PageDown');ok(location.hash==='#intro/0/history/rules','Transition into the first experiment');
+key('PageDown');ok(document.querySelector('.ruleScreen').innerText.includes('我也想看喜剧'),'Add a single character');
+key('PageDown');ok(document.querySelector('.ruleScreen').innerText.includes('你为什么想你误会了'),'Present the second failure');
 for(const id of ['learn','vision','language','chat','reason','agent']){
  key('PageDown');
  ok(location.hash==='#intro/0/history/'+id,'Presenter advances on live track '+id);

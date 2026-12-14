@@ -36,6 +36,9 @@ async function inspectFirstFrame(browser, html) {
     const page = await context.newPage();
     await page.goto('http://127.0.0.1:' + server.address().port + '/#intro/0', { waitUntil: 'commit' });
     assert.match(await page.locator('main h1:visible').innerText(), /AI/);
+    await page.locator('[data-fan="hold"]').tap();
+    await page.locator('[data-fan="next"]').tap();
+    await page.locator('[data-fan="next"]').tap();
     await page.locator('[data-trial="miss"]').tap();
     assert.match(await page.locator('.ruleScreen').innerText(),/请再说一遍/);
     await page.locator('.historyLead [data-into-movie]').tap();
@@ -163,6 +166,13 @@ async function inspectLessonPlan(page,home,activate){
 }
 
 async function inspectHistory(page,home,activate){
+  await activate(home.locator('[data-fan="pass"]'));
+  assert.match(await home.locator('.fanCopy').innerText(),/未标续航/);
+  await activate(home.locator('[data-fan="next"]'));
+  assert.match(await home.locator('.fanCopy').innerText(),/花钱先问我/);
+  await activate(home.locator('[data-fan="next"]'));
+  await activate(home.locator('[data-trial="also"]'));
+  assert.match(await home.locator('.ruleScreen').innerText(),/请再说一遍/);
   const stage=home.locator('#historyStage');
   const choose=async name=>activate(stage.locator('[data-trial="'+name+'"]'));
   const ids=['rules','learn','vision','language','chat','reason','agent'];

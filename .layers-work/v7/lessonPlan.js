@@ -2,8 +2,8 @@
 // Times are elapsed minutes from the start of the session.
 const lessonPlan=[
  {id:'history',minutes:20,role:'主讲',title:'AI 怎么学会认图和接话？',
-  cue:'先对照两种风扇广告需求，四个岗位各带一个问题听课。试一句“我想你误会了”，再猜成绩占比怎么影响总评。再认猫狗、换地点续写，看看哪条线索让答案变了。',
-  link:'从第一站开始',path:'intro/0/history/rules'},
+  cue:'先审风扇字幕，举手后再看资料。只加一个“也”，请大家猜程序怎么接话。再猜成绩占比怎么影响总评。再认猫狗、换地点续写，看看哪条线索让答案变了。',
+  link:'从审广告开始',path:'intro/0'},
  {id:'movie',minutes:15,role:'主讲',title:'两张电影票，谁能加预算？',
   cue:'先挑邀请草稿，再看影院截图。点「AI 实测」读回放，核对它有没有凭空保证连座。两张票超了 5 元，等谁同意才能下单？',
   link:'进入订票情境',path:'intro/0/history/chat'},
@@ -60,7 +60,7 @@ function setTrack(study){
   step.dataset.a=study?'resumeClass':'lesson:ad';
   step.textContent=study?'← 回到现场主线':'从订票到广告 · 谁拍板 →';
   const prompt=$('foot').querySelector('.nextQuestion');
-  if(prompt)prompt.textContent=study||movie?'':nextQuestion[eraIndex()]||'';
+  if(prompt)prompt.textContent=study||movie||atFanOpening()?'':nextQuestion[eraIndex()]||'';
  }
  document.querySelectorAll('[data-track-option]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.trackOption==='study')===study)));
 }
