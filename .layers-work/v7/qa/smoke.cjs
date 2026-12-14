@@ -35,10 +35,8 @@ async function inspectFirstFrame(browser, html) {
   try {
     const page = await context.newPage();
     await page.goto('http://127.0.0.1:' + server.address().port + '/#intro/0', { waitUntil: 'commit' });
-    assert.match(await page.locator('main h1:visible').innerText(), /AI/);
-    await page.locator('[data-fan="hold"]').tap();
-    await page.locator('[data-fan="next"]').tap();
-    await page.locator('[data-fan="next"]').tap();
+    assert.match(await page.locator('main h1:visible').innerText(), /哪一句/);
+    await page.locator('.questionWall [data-era="rules"]').tap();
     await page.locator('[data-trial="miss"]').tap();
     assert.match(await page.locator('.ruleScreen').innerText(),/请再说一遍/);
     await page.locator('.historyLead [data-into-movie]').tap();
@@ -81,7 +79,7 @@ async function inspectLessonPlan(page,home,activate){
   const jump=id=>activate(action(dialog,'lesson:'+id));
   const at=async hash=>page.waitForURL(url=>url.hash==='#intro/'+hash);
   assert.equal(await nav.locator('[data-track-option="live"]').getAttribute('aria-pressed'),'true');
-  assert.deepEqual(await home.locator('.jobOpener div+div b').allTextContents(),['编导','设计','剪辑','投放']);
+  assert.equal(await home.locator('[data-wall-note]:visible').count(),6);
   await agenda();
   assert.equal(await dialog.locator('.planRow').count(),9);
   assert.deepEqual(await dialog.locator('.planTotals b').allTextContents(),['110','30','10','30']);
@@ -166,11 +164,12 @@ async function inspectLessonPlan(page,home,activate){
 }
 
 async function inspectHistory(page,home,activate){
-  await activate(home.locator('[data-fan="pass"]'));
-  assert.match(await home.locator('.fanCopy').innerText(),/未标续航/);
-  await activate(home.locator('[data-fan="next"]'));
-  assert.match(await home.locator('.fanCopy').innerText(),/花钱先问我/);
-  await activate(home.locator('[data-fan="next"]'));
+  await activate(home.locator('[data-wall-note="1"]'));
+  assert.equal(await home.locator('[data-wall-note]:visible').count(),1);
+  assert.match(await home.innerText(),/怎么比自己做还慢/);
+  await page.keyboard.press('Escape');
+  assert.equal(await home.locator('[data-wall-note]:visible').count(),6);
+  await activate(home.locator('.questionWall [data-era="rules"]'));
   await activate(home.locator('[data-trial="also"]'));
   assert.match(await home.locator('.ruleScreen').innerText(),/请再说一遍/);
   const stage=home.locator('#historyStage');
@@ -1060,7 +1059,7 @@ async function inspect(browser, url, device, expected, directory) {
     };
     await home.waitFor();
     const task = await home.innerText();
-    assert.match(task, /人工智能发展史/);
+    assert.match(task, /哪一句，你也想问/);
     assert.match(task, /周六看电影/);
     await inspectSkyPost(page, activate, directory, mobile);
     await inspectAstra(page, activate);

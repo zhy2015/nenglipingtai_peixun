@@ -125,7 +125,7 @@ function tryExperiment(button){
  const reply=host.querySelector('.labReply');
  if(host.dataset.lab==='rules'){
   const turns=host.closest('#historyStage').querySelector('.eraTurns');
-  turns.querySelector('[data-rule-prev]').textContent=action==='match'?'← 审广告':'← 上一句';
+  turns.querySelector('[data-rule-prev]').textContent=action==='match'?'← 问题墙':'← 上一句';
   const next=turns.querySelector('[data-rule-next],[data-era="learn"]');
   if(action==='meaning'){
    next.removeAttribute('data-rule-next');
@@ -156,7 +156,7 @@ function tryExperiment(button){
 document.addEventListener('click',e=>{
  const b=e.target.closest('#app button');
  if(!b)return;
- if(b.dataset.fan)return advanceFan(b.closest('.fanStage'),b.dataset.fan);
+ if(b.matches('[data-wall-note],[data-wall-reset]'))return focusWall(b.closest('.questionWall'),b.hasAttribute('data-wall-note')?b:null);
  if(b.hasAttribute('data-rule-prev'))return stepHistory(false);
  if(b.hasAttribute('data-rule-next'))return stepHistory(true);
  if(b.hasAttribute('data-into-movie'))return enterCinema();
@@ -178,6 +178,10 @@ document.addEventListener('click',e=>{
  }
 });
 document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!e.isComposing&&!document.querySelector('dialog[open]')){
+  const wall=document.querySelector('#app .aiHistory:not([hidden]) .questionWall.isSolo:not([hidden])');
+  if(wall)return focusWall(wall,null);
+ }
  if(e.isComposing || e.target.tagName==='INPUT' || e.altKey || e.metaKey || e.ctrlKey || !e.target.closest?.('.aiHistory') || !['ArrowRight','ArrowLeft'].includes(e.key))return;
  e.preventDefault();
  stepHistory(e.key==='ArrowRight',!!e.target.closest('.eraStrip,.localNav'));

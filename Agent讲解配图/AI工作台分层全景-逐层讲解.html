@@ -2512,7 +2512,7 @@ body:has(#app .practice),body:has(#app .practice) main { background: white; }
   .practiceNav:first-child button { background: transparent; border-color: transparent; }
 }
 
-/* The opening is a single time axis and a worked example, sized for the lecture screen. */
+/* The timeline and experiments follow the question wall. */
 .aiHistory {
  --pine:#114f45; --deep:#113e36; --soft:#e9f2ee; --sand:#ffdd9c;
  --line:#bed1c8; --dim:#425e56;
@@ -2697,86 +2697,6 @@ body:has(#app .practice),body:has(#app .practice) main { background: white; }
  .customRule button { padding:.35rem .52rem; font-size:.95rem }
 }
 
-.jobOpener:not([hidden]) {
- display:grid; grid-template-columns:1.16fr repeat(4,1fr); align-items:center;
- background:#f3f7f3; border-left:3px solid #c48135; margin:.25rem 0 .45rem;
- padding:.38rem 0; font-size:1rem; line-height:1.42;
-}
-.jobOpener div { display:grid; padding:0 .88rem; }
-.jobOpener div+div {border-left:1px solid #bfd2c9}
-.jobOpener div:first-child b {color:#8c5010}
-@media(min-width:761px) and (max-width:1080px) {
- .jobOpener div {padding:0 .5rem}
- .jobOpener:not([hidden]) {margin-block:.1rem;padding-block:.27rem}
- .jobOpener:not([hidden]) {font-size:.96rem}
-}
-@media(max-width:760px) {
- .jobOpener:not([hidden]) {grid-template-columns:1fr 1fr;padding:.6rem .55rem;gap:.55rem .25rem;font-size:.94rem;margin:0 0 .65rem}
- .jobOpener div {padding:0}
- .jobOpener div+div {border:0}
- .jobOpener div:first-child {display:flex;flex-wrap:wrap;gap:.12rem .55rem;grid-column:1/-1;padding-bottom:.4rem;border-bottom:1px solid #c6d9cf}
-}
-
-/* Opening vote. Keep the evidence and the approved wording off screen until their turn. */
-.aiHistory .eraStrip[hidden],.fanStage[hidden],.fanStage button[hidden] { display:none }
-.fanStage { margin-top:.85rem }
-.fanScene {
- display:grid;grid-template-columns:1.1fr 1fr;border-radius:1rem;
- background:#103e38;color:#fff;
-}
-.fanShot {
- display:grid;position:relative;isolation:isolate;align-items:end;justify-items:center;
- margin:0;overflow:hidden;border-radius:1rem 0 0 1rem;background:#a3daca;
- min-height:clamp(19rem,47vh,25rem);
-}
-.fanArt { position:absolute;inset:0;width:100%;height:100%;z-index:-1 }
-.fanTake {
- position:absolute;top:1.15rem;left:1.2rem;color:#123f37;background:#fffbe6eb;
- padding:.24rem .65rem;border-radius:.28rem;font-size:.95rem;font-weight:650;
-}
-.fanTake span:before { content:"　/　" }
-.fanShot figcaption {
- margin:0 0 1.5rem;padding:.32rem 1.1rem .45rem;
- background:#0d302bec;color:#fffdf1;
- font-size:clamp(1.65rem,2.3vw,2.25rem);font-weight:680;line-height:1.34;
- border-radius:.36rem;white-space:nowrap;
-}
-.fanShot i { font-style:normal }
-.fanStage[data-beat="answer"] figcaption span:first-child { color:#a3f4d1 }
-.fanStage[data-beat="answer"] figcaption span:last-child {
- color:#f8dfc8;text-decoration:line-through;text-decoration-color:#fc8766;text-decoration-thickness:.12em;
-}
-.fanDesk { padding:1.55rem 2.1rem 1.4rem;display:flex;flex-direction:column;gap:.9rem }
-.fanKicker { font-size:1rem;letter-spacing:.07em;font-weight:620;color:#ffdd9c }
-.fanCopy { flex:1;display:flex;flex-direction:column;justify-content:center;gap:.85rem }
-.fanCopy h2 { font-size:1.86rem;line-height:1.27;color:#fff;text-wrap:balance }
-.fanCopy p,.fanCopy blockquote,.fanCopy dl { font-size:1.19rem;line-height:1.56;margin:0;text-wrap:pretty }
-.fanCopy p.fanAside { font-size:1.08rem;color:#cce8db }
-.fanCopy dl div { display:grid;grid-template-columns:7.4rem 1fr;gap:.65rem;align-items:center;padding:.5rem 0;border-bottom:1px solid #4a7267 }
-.fanCopy dt { color:#cce8db;font-size:1.05rem }
-.fanCopy dd { margin:0;font-weight:650 }
-.fanCopy blockquote { font-size:1.11rem;border-left:3px solid #ffdd9c;padding-left:.95rem }
-.fanCopy blockquote b { display:block;color:#ffdd9c;margin-bottom:.12rem }
-.fanStage button { min-height:44px }
-.fanVotes,.fanActions,.fanRail,.fanRail ol { display:flex;gap:.85rem;align-items:center }
-.fanDesk button { font-weight:620;font-size:1.12rem;border-radius:.48rem;padding:.54rem 1.05rem }
-.fanVotes button { flex:1;background:#20594d;border-color:#89b5a4;color:white }
-.fanActions { justify-content:space-between;border-top:1px solid #51766e;padding-top:.92rem }
-.fanActions [data-fan="next"] { margin-left:auto;background:#ffdda3;color:#18362f;border-color:#ffdda3 }
-.fanActions [data-fan="prev"] { color:#ceeee1;background:transparent;padding-inline:.25rem;border-color:transparent;font-size:1rem }
-.fanDesk button:hover:not(:disabled) { background:#f3fff9;color:#113d34;border-color:#fff }
-.fanDesk button:focus-visible { outline:3px solid #fff;outline-offset:2px }
-.fanRail { padding:.45rem 0;gap:1.3rem;color:#4f6e62;font-size:1rem }
-.fanRail ol { list-style:none;padding:0;margin:0;gap:1.15rem }
-.fanRail li { display:flex;align-items:center;gap:.4rem }
-.fanRail li:before { content:"";display:block;width:.58rem;height:.58rem;border-radius:50%;border:1px solid #6d978b }
-.fanRail li[aria-current=step] { font-weight:700;color:#0d574a }
-.fanRail li[aria-current=step]:before { background:#b66b1e;border-color:#b66b1e }
-.fanRail button { margin-left:auto;color:var(--pine);background:none;border-color:transparent;padding:.25rem .2rem;font-size:1rem }
-.fanStage[data-beat="answer"] .fanRail { min-height:calc(44px + .9rem) }
-.fanStage .jobOpener:not([hidden]) { margin:0;padding-block:.65rem }
-.fanStage .jobOpener div:first-child b { color:#80501d }
-.aiHistory:has(.fanStage:not([hidden])) .historyLead { margin-top:.5rem }
 .eraLab[data-lab="rules"] .ruleOptions [data-trial="also"] { font-weight:700 }
 @media(min-width:761px){
  .eraLab[data-lab="rules"] .ruleOptions { display:grid;grid-template-columns:repeat(3,1fr) }
@@ -2786,42 +2706,95 @@ body:has(#app .practice),body:has(#app .practice) main { background: white; }
  #historyStage[data-era-id="rules"] .eraSpread { min-height:21.5rem }
  #historyStage[data-era-id="rules"] .eraReading { gap:1rem }
 }
-@media(min-width:761px) and (max-width:1100px) {
- .fanDesk { padding:1.2rem 1.35rem }
- .fanShot { min-height:20rem }
- .fanTake { top:.7rem;left:.65rem;font-size:.86rem }
- .fanCopy h2 { font-size:1.62rem }
- .fanCopy p,.fanCopy blockquote,.fanCopy dl { font-size:1.08rem }
-}
-@media(max-width:760px) {
- .fanStage { margin-top:.2rem }
- .fanScene { display:block;border-radius:.75rem }
- .fanShot { min-height:0;aspect-ratio:1.86;border-radius:.75rem .75rem 0 0 }
- .fanTake { font-size:clamp(10px,2.95vw,13px);top:.55rem;left:.5rem;padding:.18rem .35rem }
- .fanTake span { display:block }
- .fanTake span:before { content:none }
- .fanShot figcaption { font-size:clamp(1.06rem,4.7vw,1.7rem);margin-bottom:.56rem;padding:.23rem .56rem }
- .fanDesk { padding:1rem;gap:.6rem }
- .fanKicker { font-size:.88rem }
- .fanCopy { gap:.65rem }
- .fanCopy h2 { font-size:1.35rem }
- .fanCopy p,.fanCopy blockquote,.fanCopy dl,.fanDesk button { font-size:1rem;line-height:1.5 }
- .fanCopy p.fanAside,.fanCopy dt { font-size:.95rem }
- .fanCopy dl div { grid-template-columns:5.5rem 1fr;gap:.3rem }
- .fanVotes,.fanActions { gap:.3rem }
- .fanDesk button { padding:.45rem .64rem }
- .fanActions { padding-top:.58rem }
- .fanActions [data-fan="prev"] { font-size:.9rem;padding-inline:0 }
- .fanRail { gap:.35rem;font-size:.85rem;flex-wrap:wrap }
- .fanRail>span { display:none }
- .fanRail ol { gap:.55rem }
- .fanRail li { gap:.24rem }
- .fanRail li:before { width:.38rem;height:.38rem }
- .fanRail button { font-size:.86rem;padding-inline:0 }
- .fanStage .jobOpener:not([hidden]) { padding:.65rem }
+@media(max-width:760px){
  #historyStage[data-era-id="rules"] .eraTurns { flex-wrap:wrap }
  #historyStage[data-era-id="rules"] .eraTurns button { padding-inline:.46rem }
  .eraLab[data-lab="rules"] .ruleOptions button { flex:auto }
+}
+
+/* Keep the paper background and the opening title on the question wall only. */
+.aiHistory .eraStrip[hidden],.questionWall[hidden],.questionWall button[hidden] { display:none }
+.onOpening:has(.aiHistory:not([hidden]) .questionWall:not([hidden])) { --wall-bg:#f8f5ec; background:var(--wall-bg) }
+.onOpening:has(.aiHistory:not([hidden]) .questionWall:not([hidden])) :is(#nav,#foot,#app,.frame.openingDemo) {
+ background:var(--wall-bg);
+}
+.onOpening .posterLayout:has(.aiHistory:not([hidden]) .questionWall:not([hidden])) .practiceMap:not(:hover) { background:transparent }
+.liveIntro:has(.questionWall:not([hidden])) {
+ position:relative; isolation:isolate; padding-top:1.3vh;
+}
+.liveIntro:has(.questionWall:not([hidden])):before {
+ content:""; position:absolute; inset:0; z-index:-1;
+ background-image:radial-gradient(circle,#6b795b35 .8px,transparent 1px); background-size:19px 19px;
+ mask-image:linear-gradient(180deg,transparent,#000 32%,#000 86%,transparent);
+}
+.liveIntro:has(.questionWall:not([hidden])) .historyLead { justify-content:center; margin-bottom:4vh }
+.liveIntro:has(.questionWall:not([hidden])) .historyLead p { display:none }
+.liveIntro:has(.questionWall:not([hidden])) .historyLead button { position:absolute; right:0; font-size:.92rem }
+.aiHistory .liveIntro:has(.questionWall:not([hidden])) .historyLead h1.openingTitle {
+ margin:0; white-space:nowrap; color:#133c31; font-size:min(4.35vw,6.85vh,88px); font-weight:760; line-height:1.22;
+}
+.openingTitle > .wallMark { white-space:nowrap; position:relative; display:inline-block }
+.wallMark svg { position:absolute; width:100%; left:0; bottom:-.17em; height:.32em; color:#ce4b27; overflow:visible; pointer-events:none }
+.wallMark path {
+ stroke:currentColor; fill:none; stroke-width:6; stroke-linecap:round; stroke-linejoin:round;
+ stroke-dasharray:1; stroke-dashoffset:1; animation:wallLine .56s .28s cubic-bezier(.16,.62,.56,.99) forwards;
+}
+@keyframes wallLine { to { stroke-dashoffset:0 } }
+
+.questionWall { --board:min(80vw,129vh,76rem); --gap:min(3.6vh,2.4vw) }
+.wallBoard {
+ width:var(--board); margin:auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap);
+}
+.questionWall .qnote {
+ position:relative; display:block; isolation:isolate; aspect-ratio:1.91; width:100%;
+ padding:0; border:0; border-radius:0; text-align:left; color:#183d33; background:var(--paper);
+ font-size:min(1.94vw,3.12vh,1.86rem); letter-spacing:-.035em; font-weight:640; line-height:1.43;
+ transform:rotate(var(--tilt)); box-shadow:0 .6em .65em -.55em #4635164f,0 2px 3px #4b3b1a14;
+ transition:transform .22s,box-shadow .22s;
+ animation:wallPost .34s calc(var(--i)*48ms) backwards cubic-bezier(.16,.75,.27,1);
+}
+.questionWall button.qnote:hover:not(:disabled) { background:var(--paper); color:#183d33 }
+.questionWall .qnote:before{content:"";position:absolute;left:var(--tape);top:-.45em;width:27%;height:.96em;transform:rotate(var(--turn));background:repeating-linear-gradient(93deg,#ffffff10 0 2px,#a8996509 2px 4px),#e4d8b9b5;clip-path:polygon(0% 0%,100% 0%,98.5% 16%,100% 27%,98.7% 42%,100% 59%,98.6% 79%,100% 100%,0 100%,1.2% 83%,0% 62%,1% 47%,0% 32%,1% 14%)}
+.questionWall .qnote:after{content:"";position:absolute;inset:auto 0 0 auto;width:10%;aspect-ratio:1.3;background:linear-gradient(-37deg,var(--wall-bg,#f8f5ec) 48%,#0002 50%,#ffffff65 57%,#fff5);border-radius:7% 0 0 0}
+.questionWall .qnote span{display:block;padding:1.1em .68em .32em 1.02em}
+.questionWall .qnote .number{position:absolute;top:.9em;left:1.65em;font:italic 620 .6em/1.1 Georgia,serif;letter-spacing:.04em;color:#3c564b}
+.questionWall .qnote .wallDoodle{position:absolute;right:.82em;top:.5em;width:1.58em;height:1.32em}
+.wallDoodle{stroke:currentColor;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round;transform:rotate(4deg)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.questionWall .qnote:hover{transform:translateY(-.19em) rotate(0deg) scale(1.035);z-index:1;box-shadow:0 12px 23px -8px #46351644}}
+@keyframes wallPost{from{opacity:0;transform:translateY(12px) rotate(0deg)}}
+.questionWall .paper-0{--paper:#ffe481;--tilt:-2.2deg;--turn:-7deg;--tape:28%}
+.questionWall .paper-1{--paper:#bddfcb;--tilt:1deg;--turn:4deg;--tape:35%}
+.questionWall .paper-2{--paper:#ffbfa2;--tilt:-1.3deg;--turn:-3deg;--tape:46%}
+.questionWall .paper-3{--paper:#d9d1f3;--tilt:1.36deg;--turn:6deg;--tape:33%}
+.questionWall .paper-4{--paper:#ffcf8d;--tilt:-1.65deg;--turn:-3deg;--tape:40%}
+.questionWall .paper-5{--paper:#c7e0ec;--tilt:1.8deg;--turn:-6deg;--tape:27%}
+
+.questionWall.isSolo .wallBoard { grid-template-columns:1fr; width:calc((2 * var(--board) + var(--gap)) / 3) }
+.questionWall.isSolo .qnote[aria-pressed="false"] { display:none }
+.questionWall.isSolo .qnote[aria-pressed="true"] {
+ font-size:min(4.18vw,6.78vh,4rem); text-align:center; transform:rotate(-1deg);
+}
+.wallActions { margin-top:3.7vh; display:flex; gap:.7rem; justify-content:center }
+.wallActions button { min-height:44px; border:0; padding:.6em 1.12em; font-size:1.08rem; font-weight:650; color:#144b3d; background:none }
+.wallActions [data-era] { background:#144b3d; color:#fffdf2 }
+.wallActions [data-era]:hover:not(:disabled) { background:#1b5c4b; color:#fffdf2 }
+@media(max-width:760px){
+ .questionWall { --board:100%; --gap:clamp(14px,3vh,27px) }
+ .liveIntro:has(.questionWall:not([hidden])) { padding-top:1.6vh; padding-bottom:48px }
+ .liveIntro:has(.questionWall:not([hidden])) .historyLead { align-items:center; margin-bottom:4.4vh }
+ .liveIntro:has(.questionWall:not([hidden])) .historyLead button { bottom:0; right:auto; align-self:center }
+ .aiHistory .liveIntro:has(.questionWall:not([hidden])) .historyLead h1.openingTitle { font-size:8vw }
+ .wallBoard { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap) 3.4vw }
+ .questionWall .qnote { aspect-ratio:1.26; font-size:3.7vw }
+ .questionWall .qnote span { padding:1.1em .35em 0 .64em }
+ .questionWall .qnote .number { left:1.05em }
+ .questionWall .qnote .wallDoodle { top:.65em }
+ .questionWall.isSolo .wallBoard { width:96% }
+ .questionWall.isSolo .qnote[aria-pressed="true"] { font-size:7.2vw }
+ .wallActions button { font-size:1rem; padding-inline:.65em }
+}
+@media(prefers-reduced-motion:reduce){
+ .questionWall .qnote,.wallMark path { animation:none; transition:none; stroke-dashoffset:0 }
 }
 
 .labHeading [data-teaching] {
@@ -3705,10 +3678,6 @@ dialog:has(.outingLab)>.topline button{flex:none;background:transparent;color:#f
 }
 
 /* One live next button. Keep optional jumps separate from the seven questions. */
-.jobOpener .briefCompare{display:grid;grid-column:1/-1;grid-template-columns:1fr 2.5fr;margin:.4rem .85rem .08rem;padding-top:.42rem;gap:.75rem;border-top:1px solid #d5e4dc}
-.briefCompare p{font-size:1rem;line-height:1.4;color:#25443d}
-.briefCompare b{color:#0c614f;margin-right:.65rem}
-.briefCompare p:first-child b{color:#815014}
 .nextQuestion{font-size:1.13rem;line-height:1.4;color:#194f43;font-weight:600}
 .nextQuestion:not(:empty):before{content:"想一想　";color:#895112}
 .onOpening #foot:has(.nextQuestion:not(:empty)){justify-content:space-between}
@@ -3723,8 +3692,6 @@ dialog:has(.outingLab)>.topline button{flex:none;background:transparent;color:#f
 .onOpening .posterLayout .posterParts .posterPartLabel:before{content:"跳至"}
 .onOpening .posterLayout .practiceEntry .practiceMap{border:0!important;font-size:.98rem;font-weight:540;color:#406257;text-decoration:underline}
 @media(min-width:761px){
- .onOpening .jobOpener:not([hidden]){padding:.3rem 0;margin-bottom:.35rem}
- .onOpening .liveIntro:has(.jobOpener:not([hidden])) .eraStrip{margin-bottom:.32rem}
  .frame.practice:has(.segmentCue){gap:.53rem;padding-top:1rem;padding-bottom:.86rem}
  .practice:has(.segmentCue) .practiceWork{margin-top:.25rem}
  .practice:has(.segmentCue) .practicePicks{gap:.36rem}
@@ -3733,8 +3700,6 @@ dialog:has(.outingLab)>.topline button{flex:none;background:transparent;color:#f
  .practice .segmentCue{padding-top:.4rem;margin-top:.45rem}
 }
 @media(max-width:760px){
- .jobOpener .briefCompare{grid-template-columns:1fr;margin:.05rem 0 0;gap:.32rem}
- .briefCompare p{font-size:.95rem}
  .onOpening .posterLayout .posterParts{grid-template-columns:1fr;gap:.05rem}
  .onOpening .posterLayout .practiceEntry{justify-content:space-between}
  .onOpening .posterLayout .posterParts .posterPart{padding-inline:.12rem}
@@ -3744,11 +3709,6 @@ dialog:has(.outingLab)>.topline button{flex:none;background:transparent;color:#f
 }
 @media(min-width:761px){
  .onOpening .aiHistory .liveIntro .historyLead{padding:.12rem 0}
- .onOpening .liveIntro .briefCompare{grid-template-columns:auto 1fr;gap:1.8rem;padding-top:.26rem;margin-top:.26rem}
- .onOpening .liveIntro:has(.jobOpener:not([hidden])) .eraStrip{margin-block:.05rem .2rem}
- .onOpening .aiHistory:has(.jobOpener:not([hidden])) .eraReading{padding-block:.65rem}
- .onOpening .aiHistory:has(.jobOpener:not([hidden])) .eraLab{padding-block:.62rem}
- .onOpening .aiHistory:has(.jobOpener:not([hidden])) .eraBelow{min-height:3.28rem}
 }
 .phoneQuestion{display:none}
 @media(max-width:760px){
@@ -4656,8 +4616,8 @@ document.addEventListener('toggle',event=>{
 // Times are elapsed minutes from the start of the session.
 const lessonPlan=[
  {id:'history',minutes:20,role:'主讲',title:'AI 怎么学会认图和接话？',
-  cue:'先审风扇字幕，举手后再看资料。只加一个“也”，请大家猜程序怎么接话。再猜成绩占比怎么影响总评。再认猫狗、换地点续写，看看哪条线索让答案变了。',
-  link:'从审广告开始',path:'intro/0'},
+  cue:'让大家先看看问题墙，带着自己想问的那句话往下听。只加一个“也”，请大家猜程序怎么接话。再猜成绩占比怎么影响总评。再认猫狗、换地点续写，看看哪条线索让答案变了。',
+  link:'从问题墙开始',path:'intro/0'},
  {id:'movie',minutes:15,role:'主讲',title:'两张电影票，谁能加预算？',
   cue:'先挑邀请草稿，再看影院截图。点「AI 实测」读回放，核对它有没有凭空保证连座。两张票超了 5 元，等谁同意才能下单？',
   link:'进入订票情境',path:'intro/0/history/chat'},
@@ -4714,7 +4674,7 @@ function setTrack(study){
   step.dataset.a=study?'resumeClass':'lesson:ad';
   step.textContent=study?'← 回到现场主线':'从订票到广告 · 谁拍板 →';
   const prompt=$('foot').querySelector('.nextQuestion');
-  if(prompt)prompt.textContent=study||movie||atFanOpening()?'':nextQuestion[eraIndex()]||'';
+  if(prompt)prompt.textContent=study||movie||atQuestionWall()?'':nextQuestion[eraIndex()]||'';
  }
  document.querySelectorAll('[data-track-option]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.trackOption==='study')===study)));
 }
@@ -4995,7 +4955,7 @@ const aiMilestones=[
  {
   id:'rules', year:'1956–1966', label:'手写规则', tag:'达特茅斯会议与 ELIZA',
   question:'会接话，就听懂了吗？',
-  story:'“照旧款来”，人听了都可能会错意。那一个能跟你聊天的程序，听懂了多少？',
+  story:'先试一个只会接话的小程序。你能用一句话让它露馅吗？',
   principle:'你说“我想看喜剧”，它问“你为什么想看喜剧？”现在只加一个“也”。',
   limit:'“我也想看喜剧。”你猜，它还能接上吗？',
   refs:['dartmouth','eliza']
@@ -5088,132 +5048,60 @@ const nextQuestion=[
  '能算出赶不赶得上，余座要去哪里查？',
  '加 5 元要你点头。换成广告少了 2 秒，谁来拍板？'
 ];
-function openingQuestionsRow(){
- return '<aside class="jobOpener" aria-label="开场一分钟">'+
-  '<div><b>想想你手上的活</b><span>今天带走一张 AI 任务单</span></div>'+
-  openingQuestions.map(([role,ask])=>'<div><b>'+role+'</b><span>'+ask+'</span></div>').join('')+
-  '</aside>';
-}
-// The short opening comes before the seven dated examples. The product and copy are fictional.
-function fanArtwork(){
- const repeat=(n,shape)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${i*360/n})">${shape}</g>`).join('');
- return `<svg class="fanArt" viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-  <defs>
-   <linearGradient id="fanSky" x2=".86" y2="1"><stop stop-color="#8bd2bf"/><stop offset=".68" stop-color="#e5efd0"/><stop offset="1" stop-color="#fbebbb"/></linearGradient>
-   <linearGradient id="fanCase"><stop stop-color="#31857a"/><stop offset=".18" stop-color="#93d6c0"/><stop offset=".43" stop-color="#d7f4d7"/><stop offset=".82" stop-color="#7ec5ad"/><stop offset="1" stop-color="#378f82"/></linearGradient>
-   <linearGradient id="fanRim" x1=".2" y1="0" x2=".65" y2="1"><stop stop-color="#fdffe8"/><stop offset=".6" stop-color="#bee9cc"/><stop offset="1" stop-color="#68bda8"/></linearGradient>
-   <linearGradient id="fanBlade" x2=".7" y2="1"><stop stop-color="#d2f6d3"/><stop offset="1" stop-color="#4ea997"/></linearGradient>
-   <linearGradient id="fanLeaf" x2="1" y2=".5"><stop stop-color="#8fc26b"/><stop offset="1" stop-color="#187561"/></linearGradient>
-   <radialGradient id="fanShadow"><stop stop-color="#204938" stop-opacity=".4"/><stop offset="1" stop-color="#194f44" stop-opacity="0"/></radialGradient>
-  </defs>
-  <path fill="url(#fanSky)" d="M0 0h640v360H0z"/>
-  <circle cx="519" cy="73" r="134" fill="#ffdf8e"/><circle cx="519" cy="73" r="118" fill="#ffe9ab"/>
-  <path fill="#80be99" d="M0 170Q73 130 190 203T434 186Q536 119 640 140V360H0Z"/>
-  <path fill="#489e89" d="M0 187Q62 172 176 228T492 220Q590 170 640 177V360H0Z"/>
-  <path fill="#267a6a" d="M0 245Q242 169 470 258Q564 296 640 228V360H0Z"/>
-  <ellipse cx="317" cy="342" rx="290" ry="85" fill="#f6d59a"/><ellipse cx="355" cy="284" rx="117" ry="14" fill="url(#fanShadow)"/>
-  <g stroke="#fffdeb" fill="none" stroke-width="3" stroke-linecap="round" opacity=".86">
-   <path d="M5 142Q83 87 165 121T306 104M71 152Q129 129 190 149T318 130M132 185Q177 165 239 177"/>
-   <path d="M411 154Q478 130 529 151T660 114M410 173Q464 155 521 172T625 161"/>
-  </g>
-  <g fill="url(#fanLeaf)">
-   <path d="M129 81Q157 94 184 56Q138 52 129 81M442 208Q505 220 524 185Q475 177 442 208M534 111Q553 64 589 75Q582 110 534 111"/>
-  </g>
-  <path d="M131 80L172 61M449 207l63-18M537 109l43-29" fill="none" stroke="#d2e4a5" stroke-width="2"/>
-  <g transform="translate(329 129) rotate(-14)">
-   <rect x="-25" y="53" width="50" height="111" rx="18" fill="#287d71"/>
-   <rect x="-25" y="60" width="47" height="101" rx="17" fill="url(#fanCase)"/>
-   <circle cy="122" r="10" fill="#3a8975"/><circle cy="121" r="9" fill="#fff5c9"/>
-   <path d="M-3 118a4 4 0 1 0 6 0M0 116v4" stroke="#307665" fill="none" stroke-width="1.5"/>
-   <path d="M-5 142h10" stroke="#478e76" stroke-linecap="round" stroke-width="3"/>
-   <circle cx="7" cy="4" r="102" fill="#479484"/>
-   <circle r="103" fill="url(#fanRim)" stroke="#f3ffe5" stroke-width="2"/>
-   <circle r="93" fill="#22665f"/>
-   ${repeat(5,'<path d="M-10 4Q-47-52-13-89Q30-96 52-70Q70-45 9 4Z" fill="url(#fanBlade)"/>')}
-   <g fill="none" stroke="#e3f7d9">${repeat(38,'<path d="M0 -31Q-6 -62 0 -95" stroke-width="3.2"/>')}<circle r="94" stroke-width="5"/><circle r="74" stroke-width="1.5"/></g>
-   <circle r="36" fill="url(#fanRim)"/><circle r="29" fill="#e6a74f"/><circle r="27" cy="-1" fill="#ffdc85"/>
-   <path d="M-13-4H5a4 4 0 1 0-4-4M-14 2H12M-8 8H3a3.5 3.5 0 1 1-3.5 3.5" stroke="#94591e" stroke-width="2.7" fill="none" stroke-linecap="round"/>
-  </g>
- </svg>`;
-}
+const wallHeading='哪一句，<span class="wallMark">你也想问<svg aria-hidden="true" viewBox="0 0 310 26" preserveAspectRatio="none"><path pathLength="1" d="M5 17Q146 1 300 7 Q202 10 100 21"/></svg></span>？';
+const wallQuestions=[
+ ['我没怎么用过 AI，','从哪儿开始？'],
+ ['说好能省时间，','怎么比自己做还慢？'],
+ ['它明明在瞎编，','怎么比我还肯定？'],
+ ['为什么有些稿子，','一看就是 AI 写的？'],
+ ['AI 还没弄明白，','怎么又来个 Agent？'],
+ ['要是它全都会了，','还要我干嘛？']
+];
+const wallSketches=[
+ 'M6 32Q8 14 22 14C32 14 29 29 21 28C11 25 31 5 46 7M36 3L48 7L42 18',
+ 'M27 8C4 5 1 39 25 38C48 41 52 6 27 8ZM26 12L26 24L35 28M21 3L32 3M9 10L5 6',
+ 'M4 17Q25-2 50 19Q28 42 4 17ZM27 11C18 10 16 28 26 28C39 30 39 11 27 11ZM12 30L8 36M41 30L46 36',
+ 'M4 28Q13 11 18 13T14 31Q26 13 30 18T25 32Q37 26 47 26M9 39Q22 33 41 34',
+ 'M4 20L15 19L19 6L23 18L36 20L24 24L20 38L16 25ZM38 3L38 13M33 8L44 8M44 24L44 34M39 29L49 29',
+ 'M13 12Q16 1 28 3C43 4 43 16 31 21Q24 23 25 29M25 36L25 38M5 13L2 8M44 7L49 3'
+];
+const wallDoodle=i=>'<svg class="wallDoodle" viewBox="0 0 53 42" aria-hidden="true"><path d="'+wallSketches[i]+'"/></svg>';
 
-const fanBeats=['vote','compare','answer'];
-function atFanOpening(){
+function atQuestionWall(){
  return eraIndex()===0 && location.hash!=='#intro/0/history/rules';
 }
-function fanOpening(){
- return `<section class="fanStage" data-beat="vote" aria-label="新款风扇广告审稿">
-  <div class="fanScene">
-   <figure class="fanShot">${fanArtwork()}
-    <span class="fanTake">新款便携风扇<span>15 秒广告</span></span>
-    <figcaption><span>三档风速</span><i>，</i><span>续航 8 小时</span></figcaption>
-   </figure>
-   <div class="fanDesk">
-    <div class="fanKicker">课堂模拟　/　新款风扇审片</div>
-    <div aria-live="polite" aria-atomic="true" class="fanCopy"></div>
-    <nav class="fanActions" aria-label="开场翻页">
-     <button type="button" data-fan="prev">← 上一步</button>
-     <button type="button" data-fan="next"></button>
-    </nav>
-   </div>
+function questionOpening(){
+ const notes=wallQuestions.map((lines,i)=>`<button type="button" class="qnote paper-${i}" style="--i:${i}" data-wall-note="${i}" aria-pressed="false">
+   <b class="number" aria-hidden="true">0${i+1}</b>${wallDoodle(i)}<span>${lines.join('<br>')}</span>
+  </button>`).join('');
+ return `<section class="questionWall" aria-label="开场问题墙">
+  <div class="wallBoard">${notes}</div>
+  <div class="wallActions">
+   <button type="button" data-wall-reset hidden>← 回问题墙</button>
+   <button type="button" data-era="rules" aria-controls="historyStage">带着问题，开始 →</button>
   </div>
-  <div class="fanRail"><span>开场 1 分钟</span><ol>${['审字幕','查资料','改任务'].map(t=>'<li>'+t+'</li>').join('')}</ol>
-   <button type="button" data-era="rules">跳到对话实验 →</button>
-  </div>
-  ${openingQuestionsRow()}
  </section>`;
 }
-function showFanBeat(stage,beat,choice){
- const index=fanBeats.indexOf(beat);
- stage.dataset.beat=beat;
- if(beat==='vote')delete stage.dataset.pick;
- if(choice)stage.dataset.pick=choice;
- const pick=stage.dataset.pick;
- const copy=stage.querySelector('.fanCopy');
- const title=stage.closest('.aiHistory').querySelector('.liveIntro h1');
- title.textContent=['AI 写的这句字幕，能直接用吗？','核对完资料，你会留下哪半句？','“照旧款来”，AI 该学什么？'][index];
- const vote=pick==='pass'?'你选了“直接用”。':pick==='hold'?'你选了“先等等”。':'';
- if(beat==='vote'){
-  copy.innerHTML=`<h2>离交片只剩 5 分钟</h2>
-   <p>客户只说了句“照旧款来”，AI 就交了这句字幕。现在轮到你拍板。</p>
-   <div class="fanVotes"><button type="button" data-fan="pass">A　直接用</button><button type="button" data-fan="hold">B　先等等</button></div>
-   <p class="fanAside">如果只能追问一句，你会问什么？</p>`;
- }else if(beat==='compare'){
-  copy.innerHTML=`<h2>找到了两份产品资料</h2>
-   <dl><div><dt>旧款广告</dt><dd>续航 8 小时</dd></div><div><dt>新款规格表</dt><dd>三档风速，未标续航</dd></div></dl>
-   <p class="fanAside">${vote}“8 小时”这个数字是从哪儿来的？</p>`;
- }else{
-  copy.innerHTML=`<h2>节奏可以借，卖点要查。</h2>
-   <p>新款的风速有依据。“续航 8 小时”只在旧广告里出现过，先删掉这半句。</p>
-   <blockquote><b>把“照旧款来”说清楚</b>写 15 秒风扇广告。节奏仿旧稿，卖点只用新款规格表。花钱先问我，交分镜和字幕。</blockquote>`;
- }
- const next=stage.querySelector('[data-fan="next"]');
- stage.querySelector('.fanRail button').hidden=beat==='answer';
- next.textContent=['看两份资料 →','揭晓怎么改 →','试试程序怎么接话 →'][index];
- stage.querySelector('[data-fan="prev"]').hidden=index===0;
- stage.querySelectorAll('.fanRail li').forEach((el,i)=>el.setAttribute('aria-current',i===index?'step':'false'));
+// Enlarging a question is optional. No response is requested or stored.
+function focusWall(wall,button){
+ const current=wall.querySelector('[data-wall-note][aria-pressed="true"]');
+ const next=button===current?null:button;
+ if(current)current.setAttribute('aria-pressed','false');
+ if(next)next.setAttribute('aria-pressed','true');
+ wall.classList.toggle('isSolo',!!next);
+ wall.querySelector('[data-wall-reset]').hidden=!next;
+ (next||current)?.focus({preventScroll:true});
 }
-function advanceFan(stage,action){
- const index=fanBeats.indexOf(stage.dataset.beat)+(action==='prev'?-1:1);
- if(index<0)return;
- if(index===fanBeats.length)return turnEra(aiMilestones[0],true);
- showFanBeat(stage,fanBeats[index],['pass','hold'].includes(action)?action:null);
- if(!stage.contains(document.activeElement)||document.activeElement.hidden)
-  stage.querySelector('[data-fan="next"]').focus({preventScroll:true});
- if(innerWidth<=760)stage.closest('.aiHistory').scrollIntoView({block:'start'});
-}
-function returnToFan(){
+function returnToWall(){
  history.pushState(null,'','#intro/0');
  showOpeningEntry();
- const stage=document.querySelector('#app .fanStage');
- showFanBeat(stage,'answer');
- stage.querySelector('[data-fan="next"]').focus({preventScroll:true});
+ document.querySelector('#app .questionWall [data-era="rules"]').focus({preventScroll:true});
  window.scrollTo(0,0);
 }
 
 function historyOverview(){
  return `<section class="aiHistory" aria-label="AI 发展历程与原理">
-   <div class="liveIntro">${historyLead}${fanOpening()}
+   <div class="liveIntro">${historyLead}${questionOpening()}
     <nav class="eraStrip" aria-label="现场主线的七个问题">${eraStrip()}</nav>
    </div>
    <div class="studyIntro" hidden>
@@ -5246,7 +5134,7 @@ function historyPanel(index){
   <div class="eraBelow">
    <div class="eraSources"><b>出处</b> ${item.refs.map(k=>introSource(...historyRefs[k])).join(' ')}</div>
    <nav class="eraTurns" aria-label="${study?'自选实验':'现场讲课'}翻页">
-    ${item.id==='rules'?'<button type="button" data-rule-prev>← 审广告</button>':''}
+    ${item.id==='rules'?'<button type="button" data-rule-prev>← 问题墙</button>':''}
     ${prev?`<button data-era="${prev.id}">← 上一步</button>`:''}
     <span>${position+1} / ${list.length}</span>${turn}
    </nav>
@@ -5268,24 +5156,25 @@ function showOpeningEntry(){
  host.querySelector('.liveIntro').hidden=study;
  host.querySelector('.studyIntro').hidden=!study;
  const panel=host.querySelector('#historyStage');
- const fan=host.querySelector('.fanStage');
- const opening=atFanOpening();
- const scene=opening?'fan':item.id;
+ const wall=host.querySelector('.questionWall');
+ const opening=atQuestionWall();
+ const scene=opening?'wall':item.id;
  if(panel.dataset.eraId===scene)return;
  panel.dataset.eraId=scene;
- fan.hidden=!opening;
- fan.querySelector('.jobOpener').hidden=!opening;
+ wall.hidden=!opening;
  host.querySelector('.eraStrip').hidden=opening;
  panel.hidden=opening;
  if(!study){
   const intro=index<4;
   host.querySelector('.liveIntro .historyLead p').textContent=`现场主线　/　${segments[intro?'history':'movie'].range} 分钟　·　${intro?'人工智能发展史':'订票与 AI 实测'}`;
-  host.querySelector('.liveIntro h1').textContent=intro?openingHeading:'从写邀请到买票，哪步要你点头？';
+  const title=host.querySelector('.liveIntro h1');
+  if(opening)title.innerHTML=wallHeading;
+  else title.textContent=intro?openingHeading:'从写邀请到买票，哪步要你点头？';
  }
  host.querySelectorAll('.eraStrip button,.localNav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.era===item.id)));
  if(opening){
   panel.replaceChildren();
-  showFanBeat(fan,'vote');
+  focusWall(wall,null);
   return;
  }
  panel.innerHTML=historyPanel(index);
@@ -5312,8 +5201,8 @@ function turnEra(item,focusPanel){
 function stepHistory(forward,fromStrip=false){
  const current=historyPages[eraIndex()];
  if(current.id==='rules'&&!fromStrip){
-  const fan=document.querySelector('#app .fanStage:not([hidden])');
-  if(fan)return advanceFan(fan,forward?'next':'prev');
+  const wall=document.querySelector('#app .questionWall:not([hidden])');
+  if(wall)return forward?turnEra(aiMilestones[0],true):focusWall(wall,null);
   const lab=document.querySelector('#historyStage [data-lab="rules"]');
   if(lab){
    if(!lab.querySelector('form').hidden)lab.querySelector('form [data-custom-rule]').click();
@@ -5325,7 +5214,7 @@ function stepHistory(forward,fromStrip=false){
     if(innerWidth<=760)$('historyStage').scrollIntoView({block:'start'});
     return;
    }
-   if(!forward)return returnToFan();
+   if(!forward)return returnToWall();
   }
  }
  const list=localLessons.includes(current)?localLessons:aiMilestones;
@@ -5626,7 +5515,7 @@ function tryExperiment(button){
  const reply=host.querySelector('.labReply');
  if(host.dataset.lab==='rules'){
   const turns=host.closest('#historyStage').querySelector('.eraTurns');
-  turns.querySelector('[data-rule-prev]').textContent=action==='match'?'← 审广告':'← 上一句';
+  turns.querySelector('[data-rule-prev]').textContent=action==='match'?'← 问题墙':'← 上一句';
   const next=turns.querySelector('[data-rule-next],[data-era="learn"]');
   if(action==='meaning'){
    next.removeAttribute('data-rule-next');
@@ -5657,7 +5546,7 @@ function tryExperiment(button){
 document.addEventListener('click',e=>{
  const b=e.target.closest('#app button');
  if(!b)return;
- if(b.dataset.fan)return advanceFan(b.closest('.fanStage'),b.dataset.fan);
+ if(b.matches('[data-wall-note],[data-wall-reset]'))return focusWall(b.closest('.questionWall'),b.hasAttribute('data-wall-note')?b:null);
  if(b.hasAttribute('data-rule-prev'))return stepHistory(false);
  if(b.hasAttribute('data-rule-next'))return stepHistory(true);
  if(b.hasAttribute('data-into-movie'))return enterCinema();
@@ -5679,6 +5568,10 @@ document.addEventListener('click',e=>{
  }
 });
 document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!e.isComposing&&!document.querySelector('dialog[open]')){
+  const wall=document.querySelector('#app .aiHistory:not([hidden]) .questionWall.isSolo:not([hidden])');
+  if(wall)return focusWall(wall,null);
+ }
  if(e.isComposing || e.target.tagName==='INPUT' || e.altKey || e.metaKey || e.ctrlKey || !e.target.closest?.('.aiHistory') || !['ArrowRight','ArrowLeft'].includes(e.key))return;
  e.preventDefault();
  stepHistory(e.key==='ArrowRight',!!e.target.closest('.eraStrip,.localNav'));
@@ -6640,7 +6533,7 @@ function viewButtons(n) {
  return '<nav class="componentViews" aria-label="组件拆解视图">'+componentViews.map(i=>btn(plateNames[i],'intro:'+i,sel(i===n),'aria-pressed="'+(i===n)+'"')).join('')+'</nav>';
 }
 const coaching=[
- ['从会接话到能办事，机器多学会了什么？','“还有五分钟交片，谁愿意让这句字幕上线？”停三秒。没人接就问“你最想先看哪份资料？”翻页看两份资料，请大家删半句，再翻页看怎么交代任务。接着问“照旧款来，人都可能听岔。程序会接话，就听懂了吗？”先加一个“也”，再试“我想你误会了”。让大家猜完再翻页。接着猜小林的总评。期末多占一成，总评会升还是降？调到 72 分，换个同学验证。认猫狗时先只看耳朵，猜完再说哪条线索最有用。','在影院和火车站之间切换。能猜到“电影票”就知道有没有连座吗？让大家先判断截图能证明什么，再请工具查票。','两张票预算 75 元，早场又赶不上。让学员改一个条件，再核对订单号和消息回执。接着请大家当编导。买票超出 5 元要问你，广告少了 2 秒又该问谁？模型对比和四个实验留给课后。'],
+ ['从会接话到能办事，机器多学会了什么？','先试试这个只会接话的小程序，看看它听懂了多少。先加一个“也”，再试“我想你误会了”。让大家猜完再翻页。接着猜小林的总评。期末多占一成，总评会升还是降？调到 72 分，换个同学验证。认猫狗时先只看耳朵，猜完再说哪条线索最有用。','在影院和火车站之间切换。能猜到“电影票”就知道有没有连座吗？让大家先判断截图能证明什么，再请工具查票。','两张票预算 75 元，早场又赶不上。让学员改一个条件，再核对订单号和消息回执。接着请大家当编导。买票超出 5 元要问你，广告少了 2 秒又该问谁？模型对比和四个实验留给课后。'],
  ['谁提议，谁执行，谁拍板？','编导要做一条 15 秒通勤杯广告。沿全景图找出模型的搜索请求，再点工具的回执，看装包镜头有几秒。','原计划要 8 秒，工具只查到 6 秒。这两秒交给谁定？','打开两轮执行演示，等编导确认 B 稿，核对字幕从第 9 秒进入第三镜。剪辑拿到分镜和字幕后，转到第二部分，看同一单用到哪些星邦能力。'],
  ['星邦为什么把精力放在底座上？','我们曾考虑为特殊流程自研助手。现在通用 Agent 已经够用，厂商还在持续升级。星邦把精力放在 Skill、MCP 工具接入和知识库上。用这条广告问大家，挑片标准谁来定？原片从哪里取？350 毫升出自哪份规格？','如果编导另行批准付费补图，到哪里查工具记录，到哪里查模型用量？','打开对应系统看任务与返回物，再选一条接入路径。请大家用自己的项目说出要带哪份材料、取哪个文件、等谁确认。'],
  ['先带大家郊游，再回到广告','请大家照清单选伞或帽子。切到“没给预报”，问怎么查。点 MCP，换城市再查一次。回到广告，点进阶看工作台如何查 017 号镜头。','模型说镜头有 6 秒，这个数字是谁读出来的？','媒体服务运行探测程序。让大家指出哪一步只拿到了工具说明，哪一步才拿到 6 秒的回执。'],
@@ -6966,6 +6859,14 @@ function spot5(i){
 }
 function teach5(){
  if(S.plate===0&&studyPath(location.hash))return show('课后怎么学',block('自选一个问题','先比较同一款模型在两张考卷上的名次。再任选一个实验，试着说清省了什么，有什么代价。')+block('带回工作里','如果要请 AI 写一条广告，你会出什么题来选模型？')+wrap(btn('继续探索','close')+btn('回到现场主线','resumeClass')));
+ if(S.plate===0&&document.querySelector('#app .aiHistory:not([hidden]) .questionWall:not([hidden])')){
+  return show('开场白 · 给 AI 和 Agent 祛个魅',
+   block('先留几秒，让大家自己看','“大家看一眼，哪一句你也想问？没写在这儿的也行，心里先留着。”')+
+   block('说说今天为什么聊这个','“就拿第五句来说，AI 还没弄明白，怎么又来个 Agent？听着好像又得从头学一遍。今天咱们就给这两个词祛个魅，看看手头这件活，它能帮到哪一步，哪一步还得自己拿主意。”')+
+   block('翻到第一站','“接下来，大家带着自己的问题往下看。咱们先从聊天开始。一个程序能接上你的话，你怎么知道它真听懂了？”')+
+   note('关掉提示，按一次翻页笔就进入对话实验。')+
+   wrap(btn('回问题墙','close','primary')+agendaButton()));
+ }
  const [h,a,b,c]=coaching[S.plate];
  const opening=S.plate===0;
  show(h,block(opening?'必讲 · 开场 20 分钟':'可以这样讲',a)+block(opening?'互动 · 再用 15 分钟订票':'问现场同学',b)+note(c)+(opening?block('选讲 · 时间充足再展开','用一组「AI 实测」核对回答。想知道怎么查票，可以再看工具回执。其余内容可从「课后探索」或课程目录打开。'):'')+wrap(btn('继续讲','close')+(S.plate===2?btn('为什么不自研 Agent？','lesson:company'):'')+agendaButton()+btn('课程目录','index')));

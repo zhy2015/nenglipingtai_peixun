@@ -16,7 +16,7 @@ const aiMilestones=[
  {
   id:'rules', year:'1956–1966', label:'手写规则', tag:'达特茅斯会议与 ELIZA',
   question:'会接话，就听懂了吗？',
-  story:'“照旧款来”，人听了都可能会错意。那一个能跟你聊天的程序，听懂了多少？',
+  story:'先试一个只会接话的小程序。你能用一句话让它露馅吗？',
   principle:'你说“我想看喜剧”，它问“你为什么想看喜剧？”现在只加一个“也”。',
   limit:'“我也想看喜剧。”你猜，它还能接上吗？',
   refs:['dartmouth','eliza']
@@ -109,132 +109,60 @@ const nextQuestion=[
  '能算出赶不赶得上，余座要去哪里查？',
  '加 5 元要你点头。换成广告少了 2 秒，谁来拍板？'
 ];
-function openingQuestionsRow(){
- return '<aside class="jobOpener" aria-label="开场一分钟">'+
-  '<div><b>想想你手上的活</b><span>今天带走一张 AI 任务单</span></div>'+
-  openingQuestions.map(([role,ask])=>'<div><b>'+role+'</b><span>'+ask+'</span></div>').join('')+
-  '</aside>';
-}
-// The short opening comes before the seven dated examples. The product and copy are fictional.
-function fanArtwork(){
- const repeat=(n,shape)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${i*360/n})">${shape}</g>`).join('');
- return `<svg class="fanArt" viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-  <defs>
-   <linearGradient id="fanSky" x2=".86" y2="1"><stop stop-color="#8bd2bf"/><stop offset=".68" stop-color="#e5efd0"/><stop offset="1" stop-color="#fbebbb"/></linearGradient>
-   <linearGradient id="fanCase"><stop stop-color="#31857a"/><stop offset=".18" stop-color="#93d6c0"/><stop offset=".43" stop-color="#d7f4d7"/><stop offset=".82" stop-color="#7ec5ad"/><stop offset="1" stop-color="#378f82"/></linearGradient>
-   <linearGradient id="fanRim" x1=".2" y1="0" x2=".65" y2="1"><stop stop-color="#fdffe8"/><stop offset=".6" stop-color="#bee9cc"/><stop offset="1" stop-color="#68bda8"/></linearGradient>
-   <linearGradient id="fanBlade" x2=".7" y2="1"><stop stop-color="#d2f6d3"/><stop offset="1" stop-color="#4ea997"/></linearGradient>
-   <linearGradient id="fanLeaf" x2="1" y2=".5"><stop stop-color="#8fc26b"/><stop offset="1" stop-color="#187561"/></linearGradient>
-   <radialGradient id="fanShadow"><stop stop-color="#204938" stop-opacity=".4"/><stop offset="1" stop-color="#194f44" stop-opacity="0"/></radialGradient>
-  </defs>
-  <path fill="url(#fanSky)" d="M0 0h640v360H0z"/>
-  <circle cx="519" cy="73" r="134" fill="#ffdf8e"/><circle cx="519" cy="73" r="118" fill="#ffe9ab"/>
-  <path fill="#80be99" d="M0 170Q73 130 190 203T434 186Q536 119 640 140V360H0Z"/>
-  <path fill="#489e89" d="M0 187Q62 172 176 228T492 220Q590 170 640 177V360H0Z"/>
-  <path fill="#267a6a" d="M0 245Q242 169 470 258Q564 296 640 228V360H0Z"/>
-  <ellipse cx="317" cy="342" rx="290" ry="85" fill="#f6d59a"/><ellipse cx="355" cy="284" rx="117" ry="14" fill="url(#fanShadow)"/>
-  <g stroke="#fffdeb" fill="none" stroke-width="3" stroke-linecap="round" opacity=".86">
-   <path d="M5 142Q83 87 165 121T306 104M71 152Q129 129 190 149T318 130M132 185Q177 165 239 177"/>
-   <path d="M411 154Q478 130 529 151T660 114M410 173Q464 155 521 172T625 161"/>
-  </g>
-  <g fill="url(#fanLeaf)">
-   <path d="M129 81Q157 94 184 56Q138 52 129 81M442 208Q505 220 524 185Q475 177 442 208M534 111Q553 64 589 75Q582 110 534 111"/>
-  </g>
-  <path d="M131 80L172 61M449 207l63-18M537 109l43-29" fill="none" stroke="#d2e4a5" stroke-width="2"/>
-  <g transform="translate(329 129) rotate(-14)">
-   <rect x="-25" y="53" width="50" height="111" rx="18" fill="#287d71"/>
-   <rect x="-25" y="60" width="47" height="101" rx="17" fill="url(#fanCase)"/>
-   <circle cy="122" r="10" fill="#3a8975"/><circle cy="121" r="9" fill="#fff5c9"/>
-   <path d="M-3 118a4 4 0 1 0 6 0M0 116v4" stroke="#307665" fill="none" stroke-width="1.5"/>
-   <path d="M-5 142h10" stroke="#478e76" stroke-linecap="round" stroke-width="3"/>
-   <circle cx="7" cy="4" r="102" fill="#479484"/>
-   <circle r="103" fill="url(#fanRim)" stroke="#f3ffe5" stroke-width="2"/>
-   <circle r="93" fill="#22665f"/>
-   ${repeat(5,'<path d="M-10 4Q-47-52-13-89Q30-96 52-70Q70-45 9 4Z" fill="url(#fanBlade)"/>')}
-   <g fill="none" stroke="#e3f7d9">${repeat(38,'<path d="M0 -31Q-6 -62 0 -95" stroke-width="3.2"/>')}<circle r="94" stroke-width="5"/><circle r="74" stroke-width="1.5"/></g>
-   <circle r="36" fill="url(#fanRim)"/><circle r="29" fill="#e6a74f"/><circle r="27" cy="-1" fill="#ffdc85"/>
-   <path d="M-13-4H5a4 4 0 1 0-4-4M-14 2H12M-8 8H3a3.5 3.5 0 1 1-3.5 3.5" stroke="#94591e" stroke-width="2.7" fill="none" stroke-linecap="round"/>
-  </g>
- </svg>`;
-}
+const wallHeading='哪一句，<span class="wallMark">你也想问<svg aria-hidden="true" viewBox="0 0 310 26" preserveAspectRatio="none"><path pathLength="1" d="M5 17Q146 1 300 7 Q202 10 100 21"/></svg></span>？';
+const wallQuestions=[
+ ['我没怎么用过 AI，','从哪儿开始？'],
+ ['说好能省时间，','怎么比自己做还慢？'],
+ ['它明明在瞎编，','怎么比我还肯定？'],
+ ['为什么有些稿子，','一看就是 AI 写的？'],
+ ['AI 还没弄明白，','怎么又来个 Agent？'],
+ ['要是它全都会了，','还要我干嘛？']
+];
+const wallSketches=[
+ 'M6 32Q8 14 22 14C32 14 29 29 21 28C11 25 31 5 46 7M36 3L48 7L42 18',
+ 'M27 8C4 5 1 39 25 38C48 41 52 6 27 8ZM26 12L26 24L35 28M21 3L32 3M9 10L5 6',
+ 'M4 17Q25-2 50 19Q28 42 4 17ZM27 11C18 10 16 28 26 28C39 30 39 11 27 11ZM12 30L8 36M41 30L46 36',
+ 'M4 28Q13 11 18 13T14 31Q26 13 30 18T25 32Q37 26 47 26M9 39Q22 33 41 34',
+ 'M4 20L15 19L19 6L23 18L36 20L24 24L20 38L16 25ZM38 3L38 13M33 8L44 8M44 24L44 34M39 29L49 29',
+ 'M13 12Q16 1 28 3C43 4 43 16 31 21Q24 23 25 29M25 36L25 38M5 13L2 8M44 7L49 3'
+];
+const wallDoodle=i=>'<svg class="wallDoodle" viewBox="0 0 53 42" aria-hidden="true"><path d="'+wallSketches[i]+'"/></svg>';
 
-const fanBeats=['vote','compare','answer'];
-function atFanOpening(){
+function atQuestionWall(){
  return eraIndex()===0 && location.hash!=='#intro/0/history/rules';
 }
-function fanOpening(){
- return `<section class="fanStage" data-beat="vote" aria-label="新款风扇广告审稿">
-  <div class="fanScene">
-   <figure class="fanShot">${fanArtwork()}
-    <span class="fanTake">新款便携风扇<span>15 秒广告</span></span>
-    <figcaption><span>三档风速</span><i>，</i><span>续航 8 小时</span></figcaption>
-   </figure>
-   <div class="fanDesk">
-    <div class="fanKicker">课堂模拟　/　新款风扇审片</div>
-    <div aria-live="polite" aria-atomic="true" class="fanCopy"></div>
-    <nav class="fanActions" aria-label="开场翻页">
-     <button type="button" data-fan="prev">← 上一步</button>
-     <button type="button" data-fan="next"></button>
-    </nav>
-   </div>
+function questionOpening(){
+ const notes=wallQuestions.map((lines,i)=>`<button type="button" class="qnote paper-${i}" style="--i:${i}" data-wall-note="${i}" aria-pressed="false">
+   <b class="number" aria-hidden="true">0${i+1}</b>${wallDoodle(i)}<span>${lines.join('<br>')}</span>
+  </button>`).join('');
+ return `<section class="questionWall" aria-label="开场问题墙">
+  <div class="wallBoard">${notes}</div>
+  <div class="wallActions">
+   <button type="button" data-wall-reset hidden>← 回问题墙</button>
+   <button type="button" data-era="rules" aria-controls="historyStage">带着问题，开始 →</button>
   </div>
-  <div class="fanRail"><span>开场 1 分钟</span><ol>${['审字幕','查资料','改任务'].map(t=>'<li>'+t+'</li>').join('')}</ol>
-   <button type="button" data-era="rules">跳到对话实验 →</button>
-  </div>
-  ${openingQuestionsRow()}
  </section>`;
 }
-function showFanBeat(stage,beat,choice){
- const index=fanBeats.indexOf(beat);
- stage.dataset.beat=beat;
- if(beat==='vote')delete stage.dataset.pick;
- if(choice)stage.dataset.pick=choice;
- const pick=stage.dataset.pick;
- const copy=stage.querySelector('.fanCopy');
- const title=stage.closest('.aiHistory').querySelector('.liveIntro h1');
- title.textContent=['AI 写的这句字幕，能直接用吗？','核对完资料，你会留下哪半句？','“照旧款来”，AI 该学什么？'][index];
- const vote=pick==='pass'?'你选了“直接用”。':pick==='hold'?'你选了“先等等”。':'';
- if(beat==='vote'){
-  copy.innerHTML=`<h2>离交片只剩 5 分钟</h2>
-   <p>客户只说了句“照旧款来”，AI 就交了这句字幕。现在轮到你拍板。</p>
-   <div class="fanVotes"><button type="button" data-fan="pass">A　直接用</button><button type="button" data-fan="hold">B　先等等</button></div>
-   <p class="fanAside">如果只能追问一句，你会问什么？</p>`;
- }else if(beat==='compare'){
-  copy.innerHTML=`<h2>找到了两份产品资料</h2>
-   <dl><div><dt>旧款广告</dt><dd>续航 8 小时</dd></div><div><dt>新款规格表</dt><dd>三档风速，未标续航</dd></div></dl>
-   <p class="fanAside">${vote}“8 小时”这个数字是从哪儿来的？</p>`;
- }else{
-  copy.innerHTML=`<h2>节奏可以借，卖点要查。</h2>
-   <p>新款的风速有依据。“续航 8 小时”只在旧广告里出现过，先删掉这半句。</p>
-   <blockquote><b>把“照旧款来”说清楚</b>写 15 秒风扇广告。节奏仿旧稿，卖点只用新款规格表。花钱先问我，交分镜和字幕。</blockquote>`;
- }
- const next=stage.querySelector('[data-fan="next"]');
- stage.querySelector('.fanRail button').hidden=beat==='answer';
- next.textContent=['看两份资料 →','揭晓怎么改 →','试试程序怎么接话 →'][index];
- stage.querySelector('[data-fan="prev"]').hidden=index===0;
- stage.querySelectorAll('.fanRail li').forEach((el,i)=>el.setAttribute('aria-current',i===index?'step':'false'));
+// Enlarging a question is optional. No response is requested or stored.
+function focusWall(wall,button){
+ const current=wall.querySelector('[data-wall-note][aria-pressed="true"]');
+ const next=button===current?null:button;
+ if(current)current.setAttribute('aria-pressed','false');
+ if(next)next.setAttribute('aria-pressed','true');
+ wall.classList.toggle('isSolo',!!next);
+ wall.querySelector('[data-wall-reset]').hidden=!next;
+ (next||current)?.focus({preventScroll:true});
 }
-function advanceFan(stage,action){
- const index=fanBeats.indexOf(stage.dataset.beat)+(action==='prev'?-1:1);
- if(index<0)return;
- if(index===fanBeats.length)return turnEra(aiMilestones[0],true);
- showFanBeat(stage,fanBeats[index],['pass','hold'].includes(action)?action:null);
- if(!stage.contains(document.activeElement)||document.activeElement.hidden)
-  stage.querySelector('[data-fan="next"]').focus({preventScroll:true});
- if(innerWidth<=760)stage.closest('.aiHistory').scrollIntoView({block:'start'});
-}
-function returnToFan(){
+function returnToWall(){
  history.pushState(null,'','#intro/0');
  showOpeningEntry();
- const stage=document.querySelector('#app .fanStage');
- showFanBeat(stage,'answer');
- stage.querySelector('[data-fan="next"]').focus({preventScroll:true});
+ document.querySelector('#app .questionWall [data-era="rules"]').focus({preventScroll:true});
  window.scrollTo(0,0);
 }
 
 function historyOverview(){
  return `<section class="aiHistory" aria-label="AI 发展历程与原理">
-   <div class="liveIntro">${historyLead}${fanOpening()}
+   <div class="liveIntro">${historyLead}${questionOpening()}
     <nav class="eraStrip" aria-label="现场主线的七个问题">${eraStrip()}</nav>
    </div>
    <div class="studyIntro" hidden>
@@ -267,7 +195,7 @@ function historyPanel(index){
   <div class="eraBelow">
    <div class="eraSources"><b>出处</b> ${item.refs.map(k=>introSource(...historyRefs[k])).join(' ')}</div>
    <nav class="eraTurns" aria-label="${study?'自选实验':'现场讲课'}翻页">
-    ${item.id==='rules'?'<button type="button" data-rule-prev>← 审广告</button>':''}
+    ${item.id==='rules'?'<button type="button" data-rule-prev>← 问题墙</button>':''}
     ${prev?`<button data-era="${prev.id}">← 上一步</button>`:''}
     <span>${position+1} / ${list.length}</span>${turn}
    </nav>
@@ -289,24 +217,25 @@ function showOpeningEntry(){
  host.querySelector('.liveIntro').hidden=study;
  host.querySelector('.studyIntro').hidden=!study;
  const panel=host.querySelector('#historyStage');
- const fan=host.querySelector('.fanStage');
- const opening=atFanOpening();
- const scene=opening?'fan':item.id;
+ const wall=host.querySelector('.questionWall');
+ const opening=atQuestionWall();
+ const scene=opening?'wall':item.id;
  if(panel.dataset.eraId===scene)return;
  panel.dataset.eraId=scene;
- fan.hidden=!opening;
- fan.querySelector('.jobOpener').hidden=!opening;
+ wall.hidden=!opening;
  host.querySelector('.eraStrip').hidden=opening;
  panel.hidden=opening;
  if(!study){
   const intro=index<4;
   host.querySelector('.liveIntro .historyLead p').textContent=`现场主线　/　${segments[intro?'history':'movie'].range} 分钟　·　${intro?'人工智能发展史':'订票与 AI 实测'}`;
-  host.querySelector('.liveIntro h1').textContent=intro?openingHeading:'从写邀请到买票，哪步要你点头？';
+  const title=host.querySelector('.liveIntro h1');
+  if(opening)title.innerHTML=wallHeading;
+  else title.textContent=intro?openingHeading:'从写邀请到买票，哪步要你点头？';
  }
  host.querySelectorAll('.eraStrip button,.localNav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.era===item.id)));
  if(opening){
   panel.replaceChildren();
-  showFanBeat(fan,'vote');
+  focusWall(wall,null);
   return;
  }
  panel.innerHTML=historyPanel(index);
@@ -333,8 +262,8 @@ function turnEra(item,focusPanel){
 function stepHistory(forward,fromStrip=false){
  const current=historyPages[eraIndex()];
  if(current.id==='rules'&&!fromStrip){
-  const fan=document.querySelector('#app .fanStage:not([hidden])');
-  if(fan)return advanceFan(fan,forward?'next':'prev');
+  const wall=document.querySelector('#app .questionWall:not([hidden])');
+  if(wall)return forward?turnEra(aiMilestones[0],true):focusWall(wall,null);
   const lab=document.querySelector('#historyStage [data-lab="rules"]');
   if(lab){
    if(!lab.querySelector('form').hidden)lab.querySelector('form [data-custom-rule]').click();
@@ -346,7 +275,7 @@ function stepHistory(forward,fromStrip=false){
     if(innerWidth<=760)$('historyStage').scrollIntoView({block:'start'});
     return;
    }
-   if(!forward)return returnToFan();
+   if(!forward)return returnToWall();
   }
  }
  const list=localLessons.includes(current)?localLessons:aiMilestones;

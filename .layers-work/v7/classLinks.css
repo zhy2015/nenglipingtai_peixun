@@ -59,10 +59,6 @@
 }
 
 /* One live next button. Keep optional jumps separate from the seven questions. */
-.jobOpener .briefCompare{display:grid;grid-column:1/-1;grid-template-columns:1fr 2.5fr;margin:.4rem .85rem .08rem;padding-top:.42rem;gap:.75rem;border-top:1px solid #d5e4dc}
-.briefCompare p{font-size:1rem;line-height:1.4;color:#25443d}
-.briefCompare b{color:#0c614f;margin-right:.65rem}
-.briefCompare p:first-child b{color:#815014}
 .nextQuestion{font-size:1.13rem;line-height:1.4;color:#194f43;font-weight:600}
 .nextQuestion:not(:empty):before{content:"想一想　";color:#895112}
 .onOpening #foot:has(.nextQuestion:not(:empty)){justify-content:space-between}
@@ -77,8 +73,6 @@
 .onOpening .posterLayout .posterParts .posterPartLabel:before{content:"跳至"}
 .onOpening .posterLayout .practiceEntry .practiceMap{border:0!important;font-size:.98rem;font-weight:540;color:#406257;text-decoration:underline}
 @media(min-width:761px){
- .onOpening .jobOpener:not([hidden]){padding:.3rem 0;margin-bottom:.35rem}
- .onOpening .liveIntro:has(.jobOpener:not([hidden])) .eraStrip{margin-bottom:.32rem}
  .frame.practice:has(.segmentCue){gap:.53rem;padding-top:1rem;padding-bottom:.86rem}
  .practice:has(.segmentCue) .practiceWork{margin-top:.25rem}
  .practice:has(.segmentCue) .practicePicks{gap:.36rem}
@@ -87,8 +81,6 @@
  .practice .segmentCue{padding-top:.4rem;margin-top:.45rem}
 }
 @media(max-width:760px){
- .jobOpener .briefCompare{grid-template-columns:1fr;margin:.05rem 0 0;gap:.32rem}
- .briefCompare p{font-size:.95rem}
  .onOpening .posterLayout .posterParts{grid-template-columns:1fr;gap:.05rem}
  .onOpening .posterLayout .practiceEntry{justify-content:space-between}
  .onOpening .posterLayout .posterParts .posterPart{padding-inline:.12rem}
@@ -98,11 +90,6 @@
 }
 @media(min-width:761px){
  .onOpening .aiHistory .liveIntro .historyLead{padding:.12rem 0}
- .onOpening .liveIntro .briefCompare{grid-template-columns:auto 1fr;gap:1.8rem;padding-top:.26rem;margin-top:.26rem}
- .onOpening .liveIntro:has(.jobOpener:not([hidden])) .eraStrip{margin-block:.05rem .2rem}
- .onOpening .aiHistory:has(.jobOpener:not([hidden])) .eraReading{padding-block:.65rem}
- .onOpening .aiHistory:has(.jobOpener:not([hidden])) .eraLab{padding-block:.62rem}
- .onOpening .aiHistory:has(.jobOpener:not([hidden])) .eraBelow{min-height:3.28rem}
 }
 .phoneQuestion{display:none}
 @media(max-width:760px){

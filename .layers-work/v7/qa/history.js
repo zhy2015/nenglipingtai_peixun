@@ -13,16 +13,19 @@ function clickButton(selector,root=modal){
 }
 function verifyHistory(home){
   const strip=home.querySelector('.eraStrip'),panel=home.querySelector('#historyStage');
-  const fan=home.querySelector('.fanStage');
-  const flip=action=>clickButton('[data-fan="'+action+'"]',fan);
-  check(fan.dataset.beat==='vote' && !fan.innerText.includes('新款规格表'),'Do not give away the evidence');
-  flip('pass');check(fan.innerText.includes('未标续航')&&fan.innerText.includes('直接用'),'Vote then inspect the new specification');
-  flip('prev');flip('hold');check(fan.innerText.includes('先等等'),'Try the other choice');
-  flip('next');check(fan.innerText.includes('节奏仿旧稿') && fan.innerText.includes('交分镜和字幕'),'Rewrite the brief');
-  flip('next');check(!fan.getClientRects().length,'Leave the vote for the rule experiment');
+  const wall=home.querySelector('.questionWall');
+  const notes=[...wall.querySelectorAll('[data-wall-note]')];
+  const visibleNotes=()=>notes.filter(el=>el.getClientRects().length);
+  check(visibleNotes().length===6&&strip.hidden&&panel.hidden,'Start with six questions alone');
+  clickButton('[data-wall-note="4"]',wall);
+  check(visibleNotes().length===1 && wall.innerText.includes('Agent'),'Enlarge just the question');
+  clickButton('[data-wall-reset]',wall);
+  check(visibleNotes().length===6,'Restore all questions');
+  clickButton('[data-era="rules"]',wall);
+  check(wall.hidden&&!panel.hidden,'Enter the rule experiment without answering');
   clickButton('[data-rule-prev]',panel);
-  check(fan.dataset.beat==='answer'&&!fan.hidden,'Back to approved copy');
-  flip('next');
+  check(visibleNotes().length===6&&panel.hidden,'Back to the full wall');
+  clickButton('[data-era="rules"]',wall);
   clickButton('[data-rule-next]',panel);
   check(panel.querySelector('.ruleScreen').innerText.includes('请再说一遍'),'A single character breaks the rule');
   clickButton('[data-rule-prev]',panel);

@@ -1,4 +1,4 @@
-/* The opening is a single time axis and a worked example, sized for the lecture screen. */
+/* The timeline and experiments follow the question wall. */
 .aiHistory {
  --pine:#114f45; --deep:#113e36; --soft:#e9f2ee; --sand:#ffdd9c;
  --line:#bed1c8; --dim:#425e56;
@@ -183,86 +183,6 @@
  .customRule button { padding:.35rem .52rem; font-size:.95rem }
 }
 
-.jobOpener:not([hidden]) {
- display:grid; grid-template-columns:1.16fr repeat(4,1fr); align-items:center;
- background:#f3f7f3; border-left:3px solid #c48135; margin:.25rem 0 .45rem;
- padding:.38rem 0; font-size:1rem; line-height:1.42;
-}
-.jobOpener div { display:grid; padding:0 .88rem; }
-.jobOpener div+div {border-left:1px solid #bfd2c9}
-.jobOpener div:first-child b {color:#8c5010}
-@media(min-width:761px) and (max-width:1080px) {
- .jobOpener div {padding:0 .5rem}
- .jobOpener:not([hidden]) {margin-block:.1rem;padding-block:.27rem}
- .jobOpener:not([hidden]) {font-size:.96rem}
-}
-@media(max-width:760px) {
- .jobOpener:not([hidden]) {grid-template-columns:1fr 1fr;padding:.6rem .55rem;gap:.55rem .25rem;font-size:.94rem;margin:0 0 .65rem}
- .jobOpener div {padding:0}
- .jobOpener div+div {border:0}
- .jobOpener div:first-child {display:flex;flex-wrap:wrap;gap:.12rem .55rem;grid-column:1/-1;padding-bottom:.4rem;border-bottom:1px solid #c6d9cf}
-}
-
-/* Opening vote. Keep the evidence and the approved wording off screen until their turn. */
-.aiHistory .eraStrip[hidden],.fanStage[hidden],.fanStage button[hidden] { display:none }
-.fanStage { margin-top:.85rem }
-.fanScene {
- display:grid;grid-template-columns:1.1fr 1fr;border-radius:1rem;
- background:#103e38;color:#fff;
-}
-.fanShot {
- display:grid;position:relative;isolation:isolate;align-items:end;justify-items:center;
- margin:0;overflow:hidden;border-radius:1rem 0 0 1rem;background:#a3daca;
- min-height:clamp(19rem,47vh,25rem);
-}
-.fanArt { position:absolute;inset:0;width:100%;height:100%;z-index:-1 }
-.fanTake {
- position:absolute;top:1.15rem;left:1.2rem;color:#123f37;background:#fffbe6eb;
- padding:.24rem .65rem;border-radius:.28rem;font-size:.95rem;font-weight:650;
-}
-.fanTake span:before { content:"　/　" }
-.fanShot figcaption {
- margin:0 0 1.5rem;padding:.32rem 1.1rem .45rem;
- background:#0d302bec;color:#fffdf1;
- font-size:clamp(1.65rem,2.3vw,2.25rem);font-weight:680;line-height:1.34;
- border-radius:.36rem;white-space:nowrap;
-}
-.fanShot i { font-style:normal }
-.fanStage[data-beat="answer"] figcaption span:first-child { color:#a3f4d1 }
-.fanStage[data-beat="answer"] figcaption span:last-child {
- color:#f8dfc8;text-decoration:line-through;text-decoration-color:#fc8766;text-decoration-thickness:.12em;
-}
-.fanDesk { padding:1.55rem 2.1rem 1.4rem;display:flex;flex-direction:column;gap:.9rem }
-.fanKicker { font-size:1rem;letter-spacing:.07em;font-weight:620;color:#ffdd9c }
-.fanCopy { flex:1;display:flex;flex-direction:column;justify-content:center;gap:.85rem }
-.fanCopy h2 { font-size:1.86rem;line-height:1.27;color:#fff;text-wrap:balance }
-.fanCopy p,.fanCopy blockquote,.fanCopy dl { font-size:1.19rem;line-height:1.56;margin:0;text-wrap:pretty }
-.fanCopy p.fanAside { font-size:1.08rem;color:#cce8db }
-.fanCopy dl div { display:grid;grid-template-columns:7.4rem 1fr;gap:.65rem;align-items:center;padding:.5rem 0;border-bottom:1px solid #4a7267 }
-.fanCopy dt { color:#cce8db;font-size:1.05rem }
-.fanCopy dd { margin:0;font-weight:650 }
-.fanCopy blockquote { font-size:1.11rem;border-left:3px solid #ffdd9c;padding-left:.95rem }
-.fanCopy blockquote b { display:block;color:#ffdd9c;margin-bottom:.12rem }
-.fanStage button { min-height:44px }
-.fanVotes,.fanActions,.fanRail,.fanRail ol { display:flex;gap:.85rem;align-items:center }
-.fanDesk button { font-weight:620;font-size:1.12rem;border-radius:.48rem;padding:.54rem 1.05rem }
-.fanVotes button { flex:1;background:#20594d;border-color:#89b5a4;color:white }
-.fanActions { justify-content:space-between;border-top:1px solid #51766e;padding-top:.92rem }
-.fanActions [data-fan="next"] { margin-left:auto;background:#ffdda3;color:#18362f;border-color:#ffdda3 }
-.fanActions [data-fan="prev"] { color:#ceeee1;background:transparent;padding-inline:.25rem;border-color:transparent;font-size:1rem }
-.fanDesk button:hover:not(:disabled) { background:#f3fff9;color:#113d34;border-color:#fff }
-.fanDesk button:focus-visible { outline:3px solid #fff;outline-offset:2px }
-.fanRail { padding:.45rem 0;gap:1.3rem;color:#4f6e62;font-size:1rem }
-.fanRail ol { list-style:none;padding:0;margin:0;gap:1.15rem }
-.fanRail li { display:flex;align-items:center;gap:.4rem }
-.fanRail li:before { content:"";display:block;width:.58rem;height:.58rem;border-radius:50%;border:1px solid #6d978b }
-.fanRail li[aria-current=step] { font-weight:700;color:#0d574a }
-.fanRail li[aria-current=step]:before { background:#b66b1e;border-color:#b66b1e }
-.fanRail button { margin-left:auto;color:var(--pine);background:none;border-color:transparent;padding:.25rem .2rem;font-size:1rem }
-.fanStage[data-beat="answer"] .fanRail { min-height:calc(44px + .9rem) }
-.fanStage .jobOpener:not([hidden]) { margin:0;padding-block:.65rem }
-.fanStage .jobOpener div:first-child b { color:#80501d }
-.aiHistory:has(.fanStage:not([hidden])) .historyLead { margin-top:.5rem }
 .eraLab[data-lab="rules"] .ruleOptions [data-trial="also"] { font-weight:700 }
 @media(min-width:761px){
  .eraLab[data-lab="rules"] .ruleOptions { display:grid;grid-template-columns:repeat(3,1fr) }
@@ -272,40 +192,93 @@
  #historyStage[data-era-id="rules"] .eraSpread { min-height:21.5rem }
  #historyStage[data-era-id="rules"] .eraReading { gap:1rem }
 }
-@media(min-width:761px) and (max-width:1100px) {
- .fanDesk { padding:1.2rem 1.35rem }
- .fanShot { min-height:20rem }
- .fanTake { top:.7rem;left:.65rem;font-size:.86rem }
- .fanCopy h2 { font-size:1.62rem }
- .fanCopy p,.fanCopy blockquote,.fanCopy dl { font-size:1.08rem }
-}
-@media(max-width:760px) {
- .fanStage { margin-top:.2rem }
- .fanScene { display:block;border-radius:.75rem }
- .fanShot { min-height:0;aspect-ratio:1.86;border-radius:.75rem .75rem 0 0 }
- .fanTake { font-size:clamp(10px,2.95vw,13px);top:.55rem;left:.5rem;padding:.18rem .35rem }
- .fanTake span { display:block }
- .fanTake span:before { content:none }
- .fanShot figcaption { font-size:clamp(1.06rem,4.7vw,1.7rem);margin-bottom:.56rem;padding:.23rem .56rem }
- .fanDesk { padding:1rem;gap:.6rem }
- .fanKicker { font-size:.88rem }
- .fanCopy { gap:.65rem }
- .fanCopy h2 { font-size:1.35rem }
- .fanCopy p,.fanCopy blockquote,.fanCopy dl,.fanDesk button { font-size:1rem;line-height:1.5 }
- .fanCopy p.fanAside,.fanCopy dt { font-size:.95rem }
- .fanCopy dl div { grid-template-columns:5.5rem 1fr;gap:.3rem }
- .fanVotes,.fanActions { gap:.3rem }
- .fanDesk button { padding:.45rem .64rem }
- .fanActions { padding-top:.58rem }
- .fanActions [data-fan="prev"] { font-size:.9rem;padding-inline:0 }
- .fanRail { gap:.35rem;font-size:.85rem;flex-wrap:wrap }
- .fanRail>span { display:none }
- .fanRail ol { gap:.55rem }
- .fanRail li { gap:.24rem }
- .fanRail li:before { width:.38rem;height:.38rem }
- .fanRail button { font-size:.86rem;padding-inline:0 }
- .fanStage .jobOpener:not([hidden]) { padding:.65rem }
+@media(max-width:760px){
  #historyStage[data-era-id="rules"] .eraTurns { flex-wrap:wrap }
  #historyStage[data-era-id="rules"] .eraTurns button { padding-inline:.46rem }
  .eraLab[data-lab="rules"] .ruleOptions button { flex:auto }
+}
+
+/* Keep the paper background and the opening title on the question wall only. */
+.aiHistory .eraStrip[hidden],.questionWall[hidden],.questionWall button[hidden] { display:none }
+.onOpening:has(.aiHistory:not([hidden]) .questionWall:not([hidden])) { --wall-bg:#f8f5ec; background:var(--wall-bg) }
+.onOpening:has(.aiHistory:not([hidden]) .questionWall:not([hidden])) :is(#nav,#foot,#app,.frame.openingDemo) {
+ background:var(--wall-bg);
+}
+.onOpening .posterLayout:has(.aiHistory:not([hidden]) .questionWall:not([hidden])) .practiceMap:not(:hover) { background:transparent }
+.liveIntro:has(.questionWall:not([hidden])) {
+ position:relative; isolation:isolate; padding-top:1.3vh;
+}
+.liveIntro:has(.questionWall:not([hidden])):before {
+ content:""; position:absolute; inset:0; z-index:-1;
+ background-image:radial-gradient(circle,#6b795b35 .8px,transparent 1px); background-size:19px 19px;
+ mask-image:linear-gradient(180deg,transparent,#000 32%,#000 86%,transparent);
+}
+.liveIntro:has(.questionWall:not([hidden])) .historyLead { justify-content:center; margin-bottom:4vh }
+.liveIntro:has(.questionWall:not([hidden])) .historyLead p { display:none }
+.liveIntro:has(.questionWall:not([hidden])) .historyLead button { position:absolute; right:0; font-size:.92rem }
+.aiHistory .liveIntro:has(.questionWall:not([hidden])) .historyLead h1.openingTitle {
+ margin:0; white-space:nowrap; color:#133c31; font-size:min(4.35vw,6.85vh,88px); font-weight:760; line-height:1.22;
+}
+.openingTitle > .wallMark { white-space:nowrap; position:relative; display:inline-block }
+.wallMark svg { position:absolute; width:100%; left:0; bottom:-.17em; height:.32em; color:#ce4b27; overflow:visible; pointer-events:none }
+.wallMark path {
+ stroke:currentColor; fill:none; stroke-width:6; stroke-linecap:round; stroke-linejoin:round;
+ stroke-dasharray:1; stroke-dashoffset:1; animation:wallLine .56s .28s cubic-bezier(.16,.62,.56,.99) forwards;
+}
+@keyframes wallLine { to { stroke-dashoffset:0 } }
+
+.questionWall { --board:min(80vw,129vh,76rem); --gap:min(3.6vh,2.4vw) }
+.wallBoard {
+ width:var(--board); margin:auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap);
+}
+.questionWall .qnote {
+ position:relative; display:block; isolation:isolate; aspect-ratio:1.91; width:100%;
+ padding:0; border:0; border-radius:0; text-align:left; color:#183d33; background:var(--paper);
+ font-size:min(1.94vw,3.12vh,1.86rem); letter-spacing:-.035em; font-weight:640; line-height:1.43;
+ transform:rotate(var(--tilt)); box-shadow:0 .6em .65em -.55em #4635164f,0 2px 3px #4b3b1a14;
+ transition:transform .22s,box-shadow .22s;
+ animation:wallPost .34s calc(var(--i)*48ms) backwards cubic-bezier(.16,.75,.27,1);
+}
+.questionWall button.qnote:hover:not(:disabled) { background:var(--paper); color:#183d33 }
+.questionWall .qnote:before{content:"";position:absolute;left:var(--tape);top:-.45em;width:27%;height:.96em;transform:rotate(var(--turn));background:repeating-linear-gradient(93deg,#ffffff10 0 2px,#a8996509 2px 4px),#e4d8b9b5;clip-path:polygon(0% 0%,100% 0%,98.5% 16%,100% 27%,98.7% 42%,100% 59%,98.6% 79%,100% 100%,0 100%,1.2% 83%,0% 62%,1% 47%,0% 32%,1% 14%)}
+.questionWall .qnote:after{content:"";position:absolute;inset:auto 0 0 auto;width:10%;aspect-ratio:1.3;background:linear-gradient(-37deg,var(--wall-bg,#f8f5ec) 48%,#0002 50%,#ffffff65 57%,#fff5);border-radius:7% 0 0 0}
+.questionWall .qnote span{display:block;padding:1.1em .68em .32em 1.02em}
+.questionWall .qnote .number{position:absolute;top:.9em;left:1.65em;font:italic 620 .6em/1.1 Georgia,serif;letter-spacing:.04em;color:#3c564b}
+.questionWall .qnote .wallDoodle{position:absolute;right:.82em;top:.5em;width:1.58em;height:1.32em}
+.wallDoodle{stroke:currentColor;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round;transform:rotate(4deg)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.questionWall .qnote:hover{transform:translateY(-.19em) rotate(0deg) scale(1.035);z-index:1;box-shadow:0 12px 23px -8px #46351644}}
+@keyframes wallPost{from{opacity:0;transform:translateY(12px) rotate(0deg)}}
+.questionWall .paper-0{--paper:#ffe481;--tilt:-2.2deg;--turn:-7deg;--tape:28%}
+.questionWall .paper-1{--paper:#bddfcb;--tilt:1deg;--turn:4deg;--tape:35%}
+.questionWall .paper-2{--paper:#ffbfa2;--tilt:-1.3deg;--turn:-3deg;--tape:46%}
+.questionWall .paper-3{--paper:#d9d1f3;--tilt:1.36deg;--turn:6deg;--tape:33%}
+.questionWall .paper-4{--paper:#ffcf8d;--tilt:-1.65deg;--turn:-3deg;--tape:40%}
+.questionWall .paper-5{--paper:#c7e0ec;--tilt:1.8deg;--turn:-6deg;--tape:27%}
+
+.questionWall.isSolo .wallBoard { grid-template-columns:1fr; width:calc((2 * var(--board) + var(--gap)) / 3) }
+.questionWall.isSolo .qnote[aria-pressed="false"] { display:none }
+.questionWall.isSolo .qnote[aria-pressed="true"] {
+ font-size:min(4.18vw,6.78vh,4rem); text-align:center; transform:rotate(-1deg);
+}
+.wallActions { margin-top:3.7vh; display:flex; gap:.7rem; justify-content:center }
+.wallActions button { min-height:44px; border:0; padding:.6em 1.12em; font-size:1.08rem; font-weight:650; color:#144b3d; background:none }
+.wallActions [data-era] { background:#144b3d; color:#fffdf2 }
+.wallActions [data-era]:hover:not(:disabled) { background:#1b5c4b; color:#fffdf2 }
+@media(max-width:760px){
+ .questionWall { --board:100%; --gap:clamp(14px,3vh,27px) }
+ .liveIntro:has(.questionWall:not([hidden])) { padding-top:1.6vh; padding-bottom:48px }
+ .liveIntro:has(.questionWall:not([hidden])) .historyLead { align-items:center; margin-bottom:4.4vh }
+ .liveIntro:has(.questionWall:not([hidden])) .historyLead button { bottom:0; right:auto; align-self:center }
+ .aiHistory .liveIntro:has(.questionWall:not([hidden])) .historyLead h1.openingTitle { font-size:8vw }
+ .wallBoard { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap) 3.4vw }
+ .questionWall .qnote { aspect-ratio:1.26; font-size:3.7vw }
+ .questionWall .qnote span { padding:1.1em .35em 0 .64em }
+ .questionWall .qnote .number { left:1.05em }
+ .questionWall .qnote .wallDoodle { top:.65em }
+ .questionWall.isSolo .wallBoard { width:96% }
+ .questionWall.isSolo .qnote[aria-pressed="true"] { font-size:7.2vw }
+ .wallActions button { font-size:1rem; padding-inline:.65em }
+}
+@media(prefers-reduced-motion:reduce){
+ .questionWall .qnote,.wallMark path { animation:none; transition:none; stroke-dashoffset:0 }
 }
