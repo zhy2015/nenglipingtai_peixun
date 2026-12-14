@@ -2713,7 +2713,7 @@ body:has(#app .practice),body:has(#app .practice) main { background: white; }
 }
 
 /* Keep the paper background and the opening title on the question wall only. */
-.aiHistory .eraStrip[hidden],.questionWall[hidden],.questionWall button[hidden] { display:none }
+.aiHistory .eraStrip[hidden],.questionWall[hidden],.questionWall [hidden] { display:none }
 .onOpening:has(.aiHistory:not([hidden]) .questionWall:not([hidden])) { --wall-bg:#f8f5ec; background:var(--wall-bg) }
 .onOpening:has(.aiHistory:not([hidden]) .questionWall:not([hidden])) :is(#nav,#foot,#app,.frame.openingDemo) {
  background:var(--wall-bg);
@@ -2775,9 +2775,14 @@ body:has(#app .practice),body:has(#app .practice) main { background: white; }
  font-size:min(4.18vw,6.78vh,4rem); text-align:center; transform:rotate(-1deg);
 }
 .wallActions { margin-top:3.7vh; display:flex; gap:.7rem; justify-content:center }
-.wallActions button { min-height:44px; border:0; padding:.6em 1.12em; font-size:1.08rem; font-weight:650; color:#144b3d; background:none }
-.wallActions [data-era] { background:#144b3d; color:#fffdf2 }
-.wallActions [data-era]:hover:not(:disabled) { background:#1b5c4b; color:#fffdf2 }
+.wallActions :is(button,a) { min-height:44px; border:0; padding:.6em 1.12em; font-size:1.08rem; font-weight:650; color:#144b3d; background:none }
+.wallActions [data-wall-jump]:not([hidden]) {
+ display:inline-flex; align-items:center; justify-content:center; text-decoration:none;
+ line-height:1.4; border-radius:.35rem; white-space:nowrap;
+}
+.wallActions :is([data-era],[data-wall-jump]) { background:#144b3d; color:#fffdf2 }
+#nav .brand.wallBack { white-space:nowrap; color:#144b3d; font-size:1rem }
+.wallActions :is([data-era],[data-wall-jump]):hover:not(:disabled) { background:#1b5c4b; color:#fffdf2 }
 @media(max-width:760px){
  .questionWall { --board:100%; --gap:clamp(14px,3vh,27px) }
  .liveIntro:has(.questionWall:not([hidden])) { padding-top:1.6vh; padding-bottom:48px }
@@ -2785,13 +2790,15 @@ body:has(#app .practice),body:has(#app .practice) main { background: white; }
  .liveIntro:has(.questionWall:not([hidden])) .historyLead button { bottom:0; right:auto; align-self:center }
  .aiHistory .liveIntro:has(.questionWall:not([hidden])) .historyLead h1.openingTitle { font-size:8vw }
  .wallBoard { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap) 3.4vw }
- .questionWall .qnote { aspect-ratio:1.26; font-size:3.7vw }
+ .questionWall .qnote { aspect-ratio:1.26; font-size:3.7vw; -webkit-tap-highlight-color:transparent }
  .questionWall .qnote span { padding:1.1em .35em 0 .64em }
  .questionWall .qnote .number { left:1.05em }
  .questionWall .qnote .wallDoodle { top:.65em }
  .questionWall.isSolo .wallBoard { width:96% }
  .questionWall.isSolo .qnote[aria-pressed="true"] { font-size:7.2vw }
- .wallActions button { font-size:1rem; padding-inline:.65em }
+ .wallActions :is(button,a) { font-size:1rem; padding-inline:.65em }
+ .questionWall.isSolo .wallActions { gap:.24rem; flex-wrap:wrap }
+ .questionWall.isSolo .wallActions :is(button,a) { font-size:clamp(13px,3.85vw,17px); padding-inline:.55em }
 }
 @media(prefers-reduced-motion:reduce){
  .questionWall .qnote,.wallMark path { animation:none; transition:none; stroke-dashoffset:0 }
@@ -4702,6 +4709,11 @@ function openSegment(id){
  if(item?.path)bringLesson('#'+item.path,id==='cut'?{presenting:id}:null);
 }
 function bringLesson(hash,state=null){
+ // Keep the wall shortcut when switching roles or steps within the selected exercise.
+ if(!state && history.state?.fromWall){
+  const section=location.hash.match(/^#intro\/2\/(?:roles|demo)(?=\/|$)/)?.[0];
+  if(section && (hash===section||hash.startsWith(section+'/')))state={fromWall:true};
+ }
  if(location.hash!==hash)history.pushState(state,'',hash);
  else history.replaceState(state,'',hash);
  readHash(state);
@@ -5050,12 +5062,12 @@ const nextQuestion=[
 ];
 const wallHeading='哪一句，<span class="wallMark">你也想问<svg aria-hidden="true" viewBox="0 0 310 26" preserveAspectRatio="none"><path pathLength="1" d="M5 17Q146 1 300 7 Q202 10 100 21"/></svg></span>？';
 const wallQuestions=[
- ['我没怎么用过 AI，','从哪儿开始？'],
- ['说好能省时间，','怎么比自己做还慢？'],
- ['它明明在瞎编，','怎么比我还肯定？'],
- ['为什么有些稿子，','一看就是 AI 写的？'],
- ['AI 还没弄明白，','怎么又来个 Agent？'],
- ['要是它全都会了，','还要我干嘛？']
+ {lines:['我就用大白话说，','AI 能听懂吗？'],topic:'对话实验',hash:'#intro/0/history/rules'},
+ {lines:['说好能省时间，','怎么比自己做还慢？'],topic:'交代任务',hash:'#intro/2/demo/2'},
+ {lines:['它明明在瞎编，','怎么比我还肯定？'],topic:'核对交稿',hash:'#intro/2/review'},
+ {lines:['我让它帮我做，','它怎么教起我来了？'],topic:'让助手查票',hash:'#intro/0/history/agent'},
+ {lines:['AI 还没弄明白，','怎么又来个 Agent？'],topic:'谁来做什么',hash:'#intro/1/team'},
+ {lines:['哪些活儿我能撒手，','哪些还得自己盯？'],topic:'四个岗位',hash:'#intro/2/roles'}
 ];
 const wallSketches=[
  'M6 32Q8 14 22 14C32 14 29 29 21 28C11 25 31 5 46 7M36 3L48 7L42 18',
@@ -5071,13 +5083,14 @@ function atQuestionWall(){
  return eraIndex()===0 && location.hash!=='#intro/0/history/rules';
 }
 function questionOpening(){
- const notes=wallQuestions.map((lines,i)=>`<button type="button" class="qnote paper-${i}" style="--i:${i}" data-wall-note="${i}" aria-pressed="false">
+ const notes=wallQuestions.map(({lines},i)=>`<button type="button" class="qnote paper-${i}" style="--i:${i}" data-wall-note="${i}" aria-pressed="false">
    <b class="number" aria-hidden="true">0${i+1}</b>${wallDoodle(i)}<span>${lines.join('<br>')}</span>
   </button>`).join('');
  return `<section class="questionWall" aria-label="开场问题墙">
   <div class="wallBoard">${notes}</div>
   <div class="wallActions">
    <button type="button" data-wall-reset hidden>← 回问题墙</button>
+   <a data-wall-jump hidden></a>
    <button type="button" data-era="rules" aria-controls="historyStage">带着问题，开始 →</button>
   </div>
  </section>`;
@@ -5090,9 +5103,34 @@ function focusWall(wall,button){
  if(next)next.setAttribute('aria-pressed','true');
  wall.classList.toggle('isSolo',!!next);
  wall.querySelector('[data-wall-reset]').hidden=!next;
+ wall.querySelector('[data-era="rules"]').hidden=!!next;
+ const jump=wall.querySelector('[data-wall-jump]');
+ jump.hidden=!next;
+ jump.removeAttribute('aria-busy');
+ if(next){
+  const {topic,hash}=wallQuestions[next.dataset.wallNote];
+  jump.href=hash;
+  jump.textContent='看这段 · '+topic+' →';
+ }
  (next||current)?.focus({preventScroll:true});
 }
+function openWallLesson(link){
+ const state={fromWall:true};
+ if(!$('initialOpening'))return bringLesson(link.hash,state);
+ // During a slow first load the history labs are ready before the rest of the course.
+ if(link.hash.startsWith('#intro/0/history/')){
+  history.pushState(state,'',link.hash);
+  showOpeningEntry();
+  $('eraQuestion').focus({preventScroll:true});
+  window.scrollTo(0,0);
+ }else{
+  // Keep the note open and cancellable while its destination is still loading.
+  link.setAttribute('aria-busy','true');
+  link.textContent='正在打开这段课…';
+ }
+}
 function returnToWall(){
+ if($('nav').querySelector('.wallBack'))return bringLesson('#intro/0');
  history.pushState(null,'','#intro/0');
  showOpeningEntry();
  document.querySelector('#app .questionWall [data-era="rules"]').focus({preventScroll:true});
@@ -5544,6 +5582,12 @@ function tryExperiment(button){
 }
 
 document.addEventListener('click',e=>{
+ const jump=e.target.closest('#app [data-wall-jump]');
+ if(jump){
+  if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  return openWallLesson(jump);
+ }
  const b=e.target.closest('#app button');
  if(!b)return;
  if(b.matches('[data-wall-note],[data-wall-reset]'))return focusWall(b.closest('.questionWall'),b.hasAttribute('data-wall-note')?b:null);
@@ -6864,7 +6908,7 @@ function teach5(){
    block('先留几秒，让大家自己看','“大家看一眼，哪一句你也想问？没写在这儿的也行，心里先留着。”')+
    block('说说今天为什么聊这个','“就拿第五句来说，AI 还没弄明白，怎么又来个 Agent？听着好像又得从头学一遍。今天咱们就给这两个词祛个魅，看看手头这件活，它能帮到哪一步，哪一步还得自己拿主意。”')+
    block('翻到第一站','“接下来，大家带着自己的问题往下看。咱们先从聊天开始。一个程序能接上你的话，你怎么知道它真听懂了？”')+
-   note('关掉提示，按一次翻页笔就进入对话实验。')+
+   note('按一次翻页笔进入对话实验。想先聊某个问题，点便签放大，再点「看这段」。点左上角「问题墙」回来。')+
    wrap(btn('回问题墙','close','primary')+agendaButton()));
  }
  const [h,a,b,c]=coaching[S.plate];
@@ -9673,6 +9717,8 @@ function readHash(state=history.state){
  else if(h[0]==='read'){const [i,j,k]=h.slice(1).join('.').split('.').map(Number);if(D[i]?.[j]?.[4]?.[k])select(i,j,k);else atPlate(0)}
  else atPlate(0)
 }
+const pendingWallLink=document.querySelector('#initialOpening [data-wall-jump][aria-busy="true"]');
+if(pendingWallLink?.getClientRects().length)history.pushState({fromWall:true},'',pendingWallLink.hash);
 readHash();
 function jump(id,state=0){S.mode='guide';S.t=Math.max(0,idx(id));setGuideState(id,state)}
 function select(i,j,k){S.mode='deep';S.i=i;S.j=j;S.k=k??S.mem[i+'.'+j]??0;if(!D[i][j][4][S.k])S.k=0;S.mem[i+'.'+j]=S.k;S.mem['area'+group4()]=id4()}
@@ -9691,7 +9737,9 @@ function draw(sync=true,scroll=true){
  const partLink=page=>practice?(page===1?'practice:1':'lesson:company'):'intro:'+page;
  const part=practice?S.plate:m==='intro'?(componentViews.includes(S.plate)?1:S.plate):inBook()?(S.section===0?1:2):0;
  document.body.classList.toggle('onOpening',opening);
- const brand=btn('星邦　<span>AI 工作台</span>','intro:0','brand');
+ const brand=!sync&&history.state?.fromWall
+  ?btn('← 问题墙','intro:0','brand wallBack')
+  :btn('星邦　<span>AI 工作台</span>','intro:0','brand');
  $('nav').innerHTML=opening
   ?brand+trackSwitch()+'<nav class="openingUtilities" aria-label="课程工具">'+agendaButton()+btn('课程目录','index')+btn('资料与导出','more')+'</nav>'
   :brand+'<nav class="courseNav" aria-label="课程主线">'+courseParts.map(p=>

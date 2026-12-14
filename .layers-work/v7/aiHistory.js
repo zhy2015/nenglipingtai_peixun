@@ -111,12 +111,12 @@ const nextQuestion=[
 ];
 const wallHeading='哪一句，<span class="wallMark">你也想问<svg aria-hidden="true" viewBox="0 0 310 26" preserveAspectRatio="none"><path pathLength="1" d="M5 17Q146 1 300 7 Q202 10 100 21"/></svg></span>？';
 const wallQuestions=[
- ['我没怎么用过 AI，','从哪儿开始？'],
- ['说好能省时间，','怎么比自己做还慢？'],
- ['它明明在瞎编，','怎么比我还肯定？'],
- ['为什么有些稿子，','一看就是 AI 写的？'],
- ['AI 还没弄明白，','怎么又来个 Agent？'],
- ['要是它全都会了，','还要我干嘛？']
+ {lines:['我就用大白话说，','AI 能听懂吗？'],topic:'对话实验',hash:'#intro/0/history/rules'},
+ {lines:['说好能省时间，','怎么比自己做还慢？'],topic:'交代任务',hash:'#intro/2/demo/2'},
+ {lines:['它明明在瞎编，','怎么比我还肯定？'],topic:'核对交稿',hash:'#intro/2/review'},
+ {lines:['我让它帮我做，','它怎么教起我来了？'],topic:'让助手查票',hash:'#intro/0/history/agent'},
+ {lines:['AI 还没弄明白，','怎么又来个 Agent？'],topic:'谁来做什么',hash:'#intro/1/team'},
+ {lines:['哪些活儿我能撒手，','哪些还得自己盯？'],topic:'四个岗位',hash:'#intro/2/roles'}
 ];
 const wallSketches=[
  'M6 32Q8 14 22 14C32 14 29 29 21 28C11 25 31 5 46 7M36 3L48 7L42 18',
@@ -132,13 +132,14 @@ function atQuestionWall(){
  return eraIndex()===0 && location.hash!=='#intro/0/history/rules';
 }
 function questionOpening(){
- const notes=wallQuestions.map((lines,i)=>`<button type="button" class="qnote paper-${i}" style="--i:${i}" data-wall-note="${i}" aria-pressed="false">
+ const notes=wallQuestions.map(({lines},i)=>`<button type="button" class="qnote paper-${i}" style="--i:${i}" data-wall-note="${i}" aria-pressed="false">
    <b class="number" aria-hidden="true">0${i+1}</b>${wallDoodle(i)}<span>${lines.join('<br>')}</span>
   </button>`).join('');
  return `<section class="questionWall" aria-label="开场问题墙">
   <div class="wallBoard">${notes}</div>
   <div class="wallActions">
    <button type="button" data-wall-reset hidden>← 回问题墙</button>
+   <a data-wall-jump hidden></a>
    <button type="button" data-era="rules" aria-controls="historyStage">带着问题，开始 →</button>
   </div>
  </section>`;
@@ -151,9 +152,34 @@ function focusWall(wall,button){
  if(next)next.setAttribute('aria-pressed','true');
  wall.classList.toggle('isSolo',!!next);
  wall.querySelector('[data-wall-reset]').hidden=!next;
+ wall.querySelector('[data-era="rules"]').hidden=!!next;
+ const jump=wall.querySelector('[data-wall-jump]');
+ jump.hidden=!next;
+ jump.removeAttribute('aria-busy');
+ if(next){
+  const {topic,hash}=wallQuestions[next.dataset.wallNote];
+  jump.href=hash;
+  jump.textContent='看这段 · '+topic+' →';
+ }
  (next||current)?.focus({preventScroll:true});
 }
+function openWallLesson(link){
+ const state={fromWall:true};
+ if(!$('initialOpening'))return bringLesson(link.hash,state);
+ // During a slow first load the history labs are ready before the rest of the course.
+ if(link.hash.startsWith('#intro/0/history/')){
+  history.pushState(state,'',link.hash);
+  showOpeningEntry();
+  $('eraQuestion').focus({preventScroll:true});
+  window.scrollTo(0,0);
+ }else{
+  // Keep the note open and cancellable while its destination is still loading.
+  link.setAttribute('aria-busy','true');
+  link.textContent='正在打开这段课…';
+ }
+}
 function returnToWall(){
+ if($('nav').querySelector('.wallBack'))return bringLesson('#intro/0');
  history.pushState(null,'','#intro/0');
  showOpeningEntry();
  document.querySelector('#app .questionWall [data-era="rules"]').focus({preventScroll:true});

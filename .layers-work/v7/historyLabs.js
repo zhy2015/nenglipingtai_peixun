@@ -154,6 +154,12 @@ function tryExperiment(button){
 }
 
 document.addEventListener('click',e=>{
+ const jump=e.target.closest('#app [data-wall-jump]');
+ if(jump){
+  if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  return openWallLesson(jump);
+ }
  const b=e.target.closest('#app button');
  if(!b)return;
  if(b.matches('[data-wall-note],[data-wall-reset]'))return focusWall(b.closest('.questionWall'),b.hasAttribute('data-wall-note')?b:null);

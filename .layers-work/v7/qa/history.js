@@ -17,9 +17,17 @@ function verifyHistory(home){
   const notes=[...wall.querySelectorAll('[data-wall-note]')];
   const visibleNotes=()=>notes.filter(el=>el.getClientRects().length);
   check(visibleNotes().length===6&&strip.hidden&&panel.hidden,'Start with six questions alone');
-  clickButton('[data-wall-note="4"]',wall);
-  check(visibleNotes().length===1 && wall.innerText.includes('Agent'),'Enlarge just the question');
-  clickButton('[data-wall-reset]',wall);
+  const jump=wall.querySelector('[data-wall-jump]');
+  const targets=['0/history/rules','2/demo/2','2/review','0/history/agent','1/team','2/roles'];
+  const startHash=location.hash;
+  for(const [index,path] of targets.entries()){
+    check(!jump.getClientRects().length,'No chapter jump before enlarging');
+    clickButton('[data-wall-note="'+index+'"]',wall);
+    check(visibleNotes().length===1 && visibleNotes()[0]===notes[index] && location.hash===startHash,'Only enlarge on first click');
+    check(jump.getClientRects().length && jump.hash==='#intro/'+path && jump.innerText.includes('看这段'),'Related lesson '+path);
+    check(!wall.querySelector('[data-era="rules"]').getClientRects().length,'Avoid two competing actions');
+    clickButton('[data-wall-reset]',wall);
+  }
   check(visibleNotes().length===6,'Restore all questions');
   clickButton('[data-era="rules"]',wall);
   check(wall.hidden&&!panel.hidden,'Enter the rule experiment without answering');

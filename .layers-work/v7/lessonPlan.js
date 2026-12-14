@@ -88,6 +88,11 @@ function openSegment(id){
  if(item?.path)bringLesson('#'+item.path,id==='cut'?{presenting:id}:null);
 }
 function bringLesson(hash,state=null){
+ // Keep the wall shortcut when switching roles or steps within the selected exercise.
+ if(!state && history.state?.fromWall){
+  const section=location.hash.match(/^#intro\/2\/(?:roles|demo)(?=\/|$)/)?.[0];
+  if(section && (hash===section||hash.startsWith(section+'/')))state={fromWall:true};
+ }
  if(location.hash!==hash)history.pushState(state,'',hash);
  else history.replaceState(state,'',hash);
  readHash(state);

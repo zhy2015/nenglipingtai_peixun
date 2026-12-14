@@ -199,7 +199,7 @@
 }
 
 /* Keep the paper background and the opening title on the question wall only. */
-.aiHistory .eraStrip[hidden],.questionWall[hidden],.questionWall button[hidden] { display:none }
+.aiHistory .eraStrip[hidden],.questionWall[hidden],.questionWall [hidden] { display:none }
 .onOpening:has(.aiHistory:not([hidden]) .questionWall:not([hidden])) { --wall-bg:#f8f5ec; background:var(--wall-bg) }
 .onOpening:has(.aiHistory:not([hidden]) .questionWall:not([hidden])) :is(#nav,#foot,#app,.frame.openingDemo) {
  background:var(--wall-bg);
@@ -261,9 +261,14 @@
  font-size:min(4.18vw,6.78vh,4rem); text-align:center; transform:rotate(-1deg);
 }
 .wallActions { margin-top:3.7vh; display:flex; gap:.7rem; justify-content:center }
-.wallActions button { min-height:44px; border:0; padding:.6em 1.12em; font-size:1.08rem; font-weight:650; color:#144b3d; background:none }
-.wallActions [data-era] { background:#144b3d; color:#fffdf2 }
-.wallActions [data-era]:hover:not(:disabled) { background:#1b5c4b; color:#fffdf2 }
+.wallActions :is(button,a) { min-height:44px; border:0; padding:.6em 1.12em; font-size:1.08rem; font-weight:650; color:#144b3d; background:none }
+.wallActions [data-wall-jump]:not([hidden]) {
+ display:inline-flex; align-items:center; justify-content:center; text-decoration:none;
+ line-height:1.4; border-radius:.35rem; white-space:nowrap;
+}
+.wallActions :is([data-era],[data-wall-jump]) { background:#144b3d; color:#fffdf2 }
+#nav .brand.wallBack { white-space:nowrap; color:#144b3d; font-size:1rem }
+.wallActions :is([data-era],[data-wall-jump]):hover:not(:disabled) { background:#1b5c4b; color:#fffdf2 }
 @media(max-width:760px){
  .questionWall { --board:100%; --gap:clamp(14px,3vh,27px) }
  .liveIntro:has(.questionWall:not([hidden])) { padding-top:1.6vh; padding-bottom:48px }
@@ -271,13 +276,15 @@
  .liveIntro:has(.questionWall:not([hidden])) .historyLead button { bottom:0; right:auto; align-self:center }
  .aiHistory .liveIntro:has(.questionWall:not([hidden])) .historyLead h1.openingTitle { font-size:8vw }
  .wallBoard { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap) 3.4vw }
- .questionWall .qnote { aspect-ratio:1.26; font-size:3.7vw }
+ .questionWall .qnote { aspect-ratio:1.26; font-size:3.7vw; -webkit-tap-highlight-color:transparent }
  .questionWall .qnote span { padding:1.1em .35em 0 .64em }
  .questionWall .qnote .number { left:1.05em }
  .questionWall .qnote .wallDoodle { top:.65em }
  .questionWall.isSolo .wallBoard { width:96% }
  .questionWall.isSolo .qnote[aria-pressed="true"] { font-size:7.2vw }
- .wallActions button { font-size:1rem; padding-inline:.65em }
+ .wallActions :is(button,a) { font-size:1rem; padding-inline:.65em }
+ .questionWall.isSolo .wallActions { gap:.24rem; flex-wrap:wrap }
+ .questionWall.isSolo .wallActions :is(button,a) { font-size:clamp(13px,3.85vw,17px); padding-inline:.55em }
 }
 @media(prefers-reduced-motion:reduce){
  .questionWall .qnote,.wallMark path { animation:none; transition:none; stroke-dashoffset:0 }

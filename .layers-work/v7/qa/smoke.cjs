@@ -36,6 +36,10 @@ async function inspectFirstFrame(browser, html) {
     const page = await context.newPage();
     await page.goto('http://127.0.0.1:' + server.address().port + '/#intro/0', { waitUntil: 'commit' });
     assert.match(await page.locator('main h1:visible').innerText(), /哪一句/);
+    await page.locator('[data-wall-note="1"]').tap();
+    await page.locator('[data-wall-jump]').tap();
+    assert.match(await page.locator('[data-wall-jump]').innerText(),/正在打开/);
+    await page.locator('[data-wall-reset]').tap();
     await page.locator('.questionWall [data-era="rules"]').tap();
     await page.locator('[data-trial="miss"]').tap();
     assert.match(await page.locator('.ruleScreen').innerText(),/请再说一遍/);
@@ -169,6 +173,23 @@ async function inspectHistory(page,home,activate){
   assert.match(await home.innerText(),/怎么比自己做还慢/);
   await page.keyboard.press('Escape');
   assert.equal(await home.locator('[data-wall-note]:visible').count(),6);
+  const routes=['0/history/rules','2/demo/2','2/review','0/history/agent','1/team','2/roles'];
+  const brand=action(page.locator('#nav'),'intro:0');
+  for(const [i,path] of routes.entries()){
+    await activate(home.locator('[data-wall-note="'+i+'"]'));
+    assert.equal(new URL(page.url()).hash,'#intro/0');
+    const jump=home.locator('[data-wall-jump]');
+    assert.match(await jump.innerText(),/看这段/);
+    await activate(jump);
+    await page.waitForURL(url=>url.hash==='#intro/'+path);
+    if(path==='2/demo/2')await activate(action(page.locator('#app'),'fieldStep:2'));
+    if(path==='2/roles')await activate(action(page.locator('#app'),'job:1'));
+    assert.match(await brand.innerText(),/问题墙/);
+    await activate(brand);
+    await page.waitForURL(url=>url.hash==='#intro/0');
+    assert.equal(await home.locator('[data-wall-note]:visible').count(),6);
+    assert.match(await brand.innerText(),/星邦/);
+  }
   await activate(home.locator('.questionWall [data-era="rules"]'));
   await activate(home.locator('[data-trial="also"]'));
   assert.match(await home.locator('.ruleScreen').innerText(),/请再说一遍/);

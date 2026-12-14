@@ -31,6 +31,8 @@ function readHash(state=history.state){
  else if(h[0]==='read'){const [i,j,k]=h.slice(1).join('.').split('.').map(Number);if(D[i]?.[j]?.[4]?.[k])select(i,j,k);else atPlate(0)}
  else atPlate(0)
 }
+const pendingWallLink=document.querySelector('#initialOpening [data-wall-jump][aria-busy="true"]');
+if(pendingWallLink?.getClientRects().length)history.pushState({fromWall:true},'',pendingWallLink.hash);
 readHash();
 function jump(id,state=0){S.mode='guide';S.t=Math.max(0,idx(id));setGuideState(id,state)}
 function select(i,j,k){S.mode='deep';S.i=i;S.j=j;S.k=k??S.mem[i+'.'+j]??0;if(!D[i][j][4][S.k])S.k=0;S.mem[i+'.'+j]=S.k;S.mem['area'+group4()]=id4()}
@@ -49,7 +51,9 @@ function draw(sync=true,scroll=true){
  const partLink=page=>practice?(page===1?'practice:1':'lesson:company'):'intro:'+page;
  const part=practice?S.plate:m==='intro'?(componentViews.includes(S.plate)?1:S.plate):inBook()?(S.section===0?1:2):0;
  document.body.classList.toggle('onOpening',opening);
- const brand=btn('星邦　<span>AI 工作台</span>','intro:0','brand');
+ const brand=!sync&&history.state?.fromWall
+  ?btn('← 问题墙','intro:0','brand wallBack')
+  :btn('星邦　<span>AI 工作台</span>','intro:0','brand');
  $('nav').innerHTML=opening
   ?brand+trackSwitch()+'<nav class="openingUtilities" aria-label="课程工具">'+agendaButton()+btn('课程目录','index')+btn('资料与导出','more')+'</nav>'
   :brand+'<nav class="courseNav" aria-label="课程主线">'+courseParts.map(p=>
