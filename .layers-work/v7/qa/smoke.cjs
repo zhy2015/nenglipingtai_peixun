@@ -553,6 +553,45 @@ async function downloadBytes(page, button, activate, filename, directory) {
   return fs.readFile(saved);
 }
 
+async function inspectSkyPost(page, activate, directory, mobile) {
+  const original = page.url();
+  const panel = page.locator('#postShelf');
+  const button = name => panel.locator('[data-post="' + name + '"]');
+  const source = name => fs.readFile(path.resolve(__dirname, '..', 'sky-post', name));
+  await activate(action(page.locator('#nav'), 'sky-post'));
+  assert.deepEqual(await panel.locator('h3').allTextContents(), ['01制作过程', '02试玩《风屿邮差》']);
+  assert.match(await panel.innerText(), /Codex.*GPT-6\.3 Astra/);
+  assert(await panel.locator('.postStory').evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+  assert.equal(await panel.locator('iframe').count(), 0);
+  await activate(button('chat'));
+  const png = await panel.locator('img').getAttribute('src');
+  assert.equal(sha(Buffer.from(png.split(',')[1], 'base64')), sha(await source('conversation.png')));
+  await activate(button('zoom'));
+  assert(await panel.locator('.postScroll.large').isVisible());
+  await activate(button('back'));
+  const game = await downloadBytes(page, button('download'), activate, '风屿邮差.html', directory);
+  assert.equal(sha(game), sha(await source('game.html')));
+  await activate(button('play'));
+  const frame = panel.frameLocator('iframe');
+  await activate(frame.locator('#start'));
+  await frame.locator('body[data-screen=flight]').waitFor();
+  if (mobile) {
+    await activate(frame.locator('#pause'));
+  } else {
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Escape');
+  }
+  await frame.locator('body[data-screen=paused]').waitFor();
+  assert.equal(new URL(page.url()).hash, '#intro/0/sky-post/play');
+  await activate(button('back'));
+  await button('play').waitFor();
+  assert.equal(await panel.locator('iframe').count(), 0);
+  await activate(button('close'));
+  await panel.waitFor({state:'hidden'});
+  assert.equal(page.url(), original);
+  console.log((mobile ? 'phone' : 'desktop') + ': Sky Post, original chat, zoom, game HTML, flight, pause and return passed');
+}
+
 async function inspectOuting(page, activate, mobile) {
   const dialog=page.locator('dialog[open]');
   const click=selector=>activate(dialog.locator(selector+':visible'));
@@ -933,6 +972,7 @@ async function inspect(browser, url, device, expected, directory) {
     const task = await home.innerText();
     assert.match(task, /人工智能发展史/);
     assert.match(task, /周六看电影/);
+    await inspectSkyPost(page, activate, directory, mobile);
     await inspectLessonPlan(page,home,activate);
     await inspectHistory(page,home,activate);
     await activate(home.locator('.historyLead [data-into-movie]'));

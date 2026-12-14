@@ -54,7 +54,7 @@ function draw(sync=true,scroll=true){
   ?brand+trackSwitch()+'<nav class="openingUtilities" aria-label="课程工具">'+agendaButton()+btn('课程目录','index')+btn('资料与导出','more')+'</nav>'
   :brand+'<nav class="courseNav" aria-label="课程主线">'+courseParts.map(p=>
    btn((p.plate===1?'第一部分':'第二部分')+' · '+p.nav,partLink(p.plate),sel(part===p.plate),'aria-pressed="'+(part===p.plate)+'"')
-  ).join('')+'</nav><div class="right courseUtilities">'+agendaButton()+btn('课程目录','index')+btn('全屏','full')+btn('资料与导出','more')+'</div>';
+  ).join('')+'</nav>'+skyPost.launcher+'<div class="right courseUtilities">'+agendaButton()+btn('课程目录','index')+btn('全屏','full')+btn('资料与导出','more')+'</div>';
  const firstPage=$('initialOpening');
  if(opening && firstPage && openingLesson.step==='poster'){
   firstPage.removeAttribute('id');
@@ -145,6 +145,7 @@ function action(a){
  case 'teamMap':return bringLesson('#intro/1',{mapReturn:'#intro/1/team'});
  case 'teamCase':case 'teamDetail':return updateTeam(op,b);
  case 'explore':return exploreCourse();
+ case 'sky-post':return skyPost.open();
  case 'resumeClass':return resumeClass();
  case 'practice':startPractice(n);break;
  case 'practiceAgain':return show('重练两部分？','<p>清空八道练习的选择和当前任务单，已下载的文件会保留。</p>'+wrap(btn('保留进度','close')+btn('确认重练','restartPractice','primary')));
@@ -220,7 +221,7 @@ function action(a){
 }
 document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b&&!b.disabled)action(b.dataset.a)});
 document.addEventListener('keydown',e=>{
- if(e.defaultPrevented||modal.open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+ if(e.defaultPrevented||modal.open||skyPost.active()||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
  const pageKey=['PageUp','PageDown'].includes(e.key);
  // Page keys advance the lecture. Keep arrow keys available to adjust a focused slider.
  if(!pageKey || !e.target.matches?.('input[type=range],.practiceDraft input,.practiceDraft select')){
@@ -248,6 +249,7 @@ document.addEventListener('keydown',e=>{
  else return;e.preventDefault()
 });
 function openArchPermalink(){
+ if(skyPost.sync())return;
  if(location.hash===agendaHash)return handoff();
  if(location.hash===evolutionOverviewHash){
   document.getElementById(evolutionOverviewHash.slice(1))?.scrollIntoView({block:'start'});
@@ -276,6 +278,7 @@ function openArchPermalink(){
  if(id)showExhibit(id);
 }
 window.addEventListener('popstate',()=>{
+ if(!modal.open && skyPost.sync())return;
  const leaving=document.querySelector('.openingDemo [data-evolution-step][aria-expanded="true"]')?.dataset.evolutionStep;
  releaseTeachingStudio();releaseLoop();
  if(modal.open)modal.close();

@@ -1,0 +1,176 @@
+/* Keep the optional game beside the course switches, outside the lesson sequence. */
+#nav .postLauncher,#postShelf svg { flex:none }
+#nav .postLauncher {
+ display:inline-flex; align-items:center; justify-content:center; gap:.44em; white-space:nowrap;
+ min-height:44px; border:0; border-radius:0; padding:0 .5rem; color:#145b53;
+}
+#nav .postLauncher svg,#postShelf svg {
+ width:1.34em; height:1.34em; stroke:currentColor; stroke-width:1.85;
+ stroke-linejoin:round; stroke-linecap:round; fill:none;
+}
+#nav .postLauncher:hover { background:#edf6f3 }
+#nav .postLauncher:focus-visible { outline-offset:-3px }
+#nav .postLauncher::before {
+ content:""; width:1px; height:1.12em; background:#ccdcd8; margin-left:-.7rem; margin-right:.65rem;
+}
+@media (min-width:761px) {
+ /* Use the header padding for the click target without changing the slide height. */
+ #nav>.postLauncher { align-self:stretch; margin-block:-.38rem }
+}
+@media (min-width:761px) and (max-width:960px) {
+ #nav:has(.postLauncher) .brand span { display:none }
+ #nav:has(.courseNav) .postLauncher span,#nav .postLauncher::before { display:none }
+}
+@media (max-width:760px) {
+ #nav .postLauncher::before { display:none }
+ #nav .trackSwitch button { padding-inline:.08rem; gap:.32rem; font-size:clamp(13px,3.85vw,15px) }
+ #nav .trackSwitch button svg { width:1.3em; height:1.3em }
+ #nav>.postLauncher { padding-inline:.35rem }
+}
+@media (max-width:565px) {
+ #nav:has(.courseNav) .brand span { display:none }
+ #nav>.postLauncher { padding-inline:2px; gap:.25rem; font-size:.92rem }
+}
+@media (max-width:383px) {
+ #nav>.postLauncher { width:44px }
+ #nav>.postLauncher span { display:none }
+}
+@media (max-width:354px) {
+ #nav:has(.courseNav) { padding-inline:.48rem; gap:0 }
+ #nav:has(.courseNav) .brand { padding-inline:0 }
+ #nav .courseNav button { font-size:3.94vw }
+}
+@media screen {
+ html:has(#postShelf[open]) { overflow:hidden }
+ #postShelf[open] { display:flex; flex-direction:column }
+}
+#postShelf {
+ --post-ink:#113e37; --post-teal:#126557; --post-muted:#546c69; --post-line:#d7e4df;
+ --pad:clamp(18px,4.6vw,30px);
+ margin:0 0 0 auto; width:min(100%,586px); max-width:100%; height:100vh; height:100dvh;
+ max-height:none; padding:0; overflow:hidden; border-radius:0; background:white;
+ font-size:clamp(15px,1.2vw,18px); line-height:1.55; color:var(--post-ink);
+ box-shadow:-12px 0 36px #102d3525;
+}
+#postShelf::backdrop { background:#0d282f85 }
+@media (prefers-reduced-motion:no-preference) {
+ #postShelf[open][data-view=story] { animation:postIn .2s ease-out }
+ @keyframes postIn { from { transform:translateX(48px); opacity:.6 } }
+}
+#postShelf button {
+ display:flex; align-items:center; justify-content:center; gap:.4em; color:var(--post-teal); border:0;
+ font-weight:650; font-size:.94em; background:transparent; min-height:44px; padding:0; border-radius:6px;
+}
+#postShelf button:focus-visible { outline-offset:-3px }
+#postShelf button:hover { color:#083931; background:#f0f7f4 }
+#postShelf img { width:100%; height:auto; display:block }
+.postBar,.postLine { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.postBar {
+ flex:none; background:white; border-bottom:1px solid var(--post-line);
+ padding:7px var(--pad); padding-top:max(7px,env(safe-area-inset-top));
+}
+.postBar h2,.postLine h3,.postTime,.postSample strong {
+ display:flex; align-items:center; gap:.48em;
+}
+.postBar h2 { font-size:1.18em; font-weight:740 }
+#postShelf .postBar h2 svg { color:var(--post-teal) }
+#postShelf .postBar button { padding:0 6px; white-space:nowrap }
+#postShelf [data-post=close] { margin-right:-6px; color:var(--post-muted); font-weight:530 }
+.postStory,.postScroll { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain }
+.postStory { padding:0 var(--pad) max(24px,env(safe-area-inset-bottom)) }
+.postStory section { padding-top:clamp(10px,2.4vh,24px) }
+.postStory section+section { border-top:1px solid var(--post-line); margin-top:clamp(14px,2.3vh,24px); padding-top:clamp(6px,1.4vh,16px) }
+.postLine h3 { font-size:1.26em; letter-spacing:-.01em }
+.postLine h3 span {
+ font-family:ui-monospace,monospace; font-size:.9em; font-weight:550; color:#197565;
+}
+.postTime { font-size:.89em; color:var(--post-muted); font-variant-numeric:tabular-nums; gap:.3em }
+#postShelf .postTime svg { width:1.16em; height:1.16em }
+.postTools { color:var(--post-muted); font-size:.91em; margin-top:7px }
+.postTools b { font-weight:650; color:var(--post-ink); margin-left:.12em }
+.postStory blockquote {
+ font-weight:560; font-size:1.04em; line-height:1.6; color:#573522; text-wrap:balance;
+ padding:.68em .92em; margin:.8em 0; border-radius:14px 14px 2px 14px; background:#fcebdd;
+}
+.postStory blockquote span { white-space:nowrap }
+@media (min-width:455px) {
+ .postStory blockquote span:last-child { display:block }
+}
+#postShelf .postSample {
+ display:grid; grid-template-columns:clamp(92px,23%,120px) 1fr; align-items:center; gap:1em;
+ font-size:1em; font-weight:400; color:#294944; line-height:1.58; text-align:left;
+}
+#postShelf .postSample img { border:1px solid #cddbd7; border-radius:7px }
+.postSample strong { margin-top:.45em; font-size:.94em; color:var(--post-teal); font-weight:650 }
+#postShelf .postSample:hover { background:transparent }
+.postSample:hover strong,#postShelf [data-post=download]:hover { text-decoration:underline; text-underline-offset:4px }
+#postShelf [data-post=play] {
+ position:relative; overflow:hidden; width:100%; padding:0; border-radius:12px;
+ margin:.45em 0 .8em; background:#97cef0;
+}
+#postShelf [data-post=play] span {
+ display:flex; align-items:center; justify-content:center; gap:.45em;
+ position:absolute; left:25.4%; transform:translate(-50%,-50%); top:74%;
+ padding:0 1.15em; min-height:clamp(36px,8.8vw,46px); border-radius:60px;
+ color:#15375b; font-weight:780; font-size:1.06em; white-space:nowrap;
+ background:linear-gradient(#fff398,#ffce3c); border:2px solid #174566; box-shadow:0 3px 0 #174566;
+}
+#postShelf [data-post=play] svg { width:1.02em }
+#postShelf [data-post=play]:hover span { background:#ffed82 }
+#postShelf [data-post=play]:active span { top:75% }
+.postHelp { margin-top:.25em; color:var(--post-muted); font-size:.93em }
+@media (min-width:586px) and (max-height:830px) {
+ #postShelf { font-size:16px }
+ .postStory { padding-bottom:14px }
+ .postStory section { padding-top:14px }
+ .postStory section+section { margin-top:14px; padding-top:6px }
+ #postShelf .postSample { grid-template-columns:100px 1fr }
+ #postShelf [data-post=play] img { max-height:clamp(200px,calc(100dvh - 514px),263px); object-fit:cover }
+ #postShelf [data-post=play] span { top:77%; min-height:42px }
+}
+
+/* The viewer takes the whole viewport. The game owns its controls inside the frame. */
+#postShelf:is([data-view=chat],[data-view=play]) { width:100%; background:#eaf0f2 }
+#postShelf:not([data-view=story]) .postBar { justify-content:flex-start; gap:1.5em; padding-block:4px }
+#postShelf [data-post=back] { margin-left:-6px }
+#postShelf:not([data-view=story]) [data-post=close] { margin-left:auto }
+#postShelf [data-post=zoom] { min-width:76px; background:#e8f3ee }
+#postShelf .postScroll [data-post=image] { display:block; margin:auto; width:min(100%,980px); cursor:zoom-in }
+#postShelf .postScroll.large [data-post=image] { width:clamp(930px,150vw,1618px); cursor:zoom-out }
+.postCaption {
+ display:flex; justify-content:space-between; align-items:center; padding:12px var(--pad);
+ max-width:980px; margin:auto; font-size:.9em; color:var(--post-muted);
+}
+.postScroll.large .postCaption { display:none }
+#postShelf [data-post=fly] { background:var(--post-teal); color:white; padding:0 .85em; font-size:1em }
+#postShelf [data-post=fly]:hover { background:var(--post-ink) }
+.postFlight { display:grid; place-items:center; min-height:0; flex:1; background:#123e54; color:white }
+.postFlight iframe { border:none; width:100%; height:100%; min-height:0; display:block }
+.postKeys { font-size:.89em; color:var(--post-muted) }
+.postFallback { max-width:30em; text-align:center; padding:1.5em }
+#postShelf .postFallback button { margin:1em auto; padding:0 1em; background:#fff }
+@media (max-width:800px) {
+ .postKeys { display:none }
+ #postShelf:not([data-view=story]) .postBar { gap:10px; padding:2px 12px }
+ #postShelf:not([data-view=story]) [data-post=close] { min-width:44px }
+ #postShelf:not([data-view=story]) [data-post=close] span { display:none }
+}
+@media (max-width:460px) {
+ #postShelf { --pad:16px }
+ .postLine h3 { font-size:1.15em }
+ #postShelf .postSample { gap:.8em }
+ #postShelf [data-post=play] span { padding:0 .82em; font-size:.96em }
+ #postShelf .postBar h2 { font-size:1.05em }
+ #postShelf:not([data-view=story]) .postBar { gap:4px }
+ #postShelf [data-post=zoom] { min-width:64px }
+}
+@media (max-width:359px) {
+ #postShelf { --pad:12px }
+ .postLine h3 { font-size:1.05em }
+ #postShelf .postLine button { font-size:.85em }
+ #postShelf[data-view=chat] .postBar h2 { font-size:.91em }
+ #postShelf:not([data-view=story]) .postBar button { gap:.14em; padding-inline:2px }
+}
+@media (max-height:500px) and (orientation:landscape) {
+ #postShelf[data-view=play] .postBar { padding-block:0 }
+}

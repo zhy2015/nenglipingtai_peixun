@@ -2,3 +2,5 @@
 *.zip binary
 *.png binary
 *.mp4 binary
+# Keep the standalone, compiled game byte-identical for the offline download.
+.layers-work/v7/sky-post/game.html binary

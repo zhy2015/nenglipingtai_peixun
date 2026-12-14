@@ -48,7 +48,7 @@ const trackIcon={
 function trackSwitch(){
  const choice=(kind,action,title)=>btn(
   `<svg viewBox="0 0 24 24" aria-hidden="true">${trackIcon[kind]}</svg>${title}`,action,'',`data-track-option="${kind}"`);
- return '<nav class="trackSwitch" aria-label="学习路线">'+choice('live','resumeClass','现场主线')+choice('study','explore','课后探索')+'</nav>';
+ return '<nav class="trackSwitch" aria-label="学习路线">'+choice('live','resumeClass','现场主线')+choice('study','explore','课后探索')+skyPost.launcher+'</nav>';
 }
 function setTrack(study){
  const coach=$('foot').querySelector('[data-a="coach"]');
