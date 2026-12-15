@@ -622,6 +622,14 @@ async function inspectPictures(page, activate, directory, mobile) {
   const image = book.locator('.pictureSheet > img');
   const zoom = book.locator('[data-picture-zoom]');
   const turn = direction => activate(book.locator('[data-picture-turn="' + direction + '"]'));
+  const dialog = page.locator('dialog[open]');
+  const openSpot = async index => {
+    const spot = book.locator('.hot5[data-a="spot:' + index + '"]');
+    if (mobile) {
+      await spot.evaluate(button => button.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }));
+    }
+    await activate(spot);
+  };
   // Read the actual SVG labels, not the title, alt text or speaker notes.
   const artworkText = () => image.evaluate(img => {
     const bytes = Uint8Array.from(atob(img.src.split(',')[1]), c => c.charCodeAt(0));
@@ -637,12 +645,83 @@ async function inspectPictures(page, activate, directory, mobile) {
     }, id), 'wrong artwork on picture ' + id);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2),
       'zooming and panning must stay inside the picture viewer');
-    assert.equal(await book.locator('select').inputValue(), String(id));
-    assert.equal(await book.locator('[data-picture-id][aria-current="page"]').getAttribute('data-picture-id'), String(id));
+    // The local/Feishu comparison is a detail view of the MCP slide.
+    const selected = String(id === 6 ? 9 : id);
+    assert.equal(await book.locator('select').inputValue(), selected);
+    assert.equal(await book.locator('[data-picture-id][aria-current="page"]').getAttribute('data-picture-id'), selected);
+  };
+  const checkLabels = async (slug, terms) => {
+    const text = await artworkText();
+    for (const term of terms) {
+      assert(text.includes(term), slug + ' diagram missing ' + term);
+    }
+    assert.doesNotMatch(text, /450ml/i, slug + ' diagram still mentions the wrong capacity');
+  };
+  const checkExample = async (id, slug, terms, detail) => {
+    await checkPicture(id, slug);
+    await checkLabels(slug, [...terms, '课堂模拟']);
+    await openSpot(0);
+    assert((await dialog.innerText()).replace(/\s+/g, '').includes(detail), slug + ' detail missing ' + detail);
+    const sample = n => activate(dialog.locator('[data-sample="' + n + '"]'));
+    if (slug === 'skill') {
+      for (const [i,file] of ['SKILL.md','assets/shots.csv','scripts/build.py','output/A1-B1.csv'].entries()) {
+        if (i) await sample(i);
+        assert.equal(await dialog.locator('pre').textContent(), await page.evaluate(key => specimenFiles[key].replace(/\r\n?/g, '\n').trimEnd(), file));
+      }
+      for (const file of ['A1-B1.csv','A1-B1.srt','commute-ad.zip']) {
+        const bytes = await downloadBytes(page, action(dialog, 'save:' + file), activate, file, directory);
+        if (file.endsWith('zip')) assert.equal(sha(bytes), sha(await fs.readFile(zipFile)));
+        else assert.match(bytes.toString('utf8'), /到工位，先喝口水/);
+      }
+    } else if (slug === 'mcp') {
+      await sample(1);
+      assert.match(await dialog.innerText(), /没有数据返回/);
+      assert.doesNotMatch(await dialog.innerText(), /3,280|A17/);
+      await activate(dialog.locator('summary'));
+      assert.match(await dialog.locator('pre').innerText(), /tools\/call[\s\S]*"isError": true/);
+      await sample(0);
+      assert.match(await dialog.innerText(), /A17 · 3,280/);
+    } else if (slug === 'rag') {
+      await sample(1);
+      assert.match(await dialog.innerText(), /12 小时[\s\S]*暂不写保温时长/);
+      await sample(0);
+      assert.match(await dialog.innerText(), /B 款规格表第 1 行/);
+    } else if (slug === 'task') {
+      const run = dialog.locator('.adRun');
+      const control = name => activate(run.locator('[data-run="' + name + '"]'));
+      await control('play');
+      assert.equal(await run.getAttribute('data-playing'), 'true');
+      await control('play');
+      assert.equal(await run.getAttribute('data-playing'), 'false');
+      for (let step = 1; step <= 4; step++) {
+        await page.keyboard.press('PageDown');
+        assert.equal(await run.getAttribute('data-step'), String(step));
+      }
+      await control('document');
+      assert.equal(await run.locator('.adRunScripts strong').count(), 3);
+      await control('document');
+      await control('next');
+      await activate(run.locator('[data-run-pick="B"]'));
+      assert.match(await run.locator('.adRunReceipt').innerText(), /D17 选中 B 稿/);
+      const txt = await downloadBytes(page, run.locator('[data-run="save"]'), activate, '通勤杯-三条15秒脚本-D17.txt', directory);
+      for (const phrase of ['课堂模拟','编导选中 B 稿','喝水了吗？','水杯带了吗？','今天喝了几口水？']) {
+        assert(txt.toString('utf8').includes(phrase));
+      }
+      await control('play');
+      assert.equal(await run.getAttribute('data-step'), '0');
+      assert.equal(await run.getAttribute('data-pick'), '');
+    }
+    assert(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1), slug + ' dialog overflow');
+    await activate(action(dialog, 'close'));
+    await checkPicture(id, slug);
+    const filename=({8:'Skill技能包',9:'MCP查询',10:'知识库与RAG',11:'广告任务'})[id];
+    const png=await downloadBytes(page, action(book, 'platefile:'+id+':png'), activate, 'AI工作台-'+filename+'.png',directory);
+    assert.deepEqual([png.readUInt32BE(0), png.readUInt32BE(16), png.readUInt32BE(20)], [0x89504e47, 3200, 1600]);
+    if (id===8) assert(png.length > 500000, 'Skill storyboard missing from the export');
   };
 
   await checkPicture(0);
-  const order = ['0', '1', '5', '6', '7'];
+  const order = ['0', '1', '8', '9', '10', '5', '11', '7'];
   assert.deepEqual(await book.locator('[data-picture-id]').evaluateAll(nodes => nodes.map(b => b.dataset.pictureId)), order);
   assert.deepEqual(await book.locator('select option').evaluateAll(nodes => nodes.map(o => o.value)), order);
   assert(!await page.locator('.questionWall').isVisible(), 'the full course obscures the picture');
@@ -671,35 +750,49 @@ async function inspectPictures(page, activate, directory, mobile) {
   await checkPicture(1, 'agent');
   const agent = await downloadBytes(page, action(book, 'platefile:1:png'), activate, 'AI工作台-架构图.png', directory);
   assert.deepEqual([agent.readUInt32BE(0), agent.readUInt32BE(16), agent.readUInt32BE(20)], [0x89504e47, 3200, 1600]);
-  await activate(book.locator('.hot5[data-a="spot:5"]'));
-  const dialog = page.locator('dialog[open]');
+  await openSpot(5);
   await dialog.locator('.loopCount').waitFor();
   await activate(action(dialog, 'close'));
   await checkPicture(1, 'agent');
   await page.keyboard.press('PageDown');
+  await checkExample(8, 'skill', ['SKILL.md', 'shots.csv', 'build.py'], 'SKILL.md');
+  await turn(1);
+  await checkExample(9, 'mcp', ['MCP', 'A17', '3,280'], 'A17');
+  const scriptTerms = ['D17', '350mL', '出门带杯了吗', '课堂模拟'];
+  await openSpot(2);
+  await checkPicture(6, 'tools');
+  await checkLabels('tools', scriptTerms);
+  await activate(book.locator('[data-picture-parent]'));
+  await checkPicture(9, 'mcp');
+  await openSpot(2);
+  await checkPicture(6, 'tools');
+  await page.keyboard.press('ArrowLeft');
+  await checkPicture(9, 'mcp');
+  await openSpot(2);
+  await checkPicture(6, 'tools');
+  await page.keyboard.press('ArrowRight');
+  await checkPicture(10, 'rag');
+  await turn(-1);
+  await checkPicture(9, 'mcp');
+  await turn(1);
+  await checkExample(10, 'rag', ['350mL', '12小时'], '350mL');
+  await turn(1);
   await checkPicture(5, 'company');
-  const architecture = await artworkText();
-  for (const service of ['SkillBox', 'AssetHub', 'xbentry', 'exec-gateway']) {
-    assert(architecture.includes(service), 'company diagram missing ' + service);
-  }
-  for (const [id, slug] of [[6, 'tools'], [7, 'revision']]) {
-    await turn(1);
-    await checkPicture(id, slug);
-    const script = await artworkText();
-    for (const term of ['D17', '350mL', '出门带杯了吗', '课堂模拟']) {
-      assert(script.includes(term), slug + ' diagram missing ' + term);
-    }
-    assert.doesNotMatch(script, /450ml/i, slug + ' diagram still mentions the wrong capacity');
-  }
+  await checkLabels('company', ['SkillBox', 'AssetHub', 'xbentry', 'exec-gateway']);
+  await turn(1);
+  await checkExample(11, 'task', ['D17', '350mL'], 'A17');
+  await turn(1);
+  await checkPicture(7, 'revision');
+  await checkLabels('revision', scriptTerms);
   const revision = await downloadBytes(page, action(book, 'platefile:7:png'), activate, 'AI工作台-两轮改稿.png', directory);
   assert.deepEqual([revision.readUInt32BE(0), revision.readUInt32BE(16), revision.readUInt32BE(20)], [0x89504e47, 3200, 1600]);
   assert.notEqual(sha(revision), sha(agent), 'last picture downloaded the previous architecture diagram');
   await page.keyboard.press('PageUp');
-  await checkPicture(6, 'tools');
-  await turn(-1);
-  await checkPicture(5, 'company');
-  await turn(-1);
-  await checkPicture(1, 'agent');
+  await checkPicture(11, 'task');
+  for (const [id, slug] of [[5, 'company'], [10, 'rag'], [9, 'mcp'], [8, 'skill'], [1, 'agent']]) {
+    await turn(-1);
+    await checkPicture(id, slug);
+  }
   const company = book.locator('[data-picture-id="5"]');
   if (await company.isVisible()) await activate(company);
   else await book.locator('select').selectOption('5');
@@ -716,7 +809,7 @@ async function inspectPictures(page, activate, directory, mobile) {
   await checkPicture(0, 'ai');
   await activate(action(book, 'intro:0'));
   await page.waitForURL(url => url.hash === '#intro/0');
-  console.log('Picture gallery: five originals, zoom, paging, direct links, reload, back, PNG downloads and course entry passed');
+  console.log('Picture gallery: eight main diagrams, example dialogs, MCP detail, zoom, paging, direct links, reload, back, PNG downloads and course entry passed');
 }
 
 async function inspectSkyPost(page, activate, directory, mobile) {

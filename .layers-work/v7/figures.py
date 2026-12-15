@@ -581,6 +581,176 @@ def script_revision():
  icon(37,741,'user',navy,34)
  label(87,768,'如果没保存文档 ID，又找到了几份同名稿，先让编导选定原稿。',24,navy,670,limit=1440)
 
+# Each picture shows one result. Source and file details open on demand.
+def picture_source(title,url):
+ path('M34 716h1532',rule,1.5)
+ label(36,765,'出处 · '+title+' ↗',21,muted,520,limit=610)
+ hit(30,720,360,74,'source',title,'')
+ zones[-1]['source']=url
+
+def skill_picture():
+ c=skill_ink
+ icon(45,150,'folder',c,51)
+ label(111,189,'commute-ad/',38,c,715,limit=410)
+ path('M71 207V567M71 285h47M71 428h47M71 567h47','#ac9fd3',3)
+ for j,(name,ico,line1) in enumerate([
+  ('SKILL.md','file','说明先核实什么、怎么写'),
+  ('assets/shots.csv','layers','模板规定每个镜头的时长'),
+  ('scripts/build.py','code','程序批量生成分镜和字幕')]):
+  y=285+j*141
+  rect(118,y-56,442,112,'#f7f5fd','#d7ceee',14)
+  icon(138,y-37,ico,c,34)
+  label(187,y-8,name,28,c,680,limit=320)
+  open_mark(531,y-19,c)
+  label(144,y+32,line1,23,ink,520,limit=392)
+  hit(118,y-56,442,112,'file',name,line1)
+ arrow(581,396,670,396,c)
+ mid(626,373,'出稿',23,c,635,95)
+ label(697,136,'15 秒通勤杯广告',30,ink,710,limit=420)
+ label(1561,135,'分镜示例   /   A1-B1',22,muted,570,'end',350)
+ parts.append('<clipPath id="shots"><rect x="697" y="162" width="864" height="398" rx="12"/></clipPath>')
+ parts.append(f'<image x="697" y="162" width="864" height="398" href="{storyboard}" clip-path="url(#shots)" preserveAspectRatio="xMidYMid slice"/>')
+ for i,(stage,seconds,action) in enumerate([
+  ('开场','0–3 秒','从钥匙旁拿起杯子'),
+  ('展示','3–11 秒','把杯子放进包侧袋'),
+  ('收尾','11–15 秒','到工位，先喝口水')]):
+  x=698+i*288
+  path(f'M{x} 580h281',c,3)
+  label(x+4,619,stage,26,c,710,limit=84)
+  label(x+267,618,seconds,21,muted,570,'end',147)
+  label(x+4,662,action,24,ink,520,limit=275)
+ open_mark(1536,650,c)
+ hit(691,102,875,593,'output','分镜表与字幕','查看 A1-B1 原稿')
+ picture_source('Agent Skills 规范','https://agentskills.io/specification')
+ label(1562,765,'点文件看原文，点画面下载分镜和字幕',21,c,610,'end',755)
+
+def mcp_picture():
+ c=tool_ink
+ # Client, tool and backing system are deliberately separate.
+ for x,ic,name in [(45,'monitor','AI 工作台'),(584,'plug','MCP 服务端'),(1123,'chart','投放系统')]:
+  icon(x,145,ic,navy,43)
+  label(x+60,182,name,32,navy,710,limit=372)
+ rect(41,216,420,338,sheet,rule,17)
+ label(74,272,'编导问',23,muted,610)
+ label(74,335,'“昨天哪条广告',34,ink,690,limit=365)
+ label(74,387,'  花的钱最多？”',34,ink,690,limit=365)
+ path('M74 433h352',rule)
+ label(74,488,'客户端发起工具调用',25,c,650,limit=333)
+ open_mark(429,480,c)
+ hit(41,216,420,338,'query','广告消耗查询','查看请求和回执')
+ rect(580,216,420,338,'#fff8ef','#e7c8ab',17)
+ icon(614,252,'shield',c,41)
+ label(672,284,'核对读取权限',28,c,710,limit=278)
+ open_mark(967,273,c)
+ path('M634 307v49',c,2)
+ tip(634,359,'d',c)
+ icon(614,380,'search',c,41)
+ label(672,413,'调用查询工具',28,c,710,limit=286)
+ label(614,485,'按昨日消耗从高到低排',25,ink,540,limit=365)
+ hit(580,216,420,338,'access','没有权限时的结果','对照授权和未授权')
+ for x,t in [(476,'请求'),(1015,'查询')]:
+  mid(x+44,308,t,22,c,630,95)
+  arrow(x,332,x+89,332,c)
+  arrow(x+89,433,x,433,navy)
+  mid(x+44,473,'返回',22,navy,630,95)
+ rect(1120,216,445,338,w,rule,17)
+ label(1150,271,'昨日消耗',23,muted,600)
+ label(1534,271,'元',22,muted,520,'end',50)
+ for j,(ad,val,width) in enumerate([('A17','3,280',215),('A08','2,140',140),('A31','980',64)]):
+  y=334+j*79
+  color=c if not j else muted
+  label(1150,y,ad,26,color,680,limit=65)
+  rect(1228,y-24,width,27,c if not j else '#afc4d4',r=4)
+  label(1534,y,val,26,color,690,'end',85)
+ rect(41,587,1524,94,deep_blue,r=14)
+ icon(70,615,'message','#a7d5ff',39)
+ label(134,644,'助手回答',26,'#cee4ff',660,limit=150)
+ label(314,645,'A17 昨天消耗最高，花了 3,280 元。',30,w,700,limit=725)
+ path('M1026 610v48','#7090af',1.4)
+ label(1120,644,'要评估效果，还得看转化数据。',24,w,530,limit=465)
+ rect(1150,726,416,65,'#fff4e8',r=11)
+ label(1171,766,'存脚本时，本地和飞书有何区别？',22,c,660,limit=346)
+ arrow(1517,758,1546,758,c)
+ hit(1150,726,416,65,'comparison','本地与飞书','比较两种工具')
+ zones[-1]['page']='tools'
+ hit(1120,216,445,338,'query','投放数据','查看昨日消耗排名')
+ mid(754,765,'MCP 约定了工作台怎样调用工具、接收结果。',22,c,610,690)
+ picture_source('MCP 架构说明','https://modelcontextprotocol.io/docs/learn/architecture')
+
+def rag_picture():
+ c=rag_ink
+ for x,ic,t in [(53,'db','资料入库'),(563,'search','检索原文'),(1093,'message','引用后作答')]:
+  icon(x,151,ic,c,41)
+  label(x+56,185,t,31,c,710,limit=336)
+ for x in [436,966]:arrow(x,389,x+94,389,c)
+ # The returned row keeps its original document and row number.
+ for i,(name,caption,ico) in enumerate([
+   ('B 款规格表','商品负责人上传','file'),('旧款广告','编导上传','video'),('通勤场景照片','设计上传','image')]):
+  y=229+i*125
+  rect(48,y,355,104,'#edfaf6' if not i else sheet,'#9acfc1' if not i else rule,12)
+  icon(71,y+31,ico,c if not i else muted,39)
+  label(132,y+43,name,26,ink,670,limit=248)
+  label(132,y+79,caption,21,muted,530,limit=246)
+ rect(561,229,386,357,w,'#a3cfc6',14,2)
+ label(590,280,'B 款规格表',28,ink,710,limit=296)
+ open_mark(915,269,c)
+ label(590,325,'第 1 行',22,muted,560,limit=230)
+ rect(580,350,347,91,'#d5f6e9',r=6)
+ label(600,407,'容量',26,c,610,limit=90)
+ label(898,407,'350 mL',37,c,730,'end',193)
+ label(595,501,'保温时长',24,muted,530,limit=134)
+ label(900,501,'未标注',24,muted,620,'end',152)
+ hit(561,229,386,357,'spec','B 款规格表','核对引用位置')
+ rect(1095,229,456,357,'#f0faf6','#a3cfc6',16)
+ label(1126,281,'可以写进脚本',23,c,635,limit=340)
+ label(1126,353,'“这杯水，350 毫升，',31,ink,690,limit=405)
+ label(1126,404,'  带在路上。”',31,ink,690,limit=405)
+ path('M1126 464h388','#abcfc5',1.6)
+ icon(1126,499,'file',c,30)
+ label(1168,523,'依据为 B 款规格表第 1 行',22,c,600,limit=346)
+ hit(1095,229,456,357,'spec','脚本的引用依据','核对原文')
+ rect(48,610,1503,78,'#fff6ed',r=12)
+ icon(75,630,'history',tool_ink,36)
+ label(130,658,'旧广告写过“保温 12 小时”，能用在 B 款上吗？',25,tool_ink,690,limit=828)
+ label(941,658,'新款规格表没写，先请商品负责人核实。',24,ink,610,limit=520)
+ open_mark(1515,650,tool_ink)
+ hit(48,610,1503,78,'old','旧广告里的保温说法','查看没有依据时的回答')
+ hit(48,229,355,104,'spec','入库资料','查看资料')
+ hit(48,354,355,104,'old','旧广告原文','查看旧款的说法')
+ picture_source('RAG 论文 · Lewis 等','https://arxiv.org/abs/2005.11401')
+ label(1560,765,'知识库存资料，RAG 让模型先查资料再回答。',22,c,620,'end',810)
+
+def task_picture():
+ rect(35,105,1530,100,deep_blue,r=16)
+ icon(64,135,'user','#bbdcff',38)
+ label(120,164,'编导',26,'#cee3ff',680,limit=88)
+ label(234,165,'“参考昨天消耗最高的广告开头，按团队模板写三条通勤杯脚本，存到飞书。”',28,w,650,limit=1280)
+ # A single connected path snakes from the query to the human decision.
+ for x in (494,1034):
+  arrow(x,346,x+72,346,muted)
+  arrow(x+72,588,x,588,muted)
+ arrow(1320,443,1320,491,muted)
+ for i,(x,y,color,ic,role,title,proof) in enumerate([
+   (35,248,tool_ink,'chart','MCP','查投放','A17 昨日消耗 3,280 元'),
+   (575,248,rag_ink,'book','知识库','核规格','B 款规格表写明 350 mL'),
+   (1115,248,skill_ink,'layers','Skill','套模板','开场、展示、收尾，共 15 秒'),
+   (1115,498,model_ink,'brain','大模型','写三稿','从三个不同的生活动作开场'),
+   (575,498,tool_ink,'cloud','MCP','存飞书','三条草稿存入同一份文档 D17'),
+   (35,498,navy,'user','编导','选一稿','审核口播，再决定是否投放')]):
+  path(f'M{x} {y+1}h449',color,3)
+  rect(x,y+23,46,46,color,r=23)
+  mid(x+23,y+55,str(i+1),24,w,710,37)
+  label(x+66,y+56,role,26,color,680,limit=264)
+  icon(x+399,y+25,ic,color,38)
+  label(x+2,y+116,title,34,ink,740,limit=218)
+  label(x+2,y+164,proof,24,muted,540,limit=443)
+  hit(x,y,450,181,'step',role+' · '+title,proof)
+ rect(35,711,450,71,deep_blue,r=36)
+ icon(111,730,'play',w,34)
+ label(166,757,'看六步任务演示',26,w,670,limit=300)
+ hit(35,711,450,71,'run','六步任务演示','从查询开始')
+ label(1563,758,'点任一步，看这一步交出了什么。',22,muted,570,'end',620)
+
 def component_plate(n,title,lead,draw,caption=None):
  global parts,zones
  zones=[]
@@ -598,6 +768,7 @@ def component_plate(n,title,lead,draw,caption=None):
  return dict(title=title,lead=lead,zones=zones,img='data:image/svg+xml;base64,'+base64.b64encode(svg.encode()).decode())
 
 if __name__=='__main__':
+ storyboard='data:image/png;base64,'+base64.b64encode(P('../../generated_images/exec-94ad5e7c-4a64-4f1a-8adb-08dd34b2de53.png').read_bytes()).decode()
  diagrams=[
   simple(),
   component_plate(1,'Agent 全景图','课堂模拟 · Agent 是能接下目标、用工具办事、根据结果调整做法的 AI 助手。模型提议，工具查证，编导拍板。',architecture),
@@ -606,5 +777,9 @@ if __name__=='__main__':
   component_plate(4,'一句话怎样变成可交付的分镜？','这单需要搜素材，下面展开一次执行循环。简单改稿可直接回复，拆解任务与加载 Skill 都按需进行。',action_flow),
   component_plate(5,'星邦 AI 架构全景图','业务系统可以直接使用底座。多步任务交给 Agent，它按权限调用工具，带回结果并核验。',shared_capabilities,'课堂模拟 · 接入范围以项目配置为准'),
   component_plate(6,'同一份脚本，存到电脑还是飞书？','本地按路径更新文件，飞书用文档 ID D17 更新原稿。只改开场，时长和容量不变。',file_comparison,'课堂模拟 · 假设目录可写，飞书工具已接入并获授权'),
-  component_plate(7,'只改开场，Agent 怎么找到上一稿？','运行时保存文档 ID D17。下一轮根据这个编号读取原稿、更新开场并读回核对。',script_revision,'课堂模拟 · 飞书文档 D17 为示例')]
+  component_plate(7,'只改开场，Agent 怎么找到上一稿？','运行时保存文档 ID D17。下一轮根据这个编号读取原稿、更新开场并读回核对。',script_revision,'课堂模拟 · 飞书文档 D17 为示例'),
+  component_plate(8,'Skill 怎样把团队的做法传给 AI？','打开 commute-ad 技能包，查看写法、分镜模板和批量生成脚本。',skill_picture,'课堂模拟 · 通勤短片技能包可下载'),
+  component_plate(9,'AI 怎样通过 MCP 查询广告消耗？','MCP 约定了工作台和工具服务之间怎样发请求、收结果。工具在授权范围内查询投放系统。',mcp_picture,'课堂模拟 · 假设工具已接入，投放账户已授权'),
+  component_plate(10,'知识库与 RAG 怎样帮编导核实卖点？','资料入库后，检索与新品相关的原文，再让模型依据原文回答。',rag_picture,'课堂模拟 · B 款通勤杯'),
+  component_plate(11,'一条需求，怎样变成三条广告脚本？','从查投放、核规格到按模板写稿，保存到飞书后由编导选稿。',task_picture,'课堂模拟 · 不会访问投放账户或飞书')]
  P('plates.json').write_text(json.dumps(diagrams,ensure_ascii=False))

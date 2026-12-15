@@ -2,24 +2,36 @@
 plates[0].img=$('openingPosterSource').getAttribute('src');
 
 function plateHotspots(p){
- return p.zones.map((q,i)=>btn('','spot:'+i,'hot5',
-  'style="left:'+q.x/16+'%;top:'+q.y/8+'%;width:'+q.w/16+'%;height:'+q.h/8+'%" '+
-  'aria-label="'+esc('展开'+q.t)+'" aria-haspopup="dialog" title="'+esc('展开'+q.t)+'"')).join('');
+ return p.zones.map((q,i)=>{
+  const pos='style="left:'+q.x/16+'%;top:'+q.y/8+'%;width:'+q.w/16+'%;height:'+q.h/8+'%"';
+  const title=esc(q.source?'查阅'+q.t:'展开'+q.t);
+  const attrs=pos+' aria-label="'+title+'" title="'+title+'"';
+  if(q.source)return '<a class="hot5" href="'+esc(q.source)+'" target="_blank" rel="noopener noreferrer" '+attrs+'></a>';
+  return btn('','spot:'+i,'hot5',attrs+(q.page?'':' aria-haspopup="dialog"'));
+ }).join('');
 }
+
+// The byte string stays encoded, including its UTF-8 labels.
+const skillImage=plates[8].img.split(',');
+plates[8].img=skillImage[0]+','+btoa(atob(skillImage[1]).replace('@@storyboard',pic));
 
 const pictureBook=(()=>{
  // Each crop is in source pixels (cover) or SVG viewBox units (diagrams).
  const views=[
   {id:0,slug:'ai',name:'AI 能力全景',focus:[502,6,520,534]},
   {id:1,slug:'agent',name:'Agent 架构',focus:[323,119,475,601]},
+  {id:8,slug:'skill',name:'Skill',focus:[26,132,548,525]},
+  {id:9,slug:'mcp',name:'MCP',focus:[1098,119,502,677]},
+  {id:10,slug:'rag',name:'知识库',focus:[544,120,420,480]},
   {id:5,slug:'company',name:'星邦架构',focus:[1190,245,389,548]},
-  {id:6,slug:'tools',name:'本地与飞书',focus:[801,188,778,497]},
+  {id:11,slug:'task',name:'任务演示',focus:[9,218,500,580]},
   {id:7,slug:'revision',name:'两轮改稿',focus:[1190,187,394,520]}
  ];
  const order=views.map(v=>v.id);
- const view=n=>views.find(v=>v.id===n);
+ const comparison={id:6,slug:'tools',name:'本地与飞书',focus:[801,188,778,497],parent:9};
+ const view=n=>n===comparison.id?comparison:views.find(v=>v.id===n);
  const path=n=>'pictures/'+view(n).slug;
- const current=()=>location.hash?order.find(n=>location.hash==='#'+path(n))??-1:0;
+ const current=()=>location.hash?[...views,comparison].find(v=>location.hash==='#pictures/'+v.slug)?.id??-1:0;
  const icons={
   zoom:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6m-3-3v6"/>',
   fit:'<path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/>',
@@ -44,6 +56,7 @@ const pictureBook=(()=>{
   root.innerHTML=`
    <div class="pictureTop">
     <h1><svg viewBox="0 0 30 30" aria-hidden="true"><path d="m2 20 13 7 13-7" stroke="#376caa" stroke-width="2.5"/><path d="m2 14.5 13 7 13-7" stroke="#65a9c6" stroke-width="2.5"/><path d="M2 9 15 2l13 7-13 7z" fill="#1e4777" stroke="#1e4777"/></svg>星邦 <span>AI 工作台</span></h1>
+    <button data-picture-parent>${icon('prev')}返回 MCP</button>
     <div class="pictureTools">
      <button data-picture-zoom></button>
      ${btn(icon('save'),'platefile:0:png','pictureSave',attrs('下载当前图 PNG'))}
@@ -155,9 +168,11 @@ const pictureBook=(()=>{
   center(x,y);
  }
  function click(e){
+  if(e.target.closest('a'))return;
   const b=e.target.closest('button');
   if(b?.hasAttribute('data-picture-id'))go(+b.dataset.pictureId);
   else if(b?.hasAttribute('data-picture-turn'))turn(+b.dataset.pictureTurn);
+  else if(b?.hasAttribute('data-picture-parent'))go(comparison.parent);
   else if(b===zoom)setZoom(!zoomed);
   else if(!b && sheet.contains(e.target)){
    const rect=sheet.getBoundingClientRect();
@@ -173,7 +188,11 @@ const pictureBook=(()=>{
   if(earlyEvents.signal.aborted)bringLesson('#'+path(n));
   else location.hash=path(n);
  }
- function turn(delta){go(order[order.indexOf(last)+delta])}
+ function turn(delta){
+  const parent=view(last).parent;
+  if(parent && delta<0)go(parent);
+  else go(order[order.indexOf(parent??last)+delta]);
+ }
  function key(e){
   if(!root||e.defaultPrevented||modal.open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||e.target.tagName==='SELECT')return;
   if(e.key===' ' && e.target.tagName==='BUTTON')return;
@@ -187,15 +206,16 @@ const pictureBook=(()=>{
   else if(['PageUp','ArrowLeft'].includes(e.key))turn(-1);
   else if(e.key==='Home'||e.key==='0')go(0);
   else if(e.key==='End')go(order.at(-1));
-  else if(/^[1-5]$/.test(e.key))go(order[Number(e.key)-1]);
+  else if(/^[1-8]$/.test(e.key))go(order[Number(e.key)-1]);
   else if(e.key==='Escape'&&zoomed)setZoom(false);
+  else if(e.key==='Escape'&&view(last).parent)go(view(last).parent);
   else if(e.key.toLowerCase()==='f')root.querySelector('.pictureFull').click();
   else return;
   e.preventDefault();
  }
  function render(n){
   if(root&&last===n)return;
-  const p=plates[n],index=order.indexOf(n);
+  const p=plates[n],selected=view(n).parent??n,index=order.indexOf(selected);
   const showDetail=narrow.matches && (!root||zoomed);
   pending?.removeAttribute('aria-busy');
   pending=null;
@@ -209,10 +229,10 @@ const pictureBook=(()=>{
   root.querySelector('[data-picture-turn="-1"]').disabled=index===0;
   root.querySelector('[data-picture-turn="1"]').disabled=index===order.length-1;
   for(const b of root.querySelectorAll('[data-picture-id]')){
-   if(+b.dataset.pictureId===n)b.setAttribute('aria-current','page');
+   if(+b.dataset.pictureId===selected)b.setAttribute('aria-current','page');
    else b.removeAttribute('aria-current');
   }
-  root.querySelector('select').value=n;
+  root.querySelector('select').value=selected;
   root.querySelector('.picturePicker span').innerHTML=`<b>${digits(index+1)} / ${digits(order.length)}</b>${view(n).name}`;
   viewport.setAttribute('aria-label',view(n).name);
   sheet.style.aspectRatio=sourceSize().join(' / ');

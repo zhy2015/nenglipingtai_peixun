@@ -44,17 +44,22 @@ data['astraStills'] = {
 # Put large optional films after the course runtime, so readers can navigate while they arrive.
 films = ['astraCases.receive(' + s(key) + ',' + s(b('astra/' + key + '.mp4')) + ');'
          for key in ('aftershock', 'city')]
-# Let the five diagrams stream ahead of the classroom's samples and videos.
+# Ship the storyboard once. Reuse the original PNG for both the Skill
+# diagram (including its PNG export) and the classroom filmstrip.
 plate_data=data.pop('plates')
-pictures_script='const plates='+s(plate_data)+';\n'+P('pictures.js').read_text()
-script='const {openingTimeline,skyAssets,astraStills,posterSections,capabilityGroups,D,pic,icons,files,specimenFiles,loopDocument}='+s(data)+';\n'
+storyboard=data.pop('pic')
+skill_svg=P('plate8.svg').read_text()
+assert skill_svg.count(storyboard)==1
+plate_data[8]['img']='data:image/svg+xml;base64,'+base64.b64encode(skill_svg.replace(storyboard,'@@storyboard').encode()).decode()
+pictures_script='const plates='+s(plate_data)+';\nconst pic='+s(storyboard)+';\n'+P('pictures.js').read_text()
+script='const {openingTimeline,skyAssets,astraStills,posterSections,capabilityGroups,D,icons,files,specimenFiles,loopDocument}='+s(data)+';\n'
 exercises=json.loads(P('teaching/cases.json').read_text())
 exercises['reason']['image']='data:image/png;base64,'+b('teaching/cinema-slip.png')
 opening_script='const teachingSets='+s(exercises)+';\n'
 opening_script+='const petPhotos='+s({key:'data:image/jpeg;base64,'+b('photos/'+key+'.jpg') for key in ('tabby','shiba')})+';\n'
 opening_script+='const modelScores='+s(json.loads(P('modelScores.json').read_text()))+';\n'
 opening_script+='\n'.join(P(name+'.js').read_text() for name in ['core','movieNight','evolutionCases','evolutionMap','openingEvolution','lessonPlan','localModels','aiHistory','learningLabs','historyLabs','teachingLab','openingFirst'])
-script+='\n'.join(P(p+'.js').read_text() for p in ['sources','media','receipt','lessons','talk','atlas','routes','tt','notes','exhibits','intro','harness6','model6','extensions6','archLab','skillFiles','skillRun','outing','teachingStudio','skillStudio','mcpStudio','mcpTrace','openingClaw','openingConceptMap','openingHistoryMap','openingGuide','foundation','practice','decisions','workshop','fieldDemo','classLinks','astraCases','skyPost','ui'])
+script+='\n'.join(P(p+'.js').read_text() for p in ['sources','media','receipt','lessons','talk','atlas','routes','tt','notes','exhibits','intro','harness6','model6','extensions6','archLab','skillFiles','skillRun','outing','teachingStudio','skillStudio','mcpStudio','mcpTrace','openingClaw','openingConceptMap','openingHistoryMap','openingGuide','foundation','practice','decisions','workshop','fieldDemo','classLinks','astraCases','skyPost','pictureExamples','adRun','ui'])
 cover=plate_data[0]
 no_script=[]
 for section in poster_sections:
@@ -69,5 +74,5 @@ for section in poster_sections:
 shell=P('shell.html').read_text()
 shell=shell.replace('@@poster_alt',escape(cover['lead'])).replace('@@poster_text',''.join(no_script))
 cover_source='data:image/png;base64,'+b('opening-ai-map.png')
-P('site.html').write_text(shell.replace('@@css','\n'.join(P(n+'.css').read_text() for n in ['style','media','receipt','routes','tt','design','intro','opening','harness6','model6','archLab','skillStudio','skillFiles','skillRun','mcpStudio','mcpTrace','openingGuide','openingClawMap','openingHistoryMap','openingEvolution','evolutionMap','practice','aiHistory','teachingLab','localModels','learningLabs','lessonPlan','outing','foundation','workshop','fieldDemo','classLinks','skyPost','astraCases','pictures'])).replace('@@cover',cover_source).replace('@@license',P('LICENSE-icons.txt').read_text().replace('--','- -')).replace('@@opening_js',opening_script).replace('@@pictures_js',pictures_script).replace('@@js',script).replace('@@films','</script>\n<script>'.join(films)))
+P('site.html').write_text(shell.replace('@@css','\n'.join(P(n+'.css').read_text() for n in ['style','media','receipt','routes','tt','design','intro','opening','harness6','model6','archLab','skillStudio','skillFiles','skillRun','mcpStudio','mcpTrace','openingGuide','openingClawMap','openingHistoryMap','openingEvolution','evolutionMap','practice','aiHistory','teachingLab','localModels','learningLabs','lessonPlan','outing','foundation','workshop','fieldDemo','classLinks','skyPost','astraCases','pictures','pictureExamples','adRun'])).replace('@@cover',cover_source).replace('@@license',P('LICENSE-icons.txt').read_text().replace('--','- -')).replace('@@opening_js',opening_script).replace('@@pictures_js',pictures_script).replace('@@js',script).replace('@@films','</script>\n<script>'.join(films)))
 P('combined.js').write_text('\n'.join([opening_script,pictures_script,script,*films]))

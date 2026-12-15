@@ -107,3 +107,13 @@
  :fullscreen .pictureNav::before { bottom:0 }
  :fullscreen #pictureBook :is(.pictureTop,.pictureNav):is(:hover,:has(:focus-visible)) { opacity:1; pointer-events:auto }
 }
+@media screen {
+ #pictureBook [data-picture-parent] { display:none }
+ #pictureBook[data-plate="6"] h1 { display:none }
+ #pictureBook[data-plate="6"] [data-picture-parent] { display:inline-flex; color:var(--book-blue); font-weight:650; gap:4px }
+}
+@media screen and (min-width:761px) and (max-width:1040px) {
+ .pictureNav { gap:5px; padding-inline:4px }
+ .pictureTabs { gap:clamp(3px,calc(6vw - 42px),12px) }
+ #pictureBook .pictureTabs button { padding:0 clamp(3px,calc(3vw - 20px),10px) }
+}

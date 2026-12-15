@@ -1,4 +1,4 @@
-const plateNames=['能力总览','架构图','星邦对照','概念图','动作流图','星邦架构','本地与飞书','两轮改稿'];
+const plateNames=['能力总览','架构图','星邦对照','概念图','动作流图','星邦架构','本地与飞书','两轮改稿','Skill技能包','MCP查询','知识库与RAG','广告任务'];
 // Preserve the classroom handout and its existing download order.
 const plateOrder=[0,1,3,4,2];
 const componentViews=[1,3,4];
@@ -320,6 +320,9 @@ function plateFoot(n){
 function spot5(i){
  if(S.plate===0)return;
  const q=plates[S.plate].zones[i],k=q.k;
+ if(q.page)return bringLesson('#pictures/'+q.page);
+ if(S.plate===11)return showAdRun(k==='run'?0:i);
+ if(S.plate>=8)return showPictureExample(S.plate,i);
  if(q.exhibit)return showExhibit(q.exhibit);
  let [h,def,items,tip,a,label]=notes5[q.topic || k];
  const n=S.plate===2?['skill','knowledge','tool','model'].indexOf(k):-1;

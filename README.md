@@ -1,6 +1,8 @@
 # 星邦内部培训网页
 
-面向编导、设计、剪辑和投放同事的交互课件。部署物是一份可离线打开的 HTML。[首页五张图](https://test.bondtechdigital.com/) · [星邦架构](https://test.bondtechdigital.com/#pictures/company) · [本地与飞书](https://test.bondtechdigital.com/#pictures/tools) · [两轮改稿](https://test.bondtechdigital.com/#pictures/revision)
+面向编导、设计、剪辑和投放同事的交互课件。部署物是一份可离线打开的 HTML。[首页八张图](https://test.bondtechdigital.com/)可用左右键翻页。
+
+[AI 能力全景](https://test.bondtechdigital.com/#pictures/ai) · [Agent 架构](https://test.bondtechdigital.com/#pictures/agent) · [Skill](https://test.bondtechdigital.com/#pictures/skill) · [MCP](https://test.bondtechdigital.com/#pictures/mcp) · [知识库与 RAG](https://test.bondtechdigital.com/#pictures/rag) · [星邦架构](https://test.bondtechdigital.com/#pictures/company) · [任务演示](https://test.bondtechdigital.com/#pictures/task) · [两轮改稿](https://test.bondtechdigital.com/#pictures/revision)
 
 完整课件保留原来的授课顺序。[现场主线](https://test.bondtechdigital.com/#intro/0) · [演示分工](https://test.bondtechdigital.com/#intro/0/agenda) · [课后探索](https://test.bondtechdigital.com/#intro/0/explore) · [产品时间线](https://test.bondtechdigital.com/#intro/0/timeline) · [Agent 全景图](https://test.bondtechdigital.com/#intro/1)
 
