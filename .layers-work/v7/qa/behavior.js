@@ -2,6 +2,7 @@ let tests=0;const ok=(c,m)=>{if(!c)throw Error(m);tests++};
 const click=a=>{let b=Array.from(document.querySelectorAll('button')).find(x=>x.dataset.a===a&&x.getBoundingClientRect().width>0);ok(b,'missing '+a);b.click()};
 const key=k=>document.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}));
 let seen=[];
+click('intro:0');
 const wall=document.querySelector('.questionWall');
 ok(!wall.hidden&&wall.querySelectorAll('[data-wall-note]').length===6,'Show all six questions');
 key('PageDown');key('PageUp');

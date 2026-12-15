@@ -1,11 +1,11 @@
-const plateNames=['能力总览','架构图','星邦对照','概念图','动作流图'];
+const plateNames=['能力总览','架构图','星邦对照','概念图','动作流图','星邦架构','本地与飞书','两轮改稿'];
+// Preserve the classroom handout and its existing download order.
+const plateOrder=[0,1,3,4,2];
 const componentViews=[1,3,4];
 const courseParts=[
  {plate:1,title:'通用 Agent 怎么干活',nav:'通用 Agent'},
  {plate:2,title:'星邦 AI 底座怎么用',nav:'星邦底座'}
 ];
-// The printable and downloadable collection includes the two optional diagrams.
-const plateOrder=[0,1,3,4,2];
 const plateRoutes=['intro/0','intro/1','intro/2','intro/1/concepts','intro/1/flow'];
 function courseNeighbor(plate,forward){
  if(plate===0)return forward?1:0;
@@ -293,7 +293,7 @@ function platePage(n){
   return '<section class="frame picture5 openingPrintPlate" style="align-items:center;justify-content:center"><img src="'+p.img+'" alt="'+esc(p.lead)+'" width="'+p.width+'" height="'+p.height+'" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain"></section>';
  }
  const p=plates[n],info=p.zones.map(q=>q.t+'。'+q.d).join('。');
- const hits=p.zones.map((q,i)=>btn('','spot:'+i,'hot5','style="left:'+q.x/16+'%;top:'+q.y/8+'%;width:'+q.w/16+'%;height:'+q.h/8+'%" aria-label="'+esc('展开'+q.t)+'" aria-haspopup="dialog" title="'+esc('展开'+q.t)+'"')).join('');
+ const hits=plateHotspots(p);
  const mobile=n===2?mobileCompany(p):n===1?mobilePanorama(p):mobileComponentView(n,p);
  return '<section class="frame picture5 '+(n===2?'companyPlate':'panoramaPlate')+'"><div class="plate5">'+viewButtons(n)+'<img src="'+p.img+'" alt="'+esc(p.title+'。'+p.lead+info)+'">'+(printing?'':hits)+'</div>'+(printing?'':'<div class="mobile5">'+practiceEntry(n)+mobile+'</div>')+'</section>'
 }
@@ -303,7 +303,7 @@ function practiceEntry(n){
  return n===1?btn('跟着做 · 当一回编导','practice:1','tryPractice'):'';
 }
 function plateFoot(n){
- if(n===0)return btn('主讲提示','coach')+'<span class="nextQuestion"></span>'+btn('从订票到广告 · 谁拍板 →','lesson:ad','classForward');
+ if(n===0)return btn('← 图集','pictures','backToPictures')+btn('主讲提示','coach')+'<span class="nextQuestion"></span>'+btn('从订票到广告 · 谁拍板 →','lesson:ad','classForward');
  const company=n===2;
  if(mapReturn)return '<div class="courseTools">'+btn('主讲提示','coach')+(company?btn('看四种接入方式','path:0'):btn('看两轮演示','exhibit:loopDemo'))+'</div><div class="courseTurn">'+btn('← '+practiceReturnLabel(),'resumePractice','primary')+'</div>';
  if(presenting){

@@ -426,13 +426,171 @@ def action_flow():
   component_zone(x,660,496,100,'agent',head,d,exhibit=ex)
  wire('M48 710H31q-10 0 -10 -10V378q0 -11 11 -11h15',cobalt,(47,367,'r'))
 
-def component_plate(n,title,lead,draw):
+# The last three gallery pictures use the architecture, file comparison and
+# "only change the opening" example from 星邦AI架构与工具示例.pdf. Keep the
+# course's own 350 mL product throughout, including the two simulated receipts.
+skill_ink,rag_ink,tool_ink,model_ink='#653abe','#007969','#b54a0d','#2356ae'
+deep_blue='#112f52'
+
+def shared_capabilities():
+ # An application can call a service directly. Only multi-step tasks need the loop.
+ rect(34,91,874,109,w,'#b5c9dd',14)
+ rect(930,91,636,109,w,'#b5c9dd',14)
+ label(57,155,'业务系统',26,navy,700,limit=132)
+ path('M205 111v69M1102 111v69','#c4d5e4',1.5)
+ for x,title,job in [(314,'星邦 AI','生成商品图'),(539,'投放系统','查询计划消耗'),(784,'短剧工具','拆解剧情和镜头')]:
+  mid(x,135,title,26,ink,700,204)
+  mid(x,174,job,21,muted,480,204)
+ label(953,155,'AI 工作台',26,navy,700,limit=140)
+ mid(1333,135,'豆包工作、WorkBuddy、Codex',24,ink,660,430)
+ mid(1333,174,'编导交代目标，附上商品资料',21,muted,490,430)
+ arrow(427,201,427,254,muted)
+ label(443,234,'多步任务交给 Agent',19,muted,600,315)
+ arrow(1009,201,1009,254,muted)
+ label(1025,234,'在工作台中运行',19,muted,600,256)
+ path('M95 201V540','#64809e',2.2,'6 7')
+ tip(95,542,'d','#64809e')
+ rect(21,316,148,99,w,r=0)
+ for i,t in enumerate(['业务系统','也可直接','调用底座']):
+  mid(95,342+i*31,t,20,muted,630,133)
+ # Shared Agent task with a separate local Tool branch.
+ rect(181,262,940,238,w,'#abc3da',15)
+ rect(181,262,940,90,deep_blue,r=14)
+ rect(181,302,940,50,deep_blue,r=0)
+ label(207,315,'Agent 智能体',29,w,710,limit=206)
+ path('M423 282v49','#7996b1',1.4)
+ for i,t in enumerate(['理解目标','规划步骤','调用工具','核验结果']):
+  x=513+i*171
+  mid(x,301,t,23,w,680,135)
+  if i<3:arrow(x+59,293,x+110,293,'#b5d5f4')
+ path('M1026 311v16H684v-16','#b5d5f4',1.8)
+ tip(684,311,'u','#b5d5f4',8)
+ rect(759,311,191,32,deep_blue,r=0)
+ mid(854,334,'不达标就调整计划',19,'#e3effe',510,183)
+ path('M640 373v103','#c7d8e9',1.6)
+ for x,heading,rows in [
+  (208,'框架与运行时',['模型提出下一步。运行时检查权限，','执行获准的操作，记下结果。']),
+  (671,'上下文管理',['把这轮指令和上一轮的结果放在一起，','比如“只改开场”和原稿的文档 ID。'])]:
+  label(x,395,heading,25,ink,700,limit=408)
+  text_rows(x,436,rows,21,420,34)
+ arrow(1126,322,1204,322)
+ mid(1165,307,'调用',19,muted,630,72)
+ arrow(1204,421,1126,421)
+ mid(1165,452,'返回',19,muted,630,72)
+ rect(1210,262,356,238,'#f0f6fc','#b1cce4',14)
+ icon(1235,287,'folder',cobalt,36)
+ label(1284,314,'本地工具（Tool）',25,navy,680,limit=270)
+ label(1236,357,'在获准的目录里操作文件',21,muted,520,limit=312)
+ path('M1234 381h306','#b1cce4',1.5)
+ for i,t in enumerate(['新建「通勤杯脚本.md」','改写第一句，读回核对']):
+  icon(1236,399+i*47,['file','check'][i],cobalt,27)
+  label(1279,421+i*47,t,21,navy,620,limit=277)
+ arrow(510,504,510,544,muted)
+ arrow(820,544,820,504,muted)
+ mid(665,532,'按需调用，带回结果',20,muted,600,280)
+ label(35,578,'星邦 AI 底座',30,deep_blue,710,limit=212)
+ label(250,577,'各入口按权限共享，工作台也能使用自带模型。',21,muted,500,limit=775)
+ path('M848 566h716','#c3d4e5',1.5)
+ # The four colors follow the same roles in the two-round example.
+ services=[
+  (skill_ink,'layers','SkillBox','技能库','脚本按什么格式写？','取团队的三段式模板。'),
+  (rag_ink,'book','AssetHub','RAG 知识库','容量的依据在哪？','检索商品规格原文。'),
+  (tool_ink,'plug','xbentry','MCP 能力网关','能把稿子存到飞书吗？','核验授权，再调用文档工具。'),
+  (model_ink,'model','exec-gateway','模型中转站','哪个模型写了初稿？','按请求查模型、用量和费用。')]
+ for i,(color,symbol,system,role,question,answer) in enumerate(services):
+  x=34+388*i
+  rect(x,600,368,177,w,'#bfcede',13)
+  rect(x,600,368,83,color,r=12)
+  rect(x,653,368,30,color,r=0)
+  label(x+20,636,system,29,w,720,limit=272)
+  label(x+20,667,role,20,w,530,limit=259)
+  icon(x+289,616,symbol,w,50)
+  label(x+20,721,question,22,ink,650,limit=327)
+  label(x+20,755,answer,21,muted,500,limit=327)
+
+def file_comparison():
+ # This is one request and two independent destinations, not two sequential saves.
+ rect(34,96,1532,77,'#edf3fa',r=11)
+ icon(57,118,'user',navy,34)
+ label(108,145,'编导',24,navy,720,limit=90)
+ label(210,145,'“给 350 mL 通勤杯写一条 15 秒广告。第一句就问‘喝水了吗？’”',25,ink,560,limit=1254)
+ for i,(color,wash,symbol,method,steps,handle,edit) in enumerate([
+  (cobalt,'#edf4fc','folder','存到本地文件','Agent  →  内置文件工具  →  项目目录','项目 / 通勤杯脚本.md','按原路径打开文件，只替换第一行'),
+  (tool_ink,'#fff2e6','file','通过 MCP 存到飞书','Agent  →  MCP 客户端  →  MCP 服务  →  飞书','通勤杯脚本     ·     文档 ID  D17','用同一个文档 ID 定位原稿，只替换开场段落')]):
+  x=34+i*776
+  mid(x+378,225,method,30,color,720,708)
+  mid(x+378,268,steps,22,muted,570,716)
+  for row in range(2):
+   y=295+row*233
+   rect(x,y,756,139,w,'#b9ccdf',12)
+   rect(x+1,y+1,754,51,wash,r=11)
+   rect(x+1,y+34,754,18,wash,r=0)
+   icon(x+21,y+10,symbol,color,30)
+   label(x+66,y+35,handle,23,navy,670,limit=539)
+   label(x+730,y+35,'改稿后' if row else '初稿',21,color,620,'end',126)
+   label(x+24,y+105,'开场',22,muted,560,limit=74)
+   if row:rect(x+90,y+72,218,48,'#d6f4e8',r=8)
+   label(x+102,y+105,'出门带杯了吗？' if row else '喝水了吗？',27,rag_ink if row else ink,690,limit=269)
+   path(f'M{x+362} {y+76}v40M{x+544} {y+76}v40','#c4d4e5',1.4)
+   for offset,name,value in [(383,'时长','15 秒'),(565,'容量','350 mL')]:
+    label(x+offset,y+104,name,20,muted,480,limit=55)
+    label(x+offset+59,y+104,value,23,ink,650,limit=115)
+  arrow(x+44,441,x+44,520,color)
+  label(x+74,490,edit,22,color,630,limit=664)
+ icon(36,694,'check',rag_ink,33)
+ label(83,720,'读回核验',24,rag_ink,700,limit=141)
+ label(236,720,'编导只要求改开场。工具读回原稿，确认路径或文档 ID、时长和容量都没变。',23,ink,540,limit=1290)
+ path('M35 743h1530','#c4d4e5',1.4)
+ label(35,779,'“本地”说的是工具在哪里运行。MCP 规定工作台怎样与工具服务通信，服务可以在本机，也可以在远端。',20,muted,480,limit=1515)
+
+def script_revision():
+ rounds=[
+  ('第一轮','创建脚本','“按团队模板和商品资料，写一条 15 秒的通勤杯广告，存到飞书。”',[
+   (skill_ink,'从 SkillBox 取模板','按团队模板，把 15 秒分给','开场、展示和收尾。'),
+   (rag_ink,'知识库查规格','检索本款商品规格表，','找到容量 350 mL 的原文。'),
+   (model_ink,'模型写初稿','通过模型中转站提交要求、','模板和规格，拿到初稿。'),
+   (tool_ink,'飞书工具存稿','通过 MCP 调用文档工具，','拿到链接和文档 ID D17。')]),
+  ('第二轮','修改原稿','“开场改成‘出门带杯了吗？’，其他内容保持不变。”',[
+   (muted,'找回上轮记录','把新要求和上轮保存的','文档 ID D17 一起交给模型。'),
+   (tool_ink,'读原文','用文档工具打开 D17，','找到“喝水了吗？”所在段落。'),
+   (model_ink,'只替换开场','模型给出新句子，','文档工具只改指定段落。'),
+   (rag_ink,'读回，交编导复核','重读 D17，确认只改了开场。','编导确认后，把原链接交给剪辑。')])]
+ for j,(which,task,request,steps) in enumerate(rounds):
+  y=[96,455][j]
+  rect(34,y,1532,77,'#ecf3fb','#c7d8ea',11)
+  label(59,y+49,which,26,navy,730,limit=110)
+  label(178,y+49,task,26,navy,720,limit=153)
+  path(f'M342 {y+16}v45','#adbed4',1.7)
+  label(371,y+49,request,24,ink,560,limit=1155)
+  icon(1493,y+18,'file' if not j else 'history',cobalt,40)
+  for i,(color,step,a,b) in enumerate(steps):
+   x=38+389*i
+   rect(x,y+112,36,36,color,r=18)
+   mid(x+18,y+138,str(i+1),22,w,700,29)
+   label(x+50,y+139,step,25,color,700,limit=278)
+   text_rows(x,y+190,[a,b],22,359,35)
+   if i!=3:arrow(x+309,y+130,x+365,y+130,'#7c94ae')
+ rect(34,361,1532,72,deep_blue,r=11)
+ icon(56,379,'memory','#d8e9ff',36)
+ label(108,406,'任务记录',26,w,670,limit=163)
+ path('M286 378v38','#8ea4bd',1.6)
+ for x,caption,val in [(342,'原开场','喝水了吗？'),(680,'时长','15 秒'),(922,'容量','350 mL'),(1235,'文档 ID','D17')]:
+  label(x,406,caption,22,'#ccdff7',540,limit=110)
+  label(x+109,407,val,27,w,710,limit=253)
+ path('M35 716h1530','#c3d4e5',1.5)
+ icon(37,741,'user',navy,34)
+ label(87,768,'如果没保存文档 ID，又找到了几份同名稿，先让编导选定原稿。',24,navy,670,limit=1440)
+
+def component_plate(n,title,lead,draw,caption=None):
  global parts,zones
  zones=[]
  parts=[f'<svg xmlns="http://www.w3.org/2000/svg" width="3200" height="1600" viewBox="0 0 1600 800" role="img" aria-labelledby="ttl desc"><title id="ttl">{e(title)}</title><desc id="desc">{e(lead)}</desc><!-- {lic} --><g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">']
  rect(0,0,1600,800,w,r=0)
  label(34,56,title,40,ink,740,limit=1060)
- label(35,99,lead,22,muted,500,limit=1526)
+ if caption:
+  label(1566,52,caption,20,muted,560,'end',550)
+ else:
+  label(35,99,lead,22,muted,500,limit=1526)
  draw()
  parts.append('</g></svg>')
  svg=''.join(parts)
@@ -445,5 +603,8 @@ if __name__=='__main__':
   component_plate(1,'Agent 全景图','课堂模拟 · Agent 是能接下目标、用工具办事、根据结果调整做法的 AI 助手。模型提议，工具查证，编导拍板。',architecture),
   company_plate(),
   component_plate(3,'Skill、MCP 和插件各管什么？','用通勤杯短片拆开看技能文件、镜头时长查询和选片插件。点开可查看实物或播放教学演示。',concepts),
-  component_plate(4,'一句话怎样变成可交付的分镜？','这单需要搜素材，下面展开一次执行循环。简单改稿可直接回复，拆解任务与加载 Skill 都按需进行。',action_flow)]
+  component_plate(4,'一句话怎样变成可交付的分镜？','这单需要搜素材，下面展开一次执行循环。简单改稿可直接回复，拆解任务与加载 Skill 都按需进行。',action_flow),
+  component_plate(5,'星邦 AI 架构全景图','业务系统可以直接使用底座。多步任务交给 Agent，它按权限调用工具，带回结果并核验。',shared_capabilities,'课堂模拟 · 接入范围以项目配置为准'),
+  component_plate(6,'同一份脚本，存到电脑还是飞书？','本地按路径更新文件，飞书用文档 ID D17 更新原稿。只改开场，时长和容量不变。',file_comparison,'课堂模拟 · 假设目录可写，飞书工具已接入并获授权'),
+  component_plate(7,'只改开场，Agent 怎么找到上一稿？','运行时保存文档 ID D17。下一轮根据这个编号读取原稿、更新开场并读回核对。',script_revision,'课堂模拟 · 飞书文档 D17 为示例')]
  P('plates.json').write_text(json.dumps(diagrams,ensure_ascii=False))

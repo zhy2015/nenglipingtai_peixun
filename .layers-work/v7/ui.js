@@ -1,4 +1,4 @@
-const key='xb-training-202612-v6',route=()=>S.mode==='bridge'?'intro/1/'+S.bridge:S.mode==='workshop'&&S.workshop==='demo'?fieldRoute(S.demo):S.mode==='workshop'?(S.workshop==='roles'?jobRoute(decisions.job).slice(1):'intro/2/'+S.workshop):S.mode==='foundation'?segments.company.path:S.mode==='practice'?practiceRoute():S.mode==='intro'?plateRoutes[S.plate]:inBook()?book[S.section].join('/')+(S.section===0?'/'+S.cycle:''):S.mode==='map'?'layers':S.mode==='guide'?guidePath(guide[S.t]):S.mode==='cat'?'platform/'+S.cat:'read/'+[S.i,S.j,S.k].join('.');
+const key='xb-training-202612-v6',route=()=>S.mode==='pictures'?pictureBook.path(S.plate):S.mode==='bridge'?'intro/1/'+S.bridge:S.mode==='workshop'&&S.workshop==='demo'?fieldRoute(S.demo):S.mode==='workshop'?(S.workshop==='roles'?jobRoute(decisions.job).slice(1):'intro/2/'+S.workshop):S.mode==='foundation'?segments.company.path:S.mode==='practice'?practiceRoute():S.mode==='intro'?plateRoutes[S.plate]:inBook()?book[S.section].join('/')+(S.section===0?'/'+S.cycle:''):S.mode==='map'?'layers':S.mode==='guide'?guidePath(guide[S.t]):S.mode==='cat'?'platform/'+S.cat:'read/'+[S.i,S.j,S.k].join('.');
 const idx=name=>guide.findIndex(g=>g.id===name);
 try{let a=JSON.parse(localStorage.getItem(key));if(a)Object.assign(S,a)}catch{}
 const remember=()=>{try{localStorage.setItem(key,JSON.stringify(S))}catch{}};
@@ -9,6 +9,8 @@ function readHash(state=history.state){
  presenting=state?.presenting||null;
  mapReturn=state?.mapReturn||null;
  if(state?.cinema&&!$('initialOpening'))restoreCinema(state.cinema);
+ const picture=pictureBook.current();
+ if(picture>=0){S.mode='pictures';S.plate=picture;return}
  let h=location.hash.slice(1).split('/'),n=h.slice(1).map(Number);
  if(h[0]==='intro'&&h[1]==='1'&&['team','pause'].includes(h[2])){
   S.mode='bridge';S.bridge=h[2];S.plate=1;return;
@@ -41,6 +43,14 @@ function download(blob,name){let a=document.createElement('a');a.href=URL.create
 function save(n){let raw=Uint8Array.from(atob(files[n]),c=>c.charCodeAt(0));download(new Blob([raw],{type:n.endsWith('.zip')?'application/zip':n.endsWith('.csv')?'text/csv;charset=utf-8':'application/x-subrip'}),n)}
 function live(ext){download(new Blob([ext==='csv'?csv():srt()],{type:ext==='csv'?'text/csv;charset=utf-8':'application/x-subrip'}),'通勤广告-开头'+(S.open+1)+'-收尾'+(S.end+1)+'-'+time().slice(1).map((n,i)=>n-time()[i]).join('-')+'.'+ext)}
 function draw(sync=true,scroll=true){
+ if(S.mode==='pictures'){
+  $('initialOpening')?.remove();
+  $('nav').replaceChildren();
+  $('foot').replaceChildren();
+  pictureBook.render(S.plate);
+  return;
+ }
+ pictureBook.leave();
  if(sync && (['practice','foundation','workshop','bridge'].includes(S.mode) || S.mode==='intro'&&S.plate===0)){
   presenting=null;
   mapReturn=null;
@@ -105,7 +115,7 @@ function showIndex(){
   '<details class="courseReferences"><summary>选讲与课后查阅 · 参考图和讲解索引</summary>'+
   '<nav class="courseReferenceLinks" aria-label="参考图与专题">'+references+'</nav>'+
   '<details class="courseTopicIndex"><summary>按讲解点查找（'+guide.length+'）</summary><div class="guideList">'+topics+'</div></details>'+
-  '</details><div class="courseMenuTools">'+btn('回到开场图','startCourse')+btn('重置课堂选择','resetAsk')+'</div>');
+  '</details><div class="courseMenuTools">'+btn('回到图集','pictures')+btn('回到问题墙','startCourse')+btn('重置课堂选择','resetAsk')+'</div>');
 }
 function more(){show('讲解与文件',wrap(btn('下载讲解图','artwork','primary')+btn('架构目录','atlasIndex')+btn('讲解目录','index')+btn('演示分工','handoff')+btn('资料与出处','sources'))+block('现场操作','首页用左右键或翻页笔沿当前路线前进。点「演示分工」按时间跳到一段，点「课后探索」查阅扩展内容。按 0 回能力总览，1–9 查阅分层，F 切换全屏。选片、时间安排和口播保存在当前浏览器可用的本地存储中。')+wrap(btn('全屏','full')+btn(S.mode==='intro'&&S.plate===0?'保存能力全景原图 PNG':'保存当前画面 PNG','png')+btn('打印课堂讲义','print')+btn('重置课堂选择','resetAsk'))+block('课堂交付 · 编导确认的 B 稿','装包镜头只有 6 秒，工位镜头加到 6 秒。第 9 秒切到工位。分镜和字幕已定，原片待授权。')+wrap(btn('打开 B 稿 · 3 / 6 / 6 秒','exhibit:handover','primary'))+block('课后试写 · 另存一份','示例 Skill 包保留原计划的六组分镜和字幕。独立草稿按你在试写区选的口播和配时生成。')+wrap(btn('下载示例 Skill 包 · 3 / 8 / 4 秒','save:commute-ad.zip')+btn('打开我的试写草稿','jump:deliver'))+block('打印说明','课堂讲义采用统一示范答案，选用 017 并调整为 3 / 6 / 6 秒，包含全景、讲解要点和平台对照。末尾附四岗练习、验收示例、空白任务单与五问卡。个人填写请在任务单页单独下载。'))}
 function move(n){
@@ -145,6 +155,7 @@ function action(a){
  if(modal.open){releaseTeachingStudio();releaseLoop();clearArchBookmark()}
  if(modal.open)modal.close();
  switch(op){
+ case 'pictures':return pictureBook.resume();
  case 'lesson':return openSegment(b);
  case 'teamMap':return bringLesson('#intro/1',{mapReturn:'#intro/1/team'});
  case 'teamCase':case 'teamDetail':return updateTeam(op,b);
@@ -225,7 +236,7 @@ function action(a){
 }
 document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b&&!b.disabled)action(b.dataset.a)});
 document.addEventListener('keydown',e=>{
- if(e.defaultPrevented||modal.open||skyPost.active()||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+ if(S.mode==='pictures'||e.defaultPrevented||modal.open||skyPost.active()||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
  const pageKey=['PageUp','PageDown'].includes(e.key);
  // Page keys advance the lecture. Keep arrow keys available to adjust a focused slider.
  if(!pageKey || !e.target.matches?.('input[type=range],.practiceDraft input,.practiceDraft select')){
@@ -380,6 +391,7 @@ async function exportPng(){
 }
 earlyEvents.abort();
 draw(false,false);
+pictureBook.ready();
 // The streamed opening already positioned this heading. Keep the reader's scroll.
 if(location.hash!==evolutionOverviewHash)openArchPermalink();
 // PNG fallback for WebKit builds without a platform image encoder.

@@ -33,8 +33,29 @@ async function inspectFirstFrame(browser, html) {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   try {
+    // Stop before the large samples. Paging, magnification and a queued
+    // diagram action must survive the handoff to the full course runtime.
+    const url='http://127.0.0.1:' + server.address().port + '/';
+    const early = await context.newPage();
+    await early.goto(url, { waitUntil: 'commit' });
+    await early.locator('#initialOpening[hidden] .questionWall').waitFor({state:'attached'});
+    assert(!await early.locator('.questionWall').isVisible());
+    sendPoster();
+    const gallery=early.locator('#pictureBook');
+    await gallery.locator('[data-picture-turn="1"]').tap();
+    const demo=gallery.locator('[data-a="spot:5"]');
+    await demo.tap();
+    assert.equal(await demo.getAttribute('aria-busy'),'true');
+    sendRuntime();
+    await early.locator('#modal[open] .loopCount').waitFor();
+    await action(early.locator('#modal'),'close').tap();
+    assert.equal(new URL(early.url()).hash,'#pictures/agent');
+    finish();
+    await early.close();
+    console.log('Slow first visit: diagrams can be paged before samples, diagram action retained');
+
     const page = await context.newPage();
-    await page.goto('http://127.0.0.1:' + server.address().port + '/#intro/0', { waitUntil: 'commit' });
+    await page.goto(url + '#intro/0', { waitUntil: 'commit' });
     assert.match(await page.locator('main h1:visible').innerText(), /哪一句/);
     await page.locator('[data-wall-note="1"]').tap();
     await page.locator('[data-wall-jump]').tap();
@@ -596,6 +617,108 @@ async function downloadBytes(page, button, activate, filename, directory) {
   return fs.readFile(saved);
 }
 
+async function inspectPictures(page, activate, directory, mobile) {
+  const book = page.locator('#pictureBook');
+  const image = book.locator('.pictureSheet > img');
+  const zoom = book.locator('[data-picture-zoom]');
+  const turn = direction => activate(book.locator('[data-picture-turn="' + direction + '"]'));
+  // Read the actual SVG labels, not the title, alt text or speaker notes.
+  const artworkText = () => image.evaluate(img => {
+    const bytes = Uint8Array.from(atob(img.src.split(',')[1]), c => c.charCodeAt(0));
+    const svg = new DOMParser().parseFromString(new TextDecoder().decode(bytes), 'image/svg+xml');
+    return [...svg.querySelectorAll('text')].map(node => node.textContent).join('').replace(/\s+/g, '');
+  });
+  const checkPicture = async (id, slug) => {
+    if (slug) await page.waitForURL(url => url.hash === '#pictures/' + slug);
+    await image.waitFor();
+    assert(await image.evaluate(async (img, n) => {
+      await img.decode();
+      return img.naturalWidth > 0 && img.getAttribute('src') === plates[n].img;
+    }, id), 'wrong artwork on picture ' + id);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2),
+      'zooming and panning must stay inside the picture viewer');
+    assert.equal(await book.locator('select').inputValue(), String(id));
+    assert.equal(await book.locator('[data-picture-id][aria-current="page"]').getAttribute('data-picture-id'), String(id));
+  };
+
+  await checkPicture(0);
+  const order = ['0', '1', '5', '6', '7'];
+  assert.deepEqual(await book.locator('[data-picture-id]').evaluateAll(nodes => nodes.map(b => b.dataset.pictureId)), order);
+  assert.deepEqual(await book.locator('select option').evaluateAll(nodes => nodes.map(o => o.value)), order);
+  assert(!await page.locator('.questionWall').isVisible(), 'the full course obscures the picture');
+  assert.equal(await zoom.getAttribute('aria-pressed'), String(mobile));
+  if (mobile) {
+    const view = book.locator('.pictureViewport');
+    const overview = book.locator('.pictureOverview');
+    const initial = await view.evaluate(element => element.scrollLeft);
+    await overview.tap({position:{x:24,y:50}});
+    assert(await view.evaluate(element => element.scrollLeft) < initial, 'tapping the overview should move the detail view');
+  }
+  const firstWidth = (await image.boundingBox()).width;
+  await activate(zoom);
+  assert.equal(await zoom.getAttribute('aria-pressed'), String(!mobile));
+  await page.waitForFunction(({ firstWidth, mobile }) => {
+    const width = document.querySelector('#pictureBook .pictureSheet > img').getBoundingClientRect().width;
+    return mobile ? width < firstWidth : width > firstWidth;
+  }, { firstWidth, mobile });
+  await checkPicture(0);
+  await activate(zoom);
+  assert.equal(await zoom.getAttribute('aria-pressed'), String(mobile));
+  const cover = await downloadBytes(page, action(book, 'platefile:0:png'), activate, 'AI工作台-能力总览.png', directory);
+  assert.equal(sha(cover), sha(await fs.readFile(path.join(__dirname, '..', 'opening-ai-map.png'))));
+
+  await turn(1);
+  await checkPicture(1, 'agent');
+  const agent = await downloadBytes(page, action(book, 'platefile:1:png'), activate, 'AI工作台-架构图.png', directory);
+  assert.deepEqual([agent.readUInt32BE(0), agent.readUInt32BE(16), agent.readUInt32BE(20)], [0x89504e47, 3200, 1600]);
+  await activate(book.locator('.hot5[data-a="spot:5"]'));
+  const dialog = page.locator('dialog[open]');
+  await dialog.locator('.loopCount').waitFor();
+  await activate(action(dialog, 'close'));
+  await checkPicture(1, 'agent');
+  await page.keyboard.press('PageDown');
+  await checkPicture(5, 'company');
+  const architecture = await artworkText();
+  for (const service of ['SkillBox', 'AssetHub', 'xbentry', 'exec-gateway']) {
+    assert(architecture.includes(service), 'company diagram missing ' + service);
+  }
+  for (const [id, slug] of [[6, 'tools'], [7, 'revision']]) {
+    await turn(1);
+    await checkPicture(id, slug);
+    const script = await artworkText();
+    for (const term of ['D17', '350mL', '出门带杯了吗', '课堂模拟']) {
+      assert(script.includes(term), slug + ' diagram missing ' + term);
+    }
+    assert.doesNotMatch(script, /450ml/i, slug + ' diagram still mentions the wrong capacity');
+  }
+  const revision = await downloadBytes(page, action(book, 'platefile:7:png'), activate, 'AI工作台-两轮改稿.png', directory);
+  assert.deepEqual([revision.readUInt32BE(0), revision.readUInt32BE(16), revision.readUInt32BE(20)], [0x89504e47, 3200, 1600]);
+  assert.notEqual(sha(revision), sha(agent), 'last picture downloaded the previous architecture diagram');
+  await page.keyboard.press('PageUp');
+  await checkPicture(6, 'tools');
+  await turn(-1);
+  await checkPicture(5, 'company');
+  await turn(-1);
+  await checkPicture(1, 'agent');
+  const company = book.locator('[data-picture-id="5"]');
+  if (await company.isVisible()) await activate(company);
+  else await book.locator('select').selectOption('5');
+  await checkPicture(5, 'company');
+  await page.reload({ waitUntil: 'load' });
+  await checkPicture(5, 'company');
+  await page.goBack();
+  await checkPicture(1, 'agent');
+  await activate(action(book, 'intro:0'));
+  await page.waitForURL(url => url.hash === '#intro/0');
+  await activate(action(page.locator('#foot'), 'pictures'));
+  await checkPicture(1, 'agent');
+  await turn(-1);
+  await checkPicture(0, 'ai');
+  await activate(action(book, 'intro:0'));
+  await page.waitForURL(url => url.hash === '#intro/0');
+  console.log('Picture gallery: five originals, zoom, paging, direct links, reload, back, PNG downloads and course entry passed');
+}
+
 async function inspectSkyPost(page, activate, directory, mobile) {
   const original = page.url();
   const panel = page.locator('#postShelf');
@@ -1078,6 +1201,7 @@ async function inspect(browser, url, device, expected, directory) {
       await activate(action(scope, name));
       await page.waitForURL(url => url.hash === hash);
     };
+    await inspectPictures(page, activate, directory, mobile);
     await home.waitFor();
     const task = await home.innerText();
     assert.match(task, /哪一句，你也想问/);

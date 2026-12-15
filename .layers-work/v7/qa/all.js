@@ -1,4 +1,8 @@
 const resp=[],bad=[],lengths={};
+const cover=document.querySelector('#pictureBook .pictureSheet > img');
+if(!cover || cover.getAttribute('src')!==plates[0].img || !cover.getBoundingClientRect().width ||
+   document.documentElement.scrollWidth>innerWidth+2 || document.querySelector('.questionWall')?.getClientRects().length)
+  throw Error('The gallery should open on the capability picture without page overflow');
 function test(id){
  const f=document.querySelector('.frame'),h=document.body.scrollHeight,w=document.body.scrollWidth;
  const cuts=Array.from(f.querySelectorAll('*')).filter(el=>{

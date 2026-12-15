@@ -159,6 +159,7 @@ function verifyComputer(home,panel){
   pick('one');
   check(panel.innerText.includes('60 条') && panel.querySelectorAll('.coinLine .paid').length===10,'Ten cents per film');
 }
+clickButton('[data-a="intro:0"]',document.getElementById('pictureBook'));
 verifyHistory(document.querySelector('.openingDemo'));
 clickButton('[data-a="intro:1"]',document.querySelector('.posterParts'));
 const node=plates[1].zones.findIndex(z=>z.exhibit==='mcpTool');
